@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Objects and Classes | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch02.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch04.html">Next chapter &rarr;</a></div><h1 id="chapter-3-objects-and-classes">Chapter 3: Objects and
+Classes</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 1 (Using Objects and Methods), topics
+1.7, 1.9, 1.12–1.14; Unit 3 (Class Creation), topic 3.1 (preview)</p>
+</blockquote>
+<p>Walk through the midway at the Steele County Fair and you will see
+dozens of rides. Each one is different: the Ferris wheel holds more
+riders than the Tilt-A-Whirl, and some take three tickets while others
+take two. But every ride has the same <em>kinds</em> of facts (a name, a
+ticket price, a count of riders) and the same <em>kinds</em> of actions
+(let a rider on, report how many tickets it collected). Java is built
+around exactly this idea. You describe a kind of thing once, as a
+<strong>class</strong>, and then create as many individual things,
+<strong>objects</strong>, as you need. This chapter introduces objects
+and classes from the user’s side: how to create objects and call their
+methods. In Chapter 9 you will write full classes of your own.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain the relationship between a class and an object, and identify
+attributes and behaviors.</li>
+<li>Use a class’s documentation (its API) to decide which constructor or
+method to call.</li>
+<li>Create objects with <code>new</code> and store references to them in
+variables.</li>
+<li>Call instance methods with the dot operator, distinguishing void
+methods from methods that return a value.</li>
+<li>Explain what <code>null</code> means and what happens when a method
+is called on a <code>null</code> reference.</li>
+<li>Describe a class design in natural language, using the ideas of data
+and procedural abstraction.</li>
+</ul>
+<h2 id="thinking-in-objects">3.1 Thinking in Objects</h2>
+<h3 id="classes-and-objects">Classes and Objects</h3>
+<p>A <strong>class</strong> is the blueprint for a kind of object: it
+defines what every object of that kind knows and what it can do. An
+<strong>object</strong> is one specific <strong>instance</strong> of a
+class, with its own values.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Class <code>FairRide</code></th>
+<th>Object 1</th>
+<th>Object 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Name</td>
+<td>(every ride has one)</td>
+<td>“Ferris Wheel”</td>
+<td>“Tilt-A-Whirl”</td>
+</tr>
+<tr class="even">
+<td>Tickets needed</td>
+<td>(every ride has one)</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Riders so far</td>
+<td>(every ride has one)</td>
+<td>41</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p>The things an object knows are its <strong>attributes</strong>,
+stored in variables inside the object called <strong>instance
+variables</strong>. The things it can do are its
+<strong>behaviors</strong>, defined by <strong>methods</strong>. The
+Ferris wheel and the Tilt-A-Whirl are separate objects of the same
+class: same kinds of attributes, different values.</p>
+<h3 id="you-have-already-used-objects">You Have Already Used
+Objects</h3>
+<p>In Chapter 2 you wrote:</p>
+<pre class="java"><code>Scanner input = new Scanner(System.in);
+String name = input.nextLine();</code></pre>
+<p><code>Scanner</code> is a class from the Java library.
+<code>new Scanner(System.in)</code> created a <code>Scanner</code>
+object, and <code>input.nextLine()</code> asked that object to perform
+one of its behaviors. <code>String</code> is a class too; every piece of
+text in a Java program is a <code>String</code> object.</p>
+<h3 id="abstraction">Abstraction</h3>
+<p>You used <code>Scanner</code> without knowing how it turns keystrokes
+into numbers. That is <strong>abstraction</strong>: reducing complexity
+by focusing on the main idea and hiding the details that do not matter
+right now. Classes provide two kinds:</p>
+<ul>
+<li><strong>Data abstraction</strong> gives data a name without exposing
+how it is represented. You think “a ride has a rider count,” not “four
+bytes at address 7,340.”</li>
+<li><strong>Procedural abstraction</strong> gives a process a name. You
+call <code>nextLine()</code> knowing <em>what</em> it does, not
+<em>how</em>. The authors of <code>Scanner</code> can rewrite its
+insides to make it faster, and your code keeps working, as long as the
+method’s name, parameters, and result stay the same.</li>
+</ul>
+<h2 id="reading-a-classs-documentation">3.2 Reading a Class’s
+Documentation</h2>
+<p>Programmers learn to use a class by reading its <strong>API
+documentation</strong>, which lists its constructors and methods with a
+short description of each. Here is the documentation for a
+<code>FairRide</code> class we will use throughout the chapter.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Constructor or method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FairRide(String rideName, int tickets)</code></td>
+<td>Creates a ride with the given name and ticket cost, and no riders
+yet.</td>
+</tr>
+<tr class="even">
+<td><code>FairRide(String rideName)</code></td>
+<td>Creates a ride with the given name, a ticket cost of 2, and no
+riders yet.</td>
+</tr>
+<tr class="odd">
+<td><code>String getName()</code></td>
+<td>Returns the ride’s name.</td>
+</tr>
+<tr class="even">
+<td><code>int getTicketsNeeded()</code></td>
+<td>Returns the number of tickets one rider needs.</td>
+</tr>
+<tr class="odd">
+<td><code>int getRiders()</code></td>
+<td>Returns how many riders have ridden so far.</td>
+</tr>
+<tr class="even">
+<td><code>void addRider()</code></td>
+<td>Records one more rider.</td>
+</tr>
+<tr class="odd">
+<td><code>void addRiders(int count)</code></td>
+<td>Records <code>count</code> more riders. Precondition:
+<code>count &gt;= 0</code>.</td>
+</tr>
+<tr class="even">
+<td><code>int ticketsCollected()</code></td>
+<td>Returns the total tickets collected (riders times tickets
+needed).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="method-signatures-and-return-types">Method Signatures and Return
+Types</h3>
+<p>Each line of a method’s header tells you three things:</p>
+<ul>
+<li>The <strong>return type</strong> (before the name):
+<code>int</code>, <code>String</code>, or <code>void</code>. A
+<strong>void method</strong> does something but gives back no value. A
+<strong>non-void method</strong> returns a value of the stated
+type.</li>
+<li>The <strong>name</strong>, such as <code>addRiders</code>.</li>
+<li>The <strong>parameter list</strong> in parentheses: the type and
+name of each value the method needs. <code>addRiders</code> needs one
+<code>int</code>; <code>getName</code> needs nothing.</li>
+</ul>
+<p>A <strong>method signature</strong> is the method’s name plus the
+ordered list of its parameter types. The signature of
+<code>addRiders</code> is <code>addRiders(int)</code>, and the signature
+of <code>getName</code> is <code>getName()</code>.</p>
+<h3 id="preconditions">Preconditions</h3>
+<p>The note “Precondition: <code>count &gt;= 0</code>” is a promise the
+<em>caller</em> must keep. A <strong>precondition</strong> is something
+that must be true before a method is called for it to work as described.
+The method is not required to check it; if you pass a negative number,
+the results are your problem. You will see preconditions throughout AP
+exam questions.</p>
+<h2 id="creating-objects">3.3 Creating Objects</h2>
+<h3 id="constructors-and-new">Constructors and new</h3>
+<p>A <strong>constructor</strong> is a special block of code that builds
+a new object and sets its starting values. A constructor always has the
+same name as its class. You call it with the keyword
+<code>new</code>:</p>
+<pre class="java"><code>FairRide wheel = new FairRide(&quot;Ferris Wheel&quot;, 3);
+FairRide whirl = new FairRide(&quot;Tilt-A-Whirl&quot;);</code></pre>
+<p><code>FairRide</code> has two constructors with different signatures,
+<code>FairRide(String, int)</code> and <code>FairRide(String)</code>.
+Having several constructors (or methods) with the same name but
+different signatures is called <strong>overloading</strong>. Java picks
+the one whose parameter list matches the <strong>arguments</strong> you
+pass, in number, type, and order. The first line above matches
+<code>FairRide(String, int)</code>; the second matches
+<code>FairRide(String)</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Passing arguments in the wrong
+order. <code>new FairRide(3, "Ferris Wheel")</code> does not compile,
+because no constructor takes an <code>int</code> followed by a
+<code>String</code>.</p>
+</blockquote>
+<p>Arguments are passed <strong>by value</strong>: the constructor’s
+parameters are initialized with <em>copies</em> of the arguments. When
+the constructor finishes, control returns to the statement that called
+it.</p>
+<h3 id="reference-variables">Reference Variables</h3>
+<p>Look again at
+<code>FairRide wheel = new FairRide("Ferris Wheel", 3);</code>. Two
+separate things happen:</p>
+<ol type="1">
+<li><code>new FairRide(...)</code> builds an object somewhere in
+memory.</li>
+<li>The variable <code>wheel</code> stores a <strong>reference</strong>
+to that object, which you can think of as its memory address.</li>
+</ol>
+<p>The variable is not the object. It is more like a claim ticket at the
+fair’s coat check: the ticket tells you where your coat is. A variable
+whose type is a class is called a <strong>reference variable</strong>,
+and a class used this way is a <strong>reference type</strong>. Types
+like <code>int</code> are <strong>primitive types</strong>; an
+<code>int</code> variable holds the number itself.</p>
+<h3 id="null">null</h3>
+<p>A reference variable can also hold the special value
+<strong>null</strong>, meaning “no object.”</p>
+<pre class="java"><code>FairRide closedRide = null;</code></pre>
+<p><code>closedRide</code> refers to nothing. That is legal, but asking
+nothing to do something is not. Calling a method on a <code>null</code>
+reference causes a <code>NullPointerException</code> when the program
+runs.</p>
+<h2 id="calling-methods">3.4 Calling Methods</h2>
+<h3 id="the-dot-operator">The Dot Operator</h3>
+<p>To ask an object to perform a behavior, write the reference, a dot,
+the method name, and parentheses with any arguments. Methods called on
+an object are <strong>instance methods</strong>.</p>
+<pre class="java"><code>wheel.addRider();
+wheel.addRiders(4);
+int count = wheel.getRiders();
+System.out.println(wheel.getName() + &quot; has had &quot; + count + &quot; riders.&quot;);</code></pre>
+<p>A void method like <code>addRider()</code> is called as a statement
+by itself. A non-void method like <code>getRiders()</code> returns a
+value, so you <strong>use</strong> the result: store it in a variable,
+print it, or put it in an expression. Calling
+<code>wheel.getRiders();</code> alone compiles, but the returned value
+is thrown away.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> A void method cannot be used where a
+value is needed. <code>int x = wheel.addRider();</code> does not
+compile, because <code>addRider</code> returns nothing. Expect questions
+that ask which method call is valid in a given spot.</p>
+</blockquote>
+<p>When a method is called, the program pauses where it is, runs the
+method’s statements, and then continues right after the call.</p>
+<h3 id="a-complete-example">A Complete Example</h3>
+<p>Here is the <code>FairRide</code> class. Do not worry about the
+details inside; you will learn to write classes like this in Chapter 9.
+Focus on the <em>outside</em>: the constructors and method headers match
+the documentation table.</p>
+<pre class="java"><code>public class FairRide {
+    private String name;
+    private int ticketsNeeded;
+    private int riders;
+
+    public FairRide(String rideName, int tickets) {
+        name = rideName;
+        ticketsNeeded = tickets;
+        riders = 0;
+    }
+
+    public FairRide(String rideName) {
+        name = rideName;
+        ticketsNeeded = 2;
+        riders = 0;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getTicketsNeeded() {
+        return ticketsNeeded;
+    }
+
+    public int getRiders() {
+        return riders;
+    }
+
+    public void addRider() {
+        riders = riders + 1;
+    }
+
+    public void addRiders(int count) {
+        riders = riders + count;
+    }
+
+    public int ticketsCollected() {
+        return riders * ticketsNeeded;
+    }
+}</code></pre>
+<p>And here is a <strong>driver</strong>, a separate class with a
+<code>main</code> method that creates and uses <code>FairRide</code>
+objects. Save both files in the same folder and run
+<code>RideDemo</code>.</p>
+<pre class="java"><code>public class RideDemo {
+    public static void main(String[] args) {
+        FairRide wheel = new FairRide(&quot;Ferris Wheel&quot;, 3);
+        FairRide whirl = new FairRide(&quot;Tilt-A-Whirl&quot;);
+
+        wheel.addRiders(5);
+        whirl.addRider();
+        whirl.addRider();
+        wheel.addRider();
+
+        System.out.println(wheel.getName() + &quot;: &quot; + wheel.getRiders()
+                + &quot; riders, &quot; + wheel.ticketsCollected() + &quot; tickets&quot;);
+        System.out.println(whirl.getName() + &quot;: &quot; + whirl.getRiders()
+                + &quot; riders, &quot; + whirl.ticketsCollected() + &quot; tickets&quot;);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Ferris Wheel: 6 riders, 18 tickets
+Tilt-A-Whirl: 2 riders, 4 tickets</code></pre>
+<p>Each object kept its own rider count. Calling
+<code>whirl.addRider()</code> had no effect on <code>wheel</code>.</p>
+<h2 id="references-in-action-aliases-and-null">3.5 References in Action:
+Aliases and null</h2>
+<p>Because variables hold references, two variables can refer to the
+<em>same</em> object. They are then called <strong>aliases</strong>.</p>
+<pre class="java"><code>public class AliasDemo {
+    public static void main(String[] args) {
+        FairRide a = new FairRide(&quot;Zipper&quot;, 4);
+        FairRide b = a;              // b refers to the SAME object as a
+        FairRide c = new FairRide(&quot;Zipper&quot;, 4);
+
+        b.addRiders(10);
+        System.out.println(&quot;a riders: &quot; + a.getRiders());
+        System.out.println(&quot;c riders: &quot; + c.getRiders());
+        System.out.println(a == b);
+        System.out.println(a == c);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>a riders: 10
+c riders: 0
+true
+false</code></pre>
+<p><code>FairRide b = a;</code> copied the reference, not the object, so
+adding riders through <code>b</code> changed the object <code>a</code>
+refers to. <code>c</code> is a different object that happens to have the
+same name and price. For references, <code>==</code> asks “are these the
+same object?”, not “do they look alike?” That is why <code>a == c</code>
+is <code>false</code>.</p>
+<p>Now the <code>null</code> case:</p>
+<pre class="java"><code>public class NullDemo {
+    public static void main(String[] args) {
+        FairRide closedRide = null;
+        System.out.println(&quot;Checking the ride...&quot;);
+        System.out.println(closedRide.getName());
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Checking the ride...
+Exception in thread &quot;main&quot; java.lang.NullPointerException: Cannot invoke &quot;FairRide.getName()&quot; because &quot;&lt;local1&gt;&quot; is null
+    at NullDemo.main(NullDemo.java:5)</code></pre>
+<p>The program compiles, prints the first line, and then crashes when it
+tries to call a method on <code>null</code>. (The exact wording after
+the colon varies between Java versions; the exception name is what
+matters.)</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Declaring a reference variable and
+forgetting to create an object. <code>FairRide r;</code> makes a
+variable, not a ride. Only <code>new</code> makes an object.</p>
+</blockquote>
+<h2 id="classes-in-a-family">3.6 Classes in a Family</h2>
+<p>Related classes are often organized into a <strong>class
+hierarchy</strong>. Common attributes and behaviors go in a general
+class called a <strong>superclass</strong>, and more specific classes,
+called <strong>subclasses</strong>, <em>extend</em> it and inherit what
+it has. A <code>FairRide</code> superclass might have subclasses
+<code>WaterRide</code> and <code>KiddieRide</code>, each adding a few
+details of its own. Every class in Java, including ones you write, is
+ultimately a subclass of a built-in class named <code>Object</code>.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> On the current AP exam you need to know
+what superclass, subclass, and inheritance mean, but you will not be
+asked to design or write inheritance relationships. Chapter 11 explores
+them as enrichment.</p>
+</blockquote>
+<h2 id="designing-a-class">3.7 Designing a Class</h2>
+<p>Before writing a class, programmers describe it in plain language or
+a simple diagram that lists its attributes and behaviors. Here is a
+design for a school-store item:</p>
+<p><strong>Class <code>StoreItem</code></strong></p>
+<ul>
+<li><em>Attributes:</em> item name (text), price in cents (whole
+number), quantity in stock (whole number)</li>
+<li><em>Behaviors:</em> create an item with a name, price, and starting
+stock; report the name; report the price; report the stock; sell one
+(stock goes down by 1); restock by some amount</li>
+</ul>
+<p>Storing the price in cents avoids rounding problems with decimals
+(Chapter 6 explains why). Notice that the design says nothing about
+<em>how</em> each behavior works. That comes later. A good design lets
+other programmers use the class from its description alone.</p>
+<h2 id="lab-running-the-fair">Lab: Running the Fair</h2>
+<p>You will use the <code>FairRide</code> class to model one evening at
+the fair.</p>
+<ol type="1">
+<li>Save <code>FairRide.java</code> from Section 3.4 in a new
+folder.</li>
+<li>Create <code>FairNight.java</code> with the driver below. Before
+running it, predict every line of output on paper.</li>
+<li>Compile both files and run <code>FairNight</code>. Compare with your
+predictions.</li>
+</ol>
+<pre class="java"><code>public class FairNight {
+    public static void main(String[] args) {
+        FairRide coaster = new FairRide(&quot;Dragon Coaster&quot;, 4);
+        FairRide swings = new FairRide(&quot;Wave Swinger&quot;);
+        FairRide favorite = coaster;
+
+        coaster.addRiders(12);
+        swings.addRiders(20);
+        favorite.addRider();
+        swings.addRider();
+
+        System.out.println(coaster.getName() + &quot; riders: &quot; + coaster.getRiders());
+        System.out.println(swings.getName() + &quot; riders: &quot; + swings.getRiders());
+        System.out.println(&quot;Favorite collected &quot; + favorite.ticketsCollected() + &quot; tickets&quot;);
+
+        int total = coaster.ticketsCollected() + swings.ticketsCollected();
+        System.out.println(&quot;Total tickets tonight: &quot; + total);
+    }
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Dragon Coaster riders: 13
+Wave Swinger riders: 21
+Favorite collected 52 tickets
+Total tickets tonight: 94</code></pre>
+<p><strong>Extensions:</strong></p>
+<ol type="1">
+<li>Explain in a comment why <code>favorite.addRider()</code> changed
+the coaster’s count.</li>
+<li>Add a third ride using the one-parameter constructor, give it 8
+riders, and include it in the total. Predict the new total before
+running.</li>
+<li>Add the line <code>int x = swings.addRider();</code>. Copy the
+compiler’s error into a comment, then remove the line.</li>
+<li>On paper, write a design (attributes and behaviors) for a
+<code>RobotBattery</code> class for the robotics club.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A class is a blueprint defining attributes (instance variables) and
+behaviors (methods); an object is one instance with its own values.</li>
+<li>Abstraction hides details: data abstraction names data without
+exposing its representation; procedural abstraction names a process so
+it can be used without knowing how it works.</li>
+<li>API documentation lists constructors and methods. A method signature
+is the name plus the ordered parameter types; the return type is
+<code>void</code> or the type of value returned.</li>
+<li>A precondition must be true before a call; the method need not check
+it.</li>
+<li><code>new</code> calls a constructor, which has the class’s name.
+Overloaded constructors are chosen by matching the arguments’ number,
+types, and order. Arguments are passed by value.</li>
+<li>A reference variable holds a reference to an object, or
+<code>null</code>. Calling a method on <code>null</code> throws a
+<code>NullPointerException</code>.</li>
+<li>Instance methods are called with the dot operator. Void methods are
+standalone statements; non-void results should be stored or used.</li>
+<li>Two variables can alias one object; <code>==</code> on references
+tests whether they are the same object.</li>
+<li>Classes can form hierarchies (superclass, subclass); all classes
+descend from <code>Object</code>.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Class</td>
+<td>The blueprint defining the attributes and behaviors of a kind of
+object.</td>
+</tr>
+<tr class="even">
+<td>Object</td>
+<td>A specific instance of a class, with its own attribute values.</td>
+</tr>
+<tr class="odd">
+<td>Attribute</td>
+<td>Data an object holds, stored in instance variables.</td>
+</tr>
+<tr class="even">
+<td>Behavior</td>
+<td>Something an object can do, defined by a method.</td>
+</tr>
+<tr class="odd">
+<td>Abstraction</td>
+<td>Reducing complexity by focusing on the main idea and hiding
+irrelevant details.</td>
+</tr>
+<tr class="even">
+<td>Constructor</td>
+<td>Code with the class’s name, called with <code>new</code>, that
+creates and initializes an object.</td>
+</tr>
+<tr class="odd">
+<td>Method signature</td>
+<td>A method’s name and the ordered list of its parameter types.</td>
+</tr>
+<tr class="even">
+<td>Overloading</td>
+<td>Having several constructors or methods with the same name but
+different signatures.</td>
+</tr>
+<tr class="odd">
+<td>Argument</td>
+<td>A value passed to a method or constructor when it is called.</td>
+</tr>
+<tr class="even">
+<td>Reference</td>
+<td>A value that tells where an object is in memory.</td>
+</tr>
+<tr class="odd">
+<td>null</td>
+<td>The special reference value meaning “no object.”</td>
+</tr>
+<tr class="even">
+<td>Void method</td>
+<td>A method that performs an action and returns no value.</td>
+</tr>
+<tr class="odd">
+<td>Precondition</td>
+<td>A condition that must be true before a method is called for it to
+work as described.</td>
+</tr>
+<tr class="even">
+<td>Alias</td>
+<td>A second variable that refers to the same object as another.</td>
+</tr>
+<tr class="odd">
+<td>Superclass</td>
+<td>A general class whose attributes and behaviors are inherited by its
+subclasses.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p>Questions 1-6 refer to the <code>FairRide</code> class documented in
+Section 3.2.</p>
+<ol type="1">
+<li><p>Which statement correctly creates a <code>FairRide</code>
+object?</p>
+<ul>
+<li>A. <code>FairRide r = FairRide("Scrambler", 2);</code></li>
+<li>B. <code>FairRide r = new FairRide(2, "Scrambler");</code></li>
+<li>C. <code>FairRide r = new FairRide("Scrambler", 2);</code></li>
+<li>D. <code>new FairRide r = ("Scrambler", 2);</code></li>
+</ul></li>
+<li><p>Which constructor is called by
+<code>new FairRide("Bumper Cars")</code>?</p>
+<ul>
+<li>A. <code>FairRide(String rideName, int tickets)</code></li>
+<li>B. <code>FairRide(String rideName)</code></li>
+<li>C. Both, one after the other</li>
+<li>D. Neither; the statement does not compile.</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>FairRide r = new FairRide(&quot;Scrambler&quot;, 3);
+r.addRiders(4);
+r.addRider();
+System.out.println(r.ticketsCollected());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>5</code></li>
+<li>B. <code>12</code></li>
+<li>C. <code>15</code></li>
+<li>D. <code>8</code></li>
+</ul></li>
+<li><p>Which statement does NOT compile, assuming <code>r</code> refers
+to a <code>FairRide</code> object?</p>
+<ul>
+<li>A. <code>r.addRider();</code></li>
+<li>B. <code>int n = r.getRiders();</code></li>
+<li>C. <code>int t = r.addRiders(3);</code></li>
+<li>D. <code>System.out.println(r.getName());</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>FairRide x = new FairRide(&quot;Gravitron&quot;, 3);
+FairRide y = x;
+y.addRiders(2);
+x.addRiders(5);
+System.out.println(y.getRiders());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>2</code></li>
+<li>B. <code>5</code></li>
+<li>C. <code>7</code></li>
+<li>D. <code>0</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>FairRide p = new FairRide(&quot;Carousel&quot;, 1);
+FairRide q = new FairRide(&quot;Carousel&quot;, 1);
+System.out.println(p == q);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>true</code>, because both rides have the same name and
+price</li>
+<li>B. <code>false</code>, because <code>p</code> and <code>q</code>
+refer to different objects</li>
+<li>C. <code>true</code>, because both were created with the same
+constructor</li>
+<li>D. Nothing; <code>==</code> cannot be used with objects.</li>
+</ul></li>
+<li><p>What happens when this code segment runs?</p>
+<pre class="java"><code>FairRide ride = null;
+ride.addRider();</code></pre>
+<ul>
+<li>A. The ride’s rider count becomes 1.</li>
+<li>B. A new <code>FairRide</code> object is created automatically.</li>
+<li>C. A <code>NullPointerException</code> occurs.</li>
+<li>D. Nothing happens; calls on <code>null</code> are ignored.</li>
+</ul></li>
+<li><p>What is the signature of a method with header
+<code>public int addRiders(int count)</code>?</p>
+<ul>
+<li>A. <code>addRiders(int)</code></li>
+<li>B. <code>int addRiders</code></li>
+<li>C. <code>public int addRiders(int count)</code></li>
+<li>D. <code>addRiders(count)</code></li>
+</ul></li>
+<li><p>Which best describes procedural abstraction?</p>
+<ul>
+<li>A. Storing data in as few bits as possible</li>
+<li>B. Using a method by knowing what it does without knowing how it is
+written</li>
+<li>C. Writing every step of a program inside <code>main</code></li>
+<li>D. Creating many objects from one class</li>
+</ul></li>
+<li><p>A <code>Pet</code> class has attributes for name and age and a
+method <code>birthday()</code>. Which is true?</p>
+<ul>
+<li>A. Every <code>Pet</code> object must have the same name.</li>
+<li>B. Each <code>Pet</code> object stores its own name and age.</li>
+<li>C. <code>Pet</code> is an object, and <code>birthday</code> is a
+class.</li>
+<li>D. A <code>Pet</code> object can only be created once.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Using the <code>FairRide</code> documentation, write code that
+creates a ride named <code>"Pirate Ship"</code> costing 3 tickets,
+records 15 riders, and prints the tickets collected.</p></li>
+<li><p>Explain the difference between the variable <code>wheel</code>
+and the object it refers to, using the coat-check analogy or one of your
+own.</p></li>
+<li><p>A class <code>Locker</code> has constructors
+<code>Locker(int number)</code> and
+<code>Locker(int number, String combo)</code>. For each call, name the
+constructor used or say why it does not compile: (a)
+<code>new Locker(214)</code> (b)
+<code>new Locker(214, "12-34-56")</code> (c)
+<code>new Locker("12-34-56", 214)</code>.</p></li>
+<li><p>Write a plain-language design (attributes and behaviors) for a
+<code>Team</code> class that the athletic office could use to track a
+Huskies team’s wins and losses.</p></li>
+<li><p><strong>FRQ-style.</strong> The school store uses a
+<code>StoreItem</code> class with this documentation:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Constructor or method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>StoreItem(String name, int priceCents, int stock)</code></td>
+<td>Creates an item.</td>
+</tr>
+<tr class="even">
+<td><code>String getName()</code></td>
+<td>Returns the name.</td>
+</tr>
+<tr class="odd">
+<td><code>int getStock()</code></td>
+<td>Returns the quantity in stock.</td>
+</tr>
+<tr class="even">
+<td><code>void sellOne()</code></td>
+<td>Decreases stock by 1. Precondition: stock &gt; 0.</td>
+</tr>
+<tr class="odd">
+<td><code>void restock(int amount)</code></td>
+<td>Increases stock by <code>amount</code>.</td>
+</tr>
+<tr class="even">
+<td><code>int inventoryValue()</code></td>
+<td>Returns price in cents times stock.</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Write a code segment that creates an item named
+<code>"Husky Hoodie"</code> priced at 3500 cents with 10 in stock, sells
+two, restocks 5, and prints the stock and the inventory value on
+separate lines.</li>
+<li>Another programmer writes
+<code>StoreItem gift = hoodie; gift.sellOne();</code> after your code.
+What is the hoodie’s stock now? Explain.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> Objects are created with <code>new</code> and
+arguments that match a constructor’s parameter order.</li>
+<li><strong>B.</strong> One <code>String</code> argument matches
+<code>FairRide(String)</code>.</li>
+<li><strong>C.</strong> 5 riders times 3 tickets = 15.</li>
+<li><strong>C.</strong> <code>addRiders</code> is void, so it has no
+value to store.</li>
+<li><strong>C.</strong> <code>x</code> and <code>y</code> are aliases
+for one object: 2 + 5 = 7.</li>
+<li><strong>B.</strong> <code>==</code> compares references; these are
+two different objects.</li>
+<li><strong>C.</strong> Calling a method on <code>null</code> throws a
+<code>NullPointerException</code>.</li>
+<li><strong>A.</strong> The signature is the name plus the ordered
+parameter types.</li>
+<li><strong>B.</strong> That is the definition of procedural
+abstraction.</li>
+<li><strong>B.</strong> Each object has its own values for the class’s
+attributes.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><pre class="java"><code>FairRide ship = new FairRide(&quot;Pirate Ship&quot;, 3);
+ship.addRiders(15);
+System.out.println(ship.ticketsCollected());</code></pre>
+This prints <code>45</code>.</li>
+<li><code>wheel</code> holds only a reference (like a claim ticket)
+telling where the ride object is in memory. The object itself, with its
+name, ticket cost, and rider count, lives elsewhere. Copying the
+variable copies the ticket, not the coat.</li>
+<li><ol type="a">
+<li><code>Locker(int)</code>. (b) <code>Locker(int, String)</code>. (c)
+Does not compile; no constructor takes a <code>String</code> then an
+<code>int</code>.</li>
+</ol></li>
+<li>Sample: <em>Attributes:</em> sport name, season year, wins, losses.
+<em>Behaviors:</em> create a team with a sport and year and no games
+played; record a win; record a loss; report wins; report losses; report
+total games played.</li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="java"><code>StoreItem hoodie = new StoreItem(&quot;Husky Hoodie&quot;, 3500, 10);
+hoodie.sellOne();
+hoodie.sellOne();
+hoodie.restock(5);
+System.out.println(hoodie.getStock());
+System.out.println(hoodie.inventoryValue());</code></pre>
+This prints <code>13</code> and then <code>45500</code>.
+<ol start="2" type="a">
+<li><ol start="12" type="1">
+<li><code>gift</code> is an alias for the same object, so selling
+through <code>gift</code> changes the hoodie’s stock.</li>
+</ol></li>
+</ol></li>
+</ol>
+<div class="pager"><a href="java-ch02.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch04.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

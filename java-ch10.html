@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Strings | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch09.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch11.html">Next chapter &rarr;</a></div><h1 id="chapter-10-strings">Chapter 10: Strings</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 1 (Using Objects and Methods), topic
+1.15, and Unit 2 (Selection and Iteration), topic 2.10</p>
+</blockquote>
+<p>Text is everywhere in software: usernames, team rosters, search
+boxes, text messages, song lyrics. When the robotics club’s sign-up form
+produces “Rivera, Jo” and the club needs “Jo Rivera” on a name badge,
+someone has to write code that takes text apart and puts it back
+together. In Java, text is stored in <code>String</code> objects. You
+have printed strings since your first program; in this chapter you will
+learn how they are stored, how to compare them correctly, and how to
+combine a few simple methods with loops to build real string algorithms.
+The first free-response question on the AP exam almost always involves
+this kind of string work.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Create <code>String</code> objects and explain what it means that
+strings are immutable.</li>
+<li>Use the <code>String</code> methods on the AP Java Quick Reference:
+<code>length</code>, <code>substring</code>, <code>indexOf</code>,
+<code>equals</code>, <code>compareTo</code>, and <code>split</code>
+(introduced here, used heavily in Chapter 14).</li>
+<li>Use index values correctly and avoid
+<code>StringIndexOutOfBoundsException</code>.</li>
+<li>Compare strings with <code>equals</code> and <code>compareTo</code>
+and explain why <code>==</code> is usually wrong.</li>
+<li>Write loop-based string algorithms: counting, finding, reversing,
+and building new strings.</li>
+</ul>
+<h2 id="string-objects">10.1 String Objects</h2>
+<p>A <code>String</code> is an object that represents a sequence of
+characters. You can create one from a <strong>string literal</strong> or
+with a constructor:</p>
+<pre class="java"><code>String team = &quot;Huskies&quot;;
+String copy = new String(&quot;Huskies&quot;);</code></pre>
+<p>The <code>String</code> class lives in the <code>java.lang</code>
+package, so no <code>import</code> is needed.</p>
+<h3 id="concatenation">Concatenation</h3>
+<p>The <code>+</code> and <code>+=</code> operators join strings into a
+<strong>new</strong> string. If one operand is a string and the other is
+a primitive, Java converts the primitive to text first. If the other
+operand is an object, Java calls that object’s <code>toString</code>
+method to get its text.</p>
+<pre class="java"><code>String msg = &quot;Score: &quot; + 3 + 2;    // &quot;Score: 32&quot;   (left to right, all text)
+String sum = &quot;Score: &quot; + (3 + 2);  // &quot;Score: 5&quot;    (parentheses first)
+int x = 3 + 2 + 1;                 // 6, no strings involved</code></pre>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> <code>+</code> is evaluated left to
+right. Once a string appears on the left, every later <code>+</code> is
+concatenation. Exam questions use this to test whether you notice where
+the parentheses are.</p>
+</blockquote>
+<h3 id="immutability">Immutability</h3>
+<p>A <code>String</code> object is <strong>immutable</strong>: once
+created, its characters never change. Methods such as
+<code>substring</code> do not alter the original string; they return a
+brand-new string. To “change” a variable, you must assign the new string
+to it:</p>
+<pre class="java"><code>String word = &quot;fair&quot;;
+word.substring(1);          // result is thrown away; word is still &quot;fair&quot;
+word = word.substring(1);   // now word refers to a new string, &quot;air&quot;</code></pre>
+<h2 id="indexes-length-and-substring">10.2 Indexes, length, and
+substring</h2>
+<p>Every character in a string has an <strong>index</strong>, starting
+at 0. In <code>"ROBOTS"</code>, <code>R</code> is at index 0 and
+<code>S</code> is at index 5. The method <code>length()</code> returns
+the number of characters, so valid indexes run from <code>0</code> to
+<code>length() - 1</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Character</td>
+<td>R</td>
+<td>O</td>
+<td>B</td>
+<td>O</td>
+<td>T</td>
+<td>S</td>
+</tr>
+</tbody>
+</table>
+<p>The two <code>substring</code> methods are the workhorses of string
+code:</p>
+<ul>
+<li><code>substring(from, to)</code> returns the characters from index
+<code>from</code> up to but <strong>not including</strong> index
+<code>to</code>. Its length is <code>to - from</code>.</li>
+<li><code>substring(from)</code> returns everything from index
+<code>from</code> to the end. It is the same as
+<code>substring(from, length())</code>.</li>
+</ul>
+<p>To get the single character at index <code>i</code> as a string, use
+<code>substring(i, i + 1)</code>. Any index outside the valid range
+causes a <code>StringIndexOutOfBoundsException</code>. One special case
+is allowed: <code>s.substring(s.length())</code> returns the empty
+string <code>""</code>.</p>
+<pre class="java"><code>public class StringBasics
+{
+    public static void main(String[] args)
+    {
+        String s = &quot;ROBOTS&quot;;
+        System.out.println(s.length());
+        System.out.println(s.substring(1, 4));
+        System.out.println(s.substring(3));
+        System.out.println(s.substring(5, 6));
+        System.out.println(s.substring(0, 0).length());
+        System.out.println(s.indexOf(&quot;OT&quot;));
+        System.out.println(s.indexOf(&quot;O&quot;));
+        System.out.println(s.indexOf(&quot;X&quot;));
+
+        String name = &quot;Rivera, Jo&quot;;
+        int comma = name.indexOf(&quot;,&quot;);
+        String last = name.substring(0, comma);
+        String first = name.substring(comma + 2);
+        System.out.println(first + &quot; &quot; + last);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>6
+OBO
+OTS
+S
+0
+3
+1
+-1
+Jo Rivera</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>s.substring(s.length() - 1, s.length() + 1)</code> to get the last
+character. The second index may be at most <code>length()</code>. The
+last character is <code>s.substring(s.length() - 1)</code>.</p>
+</blockquote>
+<h2 id="searching-with-indexof">10.3 Searching with indexOf</h2>
+<p><code>indexOf(str)</code> returns the index where <code>str</code>
+<strong>first</strong> appears, or <code>-1</code> if it does not appear
+at all. The badge program above used it to find the comma, then used
+<code>substring</code> on either side of that position. This “find a
+marker, cut around it” pattern solves a huge number of problems.</p>
+<p>To find a <strong>later</strong> occurrence, search a shorter piece
+of the string. After finding a match, cut off everything up to and
+including it and search the rest. Section 10.5 uses this idea to count
+occurrences.</p>
+<p>A related idiom: to ask whether <code>s</code> contains
+<code>t</code> anywhere, test <code>s.indexOf(t) &gt;= 0</code>. This
+works with Quick Reference methods only, and it appears constantly in
+free-response answers, for example to check whether a message contains a
+keyword or a roster contains a name.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Always check for <code>-1</code> before
+using the result of <code>indexOf</code> as an index. If
+<code>indexOf</code> returns <code>-1</code> and you call
+<code>substring(-1)</code>, the program crashes.</p>
+</blockquote>
+<h2 id="comparing-strings">10.4 Comparing Strings</h2>
+<h3 id="equals-versus">equals versus ==</h3>
+<p>Because a <code>String</code> variable holds a reference,
+<code>==</code> asks whether two variables refer to the <strong>same
+object</strong>. The <code>equals</code> method asks whether two strings
+contain the <strong>same sequence of characters</strong>, which is
+nearly always the question you mean.</p>
+<h3 id="compareto">compareTo</h3>
+<p><code>a.compareTo(b)</code> returns an <code>int</code>:</p>
+<ul>
+<li>a negative number if <code>a</code> comes before
+<code>b</code>,</li>
+<li>zero if they are equal,</li>
+<li>a positive number if <code>a</code> comes after <code>b</code>.</li>
+</ul>
+<p>The ordering is based on the alphabet, character by character. Two
+details trip people up. First, all uppercase letters come before all
+lowercase letters, so <code>"Zebra"</code> comes before
+<code>"apple"</code>. Second, if one string is the beginning of the
+other, the shorter one comes first: <code>"car"</code> before
+<code>"cart"</code>. Only the <strong>sign</strong> of the result
+matters; do not rely on the exact number.</p>
+<pre class="java"><code>public class CompareDemo
+{
+    public static void main(String[] args)
+    {
+        String a = &quot;Huskies&quot;;
+        String b = new String(&quot;Huskies&quot;);
+        String c = a;
+
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(a == c);
+
+        System.out.println(&quot;apple&quot;.compareTo(&quot;banana&quot;) &lt; 0);
+        System.out.println(&quot;pear&quot;.compareTo(&quot;peach&quot;) &gt; 0);
+        System.out.println(&quot;Zebra&quot;.compareTo(&quot;apple&quot;) &lt; 0);
+        System.out.println(&quot;car&quot;.compareTo(&quot;cart&quot;) &lt; 0);
+        System.out.println(&quot;fair&quot;.compareTo(&quot;fair&quot;));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>false
+true
+true
+true
+true
+true
+true
+0</code></pre>
+<p>A test such as <code>if (name1.compareTo(name2) &gt; 0)</code> means
+“<code>name1</code> belongs after <code>name2</code>,” which is exactly
+the question a sorting algorithm asks when it alphabetizes a roster. You
+will use it that way in Chapter 13.</p>
+<p>In the program above, <code>a</code> and <code>b</code> hold equal
+text in two different objects, so <code>==</code> is <code>false</code>
+but <code>equals</code> is <code>true</code>. <code>"pear"</code> comes
+after <code>"peach"</code> because at index 3, <code>r</code> comes
+after <code>c</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>if (answer == "yes")</code>. Sometimes this seems to work, because
+Java may reuse literal string objects, but it fails when the string
+comes from <code>substring</code>, a file, or <code>new</code>. Always
+write <code>answer.equals("yes")</code>.</p>
+</blockquote>
+<h2 id="string-algorithms">10.5 String Algorithms</h2>
+<p>Most string algorithms are loops that walk through a string one index
+at a time, or that repeatedly search and cut. The following class
+collects several standard ones.</p>
+<pre class="java"><code>public class StringAlgorithms
+{
+    /** Returns the number of times target appears in str (non-overlapping). */
+    public static int countOccurrences(String str, String target)
+    {
+        int count = 0;
+        int pos = str.indexOf(target);
+        while (pos &gt;= 0)
+        {
+            count++;
+            str = str.substring(pos + target.length());
+            pos = str.indexOf(target);
+        }
+        return count;
+    }
+
+    /** Returns str with its characters in reverse order. */
+    public static String reverse(String str)
+    {
+        String result = &quot;&quot;;
+        for (int i = str.length() - 1; i &gt;= 0; i--)
+        {
+            result += str.substring(i, i + 1);
+        }
+        return result;
+    }
+
+    /** Returns true if str reads the same forward and backward. */
+    public static boolean isPalindrome(String str)
+    {
+        return str.equals(reverse(str));
+    }
+
+    /** Returns the number of vowels (a, e, i, o, u) in a lowercase str. */
+    public static int countVowels(String str)
+    {
+        int count = 0;
+        for (int i = 0; i &lt; str.length(); i++)
+        {
+            String ch = str.substring(i, i + 1);
+            if (&quot;aeiou&quot;.indexOf(ch) &gt;= 0)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** Returns str with every occurrence of target removed. */
+    public static String removeAll(String str, String target)
+    {
+        int pos = str.indexOf(target);
+        while (pos &gt;= 0)
+        {
+            str = str.substring(0, pos) + str.substring(pos + target.length());
+            pos = str.indexOf(target);
+        }
+        return str;
+    }
+
+    public static void main(String[] args)
+    {
+        System.out.println(countOccurrences(&quot;banana&quot;, &quot;an&quot;));
+        System.out.println(countOccurrences(&quot;go huskies go&quot;, &quot;go&quot;));
+        System.out.println(reverse(&quot;stressed&quot;));
+        System.out.println(isPalindrome(&quot;racecar&quot;) + &quot; &quot; + isPalindrome(&quot;robot&quot;));
+        System.out.println(countVowels(&quot;steele county fair&quot;));
+        System.out.println(removeAll(&quot;um, so, um, the robot um works&quot;, &quot;um, &quot;));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>2
+2
+desserts
+true false
+7
+so, the robot um works</code></pre>
+<p>Notice a few techniques:</p>
+<ul>
+<li><strong>Building a result.</strong> <code>reverse</code> starts with
+the empty string <code>""</code> and adds one piece per iteration.</li>
+<li><strong>Searching a set of characters.</strong>
+<code>countVowels</code> asks whether a one-character string appears
+inside <code>"aeiou"</code>. This avoids five separate
+<code>equals</code> checks.</li>
+<li><strong>Search and cut.</strong> <code>countOccurrences</code> and
+<code>removeAll</code> repeatedly use <code>indexOf</code> and then
+shorten the string. Each loop must shrink the string, or it would find
+the same match forever.</li>
+</ul>
+<p>The last output line shows that <code>removeAll</code> removed only
+exact matches of <code>"um, "</code>; the final <code>"um "</code> has
+no comma, so it stays.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> In loops that use
+<code>substring(i, i + 1)</code>, the condition
+<code>i &lt; str.length()</code> is correct. In loops that look at
+pairs, such as <code>substring(i, i + 2)</code>, the condition must be
+<code>i &lt; str.length() - 1</code>, or the last iteration goes out of
+bounds.</p>
+</blockquote>
+<h2 id="worked-example-the-longest-streak">10.6 Worked Example: The
+Longest Streak</h2>
+<p>Here is a problem in the style of the first free-response question. A
+weather volunteer records one letter per winter day in Owatonna:
+<code>S</code> for a snow day and <code>C</code> for a clear day. The
+record for one stretch of days is a string such as
+<code>"CSSCSSSCC"</code>. We want a method that returns the length of
+the longest streak of consecutive <code>S</code> days.</p>
+<p><strong>Plan before coding.</strong> Walk through the string one
+character at a time while keeping two counters: <code>current</code>,
+the length of the streak we are in right now, and <code>best</code>, the
+longest streak seen so far. When we see an <code>S</code>, the current
+streak grows by one, and it might set a new record. When we see anything
+else, the current streak resets to 0.</p>
+<pre class="java"><code>public class SnowStreak
+{
+    /** Returns the length of the longest run of &quot;S&quot; characters in days. */
+    public static int longestStreak(String days)
+    {
+        int current = 0;
+        int best = 0;
+        for (int i = 0; i &lt; days.length(); i++)
+        {
+            if (days.substring(i, i + 1).equals(&quot;S&quot;))
+            {
+                current++;
+                if (current &gt; best)
+                {
+                    best = current;
+                }
+            }
+            else
+            {
+                current = 0;
+            }
+        }
+        return best;
+    }
+
+    public static void main(String[] args)
+    {
+        System.out.println(longestStreak(&quot;CSSCSSSCC&quot;));
+        System.out.println(longestStreak(&quot;SSSS&quot;));
+        System.out.println(longestStreak(&quot;CCC&quot;));
+        System.out.println(longestStreak(&quot;&quot;));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>3
+4
+0
+0</code></pre>
+<p>A trace of the first call shows how the two counters work
+together:</p>
+<table>
+<thead>
+<tr class="header">
+<th>i</th>
+<th>character</th>
+<th>current</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>C</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>S</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>S</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>C</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>S</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>S</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>S</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>C</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>C</td>
+<td>0</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>The test calls were chosen on purpose: a string that is all snow (the
+streak ends at the last character, with no <code>C</code> to “close”
+it), a string with no snow, and the empty string. Updating
+<code>best</code> inside the <code>S</code> branch, rather than only
+when a streak ends, is what makes the all-snow case work.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Updating <code>best</code> only in
+the <code>else</code> branch, when a streak ends. That version misses a
+streak that runs to the end of the string, so
+<code>longestStreak("SSSS")</code> would return 0. Always test a case
+where the pattern touches the last index.</p>
+</blockquote>
+<h2 id="split-and-methods-beyond-the-quick-reference">10.7 split and
+Methods Beyond the Quick Reference</h2>
+<p>The Quick Reference also lists <code>split</code>, which breaks a
+string into an array of pieces around a delimiter:</p>
+<pre class="java"><code>String line = &quot;Ana,Ben,Cai&quot;;
+String[] names = line.split(&quot;,&quot;);   // names[0] is &quot;Ana&quot;, names[2] is &quot;Cai&quot;</code></pre>
+<p>Arrays are covered in Chapter 12, and <code>split</code> gets real
+use in Chapter 14 when we read data files. Use simple delimiters such as
+<code>","</code> or <code>" "</code>; the parameter is technically a
+pattern language called a regular expression, and its special characters
+are beyond this course.</p>
+<p>Java’s <code>String</code> class has many more methods, including
+<code>charAt</code>, <code>toUpperCase</code>, <code>toLowerCase</code>,
+<code>trim</code>, <code>contains</code>, and <code>replace</code>. They
+are real, useful Java, and you may use them in your own projects. AP
+exam questions, however, are written with the Quick Reference methods,
+and any of the others can be built from <code>substring</code> and
+<code>indexOf</code>.</p>
+<h2 id="lab-club-email-builder">Lab: Club Email Builder</h2>
+<p>The robotics club exports its roster as <code>"Last, First"</code>
+strings. Build a class <code>EmailBuilder</code> with static methods
+that turn them into badge names and club addresses.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li><code>formatBadge(String entry)</code>: given
+<code>"Rivera, Jo"</code>, return <code>"Jo Rivera"</code>. Assume
+exactly one comma followed by one space.</li>
+<li><code>initials(String entry)</code>: given
+<code>"Rivera, Jo"</code>, return <code>"JR"</code> (first-name initial,
+then last-name initial).</li>
+<li><code>makeEmail(String entry)</code>: return the first name, a
+period, the last name, and <code>"@example.org"</code>, all lowercase.
+Use the non-exam method <code>toLowerCase()</code>. Example:
+<code>"jo.rivera@example.org"</code>.</li>
+<li><code>countEntries(String roster)</code>: a roster is a list of
+entries separated by <code>"; "</code>. Return the number of entries by
+counting <code>"; "</code> and adding 1.</li>
+<li>Test with this <code>main</code>:</li>
+</ol>
+<pre class="java"><code>public static void main(String[] args)
+{
+    String roster = &quot;Rivera, Jo; Nguyen, Bao; Olson, Kari&quot;;
+    System.out.println(formatBadge(&quot;Nguyen, Bao&quot;));
+    System.out.println(initials(&quot;Olson, Kari&quot;));
+    System.out.println(makeEmail(&quot;Rivera, Jo&quot;));
+    System.out.println(&quot;Members: &quot; + countEntries(roster));
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Bao Nguyen
+KO
+jo.rivera@example.org
+Members: 3</code></pre>
+<p><strong>Extension:</strong> write
+<code>firstEntry(String roster)</code> that returns the text before the
+first <code>"; "</code>, or the whole roster if there is none.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A <code>String</code> is an immutable object; methods return new
+strings rather than changing the original.</li>
+<li><code>+</code> concatenates left to right and converts primitives
+(and objects, through <code>toString</code>) to text.</li>
+<li>Indexes run from 0 to <code>length() - 1</code>.
+<code>substring(from, to)</code> excludes index <code>to</code>;
+<code>substring(i, i + 1)</code> gives one character.</li>
+<li><code>indexOf</code> returns the first index of a match or
+<code>-1</code>.</li>
+<li>Compare contents with <code>equals</code>; <code>==</code> compares
+references. <code>compareTo</code> returns a negative, zero, or positive
+<code>int</code> based on alphabetical order, with uppercase before
+lowercase.</li>
+<li>String algorithms traverse with a loop, build results by
+concatenation, or repeatedly search and cut.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>String</td>
+<td>An object representing a sequence of characters.</td>
+</tr>
+<tr class="even">
+<td>String literal</td>
+<td>Text in double quotes in source code, such as
+<code>"fair"</code>.</td>
+</tr>
+<tr class="odd">
+<td>Immutable</td>
+<td>Unable to be changed after creation.</td>
+</tr>
+<tr class="even">
+<td>Concatenation</td>
+<td>Joining strings with <code>+</code> or <code>+=</code> to produce a
+new string.</td>
+</tr>
+<tr class="odd">
+<td>Index</td>
+<td>The position of a character in a string, starting at 0.</td>
+</tr>
+<tr class="even">
+<td>length</td>
+<td>The method that returns the number of characters in a string.</td>
+</tr>
+<tr class="odd">
+<td>substring</td>
+<td>A method that returns part of a string between two indexes.</td>
+</tr>
+<tr class="even">
+<td>indexOf</td>
+<td>A method that returns the index of the first occurrence of a string,
+or -1.</td>
+</tr>
+<tr class="odd">
+<td>Empty string</td>
+<td>The string <code>""</code>, which has length 0.</td>
+</tr>
+<tr class="even">
+<td>equals</td>
+<td>A method that tests whether two strings have the same
+characters.</td>
+</tr>
+<tr class="odd">
+<td>compareTo</td>
+<td>A method that returns a negative, zero, or positive value to order
+two strings.</td>
+</tr>
+<tr class="even">
+<td>Lexicographic order</td>
+<td>Dictionary-style ordering compared character by character.</td>
+</tr>
+<tr class="odd">
+<td>StringIndexOutOfBoundsException</td>
+<td>The error thrown when a string index is out of range.</td>
+</tr>
+<tr class="even">
+<td>Delimiter</td>
+<td>A character or string that separates pieces of data, such as a
+comma.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>What is printed by
+<code>System.out.println("ab" + 1 + 2 + "cd");</code>?</p>
+<ul>
+<li>A. <code>ab3cd</code></li>
+<li>B. <code>ab12cd</code></li>
+<li>C. <code>3abcd</code></li>
+<li>D. An error occurs.</li>
+</ul></li>
+<li><p>What is the value of <code>"SPARTAN".substring(2, 5)</code>?</p>
+<ul>
+<li>A. <code>"PAR"</code></li>
+<li>B. <code>"ART"</code></li>
+<li>C. <code>"ARTA"</code></li>
+<li>D. <code>"PART"</code></li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>String s = &quot;county&quot;;
+s.substring(3);
+System.out.println(s);</code></pre>
+<ul>
+<li>A. <code>nty</code></li>
+<li>B. <code>cou</code></li>
+<li>C. <code>county</code></li>
+<li>D. <code>unty</code></li>
+</ul></li>
+<li><p>What is the value of
+<code>"mississippi".indexOf("ss")</code>?</p>
+<ul>
+<li>A. 1</li>
+<li>B. 2</li>
+<li>C. 5</li>
+<li>D. -1</li>
+</ul></li>
+<li><p>Which expression is <code>true</code> for every
+<code>String str</code> with length at least 1?</p>
+<ul>
+<li>A. <code>str.substring(0, 1).equals(str.substring(1))</code></li>
+<li>B. <code>str.substring(str.length() - 1).length() == 1</code></li>
+<li>C. <code>str.indexOf(str) == -1</code></li>
+<li>D.
+<code>str.substring(1, str.length() + 1).length() &gt;= 0</code></li>
+</ul></li>
+<li><p>Which expression is <code>true</code>?</p>
+<ul>
+<li>A. <code>"Apple".compareTo("apple") &gt; 0</code></li>
+<li>B. <code>"robot".compareTo("robots") &gt; 0</code></li>
+<li>C. <code>"dog".compareTo("cat") &gt; 0</code></li>
+<li>D. <code>"Fair".compareTo("Fair") != 0</code></li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>String word = &quot;lemonade&quot;;
+String result = &quot;&quot;;
+for (int i = 0; i &lt; word.length(); i += 2)
+{
+    result += word.substring(i, i + 1);
+}
+System.out.println(result);</code></pre>
+<ul>
+<li>A. <code>lmnd</code></li>
+<li>B. <code>eoae</code></li>
+<li>C. <code>lemo</code></li>
+<li>D. <code>lmn</code></li>
+</ul></li>
+<li><p>The following method is intended to count how many times
+<code>"a"</code> appears in <code>str</code>. Which replacement for
+<code>/* condition */</code> makes it work?</p>
+<pre class="java"><code>int count = 0;
+for (int i = 0; /* condition */; i++)
+{
+    if (str.substring(i, i + 1).equals(&quot;a&quot;))
+    {
+        count++;
+    }
+}</code></pre>
+<ul>
+<li>A. <code>i &lt;= str.length()</code></li>
+<li>B. <code>i &lt; str.length()</code></li>
+<li>C. <code>i &lt; str.length() - 1</code></li>
+<li>D. <code>i &lt;= str.length() + 1</code></li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>String s = &quot;go go gophers&quot;;
+int pos = s.indexOf(&quot;go&quot;);
+s = s.substring(pos + 2);
+pos = s.indexOf(&quot;go&quot;);
+System.out.println(pos);</code></pre>
+<ul>
+<li>A. 0</li>
+<li>B. 1</li>
+<li>C. 3</li>
+<li>D. 4</li>
+</ul></li>
+<li><p><code>String a = "fair";</code> and
+<code>String b = "fa" + "ir".substring(0);</code> appear in a program.
+Which comparison is the reliable way to check whether <code>a</code> and
+<code>b</code> contain the same text?</p>
+<ul>
+<li>A. <code>a == b</code></li>
+<li>B. <code>a.compareTo(b) == 1</code></li>
+<li>C. <code>a.equals(b)</code></li>
+<li>D. <code>a.length() == b.length()</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write an expression that evaluates to the last two characters of
+a string <code>s</code> that has length at least 2.</p></li>
+<li><p>Write a segment that prints each character of a string
+<code>word</code> on its own line, from last to first.</p></li>
+<li><p>Write a static method <code>int countDoubles(String str)</code>
+that returns how many positions <code>i</code> have the same character
+at <code>i</code> and <code>i + 1</code>. For <code>"bookkeeper"</code>
+it returns 3.</p></li>
+<li><p>Trace <code>removeAll("aaaa", "aa")</code> from Section 10.5 and
+give the result.</p></li>
+<li><p><strong>FRQ-style.</strong> A text-message filter replaces a
+banned word with asterisks.</p>
+<ol type="a">
+<li><p>Write <code>static String stars(int n)</code> that returns a
+string of <code>n</code> asterisks. If <code>n</code> is 0, return
+<code>""</code>.</p></li>
+<li><p>Write
+<code>static String censor(String msg, String banned)</code> that
+returns <code>msg</code> with every occurrence of <code>banned</code>
+replaced by asterisks of the same length. For example,
+<code>censor("that ref is a bad ref", "ref")</code> returns
+<code>"that *** is a bad ***"</code>. Use <code>stars</code> from part
+(a). Assume <code>banned</code> is not empty.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> Left to right: <code>"ab" + 1</code> is
+<code>"ab1"</code>, then <code>"ab12"</code>, then
+<code>"ab12cd"</code>.</li>
+<li><strong>B.</strong> Indexes 2, 3, 4 are A, R, T.</li>
+<li><strong>C.</strong> Strings are immutable and the result of
+<code>substring</code> was not saved.</li>
+<li><strong>B.</strong> The first <code>"ss"</code> starts at index
+2.</li>
+<li><strong>B.</strong> The substring from the last index to the end is
+exactly one character. D throws an exception because
+<code>length() + 1</code> is out of range.</li>
+<li><strong>C.</strong> <code>d</code> comes after <code>c</code>. In A,
+uppercase <code>A</code> comes before lowercase <code>a</code>; in B the
+shorter prefix comes first.</li>
+<li><strong>A.</strong> Indexes 0, 2, 4, 6 give l, m, n, d.</li>
+<li><strong>B.</strong> <code>i</code> must stop at
+<code>length() - 1</code>, the last valid starting index for a
+one-character substring.</li>
+<li><strong>B.</strong> The first <code>"go"</code> is at 0, so
+<code>s</code> becomes <code>" go gophers"</code>, where the next
+<code>"go"</code> is at index 1.</li>
+<li><strong>C.</strong> <code>equals</code> compares contents;
+<code>==</code> compares references, and <code>compareTo</code> returns
+0, not 1, for equal strings.</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><p><code>s.substring(s.length() - 2)</code></p></li>
+<li><p>The loop starts at the last valid index and counts down:</p>
+<pre class="java"><code>for (int i = word.length() - 1; i &gt;= 0; i--)
+{
+    System.out.println(word.substring(i, i + 1));
+}</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static int countDoubles(String str)
+{
+    int count = 0;
+    for (int i = 0; i &lt; str.length() - 1; i++)
+    {
+        if (str.substring(i, i + 1).equals(str.substring(i + 1, i + 2)))
+        {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+<p>In <code>"bookkeeper"</code> the pairs are oo, kk, and ee.</p></li>
+<li><p>The first <code>"aa"</code> is removed, leaving
+<code>"aa"</code>; that is removed, leaving <code>""</code>. The result
+is the empty string.</p></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static String stars(int n)
+{
+    String result = &quot;&quot;;
+    for (int i = 0; i &lt; n; i++)
+    {
+        result += &quot;*&quot;;
+    }
+    return result;
+}
+
+public static String censor(String msg, String banned)
+{
+    String result = &quot;&quot;;
+    int pos = msg.indexOf(banned);
+    while (pos &gt;= 0)
+    {
+        result += msg.substring(0, pos) + stars(banned.length());
+        msg = msg.substring(pos + banned.length());
+        pos = msg.indexOf(banned);
+    }
+    return result + msg;
+}</code></pre>
+<p>Building the answer in <code>result</code> and cutting the processed
+part off <code>msg</code> guarantees the loop ends, even if the stars
+could ever match <code>banned</code>.</p></li>
+</ol>
+<div class="pager"><a href="java-ch09.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch11.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

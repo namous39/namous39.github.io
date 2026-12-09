@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22: Recursion Revisited | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch21.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch23.html">Next chapter &rarr;</a></div><h1 id="chapter-22-recursion-revisited">Chapter 22: Recursion
+Revisited</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 4 (Data Collections), topics
+4.16–4.17</p>
+</blockquote>
+<p>Between two mirrors outside the band room you see yourself, inside a
+copy, inside a copy, each a little smaller. Recursion works the same
+way: a method solves a problem by calling a smaller copy of itself. You
+met the idea in Chapter 4 (Euclid’s GCD) and Chapter 13 (merge sort). On
+the AP exam you will not <em>write</em> recursive methods, but you will
+<em>trace</em> them: predict what they return or print, how many times
+they run, and what they accomplish. This chapter gives you a reliable
+method for doing that.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Identify the base case and recursive call, and trace calls using the
+call stack.</li>
+<li>Predict output when a print statement comes before or after a
+recursive call.</li>
+<li>Count the calls a recursive method makes by drawing a call
+tree.</li>
+<li>Trace recursion that traverses a <code>String</code>, an array, or
+an <code>ArrayList</code>.</li>
+<li>Trace each step of recursive binary search and merge sort.</li>
+<li>Relate recursion to iteration and recognize infinite recursion.</li>
+</ul>
+<h2 id="what-makes-a-method-recursive">22.1 What Makes a Method
+Recursive</h2>
+<p>A <strong>recursive method</strong> is a method that calls itself.
+Every correct recursive method has two parts:</p>
+<ul>
+<li>a <strong>base case</strong>, a simple input the method answers
+directly, without calling itself, which stops the recursion, and</li>
+<li>a <strong>recursive call</strong>, in which the method calls itself
+on a <em>smaller</em> or <em>simpler</em> version of the problem, moving
+toward the base case.</li>
+</ul>
+<p>Here is the classic first example, <em>n factorial</em> (written n!),
+which is n × (n − 1) × … × 1:</p>
+<pre class="java"><code>public static int factorial(int n) {
+    if (n &lt;= 1) {
+        return 1;                        // base case
+    }
+    return n * factorial(n - 1);         // recursive call
+}</code></pre>
+<p>The insight: 4! is just 4 × 3!, and computing 3! is a job for another
+call to the same method.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> When you see a recursive method on the
+exam, first circle the base case and then the recursive call. Ask: “Does
+the parameter get closer to the base case each time?” If it does not,
+the method recurses forever.</p>
+</blockquote>
+<h2 id="tracing-with-the-call-stack">22.2 Tracing with the Call
+Stack</h2>
+<p>A recursive call works like any other call: Java pauses the caller,
+runs the called method, then resumes the caller with the returned value.
+The key fact is that <strong>each call has its own copy of its
+parameters and local variables</strong>; the <code>n</code> in
+<code>factorial(4)</code> is a different variable from the
+<code>n</code> in <code>factorial(3)</code>. Paused calls wait on the
+<strong>call stack</strong> (Chapter 21), each in its own
+<strong>frame</strong>. Here is <code>factorial(4)</code>, indented one
+level per active call:</p>
+<pre><code>factorial(4)  waits for 4 * factorial(3)
+  factorial(3)  waits for 3 * factorial(2)
+    factorial(2)  waits for 2 * factorial(1)
+      factorial(1)  returns 1            &lt;- base case
+    factorial(2)  returns 2 * 1 = 2
+  factorial(3)  returns 3 * 2 = 6
+factorial(4)  returns 4 * 6 = 24</code></pre>
+<p>On the way <em>down</em>, each call waits; on the way <em>back
+up</em>, each finishes its multiplication. The <code>4 * ...</code>
+happens last. This method adds the digits of a number:</p>
+<pre class="java"><code>public static int sumDigits(int n) {
+    if (n &lt; 10) {
+        return n;
+    }
+    return n % 10 + sumDigits(n / 10);
+}</code></pre>
+<p>A compact way to trace a method that returns a value is to
+<strong>substitute</strong> each call with its expression until you
+reach the base case, then add up:</p>
+<pre><code>sumDigits(2026)
+= 6 + sumDigits(202)
+= 6 + (2 + sumDigits(20))
+= 6 + (2 + (0 + sumDigits(2)))
+= 6 + (2 + (0 + 2))
+= 10</code></pre>
+<p>Parameter values capture a recursion’s <em>progress</em>, as a loop
+control variable does for a loop: <code>n</code> loses one digit per
+call, so it eventually drops below 10.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Forgetting each call’s pending work.
+Write it next to the call (“6 + …”) so you do not lose it.</p>
+</blockquote>
+<h2 id="before-or-after-the-call">22.3 Before or After the Call?</h2>
+<p>When a recursive method <em>prints</em>, where the print statement
+sits relative to the recursive call changes everything.</p>
+<pre class="java"><code>public class RecursionBasics {
+    public static void countDown(int n) {
+        if (n == 0) {
+            System.out.println(&quot;Go Huskies!&quot;);
+        } else {
+            System.out.print(n + &quot; &quot;);
+            countDown(n - 1);
+        }
+    }
+
+    public static void countUp(int n) {
+        if (n &gt; 0) {
+            countUp(n - 1);
+            System.out.print(n + &quot; &quot;);
+        }
+    }
+
+    public static void main(String[] args) {
+        countDown(3);
+        countUp(3);
+        System.out.println();
+    }
+}</code></pre>
+<p>In <code>countDown</code>, each call prints <em>before</em> it
+recurses, so values appear in the order the calls are made: 3, 2, 1. In
+<code>countUp</code>, each call recurses <em>first</em> and prints only
+after the deeper call returns, so the deepest call (n = 1) prints first.
+Output:</p>
+<pre><code>3 2 1 Go Huskies!
+1 2 3 </code></pre>
+<p><code>countUp</code> has an <em>empty</em> base case: when n is 0 the
+<code>if</code> is false and the method just returns.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> For output questions, list the calls
+going down, then mark which prints happen on the way down (before the
+call) and which happen on the way back up (after the call). Statements
+after the recursive call run in <em>reverse</em> order of the calls.</p>
+</blockquote>
+<h2 id="call-trees-methods-that-call-themselves-twice">22.4 Call Trees:
+Methods That Call Themselves Twice</h2>
+<p>Some methods make <em>two</em> recursive calls. Consider counting the
+ways to climb a staircase taking 1 or 2 steps at a time. To climb n
+stairs, your first move is either one step (then climb n − 1) or two
+steps (then climb n − 2):</p>
+<pre class="java"><code>public static int ways(int n) {
+    if (n &lt;= 1) {
+        return 1;
+    }
+    return ways(n - 1) + ways(n - 2);
+}</code></pre>
+<p>Because each call branches, draw a <strong>call tree</strong>: each
+call is a node whose children are the calls it makes.</p>
+<pre><code>                  ways(4)
+              /            \
+         ways(3)          ways(2)
+         /     \          /     \
+     ways(2) ways(1)  ways(1) ways(0)
+     /     \
+ ways(1) ways(0)</code></pre>
+<p>The leaves are base cases returning 1. Adding up from the bottom:
+<code>ways(2)</code> = 2, <code>ways(3)</code> = 3, <code>ways(4)</code>
+= 5. Counting nodes, including the original call, gives the number of
+calls: 9. The tree also shows waste: <code>ways(2)</code> is computed
+twice. The lab measures how fast this grows.</p>
+<h2 id="recursion-on-strings-and-collections">22.5 Recursion on Strings
+and Collections</h2>
+<p>Recursion can traverse a <code>String</code>, an array, or an
+<code>ArrayList</code>. The usual pattern is: handle one element (often
+the first), and let a recursive call handle <em>the rest</em>.</p>
+<ul>
+<li>For a <code>String</code>, “the rest” is
+<code>s.substring(1)</code>, and the base case is an empty or
+one-character string.</li>
+<li>For an array or <code>ArrayList</code>, we do not make a smaller
+copy. Instead we pass an <strong>index</strong> that marks where “the
+rest” begins, and the base case is when the index reaches the end.</li>
+</ul>
+<pre class="java"><code>import java.util.ArrayList;
+
+public class CollectionRecursion {
+    /** Returns s with its characters in reverse order. */
+    public static String reverse(String s) {
+        if (s.length() &lt;= 1) {
+            return s;
+        }
+        return reverse(s.substring(1)) + s.substring(0, 1);
+    }
+
+    /** Returns the sum of arr[start] through the last element. */
+    public static int sumFrom(int[] arr, int start) {
+        if (start == arr.length) {
+            return 0;
+        }
+        return arr[start] + sumFrom(arr, start + 1);
+    }
+
+    /** Returns how many values in list, from index i on, exceed limit. */
+    public static int countAbove(ArrayList&lt;Integer&gt; list, int i, int limit) {
+        if (i &gt;= list.size()) {
+            return 0;
+        }
+        int rest = countAbove(list, i + 1, limit);
+        if (list.get(i) &gt; limit) {
+            return 1 + rest;
+        }
+        return rest;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reverse(&quot;OWATONNA&quot;));
+        int[] scores = {12, 7, 21, 9};
+        System.out.println(sumFrom(scores, 0));
+        System.out.println(sumFrom(scores, 2));
+        ArrayList&lt;Integer&gt; snow = new ArrayList&lt;Integer&gt;();
+        snow.add(3);
+        snow.add(11);
+        snow.add(0);
+        snow.add(8);
+        snow.add(14);
+        System.out.println(countAbove(snow, 0, 5));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>ANNOTAWO
+49
+30
+3</code></pre>
+<p>Trace <code>reverse("HUSKY")</code> by substitution:</p>
+<pre><code>reverse(&quot;HUSKY&quot;)
+= reverse(&quot;USKY&quot;) + &quot;H&quot;
+= (reverse(&quot;SKY&quot;) + &quot;U&quot;) + &quot;H&quot;
+= ((reverse(&quot;KY&quot;) + &quot;S&quot;) + &quot;U&quot;) + &quot;H&quot;
+= (((reverse(&quot;Y&quot;) + &quot;K&quot;) + &quot;S&quot;) + &quot;U&quot;) + &quot;H&quot;
+= &quot;Y&quot; + &quot;K&quot; + &quot;S&quot; + &quot;U&quot; + &quot;H&quot;
+= &quot;YKSUH&quot;</code></pre>
+<p>The first letter is attached <em>after</em> the rest is reversed, so
+it ends up last. In <code>sumFrom</code>, the call
+<code>sumFrom(scores, 2)</code> adds only
+<code>scores[2] + scores[3]</code> = 21 + 9 = 30, because the index says
+where to start. In <code>countAbove</code>, each call checks one element
+and adds 1 if it exceeds the limit; of 3, 11, 0, 8, and 14, three values
+exceed 5.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing the base case as
+<code>start == arr.length - 1</code> and then returning <code>0</code>.
+That base case skips the last element. When the base case is “nothing
+left,” the index equals the length and the answer is the “empty” value
+(0 for a sum, “” for a string).</p>
+</blockquote>
+<h2 id="recursive-binary-search">22.6 Recursive Binary Search</h2>
+<p>Binary search (Chapter 13) works only on data in <strong>sorted
+order</strong>. It looks at the middle element of the range still being
+searched. If that is the target, it is done. If the target is smaller,
+the target can only be in the left half; if larger, only in the right
+half. Either way, half of the remaining elements are eliminated with one
+comparison. Binary search can be written with a loop or recursively; in
+the recursive version, <code>low</code> and <code>high</code> are
+parameters, and each call searches a smaller range.</p>
+<pre class="java"><code>public class BinarySearchTrace {
+    /** Returns an index of target in the sorted range arr[low..high], or -1. */
+    public static int search(int[] arr, int target, int low, int high) {
+        if (low &gt; high) {
+            return -1;                                   // range is empty
+        }
+        int mid = (low + high) / 2;
+        System.out.println(&quot;low=&quot; + low + &quot; high=&quot; + high
+            + &quot; mid=&quot; + mid + &quot; arr[mid]=&quot; + arr[mid]);
+        if (arr[mid] == target) {
+            return mid;
+        } else if (target &lt; arr[mid]) {
+            return search(arr, target, low, mid - 1);   // left half
+        } else {
+            return search(arr, target, mid + 1, high);  // right half
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] tags = {104, 118, 125, 133, 147, 152, 160, 171, 189};
+        System.out.println(&quot;Result: &quot; + search(tags, 152, 0, tags.length - 1));
+        System.out.println(&quot;Result: &quot; + search(tags, 120, 0, tags.length - 1));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>low=0 high=8 mid=4 arr[mid]=147
+low=5 high=8 mid=6 arr[mid]=160
+low=5 high=5 mid=5 arr[mid]=152
+Result: 5
+low=0 high=8 mid=4 arr[mid]=147
+low=0 high=3 mid=1 arr[mid]=118
+low=2 high=3 mid=2 arr[mid]=125
+Result: -1</code></pre>
+<p>The array holds sorted livestock tag numbers from the Steele County
+Fair. Searching for 152: the middle of 0–8 is index 4 (147); 152 is
+larger, so the next call searches 5–8, middle 6 (160); 152 is smaller,
+so the next call searches 5–5 and finds it. Searching for 120 shrinks
+the range to 2–3, then to 2–1, which is empty
+(<code>low &gt; high</code>), so that call returns −1 without printing.
+There are <em>two</em> base cases: found, or empty range.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> For a binary search question, make a
+three-column table of <code>low</code>, <code>high</code>, and
+<code>mid</code> and fill it in row by row. Remember that
+<code>(low + high) / 2</code> uses integer division, so the middle of
+indexes 5 and 8 is 6, not 6.5.</p>
+</blockquote>
+<p>Binary search is typically far more efficient than linear search:
+halving 1,000 items takes about 10 steps to reach one.</p>
+<h2 id="merge-sort">22.7 Merge Sort</h2>
+<p><strong>Merge sort</strong> is a recursive sorting algorithm. It
+divides the array into two halves, sorts each half recursively, and then
+<strong>merges</strong> the two sorted halves into one sorted range. The
+base case is a range of zero or one element, which is already sorted.
+The program below prints the whole array after every merge.</p>
+<pre class="java"><code>public class MergeSortTrace {
+    public static void mergeSort(int[] arr, int from, int to) {
+        if (from &gt;= to) {
+            return;                       // zero or one element: sorted
+        }
+        int mid = (from + to) / 2;
+        mergeSort(arr, from, mid);
+        mergeSort(arr, mid + 1, to);
+        merge(arr, from, mid, to);
+    }
+
+    /** Merges sorted arr[from..mid] and sorted arr[mid+1..to]. */
+    public static void merge(int[] arr, int from, int mid, int to) {
+        int[] temp = new int[to - from + 1];
+        int i = from;
+        int j = mid + 1;
+        int k = 0;
+        while (i &lt;= mid &amp;&amp; j &lt;= to) {
+            if (arr[i] &lt;= arr[j]) {
+                temp[k] = arr[i];
+                i++;
+            } else {
+                temp[k] = arr[j];
+                j++;
+            }
+            k++;
+        }
+        while (i &lt;= mid) {
+            temp[k] = arr[i];
+            i++;
+            k++;
+        }
+        while (j &lt;= to) {
+            temp[k] = arr[j];
+            j++;
+            k++;
+        }
+        for (k = 0; k &lt; temp.length; k++) {
+            arr[from + k] = temp[k];
+        }
+        System.out.println(&quot;merged [&quot; + from + &quot;..&quot; + to + &quot;]: &quot; + show(arr));
+    }
+
+    public static String show(int[] arr) {
+        String s = &quot;&quot; + arr[0];
+        for (int k = 1; k &lt; arr.length; k++) {
+            s += &quot; &quot; + arr[k];
+        }
+        return s;
+    }
+
+    public static void main(String[] args) {
+        int[] times = {52, 17, 8, 40, 23, 6};
+        mergeSort(times, 0, times.length - 1);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>merged [0..1]: 17 52 8 40 23 6
+merged [0..2]: 8 17 52 40 23 6
+merged [3..4]: 8 17 52 23 40 6
+merged [3..5]: 8 17 52 6 23 40
+merged [0..5]: 6 8 17 23 40 52</code></pre>
+<p><code>mergeSort(0, 5)</code> splits into 0–2 and 3–5, but must finish
+sorting 0–2 before touching 3–5. Range 0–2 splits into 0–1 and 2–2, and
+0–1 splits into two base cases, so the first merge turns 52, 17 into 17
+52. Then 17 52 merges with 8. Only then does the right half start: 23
+40, then 6 23 40. The final merge combines 8 17 52 with 6 23 40. Merging
+works because both halves are sorted: repeatedly copy the smaller front
+element into a temporary array, then copy whatever remains.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Exam questions often ask what the array
+looks like just <em>before</em> the final merge. Answer: each half is
+sorted, but the halves have not yet been combined. For the example
+above, that is 8 17 52 6 23 40.</p>
+</blockquote>
+<h2 id="recursion-and-iteration">22.8 Recursion and Iteration</h2>
+<p><strong>Any recursive solution can be written iteratively, and vice
+versa.</strong> For example, here is <code>sumDigits</code> with a
+<code>while</code> loop:</p>
+<pre class="java"><code>public static int sumDigitsLoop(int n) {
+    int sum = 0;
+    while (n &gt;= 10) {
+        sum += n % 10;
+        n /= 10;
+    }
+    return sum + n;
+}</code></pre>
+<p>Recursion shines when a problem is naturally “solve the smaller
+pieces, then combine,” like merge sort or the trees in Chapter 23.
+Summing an array is simpler with a loop.</p>
+<p>What happens if the base case is never reached? Consider:</p>
+<pre class="java"><code>public static int broken(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return 1 + broken(n - 2);
+}</code></pre>
+<p><code>broken(4)</code> works (4, 2, 0), but <code>broken(5)</code>
+goes 5, 3, 1, −1, … and never hits 0. This <strong>infinite
+recursion</strong> keeps adding frames until the call stack runs out of
+space and the program crashes with a <code>StackOverflowError</code>.
+The fix is a base case every input reaches, such as
+<code>if (n &lt;= 0)</code>.</p>
+<p><strong>Beyond the AP exam:</strong> Writing recursive methods is not
+tested on the AP exam, but you will need it in Chapter 23. Practice
+Problem 3 lets you try.</p>
+<h2 id="lab-recursion-tracer">Lab: Recursion Tracer</h2>
+<p>In this lab a recursive method traces <em>itself</em>, and you use it
+to answer AP-style counting questions.</p>
+<ol type="1">
+<li>Create <code>StairTracer.java</code>. Start with the plain
+<code>ways</code> method from Section 22.4 and a <code>main</code> that
+prints <code>ways(4)</code>. Run it and confirm the answer is 5.</li>
+<li>Add a <code>private static int calls = 0;</code> field and increment
+it as the first statement of <code>ways</code>. Print <code>calls</code>
+at the end of <code>main</code>.</li>
+<li>Add a parameter <code>String indent</code>. Print a line when each
+call starts and just before it returns, and pass
+<code>indent + "  "</code> to the recursive calls so deeper calls are
+indented further. Use a local variable <code>result</code> so there is
+one return. Your finished program:</li>
+</ol>
+<pre class="java"><code>public class StairTracer {
+    private static int calls = 0;
+
+    /** Number of ways to climb n stairs taking 1 or 2 steps at a time. */
+    public static int ways(int n, String indent) {
+        calls++;
+        System.out.println(indent + &quot;ways(&quot; + n + &quot;)&quot;);
+        int result;
+        if (n &lt;= 1) {
+            result = 1;
+        } else {
+            result = ways(n - 1, indent + &quot;  &quot;) + ways(n - 2, indent + &quot;  &quot;);
+        }
+        System.out.println(indent + &quot;ways(&quot; + n + &quot;) returns &quot; + result);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int answer = ways(4, &quot;&quot;);
+        System.out.println(&quot;Answer: &quot; + answer + &quot;, calls: &quot; + calls);
+    }
+}</code></pre>
+<ol start="4" type="1">
+<li>Run it. <strong>Expected output:</strong></li>
+</ol>
+<pre><code>ways(4)
+  ways(3)
+    ways(2)
+      ways(1)
+      ways(1) returns 1
+      ways(0)
+      ways(0) returns 1
+    ways(2) returns 2
+    ways(1)
+    ways(1) returns 1
+  ways(3) returns 3
+  ways(2)
+    ways(1)
+    ways(1) returns 1
+    ways(0)
+    ways(0) returns 1
+  ways(2) returns 2
+ways(4) returns 5
+Answer: 5, calls: 9</code></pre>
+<ol start="5" type="1">
+<li>Compare the output with the call tree in Section 22.4. Each line
+that starts a call is a node; the indentation is the node’s depth.</li>
+<li>Remove the print statements (keep the counter) and fill in this
+table by running the program. Then answer: about how many times bigger
+does the call count get each time n goes up by 1?</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>ways(n)</th>
+<th>calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>5</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A recursive method calls itself. It needs a base case that stops the
+recursion and a recursive call that moves toward it.</li>
+<li>Each call has its own parameters and local variables, in its own
+frame on the call stack. Trace returning methods by substitution.</li>
+<li>Statements before the recursive call run in call order; statements
+after it run in reverse order.</li>
+<li>For two recursive calls, draw a call tree; its node count is the
+number of calls.</li>
+<li>Recursion traverses a <code>String</code> with
+<code>substring(1)</code> and an array or <code>ArrayList</code> with an
+index parameter.</li>
+<li>Binary search needs sorted data and halves the range each call;
+merge sort sorts both halves, then merges them.</li>
+<li>Any recursion can be written as iteration. An unreachable base case
+causes a <code>StackOverflowError</code>.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recursion</td>
+<td>Solving a problem by solving smaller instances of the same
+problem.</td>
+</tr>
+<tr class="even">
+<td>Recursive method</td>
+<td>A method that calls itself.</td>
+</tr>
+<tr class="odd">
+<td>Base case</td>
+<td>An input a recursive method handles directly, without a recursive
+call; it stops the recursion.</td>
+</tr>
+<tr class="even">
+<td>Recursive call</td>
+<td>A call a method makes to itself, on a smaller or simpler input.</td>
+</tr>
+<tr class="odd">
+<td>Call stack</td>
+<td>The stack of frames, one per active method call, that the JVM uses
+to track paused calls.</td>
+</tr>
+<tr class="even">
+<td>Frame</td>
+<td>The storage for one method call’s parameters and local
+variables.</td>
+</tr>
+<tr class="odd">
+<td>Substitution trace</td>
+<td>Tracing a recursive method by replacing each call with the
+expression it returns.</td>
+</tr>
+<tr class="even">
+<td>Call tree</td>
+<td>A diagram in which each method call is a node whose children are the
+calls it makes.</td>
+</tr>
+<tr class="odd">
+<td>Infinite recursion</td>
+<td>Recursion that never reaches a base case.</td>
+</tr>
+<tr class="even">
+<td>StackOverflowError</td>
+<td>The error thrown when the call stack runs out of space, usually
+because of infinite recursion.</td>
+</tr>
+<tr class="odd">
+<td>Binary search</td>
+<td>A search of sorted data that eliminates half of the remaining range
+with each comparison.</td>
+</tr>
+<tr class="even">
+<td>Merge sort</td>
+<td>A recursive sort that sorts each half and then merges the two sorted
+halves.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static int mystery(int n) {
+    if (n &lt;= 0) {
+        return 0;
+    }
+    return n + mystery(n - 2);
+}</code></pre>
+<p>What value is returned by <code>mystery(7)</code>?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 12</li>
+<li>C. 16</li>
+<li>D. 28</li>
+</ul></li>
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static void printIt(int n) {
+    if (n &gt; 0) {
+        printIt(n / 2);
+        System.out.print(n % 2);
+    }
+}</code></pre>
+<p>What is printed by <code>printIt(13)</code>?</p>
+<ul>
+<li>A. 1011</li>
+<li>B. 1101</li>
+<li>C. 13</li>
+<li>D. 6311</li>
+</ul></li>
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static String dup(String s) {
+    if (s.length() == 0) {
+        return &quot;&quot;;
+    }
+    return dup(s.substring(1)) + s.substring(0, 1) + s.substring(0, 1);
+}</code></pre>
+<p>What is returned by <code>dup("abc")</code>?</p>
+<ul>
+<li>A. “aabbcc”</li>
+<li>B. “abcabc”</li>
+<li>C. “cba”</li>
+<li>D. “ccbbaa”</li>
+</ul></li>
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static int count(int n) {
+    if (n &lt;= 1) {
+        return 1;
+    }
+    return count(n - 1) + count(n - 1);
+}</code></pre>
+<p>How many times is <code>count</code> called when
+<code>count(4)</code> is executed, including the original call?</p>
+<ul>
+<li>A. 4</li>
+<li>B. 8</li>
+<li>C. 15</li>
+<li>D. 16</li>
+</ul></li>
+<li><p>The recursive <code>search</code> method from Section 22.6 is
+called on the array <code>{2, 5, 8, 12, 16, 23, 38, 56, 72, 91}</code>
+with target 23, <code>low</code> 0, and <code>high</code> 9. Which
+sequence of values of <code>arr[mid]</code> is examined?</p>
+<ul>
+<li>A. 16, 56, 23</li>
+<li>B. 16, 38, 23</li>
+<li>C. 12, 23</li>
+<li>D. 2, 5, 8, 12, 16, 23</li>
+</ul></li>
+<li><p>The <code>mergeSort</code> method from Section 22.7 is called on
+<code>{5, 3, 9, 1, 7, 2}</code>. What does the array contain just before
+the final call to <code>merge</code>?</p>
+<ul>
+<li>A. 3 5 9 1 7 2</li>
+<li>B. 3 5 9 1 2 7</li>
+<li>C. 1 3 5 9 7 2</li>
+<li>D. 1 2 3 5 7 9</li>
+</ul></li>
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static boolean check(int[] a, int i) {
+    if (i &gt;= a.length - 1) {
+        return true;
+    }
+    if (a[i] &gt; a[i + 1]) {
+        return false;
+    }
+    return check(a, i + 1);
+}</code></pre>
+<p>Which best describes the value returned by <code>check(arr, 0)</code>
+for a non-empty array <code>arr</code>?</p>
+<ul>
+<li>A. <code>true</code> if every element of <code>arr</code> is
+positive</li>
+<li>B. <code>true</code> if the elements of <code>arr</code> are in
+nondecreasing order</li>
+<li>C. <code>true</code> if the first element of <code>arr</code> is the
+smallest</li>
+<li>D. <code>true</code> if no two adjacent elements of <code>arr</code>
+are equal</li>
+</ul></li>
+<li><p>For which input does the method <code>broken</code> from Section
+22.8 cause a <code>StackOverflowError</code>?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 2</li>
+<li>C. 6</li>
+<li>D. 7</li>
+</ul></li>
+<li><p>A programmer wants to use binary search to find a name in an
+<code>ArrayList&lt;String&gt;</code> of student names. Which condition
+must be true for the search to work as intended?</p>
+<ul>
+<li>A. The list must contain no duplicate names.</li>
+<li>B. The list must have an odd number of elements.</li>
+<li>C. The names must be in sorted order.</li>
+<li>D. The list must have fewer than 1,000 elements.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Consider this method.</p>
+<pre class="java"><code>public static int f(int x, int y) {
+    if (x &lt; y) {
+        return x;
+    }
+    return f(x - y, y);
+}</code></pre>
+<p>Trace <code>f(23, 5)</code> by substitution. What is returned, and
+what does <code>f</code> compute in general for positive <code>x</code>
+and <code>y</code>?</p></li>
+<li><p>Merge sort is called on <code>{40, 12, 33, 8, 19}</code>. Using
+the <code>mergeSort</code> method from Section 22.7, list the contents
+of the array after each call to <code>merge</code>.</p></li>
+<li><p><strong>Beyond the AP exam.</strong> Write a recursive method
+<code>countChar(String s, String target)</code> that returns how many
+times the one-character string <code>target</code> appears in
+<code>s</code>. Use <code>substring</code>, not loops. For example,
+<code>countChar("STEELE", "E")</code> returns 3.</p></li>
+<li><p><strong>FRQ-style.</strong> The Steele County Fair records
+livestock weights in this class.</p>
+<pre class="java"><code>public class FairEntries {
+    private ArrayList&lt;Integer&gt; weights;
+
+    /** Recursive binary search of weights[low..high].
+     *  Precondition: weights is in increasing order. */
+    private int search(int target, int low, int high) {
+        /* implementation not shown */
+    }
+
+    /** Part (a) */
+    public boolean isSorted() { /* to be implemented */ }
+
+    /** Part (b) */
+    public int findWeight(int target) { /* to be implemented */ }
+}</code></pre>
+<ol type="a">
+<li><p>Write <code>isSorted</code>, which returns <code>true</code> if
+every element of <code>weights</code> is less than or equal to the
+element after it, and <code>false</code> otherwise.</p></li>
+<li><p>Write <code>findWeight</code>, which returns an index of
+<code>target</code> in <code>weights</code>, or −1 if it is not present.
+If <code>weights</code> is sorted, <code>findWeight</code> must call
+<code>search</code> so that it searches the whole list. Otherwise it
+must use a linear search. You must use <code>isSorted</code>
+appropriately.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> 7 + 5 + 3 + 1 + <code>mystery(-1)</code>, which
+returns 0, gives 16.</li>
+<li><strong>B.</strong> The calls go 13, 6, 3, 1, 0; prints happen after
+the calls return, from n = 1 up: 1, 1, 0, 1. (It prints 13 in
+binary.)</li>
+<li><strong>D.</strong> The rest of the string is handled first, then
+the current letter is doubled: “” then “cc”, “ccbb”, “ccbbaa”.</li>
+<li><strong>C.</strong> Each call makes two calls: 1 + 2 + 4 + 8 =
+15.</li>
+<li><strong>A.</strong> Ranges 0–9 (mid 4, 16), 5–9 (mid 7, 56), 5–6
+(mid 5, 23).</li>
+<li><strong>B.</strong> Each half, 5 3 9 and 1 7 2, has been sorted, but
+they have not been merged.</li>
+<li><strong>B.</strong> It returns <code>false</code> as soon as some
+element is greater than the next one.</li>
+<li><strong>D.</strong> Odd inputs skip over 0 (7, 5, 3, 1, −1, …), so
+the recursion never stops.</li>
+<li><strong>C.</strong> Binary search eliminates halves based on order,
+so the data must be sorted.</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li>f(23, 5) = f(18, 5) = f(13, 5) = f(8, 5) = f(3, 5) = 3. In general,
+<code>f</code> returns the remainder <code>x % y</code> by repeated
+subtraction.</li>
+<li>merge 0–1: 12 40 33 8 19; merge 0–2: 12 33 40 8 19; merge 3–4: 12 33
+40 8 19; merge 0–4: 8 12 19 33 40.</li>
+<li></li>
+</ol>
+<pre class="java"><code>public static int countChar(String s, String target) {
+    if (s.length() == 0) {
+        return 0;
+    }
+    int rest = countChar(s.substring(1), target);
+    if (s.substring(0, 1).equals(target)) {
+        return 1 + rest;
+    }
+    return rest;
+}</code></pre>
+<ol start="4" type="1">
+<li><ol type="a">
+<li>and (b):</li>
+</ol></li>
+</ol>
+<pre class="java"><code>public boolean isSorted() {
+    for (int i = 0; i &lt; weights.size() - 1; i++) {
+        if (weights.get(i) &gt; weights.get(i + 1)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+public int findWeight(int target) {
+    if (isSorted()) {
+        return search(target, 0, weights.size() - 1);
+    }
+    for (int i = 0; i &lt; weights.size(); i++) {
+        if (weights.get(i) == target) {
+            return i;
+        }
+    }
+    return -1;
+}</code></pre>
+<p>Scoring notes: in (a), the loop must stop at <code>size() - 1</code>
+to avoid an <code>IndexOutOfBoundsException</code>. In (b), the initial
+call to <code>search</code> must pass <code>0</code> and
+<code>weights.size() - 1</code>.</p>
+<p><strong>Lab table:</strong> n = 5: 8 ways, 15 calls; n = 6: 13 ways,
+25 calls; n = 10: 89 ways, 177 calls. The call count grows by a factor
+of about 1.6 each time n increases by 1.</p>
+<div class="pager"><a href="java-ch21.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch23.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

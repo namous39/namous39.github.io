@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Iterative Statements: while and for | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch07.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch09.html">Next chapter &rarr;</a></div><h1 id="chapter-8-iterative-statements-while-and-for">Chapter 8:
+Iterative Statements: while and for</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 2 (Selection and Iteration), topics
+2.7–2.12 (string algorithms from 2.10 are developed fully in Chapter
+10)</p>
+</blockquote>
+<p>Every fall, the Owatonna robotics club sells raffle tickets at the
+Steele County Fair. Counting the money means repeating one small step:
+pick up a stub, add it to the total, repeat. Computers are wonderful at
+this kind of patient, repeated work. In this chapter you will learn the
+two Java statements that repeat code, <code>while</code> and
+<code>for</code>, and the handful of patterns (counting, summing,
+finding a maximum, checking a property) that show up again and again on
+the AP exam. You will also learn to predict how many times a loop
+runs.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain how an iterative statement changes the flow of control and
+why a loop may run zero times.</li>
+<li>Write and trace <code>while</code> loops, including loops whose
+number of repetitions is not known in advance.</li>
+<li>Write and trace <code>for</code> loops and rewrite a
+<code>for</code> loop as an equivalent <code>while</code> loop.</li>
+<li>Implement standard loop algorithms: sums, averages, counts, minimums
+and maximums, and digit processing.</li>
+<li>Recognize and repair infinite loops and off-by-one errors.</li>
+<li>Trace nested loops and count how many times a statement
+executes.</li>
+</ul>
+<h2 id="why-repeat">8.1 Why Repeat?</h2>
+<p><strong>Iteration</strong> is a form of repetition: an iterative
+statement sends control back to the top of a block of code and runs it
+again, as long as a Boolean condition stays <code>true</code>. Each run
+through the block is called an <strong>iteration</strong>, and the block
+itself is the <strong>loop body</strong>.</p>
+<p>Every loop you write has three jobs, whether you notice them or
+not:</p>
+<ol type="1">
+<li><strong>Initialize</strong> the variables the condition depends
+on.</li>
+<li><strong>Test</strong> the condition before each iteration.</li>
+<li><strong>Update</strong> something inside the body so the condition
+eventually becomes <code>false</code>.</li>
+</ol>
+<p>Forget step 3 and you get an <strong>infinite loop</strong>: the
+condition is always <code>true</code>, so the program never leaves. Get
+step 2 slightly wrong and the loop runs once too many or too few: an
+<strong>off-by-one error</strong>.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> If a loop’s condition is
+<code>false</code> the very first time it is tested, the body runs
+<strong>zero</strong> times. Exam questions love loops like
+<code>while (k &gt; 10)</code> where <code>k</code> starts at 5. The
+answer is that nothing inside the loop happens.</p>
+</blockquote>
+<h2 id="the-while-loop">8.2 The while Loop</h2>
+<p>A <code>while</code> loop has the simplest shape of any loop:</p>
+<pre class="java"><code>while (condition)
+{
+    // loop body
+}</code></pre>
+<p>Java evaluates the condition before <strong>each</strong> iteration,
+including the first. If it is <code>true</code>, the body runs and
+control jumps back to the condition. When the condition is
+<code>false</code>, Java skips to the first statement after the closing
+brace.</p>
+<h3 id="a-loop-that-does-not-know-its-count-in-advance">A loop that does
+not know its count in advance</h3>
+<p>A <code>while</code> loop is the natural choice when you do not know
+ahead of time how many iterations you need. Suppose a student has $50
+saved and wants to pay the $120 robotics club fee by depositing $15
+every week. How many weeks will it take?</p>
+<pre class="java"><code>public class SavingsGoal
+{
+    public static void main(String[] args)
+    {
+        double balance = 50.0;   // money already saved
+        double goal = 120.0;     // robotics club fee
+        int weeks = 0;
+
+        while (balance &lt; goal)
+        {
+            balance = balance + 15.0;   // weekly deposit
+            weeks++;
+        }
+
+        System.out.println(&quot;Weeks needed: &quot; + weeks);
+        System.out.println(&quot;Final balance: &quot; + balance);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Weeks needed: 5
+Final balance: 125.0</code></pre>
+<p>Notice the three jobs: initialize before the loop, test
+<code>balance &lt; goal</code> before each iteration, and grow
+<code>balance</code> inside the body so the loop must end.</p>
+<h3 id="tracing-a-loop">Tracing a loop</h3>
+<p>A <strong>trace table</strong> records each variable’s value after
+every iteration. Hand tracing is the most useful skill for the
+multiple-choice section.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Iteration</th>
+<th><code>balance</code> after body</th>
+<th><code>weeks</code> after body</th>
+<th><code>balance &lt; goal</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(start)</td>
+<td>50.0</td>
+<td>0</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>65.0</td>
+<td>1</td>
+<td>true</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>80.0</td>
+<td>2</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>95.0</td>
+<td>3</td>
+<td>true</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>110.0</td>
+<td>4</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>125.0</td>
+<td>5</td>
+<td>false, so stop</td>
+</tr>
+</tbody>
+</table>
+<h3 id="peeling-digits-off-an-integer">Peeling digits off an
+integer</h3>
+<p>Integer division and the remainder operator from Chapter 6 make a
+classic <code>while</code> loop. For a positive <code>int</code>
+<code>n</code>, <code>n % 10</code> is its last digit and
+<code>n / 10</code> is the number with that digit removed. Repeat until
+nothing is left:</p>
+<pre class="java"><code>public class DigitSum
+{
+    public static void main(String[] args)
+    {
+        int n = 2026;
+        int sum = 0;
+        int digits = 0;
+
+        while (n &gt; 0)
+        {
+            sum += n % 10;   // add the last digit
+            n /= 10;         // drop the last digit
+            digits++;
+        }
+
+        System.out.println(&quot;Digit sum: &quot; + sum);
+        System.out.println(&quot;Number of digits: &quot; + digits);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Digit sum: 10
+Number of digits: 4</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>while (n &gt; 0)</code> but forgetting <code>n /= 10;</code>. The
+value of <code>n</code> never changes, the condition stays
+<code>true</code>, and the program hangs. If your program “freezes,”
+look first for a loop whose condition variable is never updated.</p>
+</blockquote>
+<h2 id="the-for-loop">8.3 The for Loop</h2>
+<p>Many loops simply count. The <code>for</code> loop packs all three
+loop jobs into one header line:</p>
+<pre class="java"><code>for (initialization; condition; update)
+{
+    // loop body
+}</code></pre>
+<p>The order of events is important:</p>
+<ol type="1">
+<li>The initialization runs <strong>once</strong>, before anything
+else.</li>
+<li>The condition is tested. If it is <code>false</code>, the loop
+ends.</li>
+<li>The body runs.</li>
+<li>The update runs, and control returns to step 2.</li>
+</ol>
+<p>So the update happens <strong>after</strong> the body, and the
+condition is checked again before the next iteration. Here is a program
+that counts down by twos and then prints some squares:</p>
+<pre class="java"><code>public class ForLoopDemo
+{
+    public static void main(String[] args)
+    {
+        for (int i = 10; i &gt;= 0; i -= 2)
+        {
+            System.out.print(i + &quot; &quot;);
+        }
+        System.out.println(&quot;Liftoff!&quot;);
+
+        for (int k = 1; k &lt;= 5; k++)
+        {
+            System.out.println(k + &quot; squared is &quot; + k * k);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>10 8 6 4 2 0 Liftoff!
+1 squared is 1
+2 squared is 4
+3 squared is 9
+4 squared is 16
+5 squared is 25</code></pre>
+<h3 id="every-for-loop-is-a-while-loop-in-disguise">Every for loop is a
+while loop in disguise</h3>
+<p>Any <code>for</code> loop can be rewritten as a <code>while</code>
+loop with the same behavior. These two segments print exactly the same
+thing:</p>
+<pre class="java"><code>for (int k = 1; k &lt;= 5; k++)
+{
+    System.out.println(k);
+}
+
+int j = 1;
+while (j &lt;= 5)
+{
+    System.out.println(j);
+    j++;
+}</code></pre>
+<p>To rewrite, move the initialization above the loop, keep the
+condition, and make the update the <strong>last</strong> statement in
+the body.</p>
+<h3 id="scope-of-the-loop-variable">Scope of the loop variable</h3>
+<p>A variable declared in a <code>for</code> header exists only inside
+that loop; using it after the closing brace is a compile-time error. If
+you need its final value, declare it before the loop.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Count the iterations of
+<code>for (int i = a; i &lt; b; i++)</code> as <code>b - a</code>. With
+<code>&lt;=</code> instead of <code>&lt;</code>, it is
+<code>b - a + 1</code>. Checking this one fact answers a surprising
+number of questions.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common Mistake:</strong> Putting a semicolon right after the
+header: <code>for (int i = 0; i &lt; 5; i++);</code> The semicolon is an
+empty loop body. The loop runs five times doing nothing, and the block
+underneath runs once. The same trap exists for
+<code>while (x &lt; 10);</code>, where it creates an infinite loop.</p>
+</blockquote>
+<h2 id="standard-loop-algorithms">8.4 Standard Loop Algorithms</h2>
+<p>A small number of patterns cover most loop code you will write. Learn
+them as building blocks, and you will recognize them inside bigger
+free-response problems.</p>
+<ul>
+<li><strong>Sum:</strong> start a total at 0, add to it inside the loop,
+use it after the loop. For an <strong>average</strong>, also keep a
+count and avoid integer division with
+<code>(double) total / count</code>.</li>
+<li><strong>Count:</strong> start a counter at 0 and add one only when
+an <code>if</code> condition holds.</li>
+<li><strong>All / any:</strong> to decide whether a number is prime,
+assume <code>true</code> and search for one counterexample; return
+<code>false</code> the moment you find a divisor, and return
+<code>true</code> only after the loop has checked every candidate.</li>
+<li><strong>Maximum or minimum:</strong> start the “best so far” at the
+<strong>first</strong> value, not at zero, then compare each remaining
+value with it.</li>
+</ul>
+<p>The program below puts these patterns into static methods. (Chapter 9
+covers writing methods in depth; for now, notice that each method takes
+a value, runs a loop, and returns an answer.)</p>
+<pre class="java"><code>public class NumberLab
+{
+    /** Returns the number of positive factors of n. Precondition: n &gt; 0 */
+    public static int countFactors(int n)
+    {
+        int count = 0;
+        for (int d = 1; d &lt;= n; d++)
+        {
+            if (n % d == 0)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** Returns true if n is prime, false otherwise. */
+    public static boolean isPrime(int n)
+    {
+        if (n &lt; 2)
+        {
+            return false;
+        }
+        for (int d = 2; d * d &lt;= n; d++)
+        {
+            if (n % d == 0)
+            {
+                return false;   // found a counterexample
+            }
+        }
+        return true;            // no divisor found
+    }
+
+    /** Returns the largest digit of n. Precondition: n &gt;= 0 */
+    public static int largestDigit(int n)
+    {
+        int max = n % 10;       // start with an actual digit
+        n /= 10;
+        while (n &gt; 0)
+        {
+            int digit = n % 10;
+            if (digit &gt; max)
+            {
+                max = digit;
+            }
+            n /= 10;
+        }
+        return max;
+    }
+
+    public static void main(String[] args)
+    {
+        System.out.println(&quot;Factors of 36: &quot; + countFactors(36));
+        System.out.println(&quot;Is 91 prime? &quot; + isPrime(91));
+        System.out.println(&quot;Is 97 prime? &quot; + isPrime(97));
+        System.out.println(&quot;Largest digit of 50729: &quot; + largestDigit(50729));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Factors of 36: 9
+Is 91 prime? false
+Is 97 prime? true
+Largest digit of 50729: 9</code></pre>
+<p>In <code>isPrime</code>, the condition <code>d * d &lt;= n</code>
+stops at the square root of <code>n</code>, because any factor bigger
+than the square root pairs with one smaller than it. The
+<code>return false;</code> inside the loop ends the whole method at
+once.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing the prime check as an
+<code>if-else</code> inside the loop:
+<code>if (n % d == 0) return false; else return true;</code> That
+version returns after testing only <code>d = 2</code>, so it would call
+9 prime. The <code>return true</code> belongs <strong>after</strong> the
+loop, when every candidate has been ruled out.</p>
+</blockquote>
+<h2 id="off-by-one-errors-and-boundary-testing">8.5 Off-by-One Errors
+and Boundary Testing</h2>
+<p>An off-by-one error happens when a loop iterates one time too many or
+one time too few. The cause is almost always the boundary:
+<code>&lt;</code> versus <code>&lt;=</code>, starting at 0 versus 1, or
+updating before versus after using a value.</p>
+<p>Suppose you want the sum 1 + 2 + … + 10. Compare these attempts:</p>
+<pre class="java"><code>int a = 0;
+for (int i = 1; i &lt; 10; i++)    // stops at 9: one too few
+{
+    a += i;
+}
+
+int c = 0;
+for (int i = 1; i &lt;= 10; i++)   // correct: exactly 10 iterations
+{
+    c += i;
+}</code></pre>
+<p>The first gives 45; the second gives the intended 55.</p>
+<p>A good habit is <strong>boundary testing</strong>: check the loop on
+edge cases. What happens when <code>n</code> is 0? When it is 1? When
+the goal is already met before the loop starts?</p>
+<h2 id="nested-loops">8.6 Nested Loops</h2>
+<p>A loop inside another loop is a <strong>nested loop</strong>. For
+each single iteration of the outer loop, the inner loop runs all the way
+through. Think of a clock: the minute hand goes all the way around for
+every single step of the hour hand.</p>
+<pre class="java"><code>public class NestedPatterns
+{
+    public static void main(String[] args)
+    {
+        // A right triangle of stars: row r has r stars
+        for (int row = 1; row &lt;= 4; row++)
+        {
+            for (int col = 1; col &lt;= row; col++)
+            {
+                System.out.print(&quot;*&quot;);
+            }
+            System.out.println();
+        }
+
+        // A small multiplication table
+        for (int r = 1; r &lt;= 3; r++)
+        {
+            for (int c = 1; c &lt;= 4; c++)
+            {
+                System.out.print(r * c + &quot;\t&quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>*
+**
+***
+****
+1   2   3   4   
+2   4   6   8   
+3   6   9   12  </code></pre>
+<p>The <code>"\t"</code> is a tab character that lines up columns. In
+the triangle, the inner loop’s limit depends on the outer variable
+<code>row</code>, a pattern exam questions use constantly.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> When tracing nested loops, write the
+outer variable down the side of your scratch paper and, next to each
+value, list what the inner loop does. Do not try to hold both variables
+in your head.</p>
+</blockquote>
+<h2 id="informal-run-time-analysis">8.7 Informal Run-Time Analysis</h2>
+<p>How long does a loop take? Rather than time it, which depends on the
+computer, we count. A <strong>statement execution count</strong> is the
+number of times a particular statement runs. Counting is done by tracing
+or by simple reasoning about the loop bounds.</p>
+<p>A single loop from 0 to <code>n</code> runs its body <code>n</code>
+times. Look at two nested segments, each with <code>n</code> equal to
+6:</p>
+<pre class="java"><code>int n = 6;
+int count2 = 0;
+for (int i = 0; i &lt; n; i++)
+{
+    for (int j = 0; j &lt; n; j++)
+    {
+        count2++;                   // runs n * n times
+    }
+}
+
+int count3 = 0;
+for (int i = 0; i &lt; n; i++)
+{
+    for (int j = i; j &lt; n; j++)
+    {
+        count3++;                   // runs n + (n-1) + ... + 1 times
+    }
+}</code></pre>
+<p>The counts are 36 and 21. For <code>count3</code>, the inner loop
+runs 6 times when <code>i</code> is 0, then 5, 4, 3, 2, 1, for a total
+of 6 + 5 + 4 + 3 + 2 + 1 = 21, which equals n(n + 1)/2.</p>
+<p>What matters is how the count <strong>grows</strong>. Double
+<code>n</code> to 12 and a single loop’s count doubles, while
+<code>count2</code> quadruples to 144. When two algorithms solve the
+same problem, the one whose count grows more slowly is usually better
+for large inputs; Chapter 13 compares searching and sorting this
+way.</p>
+<h2 id="beyond-the-exam-do-while-break-and-continue">8.8 Beyond the
+Exam: do-while, break, and continue</h2>
+<p>Java has a third loop, the <code>do-while</code> loop, whose
+condition is checked <strong>after</strong> the body, so the body always
+runs at least once:</p>
+<pre class="java"><code>int tries = 0;
+do
+{
+    tries++;
+} while (tries &lt; 3);</code></pre>
+<p>Java also has <code>break</code> (leave the loop now) and
+<code>continue</code> (skip to the next iteration). They are legal Java,
+but the AP exam does not test them and you never need them; this book’s
+AP-focused code sticks to <code>while</code>, <code>for</code>, and
+<code>return</code>.</p>
+<h2 id="lab-prime-time-at-the-fair">Lab: Prime Time at the Fair</h2>
+<p>The fair’s prize booth gives a bonus prize to every prime ticket
+number. Report the prime ticket numbers from 1 to 50 and measure how
+much work the loops do.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li>Create a class <code>PrimeTime</code> with the <code>isPrime</code>
+method from Section 8.4.</li>
+<li>In <code>main</code>, use a <code>for</code> loop from 1 to 50.
+Print each prime followed by a space, all on one line. Then print a
+blank <code>println()</code>.</li>
+<li>Count the primes as you go and print <code>Primes found:</code>
+followed by the count.</li>
+<li><strong>Twin primes</strong> are pairs of primes that differ by 2,
+like 11 and 13. Write a second loop that checks each <code>p</code> from
+2 to 48 and prints every pair where both <code>p</code> and
+<code>p + 2</code> are prime, one pair per line, in the form
+<code>(11, 13)</code>.</li>
+<li>Run-time experiment: add a static <code>int</code> variable
+<code>checks</code> to the class (declare it as
+<code>private static int checks = 0;</code> above <code>isPrime</code>)
+and add <code>checks++;</code> as the first statement inside the
+<code>for</code> loop of <code>isPrime</code>. After step 3, print
+<code>Divisor checks:</code> followed by <code>checks</code>. Then
+change the loop condition in <code>isPrime</code> to
+<code>d &lt; n</code> (still correct, but slower) and compare the
+count.</li>
+</ol>
+<p>Starter code:</p>
+<pre class="java"><code>public class PrimeTime
+{
+    private static int checks = 0;
+
+    public static boolean isPrime(int n)
+    {
+        // TODO: copy from Section 8.4 and add checks++ inside the loop
+        return false;
+    }
+
+    public static void main(String[] args)
+    {
+        int found = 0;
+        // TODO: steps 2 and 3
+
+        // TODO: step 4
+    }
+}</code></pre>
+<p><strong>Expected output</strong> (with the <code>d * d &lt;= n</code>
+version):</p>
+<pre class="text"><code>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 
+Primes found: 15
+Divisor checks: 95
+Twin primes:
+(3, 5)
+(5, 7)
+(11, 13)
+(17, 19)
+(29, 31)
+(41, 43)</code></pre>
+<p>When you switch the condition to <code>d &lt; n</code>, the
+divisor-check count jumps to 350, even though the list of primes is the
+same. Write one or two sentences explaining why, using the idea of
+statement execution counts.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Iteration repeats a block of code while a Boolean condition is
+<code>true</code>. If the condition starts out <code>false</code>, the
+body runs zero times.</li>
+<li>Every loop needs initialization, a condition, and an update; a
+missing update causes an infinite loop.</li>
+<li>A <code>while</code> loop tests its condition before each iteration
+and suits loops whose repetition count is unknown in advance.</li>
+<li>A <code>for</code> loop combines initialization, condition, and
+update in its header; the update runs after each iteration of the body.
+Any <code>for</code> loop can be rewritten as a <code>while</code>
+loop.</li>
+<li>Standard algorithms: sum, average, count, minimum/maximum, all/any
+checks, and digit processing with <code>% 10</code> and
+<code>/ 10</code>.</li>
+<li>Off-by-one errors come from loop boundaries; test the smallest and
+largest cases.</li>
+<li>In nested loops, the inner loop runs completely for every iteration
+of the outer loop.</li>
+<li>Statement execution counts let you compare algorithms informally by
+how quickly the work grows.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Iteration</td>
+<td>Repeating a segment of code; also one single pass through a loop
+body.</td>
+</tr>
+<tr class="even">
+<td>Loop body</td>
+<td>The statements a loop repeats.</td>
+</tr>
+<tr class="odd">
+<td>while loop</td>
+<td>A loop that tests its Boolean condition before each iteration and
+repeats while it is true.</td>
+</tr>
+<tr class="even">
+<td>for loop</td>
+<td>A loop whose header contains an initialization, a condition, and an
+update.</td>
+</tr>
+<tr class="odd">
+<td>Loop control variable</td>
+<td>The variable whose value the loop condition depends on, such as
+<code>i</code> in a <code>for</code> loop.</td>
+</tr>
+<tr class="even">
+<td>Infinite loop</td>
+<td>A loop whose condition never becomes false, so it never ends.</td>
+</tr>
+<tr class="odd">
+<td>Off-by-one error</td>
+<td>A loop that runs one time too many or one time too few.</td>
+</tr>
+<tr class="even">
+<td>Accumulator</td>
+<td>A variable, such as a running total, that collects a result across
+iterations.</td>
+</tr>
+<tr class="odd">
+<td>Counter</td>
+<td>A variable that is increased by one each time some event
+happens.</td>
+</tr>
+<tr class="even">
+<td>Trace table</td>
+<td>A table recording variable values after each step or iteration, used
+to predict output.</td>
+</tr>
+<tr class="odd">
+<td>Nested loop</td>
+<td>A loop placed inside the body of another loop.</td>
+</tr>
+<tr class="even">
+<td>Statement execution count</td>
+<td>The number of times a given statement runs during a program.</td>
+</tr>
+<tr class="odd">
+<td>Boundary testing</td>
+<td>Checking a loop’s behavior on the smallest, largest, and edge-case
+inputs.</td>
+</tr>
+<tr class="even">
+<td>do-while loop</td>
+<td>A loop that tests its condition after the body, so it always runs at
+least once (beyond the exam).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>What is printed by the following code segment?</p>
+<pre class="java"><code>int k = 1;
+while (k &lt; 20)
+{
+    k = k * 3;
+}
+System.out.println(k);</code></pre>
+<ul>
+<li>A. 9</li>
+<li>B. 20</li>
+<li>C. 27</li>
+<li>D. 81</li>
+</ul></li>
+<li><p>How many times does the body of this loop execute?</p>
+<pre class="java"><code>for (int i = 3; i &lt;= 15; i += 3)
+{
+    System.out.print(i);
+}</code></pre>
+<ul>
+<li>A. 4</li>
+<li>B. 5</li>
+<li>C. 6</li>
+<li>D. 15</li>
+</ul></li>
+<li><p>Which <code>while</code> loop is equivalent to
+<code>for (int x = 10; x &gt; 0; x -= 4) { System.out.print(x + " "); }</code>?</p>
+<ul>
+<li>A.
+<code>int x = 10; while (x &gt; 0) { x -= 4; System.out.print(x + " "); }</code></li>
+<li>B.
+<code>int x = 10; while (x &gt; 0) { System.out.print(x + " "); x -= 4; }</code></li>
+<li>C.
+<code>int x = 10; while (x &gt;= 0) { System.out.print(x + " "); x -= 4; }</code></li>
+<li>D.
+<code>int x = 6; while (x &gt; 0) { System.out.print(x + " "); x -= 4; }</code></li>
+</ul></li>
+<li><p>What is printed by the following code segment?</p>
+<pre class="java"><code>int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+{
+    if (i % 3 == 0)
+    {
+        sum += i;
+    }
+}
+System.out.println(sum);</code></pre>
+<ul>
+<li>A. 9</li>
+<li>B. 12</li>
+<li>C. 18</li>
+<li>D. 55</li>
+</ul></li>
+<li><p>Consider this segment, intended to print the numbers 1 through 5.
+Which describes its behavior?</p>
+<pre class="java"><code>int n = 1;
+while (n &lt;= 5)
+{
+    System.out.print(n + &quot; &quot;);
+}
+n++;</code></pre>
+<ul>
+<li>A. It prints <code>1 2 3 4 5</code>.</li>
+<li>B. It prints <code>1 2 3 4</code>.</li>
+<li>C. It prints nothing.</li>
+<li>D. It prints <code>1</code> repeatedly and never ends.</li>
+</ul></li>
+<li><p>How many asterisks are printed?</p>
+<pre class="java"><code>for (int a = 0; a &lt; 4; a++)
+{
+    for (int b = 0; b &lt; 3; b++)
+    {
+        System.out.print(&quot;*&quot;);
+    }
+}</code></pre>
+<ul>
+<li>A. 7</li>
+<li>B. 9</li>
+<li>C. 12</li>
+<li>D. 16</li>
+</ul></li>
+<li><p>What is printed by the following code segment?</p>
+<pre class="java"><code>for (int r = 1; r &lt;= 3; r++)
+{
+    for (int c = r; c &lt;= 3; c++)
+    {
+        System.out.print(c);
+    }
+    System.out.println();
+}</code></pre>
+<ul>
+<li>A. <code>123</code> / <code>123</code> / <code>123</code> on three
+lines</li>
+<li>B. <code>1</code> / <code>12</code> / <code>123</code> on three
+lines</li>
+<li>C. <code>123</code> / <code>23</code> / <code>3</code> on three
+lines</li>
+<li>D. <code>321</code> / <code>32</code> / <code>3</code> on three
+lines</li>
+</ul></li>
+<li><p>In the following segment, how many times is <code>count++</code>
+executed when <code>n</code> is 8?</p>
+<pre class="java"><code>int count = 0;
+for (int i = 1; i &lt; n; i *= 2)
+{
+    count++;
+}</code></pre>
+<ul>
+<li>A. 3</li>
+<li>B. 4</li>
+<li>C. 7</li>
+<li>D. 8</li>
+</ul></li>
+<li><p>A method is intended to return the smallest digit of a positive
+integer <code>num</code>. Which initialization of <code>min</code> makes
+the method correct for all positive inputs?</p>
+<pre class="java"><code>int min = /* missing */;
+while (num &gt; 0)
+{
+    if (num % 10 &lt; min)
+    {
+        min = num % 10;
+    }
+    num /= 10;
+}
+return min;</code></pre>
+<ul>
+<li>A. <code>0</code></li>
+<li>B. <code>1</code></li>
+<li>C. <code>9</code></li>
+<li>D. <code>num / 10</code></li>
+</ul></li>
+<li><p>What is printed by the following code segment?</p>
+<pre class="java"><code>int x = 0;
+int y = 10;
+while (x &lt; y)
+{
+    x += 2;
+    y--;
+}
+System.out.println(x + &quot; &quot; + y);</code></pre>
+<ul>
+<li>A. <code>6 6</code></li>
+<li>B. <code>6 7</code></li>
+<li>C. <code>8 6</code></li>
+<li>D. <code>7 7</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write a <code>for</code> loop that prints the odd numbers from 15
+down to 1 on one line, separated by spaces.</p></li>
+<li><p>Write a segment that, given a positive <code>int</code>
+<code>n</code>, prints how many of its digits are even. For
+<code>n = 482713</code>, it should print 3.</p></li>
+<li><p>Count how many times <code>"Go Huskies"</code> is printed, as a
+formula in <code>n</code>, and explain:
+<code>for (int i = 0; i &lt; n; i++) { for (int j = 0; j &lt; 3; j++) { System.out.println("Go Huskies"); } }</code></p></li>
+<li><p><strong>FRQ-style.</strong> The school store sells spirit
+buttons. Each week, the number sold is computed from the week
+number.</p>
+<ol type="a">
+<li><p>Write a static method <code>int salesForWeek(int week)</code>
+that returns <code>week * week % 7 + 5</code>. Then write a static
+method <code>int weeksToReach(int goal)</code> that returns the number
+of weeks it takes for the <strong>total</strong> buttons sold, starting
+with week 1, to be at least <code>goal</code>. If <code>goal</code> is 0
+or less, return 0. For example, <code>weeksToReach(20)</code> returns 3
+because weeks 1, 2, and 3 sell 6, 9, and 7 buttons for a total of
+22.</p></li>
+<li><p>Write a static method <code>int bestWeek(int numWeeks)</code>
+that returns the week number, from 1 to <code>numWeeks</code>, with the
+highest sales. If there is a tie, return the earliest such week.
+Precondition: <code>numWeeks &gt;= 1</code>.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> <code>k</code> goes 1, 3, 9, 27; 27 is not less
+than 20, so the loop stops and prints 27.</li>
+<li><strong>B.</strong> <code>i</code> takes the values 3, 6, 9, 12, 15:
+five iterations.</li>
+<li><strong>B.</strong> Initialization above the loop, same condition,
+update as the last statement of the body.</li>
+<li><strong>C.</strong> The multiples of 3 up to 10 are 3, 6, and 9, and
+3 + 6 + 9 = 18.</li>
+<li><strong>D.</strong> <code>n++</code> is outside the loop body, so
+<code>n</code> stays 1 and the loop never ends.</li>
+<li><strong>C.</strong> The outer loop runs 4 times and the inner loop 3
+times for each: 4 times 3 = 12.</li>
+<li><strong>C.</strong> The inner loop starts at <code>r</code>, so each
+row starts one number later.</li>
+<li><strong>A.</strong> <code>i</code> takes the values 1, 2, 4; when
+<code>i</code> becomes 8, <code>8 &lt; 8</code> is false.</li>
+<li><strong>C.</strong> Starting at 9, the largest possible digit,
+guarantees any real digit can replace it. Starting at 0 would always
+return 0. (Starting at <code>num % 10</code> would also work.)</li>
+<li><strong>C.</strong> After each iteration (x, y) is (2, 9), (4, 8),
+(6, 7), then (8, 6). Choice B is the trap: <code>6 &lt; 7</code> is
+still true, so the loop runs once more before <code>8 &lt; 6</code> ends
+it.</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><pre class="java"><code>   for (int k = 15; k &gt;= 1; k -= 2)
+   {
+       System.out.print(k + &quot; &quot;);
+   }</code></pre></li>
+<li><pre class="java"><code>   int evens = 0;
+   while (n &gt; 0)
+   {
+       if ((n % 10) % 2 == 0)
+       {
+           evens++;
+       }
+       n /= 10;
+   }
+   System.out.println(evens);</code></pre>
+<p>For 482713 the even digits are 4, 8, and 2, so it prints 3.</p></li>
+<li><p>It prints 3n times. The inner loop runs exactly 3 times for each
+of the n iterations of the outer loop, and 3 does not depend on
+<code>i</code>.</p></li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static int salesForWeek(int week)
+{
+    return week * week % 7 + 5;
+}
+
+public static int weeksToReach(int goal)
+{
+    int total = 0;
+    int week = 0;
+    while (total &lt; goal)
+    {
+        week++;
+        total += salesForWeek(week);
+    }
+    return week;
+}</code></pre>
+<p>If <code>goal</code> is 0 or less, the condition is false immediately
+and the method returns 0.</p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static int bestWeek(int numWeeks)
+{
+    int best = 1;
+    for (int w = 2; w &lt;= numWeeks; w++)
+    {
+        if (salesForWeek(w) &gt; salesForWeek(best))
+        {
+            best = w;
+        }
+    }
+    return best;
+}</code></pre>
+<p>Using <code>&gt;</code> rather than <code>&gt;=</code> keeps the
+earliest week when there is a tie.</p></li>
+</ol>
+<div class="pager"><a href="java-ch07.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch09.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

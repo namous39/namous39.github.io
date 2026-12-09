@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13: Searching and Sorting | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch12.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch14.html">Next chapter &rarr;</a></div><h1 id="chapter-13-searching-and-sorting">Chapter 13: Searching and
+Sorting</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 4 (Data Collections), topics 4.14–4.17
+(recursion itself is traced in depth in Chapter 22)</p>
+</blockquote>
+<p>Picture the Owatonna public library before computers: if the cards
+were in random order, finding one book could mean flipping through every
+card. Because they were alphabetized, a librarian could open the drawer
+near the middle, see whether the title came earlier or later, and close
+in on it in seconds. That small story contains this whole chapter.
+<strong>Searching</strong> is finding a value in a collection;
+<strong>sorting</strong> is putting a collection in order so that
+searching (and many other jobs) become fast. You will learn two searches
+and three sorts that the AP exam expects you to trace, and you will
+measure how their amounts of work compare as the data grows.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Implement linear search on arrays and <code>ArrayList</code>s, for
+numbers and for objects.</li>
+<li>Implement and trace binary search, and state its precondition.</li>
+<li>Trace selection sort and insertion sort pass by pass.</li>
+<li>Trace merge sort and recursive binary search at the level of their
+recursive calls.</li>
+<li>Compare algorithms informally by counting comparisons and describing
+how the counts grow.</li>
+</ul>
+<h2 id="linear-search">13.1 Linear Search</h2>
+<p><strong>Linear search</strong> (also called sequential search) checks
+elements one at a time, from the start, until it finds the target or
+runs out of elements. It works on <strong>any</strong> list, sorted or
+not.</p>
+<pre class="java"><code>/** Returns the index of target in arr, or -1 if not found. */
+public static int linearSearch(int[] arr, int target)
+{
+    for (int i = 0; i &lt; arr.length; i++)
+    {
+        if (arr[i] == target)
+        {
+            return i;
+        }
+    }
+    return -1;
+}</code></pre>
+<p>For objects, compare with <code>equals</code> instead of
+<code>==</code>. Here is a version for a list of names:</p>
+<pre class="java"><code>public static int findName(ArrayList&lt;String&gt; names, String target)
+{
+    for (int i = 0; i &lt; names.size(); i++)
+    {
+        if (names.get(i).equals(target))
+        {
+            return i;
+        }
+    }
+    return -1;
+}</code></pre>
+<p>In the worst case (the target is last, or missing), linear search
+looks at all <code>n</code> elements. Double the list and you double the
+worst-case work.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Putting <code>return -1;</code> in
+an <code>else</code> branch inside the loop. Then the method gives up
+after checking only the first element. “Not found” can only be decided
+<strong>after</strong> the loop finishes.</p>
+</blockquote>
+<h2 id="binary-search">13.2 Binary Search</h2>
+<p><strong>Binary search</strong> works only on a
+<strong>sorted</strong> list, but it is dramatically faster. It keeps
+track of the range where the target could still be, using indexes
+<code>low</code> and <code>high</code>. Each step checks the middle
+element of that range:</p>
+<ul>
+<li>If the middle element is the target, we are done.</li>
+<li>If the target is smaller, it must be in the left half, so
+<code>high</code> moves to <code>mid - 1</code>.</li>
+<li>If the target is larger, <code>low</code> moves to
+<code>mid + 1</code>.</li>
+</ul>
+<p>Each comparison eliminates about half of the remaining elements. When
+<code>low</code> passes <code>high</code>, the range is empty and the
+target is not there.</p>
+<pre class="java"><code>public class SearchDemo
+{
+    public static int binarySearch(int[] arr, int target)
+    {
+        int low = 0;
+        int high = arr.length - 1;
+        while (low &lt;= high)
+        {
+            int mid = (low + high) / 2;
+            System.out.println(&quot;  low=&quot; + low + &quot; mid=&quot; + mid + &quot; high=&quot; + high);
+            if (arr[mid] == target)
+            {
+                return mid;
+            }
+            else if (target &lt; arr[mid])
+            {
+                high = mid - 1;
+            }
+            else
+            {
+                low = mid + 1;
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] times = {11, 14, 19, 23, 27, 31, 38, 42, 47, 55};
+        System.out.println(&quot;Search for 38:&quot;);
+        System.out.println(&quot;Found at &quot; + binarySearch(times, 38));
+        System.out.println(&quot;Search for 12:&quot;);
+        System.out.println(&quot;Found at &quot; + binarySearch(times, 12));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Search for 38:
+  low=0 mid=4 high=9
+  low=5 mid=7 high=9
+  low=5 mid=5 high=6
+  low=6 mid=6 high=6
+Found at 6
+Search for 12:
+  low=0 mid=4 high=9
+  low=0 mid=1 high=3
+  low=0 mid=0 high=0
+Found at -1</code></pre>
+<p>The search for 12 stops after three checks: the third check moves
+<code>low</code> to 1, which is greater than <code>high</code> (0), so
+the loop ends. With 10 elements, binary search needed at most 4 checks.
+With 1,000 elements it needs at most about 10, and with 1,000,000 about
+20, because each check halves the range. Linear search could need
+1,000,000.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Questions often ask how many times the
+loop runs or which elements are examined. Write <code>low</code>,
+<code>mid</code>, and <code>high</code> in a table and remember that
+<code>(low + high) / 2</code> uses integer division.</p>
+</blockquote>
+<h2 id="selection-sort">13.3 Selection Sort</h2>
+<p><strong>Selection sort</strong> grows a sorted section at the front
+of the array. On each pass, it <strong>selects</strong> the smallest
+element of the unsorted part and swaps it into the next position. After
+pass <code>k</code>, the first <code>k</code> elements are in their
+<strong>final</strong> places.</p>
+<pre class="java"><code>public static void selectionSort(int[] arr)
+{
+    for (int i = 0; i &lt; arr.length - 1; i++)
+    {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; arr.length; j++)
+        {
+            if (arr[j] &lt; arr[minIndex])
+            {
+                minIndex = j;
+            }
+        }
+        int temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+}</code></pre>
+<p>Trace on <code>{29, 10, 14, 37, 13}</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>After pass</th>
+<th>Array</th>
+<th>Sorted part</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>10, 29, 14, 37, 13</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>10, 13, 14, 37, 29</td>
+<td>10, 13</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>10, 13, 14, 37, 29</td>
+<td>10, 13, 14</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>10, 13, 14, 29, 37</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>Pass 3 found 14 already in place and swapped it with itself.
+Selection sort always makes the same number of comparisons for a given
+<code>n</code>, <code>n(n - 1)/2</code>, no matter how the data
+starts.</p>
+<h2 id="insertion-sort">13.4 Insertion Sort</h2>
+<p><strong>Insertion sort</strong> also grows a sorted section at the
+front, but differently. It takes the next unsorted element and
+<strong>inserts</strong> it into its correct place among the sorted
+ones, shifting larger elements one spot right to make room. The sorted
+section is in order, but its elements are not necessarily in their final
+places, because a later, smaller value may still be inserted in front of
+them.</p>
+<pre class="java"><code>public static void insertionSort(int[] arr)
+{
+    for (int i = 1; i &lt; arr.length; i++)
+    {
+        int value = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; value)
+        {
+            arr[j + 1] = arr[j];   // shift right
+            j--;
+        }
+        arr[j + 1] = value;
+    }
+}</code></pre>
+<p>Trace on the same data, <code>{29, 10, 14, 37, 13}</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>After pass</th>
+<th>Inserted</th>
+<th>Array</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>10</td>
+<td>10, 29, 14, 37, 13</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>14</td>
+<td>10, 14, 29, 37, 13</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>37</td>
+<td>10, 14, 29, 37, 13</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>13</td>
+<td>10, 13, 14, 29, 37</td>
+</tr>
+</tbody>
+</table>
+<p>Insertion sort shines on data that is already nearly sorted: if
+nothing needs shifting, each pass makes one comparison. On reversed data
+it does the most work.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing the <code>while</code>
+condition as <code>arr[j] &gt; value &amp;&amp; j &gt;= 0</code>. When
+<code>j</code> becomes -1, <code>arr[-1]</code> is evaluated first and
+throws an exception. The <code>j &gt;= 0</code> test must come first so
+short-circuit evaluation protects the array access.</p>
+</blockquote>
+<h2 id="merge-sort-and-recursive-binary-search">13.5 Merge Sort and
+Recursive Binary Search</h2>
+<p><strong>Merge sort</strong> uses a different strategy called divide
+and conquer:</p>
+<ol type="1">
+<li>If the array has 0 or 1 elements, it is already sorted (the
+<strong>base case</strong>).</li>
+<li>Otherwise, split it into two halves and <strong>merge sort each
+half</strong>. The method calls itself, which makes it
+<strong>recursive</strong>.</li>
+<li><strong>Merge</strong> the two sorted halves into one sorted array
+by repeatedly taking the smaller front element.</li>
+</ol>
+<p>The AP exam asks you to trace merge sort, not to write it. This
+version prints each merge so you can see the order of events:</p>
+<pre class="java"><code>public class MergeSortTrace
+{
+    public static void mergeSort(int[] arr)
+    {
+        if (arr.length &lt;= 1)
+        {
+            return;
+        }
+        int mid = arr.length / 2;
+        int[] left = new int[mid];
+        int[] right = new int[arr.length - mid];
+        for (int i = 0; i &lt; mid; i++)
+        {
+            left[i] = arr[i];
+        }
+        for (int i = mid; i &lt; arr.length; i++)
+        {
+            right[i - mid] = arr[i];
+        }
+        mergeSort(left);
+        mergeSort(right);
+        merge(arr, left, right);
+        System.out.println(&quot;merged &quot; + show(left) + &quot; + &quot; + show(right)
+            + &quot; -&gt; &quot; + show(arr));
+    }
+
+    private static void merge(int[] result, int[] left, int[] right)
+    {
+        int i = 0;
+        int j = 0;
+        int k = 0;
+        while (i &lt; left.length &amp;&amp; j &lt; right.length)
+        {
+            if (left[i] &lt;= right[j])
+            {
+                result[k] = left[i];
+                i++;
+            }
+            else
+            {
+                result[k] = right[j];
+                j++;
+            }
+            k++;
+        }
+        while (i &lt; left.length)
+        {
+            result[k] = left[i];
+            i++;
+            k++;
+        }
+        while (j &lt; right.length)
+        {
+            result[k] = right[j];
+            j++;
+            k++;
+        }
+    }
+
+    private static String show(int[] arr)
+    {
+        String s = &quot;[&quot;;
+        for (int i = 0; i &lt; arr.length; i++)
+        {
+            if (i &gt; 0)
+            {
+                s += &quot; &quot;;
+            }
+            s += arr[i];
+        }
+        return s + &quot;]&quot;;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] data = {38, 27, 43, 3, 9, 82};
+        mergeSort(data);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>merged [27] + [43] -&gt; [27 43]
+merged [38] + [27 43] -&gt; [27 38 43]
+merged [9] + [82] -&gt; [9 82]
+merged [3] + [9 82] -&gt; [3 9 82]
+merged [27 38 43] + [3 9 82] -&gt; [3 9 27 38 43 82]</code></pre>
+<p>Notice that the <strong>left half is completely sorted before the
+right half is even started</strong>; each recursive call finishes before
+the line after it runs. Merge sort does about <code>n</code> work at
+each level of splitting, and there are only about log base 2 of n
+levels, so it is far faster than selection or insertion sort for large
+arrays. Its cost is the extra temporary arrays.</p>
+<p><strong>Binary search can also be written recursively.</strong>
+Instead of a loop, the method calls itself on the half that might hold
+the target:</p>
+<pre class="java"><code>public static int binarySearch(int[] arr, int target, int low, int high)
+{
+    if (low &gt; high)
+    {
+        return -1;                              // base case: empty range
+    }
+    int mid = (low + high) / 2;
+    if (arr[mid] == target)
+    {
+        return mid;                             // base case: found
+    }
+    else if (target &lt; arr[mid])
+    {
+        return binarySearch(arr, target, low, mid - 1);
+    }
+    else
+    {
+        return binarySearch(arr, target, mid + 1, high);
+    }
+}</code></pre>
+<p>It examines exactly the same elements as the loop version. A first
+call looks like
+<code>binarySearch(times, 38, 0, times.length - 1)</code>.</p>
+<h2 id="comparing-efficiency">13.6 Comparing Efficiency</h2>
+<p>We compare algorithms by counting a representative operation, here
+the comparisons between elements, and watching how the count grows as
+<code>n</code> grows. The program below adds a counter to selection and
+insertion sort and runs them on scrambled data of three sizes, plus
+already-sorted data for insertion sort.</p>
+<pre class="java"><code>public class SortRace
+{
+    private static int comparisons = 0;
+
+    public static void selectionSort(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.length - 1; i++)
+        {
+            int minIndex = i;
+            for (int j = i + 1; j &lt; arr.length; j++)
+            {
+                comparisons++;
+                if (arr[j] &lt; arr[minIndex])
+                {
+                    minIndex = j;
+                }
+            }
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+
+    public static void insertionSort(int[] arr)
+    {
+        for (int i = 1; i &lt; arr.length; i++)
+        {
+            int value = arr[i];
+            int j = i - 1;
+            while (j &gt;= 0 &amp;&amp; arr[j] &gt; value)
+            {
+                comparisons++;
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            if (j &gt;= 0)
+            {
+                comparisons++;   // the comparison that stopped the loop
+            }
+            arr[j + 1] = value;
+        }
+    }
+
+    /** Returns n values: 0 to n-1 in order, or scrambled. */
+    public static int[] makeData(int n, boolean sorted)
+    {
+        int[] data = new int[n];
+        for (int i = 0; i &lt; n; i++)
+        {
+            if (sorted)
+            {
+                data[i] = i;
+            }
+            else
+            {
+                data[i] = (i * 37 + 11) % n;
+            }
+        }
+        return data;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] sizes = {100, 200, 400};
+        for (int n : sizes)
+        {
+            comparisons = 0;
+            selectionSort(makeData(n, false));
+            int sel = comparisons;
+
+            comparisons = 0;
+            insertionSort(makeData(n, false));
+            int ins = comparisons;
+
+            comparisons = 0;
+            insertionSort(makeData(n, true));
+            int insSorted = comparisons;
+
+            System.out.println(&quot;n=&quot; + n + &quot;  selection=&quot; + sel
+                + &quot;  insertion=&quot; + ins + &quot;  insertion(sorted)=&quot; + insSorted);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>n=100  selection=4950  insertion=2617  insertion(sorted)=99
+n=200  selection=19900  insertion=9918  insertion(sorted)=199
+n=400  selection=79800  insertion=39120  insertion(sorted)=399</code></pre>
+<p>Read the table by doubling <code>n</code>. Selection sort’s count
+roughly <strong>quadruples</strong> each time (it is exactly n(n -
+1)/2). Insertion sort on scrambled data also roughly quadruples, though
+it starts lower. On sorted data, insertion sort only
+<strong>doubles</strong>: one comparison per element. Merge sort, not
+shown, grows only a little faster than doubling. For searching, linear
+search’s worst case doubles with <code>n</code> while binary search’s
+grows by just one step.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> You will not be asked for Big-O
+notation (that is in Chapter 18, beyond the exam), but you may be asked
+which algorithm makes fewer comparisons for a given situation, such as
+insertion sort on nearly sorted data or binary search versus linear
+search on a large sorted list.</p>
+</blockquote>
+<h2 id="lab-sorting-the-robotics-roster">Lab: Sorting the Robotics
+Roster</h2>
+<p>The club roster is stored as a <code>String[]</code>. You will sort
+it and then search it.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li>Start with
+<code>String[] roster = {"Nia", "Theo", "Ava", "Lucas", "Mei", "Ezra", "Ingrid"};</code></li>
+<li>Write <code>insertionSort(String[] arr)</code> by adapting Section
+13.4. Strings cannot be compared with <code>&gt;</code>; use
+<code>arr[j].compareTo(value) &gt; 0</code>.</li>
+<li>Print the sorted roster on one line, separated by spaces.</li>
+<li>Write <code>binarySearch(String[] arr, String target)</code> using
+<code>compareTo</code> and a static counter <code>checks</code> that
+increases once per loop iteration.</li>
+<li>Search for <code>"Mei"</code> and <code>"Zoe"</code>, printing the
+index found and the number of checks for each.</li>
+</ol>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Ava Ezra Ingrid Lucas Mei Nia Theo 
+Mei: index 4, checks 3
+Zoe: index -1, checks 3</code></pre>
+<p><strong>Extension:</strong> add uppercase and lowercase names (such
+as <code>"anders"</code>) and explain where they land, using what
+Chapter 10 says about <code>compareTo</code>.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Linear search checks elements in order; it works on any list and
+examines up to <code>n</code> elements.</li>
+<li>Binary search requires sorted data and halves the remaining range
+with each check; it can be written iteratively or recursively.</li>
+<li>Selection sort repeatedly selects the smallest remaining element and
+swaps it into its final place.</li>
+<li>Insertion sort inserts each element into the sorted front section by
+shifting larger elements right; it is fast on nearly sorted data.</li>
+<li>Merge sort recursively sorts each half and merges them; it is much
+faster for large data but uses extra arrays.</li>
+<li>Algorithms are compared informally by counting operations and seeing
+how counts grow as <code>n</code> doubles.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear search</td>
+<td>Checking elements one by one, from the start, until the target is
+found or the list ends.</td>
+</tr>
+<tr class="even">
+<td>Binary search</td>
+<td>Searching a sorted list by repeatedly checking the middle and
+discarding half.</td>
+</tr>
+<tr class="odd">
+<td>Precondition</td>
+<td>A condition that must be true before an algorithm is used, such as
+“the array is sorted.”</td>
+</tr>
+<tr class="even">
+<td>Selection sort</td>
+<td>A sort that repeatedly swaps the smallest unsorted element into the
+next position.</td>
+</tr>
+<tr class="odd">
+<td>Insertion sort</td>
+<td>A sort that inserts each element into its place in a growing sorted
+section.</td>
+</tr>
+<tr class="even">
+<td>Merge sort</td>
+<td>A recursive sort that splits a list in half, sorts each half, and
+merges them.</td>
+</tr>
+<tr class="odd">
+<td>Merge</td>
+<td>Combining two sorted lists into one sorted list.</td>
+</tr>
+<tr class="even">
+<td>Divide and conquer</td>
+<td>Solving a problem by splitting it into smaller problems of the same
+kind.</td>
+</tr>
+<tr class="odd">
+<td>Recursive method</td>
+<td>A method that calls itself.</td>
+</tr>
+<tr class="even">
+<td>Base case</td>
+<td>The condition under which a recursive method stops calling
+itself.</td>
+</tr>
+<tr class="odd">
+<td>Pass</td>
+<td>One iteration of a sorting algorithm’s outer loop.</td>
+</tr>
+<tr class="even">
+<td>Swap</td>
+<td>Exchanging two elements, usually with a temporary variable.</td>
+</tr>
+<tr class="odd">
+<td>Comparison count</td>
+<td>The number of times elements are compared, used to compare algorithm
+efficiency.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which is a requirement for binary search but not for linear
+search?</p>
+<ul>
+<li>A. The array must contain no duplicates.</li>
+<li>B. The array must be sorted.</li>
+<li>C. The array must have an even length.</li>
+<li>D. The target must be in the array.</li>
+</ul></li>
+<li><p>Binary search for 23 in <code>{4, 9, 15, 23, 31, 40, 52}</code>
+(indexes 0–6). Which elements are compared with 23, in order?</p>
+<ul>
+<li>A. 23</li>
+<li>B. 15, 23</li>
+<li>C. 4, 9, 15, 23</li>
+<li>D. 31, 15, 23</li>
+</ul></li>
+<li><p>What is the maximum number of elements binary search examines in
+a sorted array of 100 elements?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 10</li>
+<li>C. 50</li>
+<li>D. 100</li>
+</ul></li>
+<li><p>Selection sort (as in Section 13.3) is applied to
+<code>{5, 2, 8, 1, 9}</code>. What does the array look like after two
+passes?</p>
+<ul>
+<li>A. <code>{1, 2, 8, 5, 9}</code></li>
+<li>B. <code>{1, 2, 5, 8, 9}</code></li>
+<li>C. <code>{2, 5, 8, 1, 9}</code></li>
+<li>D. <code>{1, 5, 8, 2, 9}</code></li>
+</ul></li>
+<li><p>Insertion sort (as in Section 13.4) is applied to
+<code>{5, 2, 8, 1, 9}</code>. What does the array look like after two
+passes?</p>
+<ul>
+<li>A. <code>{1, 2, 5, 8, 9}</code></li>
+<li>B. <code>{2, 5, 8, 1, 9}</code></li>
+<li>C. <code>{1, 2, 8, 5, 9}</code></li>
+<li>D. <code>{2, 5, 1, 8, 9}</code></li>
+</ul></li>
+<li><p>For which input does insertion sort make the fewest
+comparisons?</p>
+<ul>
+<li>A. An array in reverse order</li>
+<li>B. An array already in increasing order</li>
+<li>C. An array in random order</li>
+<li>D. All inputs of the same size take the same number.</li>
+</ul></li>
+<li><p>Merge sort is called on <code>{6, 1, 4, 2}</code>. Using the
+version in Section 13.5, what is the first merge performed?</p>
+<ul>
+<li>A. <code>[6] + [1] -&gt; [1 6]</code></li>
+<li>B. <code>[4] + [2] -&gt; [2 4]</code></li>
+<li>C. <code>[1 6] + [2 4] -&gt; [1 2 4 6]</code></li>
+<li>D. <code>[6 1] + [4 2] -&gt; [1 2 4 6]</code></li>
+</ul></li>
+<li><p>A linear search method contains the following loop. What is wrong
+with it?</p>
+<pre class="java"><code>for (int i = 0; i &lt; arr.length; i++)
+{
+    if (arr[i] == target)
+    {
+        return i;
+    }
+    else
+    {
+        return -1;
+    }
+}
+return -1;</code></pre>
+<ul>
+<li>A. Nothing; it works correctly.</li>
+<li>B. It only ever checks <code>arr[0]</code>.</li>
+<li>C. It throws an exception when the target is missing.</li>
+<li>D. It returns the last matching index instead of the first.</li>
+</ul></li>
+<li><p>Selection sort is run on arrays of size 1,000 and 2,000. About
+how do the comparison counts compare?</p>
+<ul>
+<li>A. The second is about the same.</li>
+<li>B. The second is about twice as large.</li>
+<li>C. The second is about four times as large.</li>
+<li>D. The second is about 1,000 more.</li>
+</ul></li>
+<li><p>The recursive <code>binarySearch(arr, target, low, high)</code>
+from Section 13.5 is called with <code>low = 0</code> and
+<code>high = 6</code>, and the target is not present. Which condition
+ends the recursion?</p>
+<ul>
+<li>A. <code>mid == 0</code></li>
+<li>B. <code>low &gt; high</code></li>
+<li>C. <code>arr[mid] == target</code></li>
+<li>D. <code>high == arr.length</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write
+<code>int countMatches(ArrayList&lt;String&gt; list, String target)</code>
+that returns how many elements equal <code>target</code>. Explain why
+this cannot stop early the way linear search does.</p></li>
+<li><p>Trace binary search for 50 in
+<code>{10, 20, 30, 40, 50, 60, 70, 80}</code>. Give <code>low</code>,
+<code>mid</code>, and <code>high</code> for each iteration.</p></li>
+<li><p>Show the array after each pass of insertion sort on
+<code>{4, 3, 2, 1}</code> and count the element shifts.</p></li>
+<li><p>Modify <code>selectionSort</code> to sort an array of
+<code>String</code> into alphabetical order.</p></li>
+<li><p><strong>FRQ-style.</strong> A sorted <code>int[] times</code>
+holds race finish times in seconds.</p>
+<ol type="a">
+<li><p>Write
+<code>static int countFaster(int[] times, int cutoff)</code> that
+returns how many times are less than <code>cutoff</code>. Your solution
+may use a simple loop.</p></li>
+<li><p>Write
+<code>static boolean containsTime(int[] times, int t)</code> using
+binary search. Then explain in one sentence why binary search is a
+better choice than linear search here when <code>times</code> holds
+thousands of results.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> Binary search depends on order to discard half
+the data.</li>
+<li><strong>A.</strong> The first middle is index 3, which holds
+23.</li>
+<li><strong>A.</strong> Each check halves the range: 100, 50, 25, 12, 6,
+3, 1 gives at most 7 checks.</li>
+<li><strong>A.</strong> Pass 1 swaps 1 into index 0; pass 2 finds 2
+already at index 1.</li>
+<li><strong>B.</strong> Pass 1 inserts 2 before 5; pass 2 inserts 8,
+which stays put.</li>
+<li><strong>B.</strong> Each element needs just one comparison when
+nothing shifts.</li>
+<li><strong>A.</strong> The left half <code>{6, 1}</code> is split and
+merged before the right half is touched.</li>
+<li><strong>B.</strong> The <code>else</code> returns <code>-1</code> on
+the first iteration.</li>
+<li><strong>C.</strong> Selection sort’s count grows with n squared, so
+doubling n roughly quadruples it.</li>
+<li><strong>B.</strong> An empty range, <code>low &gt; high</code>, is
+the base case for “not found.”</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><p>Every element must be checked, because any of them might
+match:</p>
+<pre class="java"><code>public static int countMatches(ArrayList&lt;String&gt; list, String target)
+{
+    int count = 0;
+    for (String s : list)
+    {
+        if (s.equals(target))
+        {
+            count++;
+        }
+    }
+    return count;
+}</code></pre></li>
+<li><p>(low, mid, high): (0, 3, 7), 40 &lt; 50; (4, 5, 7), 60 &gt; 50;
+(4, 4, 4), found at index 4.</p></li>
+<li><p><code>{3, 4, 2, 1}</code> (1 shift), <code>{2, 3, 4, 1}</code> (2
+shifts), <code>{1, 2, 3, 4}</code> (3 shifts), 6 shifts total. Reversed
+order is the worst case.</p></li>
+<li><p>Change the type to <code>String[]</code> and the comparison to
+<code>arr[j].compareTo(arr[minIndex]) &lt; 0</code>, and make
+<code>temp</code> a <code>String</code>.</p></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static int countFaster(int[] times, int cutoff)
+{
+    int count = 0;
+    for (int t : times)
+    {
+        if (t &lt; cutoff)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+public static boolean containsTime(int[] times, int t)
+{
+    int low = 0;
+    int high = times.length - 1;
+    while (low &lt;= high)
+    {
+        int mid = (low + high) / 2;
+        if (times[mid] == t)
+        {
+            return true;
+        }
+        else if (t &lt; times[mid])
+        {
+            high = mid - 1;
+        }
+        else
+        {
+            low = mid + 1;
+        }
+    }
+    return false;
+}</code></pre>
+<p>Binary search needs only about log base 2 of n checks (about 12 for
+4,000 times) while linear search may need all n.</p></li>
+</ol>
+<div class="pager"><a href="java-ch12.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch14.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

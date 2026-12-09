@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17: Mouse, Keyboard, Sounds, and Images | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch16.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch18.html">Next chapter &rarr;</a></div><h1 id="chapter-17-mouse-keyboard-sounds-and-images">Chapter 17: Mouse,
+Keyboard, Sounds, and Images</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>The robotics club wants a game for its booth at the Steele County
+Fair: something a kid can walk up to, play for a minute, and want to
+play again. Games need mouse and keyboard input, a clock that keeps the
+action moving, and pictures and sounds. By the end of this chapter you
+will have built “Snow Catch,” a small game where a basket catches
+falling snowflakes, and you will have the tools to turn it into your
+own.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Respond to mouse clicks and motion with <code>MouseListener</code>,
+<code>MouseMotionListener</code>, and <code>MouseAdapter</code>.</li>
+<li>Respond to key presses with
+<code>KeyListener</code>/<code>KeyAdapter</code> and explain why
+keyboard focus matters.</li>
+<li>Animate a panel with a <code>javax.swing.Timer</code> instead of
+loops or <code>Thread.sleep</code>.</li>
+<li>Load and draw an image file, and play a short sound clip, handling
+the exceptions both can throw.</li>
+<li>Structure a game as a testable model plus a view that draws it and
+forwards input.</li>
+</ul>
+<h2 id="mouse-events">17.1 Mouse Events</h2>
+<p>A component reports mouse activity to two kinds of listeners. A
+<code>MouseListener</code> hears clicks, presses, releases, and the
+mouse entering or leaving. A <code>MouseMotionListener</code> hears the
+mouse moving and dragging. Each event is a <code>MouseEvent</code>, and
+<code>e.getX()</code> and <code>e.getY()</code> give its position in the
+component’s own coordinates.</p>
+<p>Both interfaces have several methods, and implementing an interface
+means writing all of them, even the ones you do not need. To save that
+work, Java provides <code>MouseAdapter</code>, a class that implements
+every mouse method with an empty body. You extend it and
+<strong>override</strong> only the methods you care about. A class like
+this, which exists so you can override a few methods of a large
+interface, is called an <strong>adapter class</strong>.</p>
+<p>This panel drops a dot wherever you click:</p>
+<pre class="java"><code>import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import javax.swing.JPanel;
+
+public class DotPainter extends JPanel {
+    private ArrayList&lt;Point&gt; dots = new ArrayList&lt;Point&gt;();
+
+    public DotPainter() {
+        setPreferredSize(new Dimension(400, 300));
+        setBackground(Color.WHITE);
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                dots.add(e.getPoint());
+                repaint();
+            }
+        });
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setColor(new Color(0, 51, 153));
+        for (Point p : dots) {
+            g.fillOval(p.x - 5, p.y - 5, 10, 10);
+        }
+    }
+}</code></pre>
+<p>The expression <code>new MouseAdapter() { ... }</code> creates an
+<strong>anonymous class</strong>: a subclass with no name, defined and
+instantiated on the spot. A lambda will not work here, because
+<code>MouseAdapter</code> is a class with many methods, not a functional
+interface.</p>
+<p>Notice the pattern: the listener changes the data
+(<code>dots</code>), then calls <code>repaint()</code>. It does not
+draw. <code>paintComponent</code> draws whatever the data says. Keeping
+those jobs separate is what makes interactive graphics manageable.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Overriding <code>mouseMoved</code>
+in a <code>MouseAdapter</code> but registering it only with
+<code>addMouseListener</code>. Motion events go to motion listeners, so
+you must also call <code>addMouseMotionListener</code> with the same
+adapter.</p>
+</blockquote>
+<h2 id="keyboard-events">17.2 Keyboard Events</h2>
+<p>Keys work the same way: a <code>KeyListener</code> has
+<code>keyPressed</code>, <code>keyReleased</code>, and
+<code>keyTyped</code>, and <code>KeyAdapter</code> lets you override
+just one. In <code>keyPressed</code>, <code>e.getKeyCode()</code>
+returns a constant such as <code>KeyEvent.VK_LEFT</code>,
+<code>KeyEvent.VK_SPACE</code>, or <code>KeyEvent.VK_A</code>.</p>
+<p>There is one catch. Only the component that has <strong>keyboard
+focus</strong> receives key events, and a plain <code>JPanel</code> does
+not take focus by default. Two calls fix that:</p>
+<pre class="java"><code>setFocusable(true);           // in the constructor
+requestFocusInWindow();       // after the window is visible</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing a perfect
+<code>keyPressed</code> method and seeing nothing happen. Usually the
+panel never had focus, or a clicked button took it away.</p>
+</blockquote>
+<h2 id="timers-and-animation">17.3 Timers and Animation</h2>
+<p>Animation is a fast slideshow: change the data a little, redraw,
+repeat, about 30 to 60 times per second. It is tempting to write a
+<code>while</code> loop with <code>Thread.sleep</code> inside, but that
+loop would run on the event dispatch thread and freeze the window. It
+could never repaint or hear a key.</p>
+<p>The right tool is <code>javax.swing.Timer</code>. You give it a delay
+in milliseconds and an <code>ActionListener</code>, and it fires an
+event every time the delay passes, on the event dispatch thread, between
+other events:</p>
+<pre class="java"><code>Timer timer = new Timer(20, e -&gt; {   // every 20 ms, about 50 frames per second
+    game.step();                     // update the model
+    repaint();                       // ask for a redraw
+});
+timer.start();</code></pre>
+<p>Each firing is one <strong>tick</strong> of the game.
+<code>timer.stop()</code> pauses the action, and
+<code>timer.start()</code> resumes it. Be careful to import
+<code>javax.swing.Timer</code>; <code>java.util.Timer</code> is a
+different class that runs on another thread.</p>
+<h2 id="images">17.4 Images</h2>
+<p>Images are loaded with <code>ImageIO.read</code>, which returns a
+<code>BufferedImage</code>, and drawn with <code>drawImage</code>:</p>
+<pre class="java"><code>private BufferedImage basketPic;
+
+private void loadPictures() {
+    try {
+        basketPic = ImageIO.read(new File(&quot;basket.png&quot;));
+    } catch (IOException e) {
+        basketPic = null;    // fall back to drawing a rectangle
+    }
+}</code></pre>
+<p>In <code>paintComponent</code>,
+<code>g.drawImage(basketPic, x, y, width, height, null)</code> scales
+the picture into the box. The last argument is an “image observer,”
+which you can leave as <code>null</code> for images that are already
+fully loaded.</p>
+<p>The file name is relative to the folder the program runs from. If the
+image is missing, <code>ImageIO.read</code> throws an
+<code>IOException</code>, a checked exception (Chapter 14) that must be
+caught or declared. Good games fall back to a plain shape instead of
+crashing. Use images you made or ones licensed for reuse.</p>
+<h2 id="sounds">17.5 Sounds</h2>
+<p>The <code>javax.sound.sampled</code> package plays short WAV files
+through a <code>Clip</code>:</p>
+<pre class="java"><code>import java.io.File;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
+public class SoundEffect {
+    private Clip clip;
+
+    public SoundEffect(String fileName) {
+        try {
+            AudioInputStream in = AudioSystem.getAudioInputStream(new File(fileName));
+            clip = AudioSystem.getClip();
+            clip.open(in);
+        } catch (Exception e) {
+            clip = null;           // no sound card or no file: play silently
+        }
+    }
+
+    public void play() {
+        if (clip != null) {
+            clip.stop();
+            clip.setFramePosition(0);    // rewind so it can play again
+            clip.start();
+        }
+    }
+}</code></pre>
+<p>Loading can fail in several ways (missing file, unsupported format,
+no audio device), so the constructor catches <code>Exception</code>
+broadly and the class quietly does nothing if loading failed. Load each
+sound once, when the game starts, not on every catch.</p>
+<h2 id="building-snow-catch">17.6 Building Snow Catch</h2>
+<p>The game follows the model-view design from Chapter 16. The
+<strong>model</strong> knows the rules and nothing about windows:</p>
+<pre class="java"><code>import java.awt.Point;
+import java.util.ArrayList;
+import java.util.Random;
+
+public class SnowCatchGame {
+    public static final int WIDTH = 400, HEIGHT = 300;
+    public static final int BASKET_W = 60, BASKET_Y = 270, FLAKE = 10;
+    private int basketX = 170;
+    private ArrayList&lt;Point&gt; flakes = new ArrayList&lt;Point&gt;();
+    private int score, missed, ticks;
+    private Random rand;
+
+    public SnowCatchGame(Random rand) {
+        this.rand = rand;
+    }
+
+    public void step() {
+        if (isOver()) {
+            return;
+        }
+        ticks++;
+        if (ticks % 25 == 0) {
+            flakes.add(new Point(rand.nextInt(WIDTH - FLAKE), 0));
+        }
+        for (int i = flakes.size() - 1; i &gt;= 0; i--) {
+            Point f = flakes.get(i);
+            f.y += 3;
+            boolean overBasket = f.x + FLAKE &gt;= basketX &amp;&amp; f.x &lt;= basketX + BASKET_W;
+            if (f.y + FLAKE &gt;= BASKET_Y &amp;&amp; overBasket) {
+                score++;
+                flakes.remove(i);
+            } else if (f.y &gt; HEIGHT) {
+                missed++;
+                flakes.remove(i);
+            }
+        }
+    }
+
+    public void moveBasketTo(int centerX) {
+        basketX = Math.max(0, Math.min(WIDTH - BASKET_W, centerX - BASKET_W / 2));
+    }
+
+    public int getBasketX() { return basketX; }
+    public ArrayList&lt;Point&gt; getFlakes() { return flakes; }
+    public int getScore() { return score; }
+    public int getMissed() { return missed; }
+    public boolean isOver() { return missed &gt;= 3; }
+}</code></pre>
+<p>Two details deserve a look. The loop over <code>flakes</code> runs
+<strong>backward</strong> so that removing a flake does not skip the
+next one, the same trick from removing items while traversing an
+<code>ArrayList</code> in Chapter 12. And <code>moveBasketTo</code>
+clamps the basket with <code>Math.max</code> and <code>Math.min</code>
+so it can never leave the screen.</p>
+<p>Because the model takes a <code>Random</code> in its constructor, a
+test can pass a <code>Random</code> with a fixed <strong>seed</strong>,
+which makes the “random” flakes identical on every run. This test plays
+automatically with a robot that chases the lowest flake:</p>
+<pre class="java"><code>import java.awt.Point;
+import java.util.Random;
+
+public class SnowCatchTest {
+    public static void main(String[] args) {
+        SnowCatchGame game = new SnowCatchGame(new Random(39));
+        for (int t = 1; t &lt;= 600; t++) {
+            Point lowest = null;
+            for (Point f : game.getFlakes()) {
+                if (lowest == null || f.y &gt; lowest.y) {
+                    lowest = f;
+                }
+            }
+            if (lowest != null &amp;&amp; t % 4 == 0) {      // a slow robot: moves every 4th tick
+                game.moveBasketTo(lowest.x);
+            }
+            game.step();
+            if (t % 150 == 0) {
+                System.out.println(&quot;tick &quot; + t + &quot;: score &quot; + game.getScore()
+                        + &quot;, missed &quot; + game.getMissed());
+            }
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>tick 150: score 2, missed 0
+tick 300: score 8, missed 0
+tick 450: score 14, missed 0
+tick 600: score 20, missed 0</code></pre>
+<p>The robot catches every flake, which tells us scoring works and the
+basket clamping does not trap it. (Change the robot to move only every
+40th tick and you can watch the miss counter work, too.) The
+<strong>view</strong> is short, because all it does is draw the model
+and forward input to it:</p>
+<pre class="java"><code>import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Point;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Random;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.Timer;
+
+public class SnowCatchPanel extends JPanel {
+    private SnowCatchGame game = new SnowCatchGame(new Random());
+    private Timer timer = new Timer(20, e -&gt; { game.step(); repaint(); });
+
+    public SnowCatchPanel() {
+        setPreferredSize(new Dimension(SnowCatchGame.WIDTH, SnowCatchGame.HEIGHT));
+        setBackground(new Color(20, 30, 70));
+        setFocusable(true);
+        MouseAdapter mouse = new MouseAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                game.moveBasketTo(e.getX());
+            }
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (game.isOver()) {
+                    game = new SnowCatchGame(new Random());   // click to play again
+                }
+            }
+        };
+        addMouseListener(mouse);
+        addMouseMotionListener(mouse);
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                int center = game.getBasketX() + SnowCatchGame.BASKET_W / 2;
+                if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+                    game.moveBasketTo(center - 20);
+                } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+                    game.moveBasketTo(center + 20);
+                }
+            }
+        });
+        timer.start();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setColor(Color.WHITE);
+        for (Point f : game.getFlakes()) {
+            g.fillOval(f.x, f.y, SnowCatchGame.FLAKE, SnowCatchGame.FLAKE);
+        }
+        g.setColor(Color.ORANGE);
+        g.fillRect(game.getBasketX(), SnowCatchGame.BASKET_Y, SnowCatchGame.BASKET_W, 12);
+        g.setColor(Color.WHITE);
+        g.drawString(&quot;Score: &quot; + game.getScore() + &quot;   Missed: &quot; + game.getMissed(), 10, 20);
+        if (game.isOver()) {
+            g.drawString(&quot;GAME OVER - click to play again&quot;, 110, 150);
+        }
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame(&quot;Snow Catch&quot;);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        SnowCatchPanel panel = new SnowCatchPanel();
+        frame.add(panel);
+        frame.pack();
+        frame.setResizable(false);
+        frame.setVisible(true);
+        panel.requestFocusInWindow();
+    }
+}</code></pre>
+<p>Run it and move the mouse, or use the arrow keys: the orange basket
+slides along the bottom, white flakes fall, and the score climbs. Miss
+three and the game stops until you click.</p>
+<h2 id="lab-make-snow-catch-your-own">Lab: Make Snow Catch Your Own</h2>
+<ol type="1">
+<li>Compile and run <code>SnowCatchGame</code>,
+<code>SnowCatchTest</code>, and <code>SnowCatchPanel</code>. Confirm
+that your test output matches the book’s.</li>
+<li><strong>Images.</strong> Draw or find (with a reuse-friendly
+license) a small basket picture and a snowflake picture as PNG files.
+Load them once in the panel’s constructor with
+<code>ImageIO.read</code>, and draw them with <code>drawImage</code> in
+place of the rectangle and ovals. If loading fails, keep drawing the
+shapes.</li>
+<li><strong>Sound.</strong> Add the <code>SoundEffect</code> class and a
+short <code>catch.wav</code>. The view cannot see catches directly, so
+in the timer’s listener, remember the score before
+<code>game.step()</code> and play the sound if it went up.</li>
+<li><strong>Levels.</strong> In the model, make the fall speed
+<code>3 + score / 10</code>, so the game speeds up every 10 catches.
+Update <code>SnowCatchTest</code> and record its new output.</li>
+<li><strong>Pause.</strong> Make the space bar call
+<code>timer.stop()</code> or <code>timer.start()</code>, and draw
+“PAUSED” while stopped.</li>
+<li>Play-test with a classmate. Write two sentences about what made the
+game more fun and one change you would make next.</li>
+</ol>
+<p><strong>Expected result:</strong> the game runs with your pictures
+and a sound on each catch, gets faster as the score rises, and pauses
+with the space bar. If the keys do nothing, check focus first.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><code>MouseListener</code> handles clicks and presses,
+<code>MouseMotionListener</code> handles movement;
+<code>MouseAdapter</code> lets you override only what you need.</li>
+<li><code>KeyListener</code>/<code>KeyAdapter</code> handle keys, but
+only the focused component receives them; call
+<code>setFocusable(true)</code> and
+<code>requestFocusInWindow()</code>.</li>
+<li>Listeners change data and call <code>repaint()</code>;
+<code>paintComponent</code> draws from the data.</li>
+<li>A <code>javax.swing.Timer</code> drives animation on the event
+dispatch thread; never loop with <code>Thread.sleep</code> there.</li>
+<li><code>ImageIO.read</code> loads pictures and <code>Clip</code> plays
+sounds; both can fail, so catch exceptions and keep the program
+running.</li>
+<li>A game is easiest to build as a model that can be tested with a
+seeded <code>Random</code>, plus a view that draws and forwards
+input.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MouseEvent</td>
+<td>An event describing mouse activity, with the position from
+<code>getX()</code> and <code>getY()</code>.</td>
+</tr>
+<tr class="even">
+<td>MouseListener</td>
+<td>An interface for clicks, presses, releases, and the mouse entering
+or leaving.</td>
+</tr>
+<tr class="odd">
+<td>MouseMotionListener</td>
+<td>An interface for mouse movement and dragging.</td>
+</tr>
+<tr class="even">
+<td>Adapter class</td>
+<td>A class with empty implementations of an interface’s methods, so
+subclasses override only what they need.</td>
+</tr>
+<tr class="odd">
+<td>Anonymous class</td>
+<td>An unnamed subclass defined and created in a single expression.</td>
+</tr>
+<tr class="even">
+<td>KeyEvent</td>
+<td>An event describing a key press or release, with a key code such as
+<code>VK_LEFT</code>.</td>
+</tr>
+<tr class="odd">
+<td>Keyboard focus</td>
+<td>The state of being the one component that receives key events.</td>
+</tr>
+<tr class="even">
+<td>Timer</td>
+<td>A <code>javax.swing.Timer</code>, which fires action events at a
+fixed interval on the event dispatch thread.</td>
+</tr>
+<tr class="odd">
+<td>Tick</td>
+<td>One update of a game or animation, usually one timer firing.</td>
+</tr>
+<tr class="even">
+<td>BufferedImage</td>
+<td>An image held in memory, returned by <code>ImageIO.read</code>.</td>
+</tr>
+<tr class="odd">
+<td>Clip</td>
+<td>A sound loaded into memory so it can be played, stopped, and
+rewound.</td>
+</tr>
+<tr class="even">
+<td>Seed</td>
+<td>A starting value for <code>Random</code> that makes its sequence
+repeat exactly.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Why would a programmer extend <code>MouseAdapter</code> instead
+of implementing <code>MouseListener</code>?</p>
+<ul>
+<li>A. <code>MouseAdapter</code> is faster.</li>
+<li>B. Only the needed methods must be written; the others are already
+empty.</li>
+<li>C. <code>MouseListener</code> cannot report clicks.</li>
+<li>D. <code>MouseAdapter</code> handles keys too.</li>
+</ul></li>
+<li><p>A panel has a <code>KeyListener</code>, but pressing keys does
+nothing. What is the most likely cause?</p>
+<ul>
+<li>A. Key events only work in <code>JFrame</code>.</li>
+<li>B. The panel does not have keyboard focus.</li>
+<li>C. <code>keyPressed</code> must return a value.</li>
+<li>D. The timer is too fast.</li>
+</ul></li>
+<li><p>Why should an animation use <code>javax.swing.Timer</code> rather
+than a <code>while</code> loop with <code>Thread.sleep</code> on the
+event dispatch thread?</p>
+<ul>
+<li>A. <code>Thread.sleep</code> does not compile in Swing
+programs.</li>
+<li>B. The loop would block the event dispatch thread, so the window
+could not repaint or respond.</li>
+<li>C. Timers use less memory than variables.</li>
+<li>D. Loops cannot call <code>repaint()</code>.</li>
+</ul></li>
+<li><p>A <code>Timer</code> is created with a delay of 25 milliseconds.
+About how many times per second does it fire?</p>
+<ul>
+<li>A. 4</li>
+<li>B. 25</li>
+<li>C. 40</li>
+<li>D. 250</li>
+</ul></li>
+<li><p>Consider the following code, where <code>flakes</code> holds 5
+elements and every element satisfies <code>isCaught</code>.</p>
+<pre class="java"><code>for (int i = 0; i &lt; flakes.size(); i++) {
+    if (isCaught(flakes.get(i))) {
+        flakes.remove(i);
+    }
+}</code></pre>
+<p>How many elements remain afterward?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 1</li>
+<li>C. 2</li>
+<li>D. 3</li>
+</ul></li>
+<li><p>In <code>SnowCatchGame</code>, <code>WIDTH</code> is 400 and
+<code>BASKET_W</code> is 60. What is <code>basketX</code> after
+<code>moveBasketTo(390)</code>?</p>
+<ul>
+<li>A. 340</li>
+<li>B. 360</li>
+<li>C. 390</li>
+<li>D. 400</li>
+</ul></li>
+<li><p>What does the call
+<code>ImageIO.read(new File("husky.png"))</code> do if the file does not
+exist?</p>
+<ul>
+<li>A. Returns an empty image</li>
+<li>B. Throws an <code>IOException</code></li>
+<li>C. Draws a gray box</li>
+<li>D. Waits until the file appears</li>
+</ul></li>
+<li><p>Why does <code>SnowCatchTest</code> construct the game with
+<code>new Random(39)</code>?</p>
+<ul>
+<li>A. So the flakes fall faster</li>
+<li>B. So the same sequence of flakes appears every run, making the
+output repeatable</li>
+<li>C. Because <code>Random</code> requires a number</li>
+<li>D. So exactly 39 flakes fall</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a <code>MouseAdapter</code> subclass, as an anonymous class,
+that prints <code>"dragging at (x, y)"</code> with the mouse position
+whenever the mouse is dragged. Show how to register it.</li>
+<li>Write a <code>keyPressed</code> method that moves a field
+<code>int y</code> up by 10 for <code>VK_UP</code> and down by 10 for
+<code>VK_DOWN</code>, never letting <code>y</code> go below 0 or above
+280, then repaints.</li>
+<li>Explain, in two or three sentences, why <code>SnowCatchPanel</code>
+never decides whether a flake was caught.</li>
+<li>Write a <code>Timer</code> that counts down a field
+<code>secondsLeft</code> from 30 once per second, updates a label, and
+stops itself at 0.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li>B. The adapter supplies empty versions of every method, so you
+override only what you need.</li>
+<li>B. Only the focused component receives key events.</li>
+<li>B. The event dispatch thread would be stuck in the loop, so no
+painting or input could happen.</li>
+<li>C. 1000 / 25 = 40.</li>
+<li>C. Each removal shifts the next element into index i, which is then
+skipped; indexes 0, 1, 2 are visited, removing 3 and leaving 2.</li>
+<li>A. 390 - 30 = 360, but the maximum is 400 - 60 = 340.</li>
+<li>B. A missing file causes an <code>IOException</code>, which must be
+caught or declared.</li>
+<li>B. A fixed seed makes <code>Random</code> produce the same numbers
+every run.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>MouseAdapter drag = new MouseAdapter() {
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        System.out.println(&quot;dragging at (&quot; + e.getX() + &quot;, &quot; + e.getY() + &quot;)&quot;);
+    }
+};
+panel.addMouseMotionListener(drag);</code></pre>
+<ol start="2" type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>@Override
+public void keyPressed(KeyEvent e) {
+    if (e.getKeyCode() == KeyEvent.VK_UP) {
+        y = Math.max(0, y - 10);
+    } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+        y = Math.min(280, y + 10);
+    }
+    repaint();
+}</code></pre>
+<ol start="3" type="1">
+<li><p>The rules belong to the model, <code>SnowCatchGame</code>. The
+panel only draws what the model reports and passes mouse and key input
+to it. That keeps the rules testable without a window, as
+<code>SnowCatchTest</code> shows.</p></li>
+<li><p>One solution, with <code>secondsLeft</code> and
+<code>label</code> as fields:</p></li>
+</ol>
+<pre class="java"><code>Timer countdown = new Timer(1000, null);
+countdown.addActionListener(e -&gt; {
+    secondsLeft--;
+    label.setText(&quot;Time: &quot; + secondsLeft);
+    if (secondsLeft == 0) {
+        countdown.stop();
+    }
+});
+countdown.start();</code></pre>
+<p>The listener is added after the timer exists so the lambda can refer
+to <code>countdown</code>.</p>
+<div class="pager"><a href="java-ch16.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch18.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

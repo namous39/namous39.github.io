@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Arrays and ArrayLists | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch11.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch13.html">Next chapter &rarr;</a></div><h1 id="chapter-12-arrays-and-arraylists">Chapter 12: Arrays and
+ArrayLists</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 4 (Data Collections), topics 4.3–4.5
+and 4.7–4.13</p>
+</blockquote>
+<p>A single variable holds a single value. That is fine for one test
+score, but the Owatonna robotics team plays a dozen qualification
+matches each season, and the Huskies basketball team has fifteen players
+on the roster. Declaring <code>score1</code>, <code>score2</code>, …,
+<code>score12</code> would be miserable, and a loop could not step
+through them. This chapter introduces three ways to store many values
+under one name: <strong>arrays</strong>, which have a fixed size;
+<strong><code>ArrayList</code>s</strong>, which grow and shrink; and
+<strong>2D arrays</strong>, which arrange values in rows and columns.
+Data collections make up the largest share of the AP exam, and two of
+the four free-response questions are built on them, so this is a chapter
+to read slowly and practice thoroughly.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Create arrays, access elements by index, and avoid
+<code>ArrayIndexOutOfBoundsException</code>.</li>
+<li>Traverse arrays and <code>ArrayList</code>s with indexed and
+enhanced <code>for</code> loops.</li>
+<li>Implement standard algorithms: sums, averages, extremes, counts,
+“any/all” checks, consecutive pairs, duplicates, shifting, and
+reversing.</li>
+<li>Use wrapper classes, autoboxing, and unboxing.</li>
+<li>Use the <code>ArrayList</code> methods on the AP Java Quick
+Reference and remove elements safely during a traversal.</li>
+<li>Create and traverse 2D arrays in row-major and column-major
+order.</li>
+</ul>
+<h2 id="arrays">12.1 Arrays</h2>
+<p>An <strong>array</strong> is an object that stores a fixed number of
+values of the same type. Each value is an <strong>element</strong>, and
+each element has an <strong>index</strong> from <code>0</code> to
+<code>length - 1</code>.</p>
+<pre class="java"><code>int[] scores = new int[5];               // five ints, each 0
+double[] times = {12.4, 11.9, 13.0};     // initializer list, length 3
+String[] names = new String[4];          // four nulls</code></pre>
+<p>Key facts:</p>
+<ul>
+<li>The size is set when the array is created and <strong>never
+changes</strong>. <code>scores.length</code> gives it. Note:
+<code>length</code> is a public field with <strong>no
+parentheses</strong>, unlike <code>String</code>’s <code>length()</code>
+method.</li>
+<li>Elements created with <code>new</code> get default values:
+<code>0</code> for <code>int</code>, <code>0.0</code> for
+<code>double</code>, <code>false</code> for <code>boolean</code>, and
+<code>null</code> for object types.</li>
+<li><code>scores[2] = 47;</code> stores a value; <code>scores[2]</code>
+reads it.</li>
+<li>Using an index less than 0 or at least <code>length</code> throws an
+<code>ArrayIndexOutOfBoundsException</code>.</li>
+</ul>
+<p>Arrays are objects, so an array variable holds a reference.
+<code>int[] copy = scores;</code> creates an alias, not a copy, just
+like the object references in Chapter 9. And when an array is passed to
+a method, the method can change its elements.</p>
+<h2 id="traversing-arrays">12.2 Traversing Arrays</h2>
+<p>A <strong>traversal</strong> visits elements one at a time. The
+indexed <code>for</code> loop is the most flexible form:</p>
+<pre class="java"><code>for (int i = 0; i &lt; scores.length; i++)
+{
+    System.out.println(&quot;Match &quot; + (i + 1) + &quot;: &quot; + scores[i]);
+}</code></pre>
+<p>The <strong>enhanced <code>for</code> loop</strong> (often called a
+“for-each” loop) is shorter when you only need each value:</p>
+<pre class="java"><code>for (int s : scores)
+{
+    System.out.println(s);
+}</code></pre>
+<p>Read it as “for each <code>int</code> <code>s</code> in
+<code>scores</code>.” The loop variable <code>s</code> is a
+<strong>copy</strong> of each element, so assigning to <code>s</code>
+does <strong>not</strong> change the array. Use an indexed loop when you
+need the index, need to change elements, or need to look at
+neighbors.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Expect a question where an enhanced
+<code>for</code> loop tries to modify an array of primitives with
+<code>s = 0;</code> or <code>s *= 2;</code>. The array is unchanged
+afterward.</p>
+</blockquote>
+<h2 id="standard-array-algorithms">12.3 Standard Array Algorithms</h2>
+<p>The loop patterns from Chapter 8 return here, now applied to
+collections. The program below shows the ones the AP exam uses most.</p>
+<pre class="java"><code>public class MatchStats
+{
+    public static void main(String[] args)
+    {
+        int[] pts = {42, 57, 38, 57, 61, 49};
+
+        // sum and average
+        int sum = 0;
+        for (int p : pts)
+        {
+            sum += p;
+        }
+        double avg = (double) sum / pts.length;
+        System.out.println(&quot;Average: &quot; + avg);
+
+        // maximum, starting from the first element
+        int max = pts[0];
+        int maxIndex = 0;
+        for (int i = 1; i &lt; pts.length; i++)
+        {
+            if (pts[i] &gt; max)
+            {
+                max = pts[i];
+                maxIndex = i;
+            }
+        }
+        System.out.println(&quot;Best: &quot; + max + &quot; in match &quot; + (maxIndex + 1));
+
+        // count and &quot;any&quot; check
+        int over50 = 0;
+        boolean anyUnder40 = false;
+        for (int p : pts)
+        {
+            if (p &gt; 50)
+            {
+                over50++;
+            }
+            if (p &lt; 40)
+            {
+                anyUnder40 = true;
+            }
+        }
+        System.out.println(&quot;Over 50: &quot; + over50 + &quot;, any under 40: &quot; + anyUnder40);
+
+        // consecutive pairs: count improvements
+        int improved = 0;
+        for (int i = 0; i &lt; pts.length - 1; i++)
+        {
+            if (pts[i + 1] &gt; pts[i])
+            {
+                improved++;
+            }
+        }
+        System.out.println(&quot;Improvements: &quot; + improved);
+
+        // duplicates: does any value appear twice?
+        boolean dup = false;
+        for (int i = 0; i &lt; pts.length; i++)
+        {
+            for (int j = i + 1; j &lt; pts.length; j++)
+            {
+                if (pts[i] == pts[j])
+                {
+                    dup = true;
+                }
+            }
+        }
+        System.out.println(&quot;Has duplicate: &quot; + dup);
+
+        // reverse in place by swapping ends
+        for (int i = 0; i &lt; pts.length / 2; i++)
+        {
+            int temp = pts[i];
+            pts[i] = pts[pts.length - 1 - i];
+            pts[pts.length - 1 - i] = temp;
+        }
+        for (int p : pts)
+        {
+            System.out.print(p + &quot; &quot;);
+        }
+        System.out.println();
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Average: 50.666666666666664
+Best: 61 in match 5
+Over 50: 3, any under 40: true
+Improvements: 3
+Has duplicate: true
+49 61 57 38 57 42 </code></pre>
+<p>Notice three boundary choices. The maximum loop starts at index 1
+because index 0 is already “the best so far.” The pairs loop stops at
+<code>length - 1</code> so that <code>pts[i + 1]</code> stays in bounds.
+And the reverse loop runs only to the middle; going all the way would
+swap everything back.</p>
+<p>Other standard algorithms follow the same shapes.
+<strong>Shifting</strong> or <strong>rotating</strong> elements moves
+each one over by a position, saving the element that would be
+overwritten. An <strong>all</strong> check starts with <code>true</code>
+and switches to <code>false</code> on any counterexample.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Initializing <code>max</code> to
+<code>0</code>. If every value is negative, the method wrongly returns
+0. Initialize with the first element (or
+<code>Integer.MIN_VALUE</code>).</p>
+</blockquote>
+<h2 id="wrapper-classes">12.4 Wrapper Classes</h2>
+<p>An <code>ArrayList</code> can hold only objects, not primitives. Java
+provides <strong>wrapper classes</strong> that hold one primitive value
+inside an object: <code>Integer</code> for <code>int</code> and
+<code>Double</code> for <code>double</code>.</p>
+<p>Java converts automatically between the two forms:</p>
+<ul>
+<li><strong>Autoboxing</strong> turns a primitive into a wrapper object:
+<code>Integer n = 7;</code></li>
+<li><strong>Unboxing</strong> turns a wrapper object back into a
+primitive: <code>int k = n;</code></li>
+</ul>
+<p>Two static methods convert text to numbers, which you will need when
+reading files in Chapter 14: <code>Integer.parseInt("42")</code> returns
+the <code>int</code> 42, and <code>Double.parseDouble("3.5")</code>
+returns the <code>double</code> 3.5. The constants
+<code>Integer.MIN_VALUE</code> and <code>Integer.MAX_VALUE</code> give
+the smallest and largest <code>int</code> values.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Unboxing <code>null</code>. If an
+<code>Integer</code> variable is <code>null</code>, using it as an
+<code>int</code> throws a <code>NullPointerException</code>.</p>
+</blockquote>
+<h2 id="arraylist-methods">12.5 ArrayList Methods</h2>
+<p>An <strong><code>ArrayList</code></strong> is a resizable list of
+objects. It lives in <code>java.util</code>, so it needs
+<code>import java.util.ArrayList;</code>. The type in angle brackets, as
+in <code>ArrayList&lt;String&gt;</code>, says what the list holds; this
+is a <strong>generic type</strong>. Write
+<code>new ArrayList&lt;String&gt;()</code>, or let Java fill in the type
+with the shorter <code>new ArrayList&lt;&gt;()</code>.</p>
+<p>These methods are on the Quick Reference:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int size()</code></td>
+<td>Returns the number of elements.</td>
+</tr>
+<tr class="even">
+<td><code>boolean add(E obj)</code></td>
+<td>Appends <code>obj</code> to the end; returns <code>true</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>void add(int index, E obj)</code></td>
+<td>Inserts <code>obj</code> at <code>index</code>, shifting later
+elements right.</td>
+</tr>
+<tr class="even">
+<td><code>E get(int index)</code></td>
+<td>Returns the element at <code>index</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>E set(int index, E obj)</code></td>
+<td>Replaces the element at <code>index</code>; returns the old
+element.</td>
+</tr>
+<tr class="even">
+<td><code>E remove(int index)</code></td>
+<td>Removes the element at <code>index</code>, shifting later elements
+left; returns it.</td>
+</tr>
+</tbody>
+</table>
+<p>Indexes run from 0 to <code>size() - 1</code>; anything else throws
+an <code>IndexOutOfBoundsException</code>. (For
+<code>add(index, obj)</code>, <code>index</code> may also equal
+<code>size()</code>.)</p>
+<pre class="java"><code>import java.util.ArrayList;
+
+public class RosterDemo
+{
+    public static void main(String[] args)
+    {
+        ArrayList&lt;String&gt; roster = new ArrayList&lt;String&gt;();
+        roster.add(&quot;Ava&quot;);
+        roster.add(&quot;Ben&quot;);
+        roster.add(&quot;Cy&quot;);
+        roster.add(1, &quot;Dee&quot;);                  // Ava Dee Ben Cy
+        String old = roster.set(3, &quot;Eli&quot;);     // Ava Dee Ben Eli
+        String gone = roster.remove(0);        // Dee Ben Eli
+        System.out.println(roster + &quot; size &quot; + roster.size());
+        System.out.println(&quot;Replaced &quot; + old + &quot;, removed &quot; + gone);
+
+        ArrayList&lt;Integer&gt; laps = new ArrayList&lt;&gt;();
+        laps.add(63);                          // autoboxing
+        laps.add(58);
+        laps.add(61);
+        int total = 0;
+        for (int t : laps)                     // unboxing
+        {
+            total += t;
+        }
+        System.out.println(&quot;Total lap time: &quot; + total);
+        System.out.println(Integer.parseInt(&quot;12&quot;) + Double.parseDouble(&quot;0.5&quot;));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>[Dee, Ben, Eli] size 3
+Replaced Cy, removed Ava
+Total lap time: 182
+12.5</code></pre>
+<p>Printing an <code>ArrayList</code> shows its elements in brackets,
+which is handy for debugging.</p>
+<h2 id="traversing-and-modifying-arraylists">12.6 Traversing and
+Modifying ArrayLists</h2>
+<p>Traverse an <code>ArrayList</code> with an indexed loop using
+<code>size()</code> and <code>get(i)</code>, or with an enhanced
+<code>for</code> loop. Removing elements during a traversal needs
+special care:</p>
+<ul>
+<li><strong>Indexed loop, going forward:</strong> after
+<code>remove(i)</code>, every later element shifts left, so the next
+element now sits at index <code>i</code>. If the loop then does
+<code>i++</code>, that element is skipped. Fix it by not advancing
+<code>i</code> after a removal, or by looping
+<strong>backward</strong>.</li>
+<li><strong>Enhanced <code>for</code> loop:</strong> adding or removing
+elements inside it throws a
+<code>ConcurrentModificationException</code>. Never change the size of a
+list inside an enhanced <code>for</code> loop.</li>
+</ul>
+<pre class="java"><code>import java.util.ArrayList;
+
+public class RemoveShort
+{
+    public static void main(String[] args)
+    {
+        ArrayList&lt;String&gt; words = new ArrayList&lt;&gt;();
+        words.add(&quot;go&quot;);
+        words.add(&quot;on&quot;);
+        words.add(&quot;Huskies&quot;);
+        words.add(&quot;we&quot;);
+        words.add(&quot;win&quot;);
+
+        // Buggy: skips the element after each removal
+        ArrayList&lt;String&gt; a = new ArrayList&lt;&gt;(words);
+        for (int i = 0; i &lt; a.size(); i++)
+        {
+            if (a.get(i).length() &lt;= 2)
+            {
+                a.remove(i);
+            }
+        }
+        System.out.println(&quot;Buggy:   &quot; + a);
+
+        // Correct: traverse backward
+        ArrayList&lt;String&gt; b = new ArrayList&lt;&gt;(words);
+        for (int i = b.size() - 1; i &gt;= 0; i--)
+        {
+            if (b.get(i).length() &lt;= 2)
+            {
+                b.remove(i);
+            }
+        }
+        System.out.println(&quot;Correct: &quot; + b);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Buggy:   [on, Huskies, win]
+Correct: [Huskies, win]</code></pre>
+<p>(The constructor call <code>new ArrayList&lt;&gt;(words)</code> makes
+a separate copy so each version starts fresh.) In the buggy version,
+removing <code>"go"</code> shifted <code>"on"</code> into index 0, and
+the loop moved on to index 1 without checking it.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> On free-response questions, use
+<code>get(i)</code> with lists, never <code>list[i]</code>. Array
+bracket syntax on an <code>ArrayList</code> is a classic lost point.</p>
+</blockquote>
+<h2 id="d-arrays">12.7 2D Arrays</h2>
+<p>A <strong>2D array</strong> is an array of arrays, perfect for
+anything shaped like a grid: seats, a game board, or a week-by-day
+table.</p>
+<pre class="java"><code>int[][] grid = new int[3][4];          // 3 rows, 4 columns, all 0
+int[][] snow = { {0, 2, 5, 1},
+                 {3, 0, 0, 4},
+                 {6, 1, 2, 0} };       // inches by week (row) and day (column)</code></pre>
+<p><code>snow[1][3]</code> is row 1, column 3: 4. The number of rows is
+<code>snow.length</code>; the number of columns is
+<code>snow[0].length</code> (the length of the first row).</p>
+<p><strong>Row-major</strong> traversal visits row 0 left to right, then
+row 1, and so on; the outer loop runs over rows.
+<strong>Column-major</strong> traversal goes down each column; the outer
+loop runs over columns. An enhanced <code>for</code> over a 2D array
+gives one row (a 1D array) at a time.</p>
+<pre class="java"><code>public class SnowGrid
+{
+    public static void main(String[] args)
+    {
+        int[][] snow = { {0, 2, 5, 1},
+                         {3, 0, 0, 4},
+                         {6, 1, 2, 0} };
+
+        // row-major: total per week
+        for (int r = 0; r &lt; snow.length; r++)
+        {
+            int rowSum = 0;
+            for (int c = 0; c &lt; snow[0].length; c++)
+            {
+                rowSum += snow[r][c];
+            }
+            System.out.println(&quot;Week &quot; + r + &quot;: &quot; + rowSum);
+        }
+
+        // column-major: total per day
+        for (int c = 0; c &lt; snow[0].length; c++)
+        {
+            int colSum = 0;
+            for (int r = 0; r &lt; snow.length; r++)
+            {
+                colSum += snow[r][c];
+            }
+            System.out.print(colSum + &quot; &quot;);
+        }
+        System.out.println();
+
+        // enhanced for: count snowless days
+        int zeros = 0;
+        for (int[] row : snow)
+        {
+            for (int v : row)
+            {
+                if (v == 0)
+                {
+                    zeros++;
+                }
+            }
+        }
+        System.out.println(&quot;Days with no snow: &quot; + zeros);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Week 0: 8
+Week 1: 7
+Week 2: 9
+9 3 7 5 
+Days with no snow: 4</code></pre>
+<p>All the 1D algorithms apply to 2D arrays: apply them to one row, one
+column, or every element.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Swapping the bounds, as in
+<code>for (int r = 0; r &lt; snow[0].length; r++)</code>. With 3 rows
+and 4 columns, the row index reaches 3 and throws
+<code>ArrayIndexOutOfBoundsException</code>. Rows go with
+<code>length</code>; columns go with <code>[0].length</code>.</p>
+</blockquote>
+<h2 id="lab-grandstand-seating">Lab: Grandstand Seating</h2>
+<p>The grandstand for the fair’s evening show has 4 rows of 6 seats. In
+a <code>boolean[][] sold</code>, <code>true</code> means the seat is
+sold.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li>Create the array with this initializer list:
+<code>{ {true, true, false, true, false, false}, {true, true, true, true, true, true}, {false, false, false, true, false, false}, {true, false, true, false, true, false} }</code></li>
+<li>Write <code>static int seatsLeft(boolean[][] sold)</code> that
+counts the unsold seats.</li>
+<li>Write <code>static int emptiestRow(boolean[][] sold)</code> that
+returns the index of the row with the most unsold seats (the first one
+if there is a tie).</li>
+<li>Write <code>static boolean hasPair(boolean[][] sold, int row)</code>
+that returns <code>true</code> if the row has two side-by-side unsold
+seats.</li>
+<li>Write
+<code>static ArrayList&lt;Integer&gt; rowsWithPairs(boolean[][] sold)</code>
+that returns the indexes of all rows that have a pair.</li>
+<li>In <code>main</code>, print the results like this:</li>
+</ol>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Seats left: 11
+Emptiest row: 2
+Rows with a pair: [0, 2]</code></pre>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Arrays have a fixed size (<code>length</code>, no parentheses), use
+indexes 0 to <code>length - 1</code>, and get default values when
+created with <code>new</code>.</li>
+<li>Indexed loops can change elements and see neighbors; enhanced
+<code>for</code> loops give copies of each element and cannot change
+array contents.</li>
+<li>Standard algorithms: sum, average, min/max, count, any/all,
+consecutive pairs, duplicates, shift, rotate, reverse.</li>
+<li><code>Integer</code> and <code>Double</code> wrap primitives;
+autoboxing and unboxing convert automatically; <code>parseInt</code> and
+<code>parseDouble</code> convert strings.</li>
+<li><code>ArrayList</code> methods: <code>size</code>, <code>add</code>,
+<code>add(index, obj)</code>, <code>get</code>, <code>set</code>,
+<code>remove</code>. Removing during a forward indexed loop can skip
+elements; changing size in an enhanced <code>for</code> loop throws an
+exception.</li>
+<li>2D arrays are arrays of rows: <code>arr.length</code> rows,
+<code>arr[0].length</code> columns; traverse in row-major or
+column-major order.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Array</td>
+<td>A fixed-size object that stores elements of one type, accessed by
+index.</td>
+</tr>
+<tr class="even">
+<td>Element</td>
+<td>One value stored in an array or list.</td>
+</tr>
+<tr class="odd">
+<td>Initializer list</td>
+<td>Values in braces used to create and fill an array, such as
+<code>{1, 2, 3}</code>.</td>
+</tr>
+<tr class="even">
+<td>ArrayIndexOutOfBoundsException</td>
+<td>The error thrown when an array index is outside 0 to
+<code>length - 1</code>.</td>
+</tr>
+<tr class="odd">
+<td>Traversal</td>
+<td>Visiting each element of a collection, usually with a loop.</td>
+</tr>
+<tr class="even">
+<td>Enhanced for loop</td>
+<td>A loop of the form <code>for (Type x : collection)</code> that
+visits each element in order.</td>
+</tr>
+<tr class="odd">
+<td>Wrapper class</td>
+<td>A class such as <code>Integer</code> or <code>Double</code> that
+holds a primitive as an object.</td>
+</tr>
+<tr class="even">
+<td>Autoboxing</td>
+<td>Automatic conversion of a primitive to its wrapper object.</td>
+</tr>
+<tr class="odd">
+<td>Unboxing</td>
+<td>Automatic conversion of a wrapper object to its primitive
+value.</td>
+</tr>
+<tr class="even">
+<td>ArrayList</td>
+<td>A resizable list of objects in <code>java.util</code>.</td>
+</tr>
+<tr class="odd">
+<td>Generic type</td>
+<td>A type with a parameter in angle brackets, such as
+<code>ArrayList&lt;String&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td>ConcurrentModificationException</td>
+<td>The error thrown when a list’s size changes during an enhanced
+<code>for</code> loop.</td>
+</tr>
+<tr class="odd">
+<td>2D array</td>
+<td>An array of arrays, organized into rows and columns.</td>
+</tr>
+<tr class="even">
+<td>Row-major order</td>
+<td>Traversing a 2D array row by row.</td>
+</tr>
+<tr class="odd">
+<td>Column-major order</td>
+<td>Traversing a 2D array column by column.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>What is printed?</p>
+<pre class="java"><code>int[] a = {4, 8, 15, 16, 23};
+System.out.println(a[a.length - 2] + a.length);</code></pre>
+<ul>
+<li>A. 21</li>
+<li>B. 28</li>
+<li>C. 20</li>
+<li>D. An exception is thrown.</li>
+</ul></li>
+<li><p>What are the contents of <code>nums</code> after this code
+runs?</p>
+<pre class="java"><code>int[] nums = {1, 2, 3};
+for (int n : nums)
+{
+    n = n * 10;
+}</code></pre>
+<ul>
+<li>A. <code>{10, 20, 30}</code></li>
+<li>B. <code>{1, 2, 3}</code></li>
+<li>C. <code>{0, 0, 0}</code></li>
+<li>D. <code>{10, 2, 3}</code></li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>int[] v = {3, 1, 4, 1, 5};
+int count = 0;
+for (int i = 1; i &lt; v.length; i++)
+{
+    if (v[i] &lt; v[i - 1])
+    {
+        count++;
+    }
+}
+System.out.println(count);</code></pre>
+<ul>
+<li>A. 1</li>
+<li>B. 2</li>
+<li>C. 3</li>
+<li>D. 4</li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;();
+list.add(&quot;x&quot;);
+list.add(&quot;y&quot;);
+list.add(0, &quot;z&quot;);
+list.set(1, &quot;w&quot;);
+list.remove(2);
+System.out.println(list);</code></pre>
+<ul>
+<li>A. <code>[z, w]</code></li>
+<li>B. <code>[z, y]</code></li>
+<li>C. <code>[w, y]</code></li>
+<li>D. <code>[z, x]</code></li>
+</ul></li>
+<li><p><code>ArrayList&lt;Integer&gt; nums</code> contains
+<code>[5, 5, 2, 5]</code>. What does it contain after this loop?</p>
+<pre class="java"><code>for (int i = 0; i &lt; nums.size(); i++)
+{
+    if (nums.get(i) == 5)
+    {
+        nums.remove(i);
+    }
+}</code></pre>
+<ul>
+<li>A. <code>[2]</code></li>
+<li>B. <code>[5, 2]</code></li>
+<li>C. <code>[2, 5]</code></li>
+<li>D. <code>[]</code></li>
+</ul></li>
+<li><p>Which statement is true about this code?</p>
+<pre class="java"><code>for (String s : names)
+{
+    if (s.length() == 0)
+    {
+        names.remove(s);
+    }
+}</code></pre>
+<ul>
+<li>A. It removes all empty strings correctly.</li>
+<li>B. It can throw a <code>ConcurrentModificationException</code>.</li>
+<li>C. It does not compile because <code>remove</code> needs an
+index.</li>
+<li>D. It removes only the first element.</li>
+</ul></li>
+<li><p>Given <code>int[][] m = new int[3][5];</code>, which expression
+gives the number of columns?</p>
+<ul>
+<li>A. <code>m.length</code></li>
+<li>B. <code>m[0].length</code></li>
+<li>C. <code>m[5].length</code></li>
+<li>D. <code>m.length()</code></li>
+</ul></li>
+<li><p>What is printed?</p>
+<pre class="java"><code>int[][] g = { {1, 2, 3}, {4, 5, 6} };
+int s = 0;
+for (int c = 0; c &lt; g[0].length; c++)
+{
+    s += g[1][c] - g[0][c];
+}
+System.out.println(s);</code></pre>
+<ul>
+<li>A. 3</li>
+<li>B. 6</li>
+<li>C. 9</li>
+<li>D. 21</li>
+</ul></li>
+<li><p>Which line causes a <code>NullPointerException</code>?</p>
+<ul>
+<li>A. <code>Integer a = 5; int b = a;</code></li>
+<li>B.
+<code>Integer a = null; System.out.println(a == null);</code></li>
+<li>C. <code>Integer a = null; int b = a;</code></li>
+<li>D. <code>int b = Integer.parseInt("5");</code></li>
+</ul></li>
+<li><p>A 2D array <code>int[][] t</code> has 4 rows and 3 columns. Which
+nested loop visits every element in column-major order?</p>
+<ul>
+<li>A.
+<code>for (r = 0; r &lt; 4; r++) for (c = 0; c &lt; 3; c++)</code></li>
+<li>B.
+<code>for (c = 0; c &lt; 3; c++) for (r = 0; r &lt; 4; r++)</code></li>
+<li>C.
+<code>for (c = 0; c &lt; 4; c++) for (r = 0; r &lt; 3; r++)</code></li>
+<li>D.
+<code>for (r = 0; r &lt; 3; r++) for (c = 0; c &lt; 4; c++)</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write a segment that shifts every element of
+<code>int[] arr</code> one position left and puts the original first
+element at the end (a rotation). For <code>{1, 2, 3, 4}</code> the
+result is <code>{2, 3, 4, 1}</code>.</p></li>
+<li><p>Write a static method <code>boolean allEven(int[] arr)</code>
+that returns <code>true</code> if every element is even.</p></li>
+<li><p>Write a static method
+<code>ArrayList&lt;String&gt; longWords(ArrayList&lt;String&gt; words, int n)</code>
+that returns a new list of the words longer than <code>n</code>, without
+changing <code>words</code>.</p></li>
+<li><p>Write a static method <code>int diagonalSum(int[][] sq)</code>
+for a square 2D array that returns the sum of the main diagonal
+(<code>sq[0][0]</code>, <code>sq[1][1]</code>, …).</p></li>
+<li><p><strong>FRQ-style.</strong> The robotics club tracks match
+results in an <code>ArrayList&lt;Integer&gt; scores</code>.</p>
+<ol type="a">
+<li><p>Write
+<code>static double averageWithoutLowest(ArrayList&lt;Integer&gt; scores)</code>
+that returns the average of the scores after dropping one copy of the
+lowest score. Precondition: <code>scores.size() &gt;= 2</code>. The list
+must not be changed.</p></li>
+<li><p>Write
+<code>static int longestWinStreak(ArrayList&lt;Integer&gt; scores, int target)</code>
+that returns the length of the longest run of consecutive scores that
+are at least <code>target</code>.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>A.</strong> <code>a[3]</code> is 16 and
+<code>a.length</code> is 5; 16 + 5 = 21.</li>
+<li><strong>B.</strong> The enhanced <code>for</code> variable is a
+copy; the array does not change.</li>
+<li><strong>B.</strong> Decreases happen at 3→1 and 4→1.</li>
+<li><strong>A.</strong> <code>[x, y]</code> → <code>[z, x, y]</code> →
+<code>[z, w, y]</code> → <code>[z, w]</code>.</li>
+<li><strong>B.</strong> Removing index 0 shifts the second 5 into index
+0, and the loop moves on to index 1 without checking it. The final 5 is
+removed, leaving <code>[5, 2]</code>.</li>
+<li><strong>B.</strong> Changing the list’s size inside an enhanced
+<code>for</code> loop throws the exception.</li>
+<li><strong>B.</strong> Each row’s length is the number of columns.</li>
+<li><strong>C.</strong> Each difference is 3, and there are 3
+columns.</li>
+<li><strong>C.</strong> Unboxing <code>null</code> throws a
+<code>NullPointerException</code>.</li>
+<li><strong>B.</strong> The outer loop runs over the 3 columns, the
+inner loop over the 4 rows.</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><p>Save the first element, shift, then place it at the end:</p>
+<pre class="java"><code>int first = arr[0];
+for (int i = 0; i &lt; arr.length - 1; i++)
+{
+    arr[i] = arr[i + 1];
+}
+arr[arr.length - 1] = first;</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static boolean allEven(int[] arr)
+{
+    for (int x : arr)
+    {
+        if (x % 2 != 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static ArrayList&lt;String&gt; longWords(ArrayList&lt;String&gt; words, int n)
+{
+    ArrayList&lt;String&gt; result = new ArrayList&lt;String&gt;();
+    for (String w : words)
+    {
+        if (w.length() &gt; n)
+        {
+            result.add(w);
+        }
+    }
+    return result;
+}</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static int diagonalSum(int[][] sq)
+{
+    int sum = 0;
+    for (int i = 0; i &lt; sq.length; i++)
+    {
+        sum += sq[i][i];
+    }
+    return sum;
+}</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static double averageWithoutLowest(ArrayList&lt;Integer&gt; scores)
+{
+    int sum = 0;
+    int low = scores.get(0);
+    for (int s : scores)
+    {
+        sum += s;
+        if (s &lt; low)
+        {
+            low = s;
+        }
+    }
+    return (double) (sum - low) / (scores.size() - 1);
+}
+
+public static int longestWinStreak(ArrayList&lt;Integer&gt; scores, int target)
+{
+    int current = 0;
+    int best = 0;
+    for (int s : scores)
+    {
+        if (s &gt;= target)
+        {
+            current++;
+            if (current &gt; best)
+            {
+                best = current;
+            }
+        }
+        else
+        {
+            current = 0;
+        }
+    }
+    return best;
+}</code></pre>
+<p>Part (a) never removes anything, so the list is unchanged; it
+subtracts the lowest score from the total instead.</p></li>
+</ol>
+<div class="pager"><a href="java-ch11.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch13.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

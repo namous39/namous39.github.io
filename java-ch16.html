@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16: GUI Components and Events | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch15.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch17.html">Next chapter &rarr;</a></div><h1 id="chapter-16-gui-components-and-events">Chapter 16: GUI Components
+and Events</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>The robotics club sells tickets for its pancake breakfast, and right
+now someone adds up orders on a napkin. A small window with a few
+buttons, a box to type a number in, and a label showing the total would
+do the job better. That kind of program is a <strong>graphical user
+interface</strong>, or GUI. This chapter shows how to place ready-made
+components in a window and how to write code that runs when the user
+clicks, types, or chooses.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain event-driven programming and the roles of event sources,
+events, and listeners.</li>
+<li>Build a window from Swing components such as <code>JLabel</code>,
+<code>JButton</code>, <code>JTextField</code>, <code>JCheckBox</code>,
+and <code>JComboBox</code>.</li>
+<li>Arrange components with <code>FlowLayout</code>,
+<code>BorderLayout</code>, and <code>GridLayout</code>.</li>
+<li>Respond to events by implementing the <code>ActionListener</code>
+interface, first with a named class and then with a lambda
+expression.</li>
+<li>Separate a program’s logic (the model) from its window (the view) so
+the logic can be tested without a screen.</li>
+<li>Read and validate numbers the user types into a text field.</li>
+</ul>
+<h2 id="event-driven-programming">16.1 Event-Driven Programming</h2>
+<p>Your programs so far run top to bottom and end. A GUI program works
+differently. <code>main</code> builds the window and then finishes, but
+the program keeps running, waiting. When the user clicks a button, Swing
+creates an <strong>event</strong> object describing what happened and
+delivers it to whatever code has asked to hear about it. This style is
+called <strong>event-driven programming</strong>.</p>
+<p>Three roles appear in every event:</p>
+<ul>
+<li>The <strong>event source</strong> is the component where something
+happened, such as a button.</li>
+<li>The <strong>event</strong> is an object with details, such as an
+<code>ActionEvent</code>.</li>
+<li>The <strong>listener</strong> is an object whose method runs in
+response. You <strong>register</strong> a listener with the source so
+the source knows whom to tell.</li>
+</ul>
+<p>Behind the scenes, Swing’s event dispatch thread runs an
+<strong>event loop</strong>: wait for an event, hand it to the
+listeners, repeat. Your listener code should be quick, because while it
+runs the window cannot respond to anything else.</p>
+<h2 id="components-and-layouts">16.2 Components and Layouts</h2>
+<p>A <strong>component</strong> is one piece of a window. A
+<strong>container</strong>, such as a <code>JPanel</code> or the content
+area of a <code>JFrame</code>, holds components. These are the most
+useful ones:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>What it is</th>
+<th>Key methods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>JLabel</code></td>
+<td>text the user reads</td>
+<td><code>setText</code>, <code>getText</code></td>
+</tr>
+<tr class="even">
+<td><code>JButton</code></td>
+<td>a button to click</td>
+<td><code>addActionListener</code></td>
+</tr>
+<tr class="odd">
+<td><code>JTextField</code></td>
+<td>one line of typing</td>
+<td><code>getText</code>, <code>setText</code></td>
+</tr>
+<tr class="even">
+<td><code>JCheckBox</code></td>
+<td>an on/off box</td>
+<td><code>isSelected</code></td>
+</tr>
+<tr class="odd">
+<td><code>JComboBox&lt;E&gt;</code></td>
+<td>a drop-down list</td>
+<td><code>getSelectedItem</code>, <code>getSelectedIndex</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>layout manager</strong> decides where components go and how
+big they are, so you rarely type pixel positions.</p>
+<ul>
+<li><code>FlowLayout</code> (the default for <code>JPanel</code>) places
+components left to right, wrapping like words in a paragraph.</li>
+<li><code>BorderLayout</code> (the default for a <code>JFrame</code>)
+has five regions: <code>NORTH</code>, <code>SOUTH</code>,
+<code>EAST</code>, <code>WEST</code>, and <code>CENTER</code>. The
+center gets all leftover space.</li>
+<li><code>GridLayout(rows, cols)</code> makes equal-sized cells, filled
+row by row.</li>
+</ul>
+<p>Panels nest: a <code>GridLayout</code> panel of buttons can sit in
+the <code>CENTER</code> of a <code>BorderLayout</code>, with a label in
+<code>NORTH</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Adding two components to the same
+<code>BorderLayout</code> region. Only the last one shows. Put both in a
+<code>JPanel</code> and add the panel instead.</p>
+</blockquote>
+<h2 id="listening-with-an-interface">16.3 Listening With an
+Interface</h2>
+<p>When a button is clicked, it calls
+<code>actionPerformed(ActionEvent e)</code> on each registered listener.
+<code>ActionListener</code> is an interface (Chapter 11) with exactly
+that one method, so any class that implements it can be a listener. Here
+is the counter at the club’s ticket table, written with a separate
+listener class:</p>
+<pre class="java"><code>import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+
+public class TicketCounter {
+    private int count = 0;
+    private JLabel display = new JLabel(&quot;Tickets sold: 0&quot;, SwingConstants.CENTER);
+
+    private class AddOneListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            count++;
+            display.setText(&quot;Tickets sold: &quot; + count);
+        }
+    }
+
+    public void show() {
+        JButton sell = new JButton(&quot;Sell one&quot;);
+        sell.addActionListener(new AddOneListener());   // register the listener
+        JFrame frame = new JFrame(&quot;Pancake Breakfast&quot;);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(display, BorderLayout.CENTER);
+        frame.add(sell, BorderLayout.SOUTH);
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(() -&gt; new TicketCounter().show());
+    }
+}</code></pre>
+<p><code>AddOneListener</code> is an <strong>inner class</strong>: a
+class declared inside another class. An inner class can use the outer
+object’s private fields, which is why <code>actionPerformed</code> can
+change <code>count</code> and <code>display</code> directly. Each click
+runs <code>actionPerformed</code> once, the count goes up, and the label
+changes.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Creating the button and the listener
+but never calling <code>addActionListener</code>. The program compiles
+and runs, and clicking does nothing at all.</p>
+</blockquote>
+<h2 id="lambda-expressions">16.4 Lambda Expressions</h2>
+<p>Writing a whole class for two lines of code is a lot of ceremony.
+Since Java 8, an interface with exactly one abstract method, called a
+<strong>functional interface</strong>, can be implemented with a
+<strong>lambda expression</strong>: a parameter list, an arrow, and a
+body.</p>
+<pre class="java"><code>sell.addActionListener(e -&gt; {
+    count++;
+    display.setText(&quot;Tickets sold: &quot; + count);
+});</code></pre>
+<p>This one statement replaces the entire <code>AddOneListener</code>
+class. Java knows <code>addActionListener</code> needs an
+<code>ActionListener</code>, so it treats the lambda as the body of
+<code>actionPerformed</code>, with <code>e</code> as the
+<code>ActionEvent</code> parameter. A few forms you will see:</p>
+<pre class="java"><code>Runnable job = () -&gt; System.out.println(&quot;no parameters&quot;);
+ActionListener quit = e -&gt; System.exit(0);           // one parameter, one statement
+Comparator&lt;String&gt; byLength = (a, b) -&gt; a.length() - b.length();</code></pre>
+<p>When the body is a single expression, braces and <code>return</code>
+are left off. A lambda can read local variables from the surrounding
+method only if they are <strong>effectively final</strong>, meaning
+never changed after they are set. Fields have no such limit, which is
+one reason GUI classes keep their state in fields.</p>
+<p>Lambdas are outside the AP Java subset, but real Java code uses them
+everywhere, and Chapter 19 uses them with collections.</p>
+<h2 id="model-and-view">16.5 Model and View</h2>
+<p>A tempting way to write a GUI is to put all the logic inside
+listeners. That works until you need to test it: you cannot easily write
+a test that clicks a button. A better design splits the program in
+two:</p>
+<ul>
+<li>The <strong>model</strong> holds the data and the rules. It knows
+nothing about windows.</li>
+<li>The <strong>view</strong> shows the model and passes user actions to
+it.</li>
+</ul>
+<p>For the Steele County Fair gate, here is a model that prices an
+order. Adults pay $10, students $6, children under 6 are free, and a
+carload discount takes $5 off orders of 5 or more paid tickets.</p>
+<pre class="java"><code>public class GatePricer {
+    public static final int ADULT = 10;
+    public static final int STUDENT = 6;
+
+    public int total(int adults, int students, boolean carload) {
+        if (adults &lt; 0 || students &lt; 0) {
+            throw new IllegalArgumentException(&quot;counts cannot be negative&quot;);
+        }
+        int cost = adults * ADULT + students * STUDENT;
+        if (carload &amp;&amp; adults + students &gt;= 5) {
+            cost -= 5;
+        }
+        return cost;
+    }
+}</code></pre>
+<p>Because the model is plain Java, an ordinary <code>main</code> can
+test it before any window exists:</p>
+<pre class="java"><code>public class GatePricerTest {
+    public static void main(String[] args) {
+        GatePricer p = new GatePricer();
+        System.out.println(&quot;2 adults, 1 student: &quot; + p.total(2, 1, false));
+        System.out.println(&quot;3 adults, 2 students, carload: &quot; + p.total(3, 2, true));
+        System.out.println(&quot;2 adults, carload (too few): &quot; + p.total(2, 0, true));
+        try {
+            p.total(-1, 0, false);
+        } catch (IllegalArgumentException e) {
+            System.out.println(&quot;rejected: &quot; + e.getMessage());
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>2 adults, 1 student: 26
+3 adults, 2 students, carload: 37
+2 adults, carload (too few): 20
+rejected: counts cannot be negative</code></pre>
+<p>The view only collects input, calls the model, and shows the
+answer:</p>
+<pre class="java"><code>import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+public class GateWindow {
+    public static void main(String[] args) {
+        GatePricer pricer = new GatePricer();
+        JTextField adultField = new JTextField(&quot;0&quot;, 4);
+        JTextField studentField = new JTextField(&quot;0&quot;, 4);
+        JCheckBox carload = new JCheckBox(&quot;Carload discount&quot;);
+        JLabel result = new JLabel(&quot;Total: $0&quot;);
+        JButton price = new JButton(&quot;Price it&quot;);
+
+        price.addActionListener(e -&gt; {
+            try {
+                int a = Integer.parseInt(adultField.getText().trim());
+                int s = Integer.parseInt(studentField.getText().trim());
+                result.setText(&quot;Total: $&quot; + pricer.total(a, s, carload.isSelected()));
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(null, &quot;Please enter whole numbers 0 or more.&quot;);
+            }
+        });
+
+        JPanel form = new JPanel(new GridLayout(4, 2, 5, 5));
+        form.add(new JLabel(&quot;Adults:&quot;));
+        form.add(adultField);
+        form.add(new JLabel(&quot;Students:&quot;));
+        form.add(studentField);
+        form.add(carload);
+        form.add(price);
+        form.add(result);
+        JFrame frame = new JFrame(&quot;Fair Gate&quot;);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(form);
+        frame.pack();
+        frame.setVisible(true);
+    }
+}</code></pre>
+<p>The lambda uses <code>pricer</code>, <code>adultField</code>, and the
+other locals, which is allowed because none of them is reassigned. If
+gate prices change, only <code>GatePricer</code> changes, and its test
+catches mistakes.</p>
+<h2 id="reading-input-safely">16.6 Reading Input Safely</h2>
+<p>A text field always gives you a <code>String</code>, even if the user
+typed digits. <code>Integer.parseInt</code> and
+<code>Double.parseDouble</code> convert it, and they throw a
+<code>NumberFormatException</code> when the text is not a valid number,
+such as <code>"two"</code> or an empty field. Calling
+<code>trim()</code> first removes stray spaces that would otherwise
+cause an exception.</p>
+<p>In <code>GateWindow</code>, the <code>catch</code> names
+<code>IllegalArgumentException</code>. That catches both kinds of
+trouble at once, because <code>NumberFormatException</code> is a
+subclass of <code>IllegalArgumentException</code>, which is what the
+model throws for negative counts.
+<code>JOptionPane.showMessageDialog</code> pops up a small message
+window, a quick way to tell the user what went wrong.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Comparing a text field’s contents
+with <code>==</code>, as in <code>field.getText() == "yes"</code>. As in
+Chapter 10, use <code>equals</code> to compare strings.</p>
+</blockquote>
+<h2 id="lab-husky-store-cart">Lab: Husky Store Cart</h2>
+<p>The school store wants a checkout window for its three best sellers:
+a hoodie ($35), a water bottle ($12), and a lanyard ($4).</p>
+<ol type="1">
+<li>Write a model class <code>StoreCart</code> with a method
+<code>add(String item, int qty)</code> and a method
+<code>getTotal()</code> that returns the total in whole dollars. Use
+<code>if</code> statements (or a <code>switch</code>) to look up each
+item’s price. Throw <code>IllegalArgumentException</code> for an unknown
+item or a quantity below 1.</li>
+<li>Write <code>StoreCartTest</code> with a <code>main</code> that adds
+2 hoodies and 3 lanyards and prints the total. Expected output:
+<code>Total: $82</code>. Then add an unknown item inside a
+<code>try</code> and print the exception message.</li>
+<li>Write <code>StoreWindow</code>. Use a <code>BorderLayout</code>
+frame. In <code>NORTH</code>, put a <code>JPanel</code>
+(<code>FlowLayout</code>) containing a
+<code>JComboBox&lt;String&gt;</code> of the three items, a
+<code>JTextField</code> for quantity, and an “Add” button.</li>
+<li>In <code>CENTER</code>, put a <code>JLabel</code> that lists what
+has been added, and in <code>SOUTH</code>, a <code>JLabel</code> with
+the running total.</li>
+<li>Register a lambda on the Add button that reads the combo box with
+<code>(String) box.getSelectedItem()</code>, parses the quantity, calls
+<code>add</code>, and updates both labels. Show a
+<code>JOptionPane</code> message for bad input.</li>
+<li>Add a “Clear” button that starts a new cart.</li>
+</ol>
+<p><strong>Expected result:</strong> choosing “hoodie”, typing 2, and
+clicking Add shows the total <code>$70</code>; then choosing “lanyard”
+with 3 makes it <code>$82</code>, matching your test. Typing
+<code>abc</code> pops up an error and leaves the total unchanged.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>GUI programs are event-driven: a source creates an event and
+delivers it to registered listeners.</li>
+<li>Swing components such as <code>JLabel</code>, <code>JButton</code>,
+<code>JTextField</code>, <code>JCheckBox</code>, and
+<code>JComboBox</code> live inside containers.</li>
+<li>Layout managers (<code>FlowLayout</code>, <code>BorderLayout</code>,
+<code>GridLayout</code>) size and place components; nesting panels
+builds complex windows.</li>
+<li>A listener implements a functional interface such as
+<code>ActionListener</code>, either with a named or inner class or, more
+briefly, with a lambda expression.</li>
+<li>Lambdas may use effectively final local variables; they are modern
+Java outside the AP subset.</li>
+<li>Keeping the model separate from the view makes logic testable
+without a screen.</li>
+<li>Text field input is a <code>String</code>; parse it and handle
+<code>NumberFormatException</code>.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GUI</td>
+<td>A graphical user interface: windows, buttons, and other visual
+controls.</td>
+</tr>
+<tr class="even">
+<td>Event-driven programming</td>
+<td>A style where code runs in response to events, such as clicks,
+rather than top to bottom.</td>
+</tr>
+<tr class="odd">
+<td>Event</td>
+<td>An object describing something that happened, such as an
+<code>ActionEvent</code> from a button.</td>
+</tr>
+<tr class="even">
+<td>Event source</td>
+<td>The component where an event happened.</td>
+</tr>
+<tr class="odd">
+<td>Listener</td>
+<td>An object whose method runs when an event it is registered for
+occurs.</td>
+</tr>
+<tr class="even">
+<td>Register</td>
+<td>To attach a listener to a source, for example with
+<code>addActionListener</code>.</td>
+</tr>
+<tr class="odd">
+<td>Event loop</td>
+<td>The repeating cycle of waiting for events and delivering them to
+listeners.</td>
+</tr>
+<tr class="even">
+<td>Component</td>
+<td>A visible piece of a GUI, such as a button or label.</td>
+</tr>
+<tr class="odd">
+<td>Container</td>
+<td>A component that holds other components, such as a
+<code>JPanel</code>.</td>
+</tr>
+<tr class="even">
+<td>Layout manager</td>
+<td>An object that decides the size and position of components in a
+container.</td>
+</tr>
+<tr class="odd">
+<td>Inner class</td>
+<td>A class declared inside another class, with access to the outer
+object’s fields.</td>
+</tr>
+<tr class="even">
+<td>Functional interface</td>
+<td>An interface with exactly one abstract method, such as
+<code>ActionListener</code>.</td>
+</tr>
+<tr class="odd">
+<td>Lambda expression</td>
+<td>A compact way to implement a functional interface: parameters, an
+arrow, and a body.</td>
+</tr>
+<tr class="even">
+<td>Effectively final</td>
+<td>A local variable that is never reassigned after it is set.</td>
+</tr>
+<tr class="odd">
+<td>Model and view</td>
+<td>A design that keeps data and rules (model) separate from display
+(view).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>In event-driven programming, what does
+<code>button.addActionListener(listener)</code> do?</p>
+<ul>
+<li>A. It immediately calls <code>listener.actionPerformed</code>.</li>
+<li>B. It registers <code>listener</code> so it is notified each time
+the button is clicked.</li>
+<li>C. It creates a new button.</li>
+<li>D. It removes all earlier listeners.</li>
+</ul></li>
+<li><p>Which layout places components left to right and wraps them to a
+new row when space runs out?</p>
+<ul>
+<li>A. <code>BorderLayout</code></li>
+<li>B. <code>GridLayout</code></li>
+<li>C. <code>FlowLayout</code></li>
+<li>D. <code>CenterLayout</code></li>
+</ul></li>
+<li><p>A <code>JFrame</code> uses its default layout. The code calls
+<code>frame.add(labelA, BorderLayout.NORTH);</code> and then
+<code>frame.add(labelB, BorderLayout.NORTH);</code>. What appears in the
+north region?</p>
+<ul>
+<li>A. Both labels side by side</li>
+<li>B. Only <code>labelA</code></li>
+<li>C. Only <code>labelB</code></li>
+<li>D. Nothing; it is a compile-time error</li>
+</ul></li>
+<li><p>Why can a lambda be passed to <code>addActionListener</code>?</p>
+<ul>
+<li>A. <code>ActionListener</code> is a class with a no-argument
+constructor.</li>
+<li>B. <code>ActionListener</code> is a functional interface with one
+abstract method.</li>
+<li>C. Lambdas can be passed to any method.</li>
+<li>D. <code>addActionListener</code> takes a <code>String</code>.</li>
+</ul></li>
+<li><p>Consider the following code, where <code>count</code> is an
+<code>int</code> field initialized to 0.</p>
+<pre class="java"><code>JButton b = new JButton(&quot;Go&quot;);
+b.addActionListener(e -&gt; count += 2);
+b.addActionListener(e -&gt; count += 3);</code></pre>
+<p>What is <code>count</code> after the button is clicked once?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 5</li>
+<li>D. 0</li>
+</ul></li>
+<li><p>Which statement inside a method fails to compile?</p>
+<pre class="java"><code>int clicks = 0;
+button.addActionListener(e -&gt; clicks++);</code></pre>
+<ul>
+<li>A. The first line, because local variables cannot be 0</li>
+<li>B. The second line, because <code>clicks</code> is a local variable
+that is modified, so it is not effectively final</li>
+<li>C. Neither; the code compiles</li>
+<li>D. The second line, because lambdas cannot have one parameter</li>
+</ul></li>
+<li><p>What does <code>Integer.parseInt(" 12".trim())</code> return, and
+what would <code>Integer.parseInt("twelve")</code> do?</p>
+<ul>
+<li>A. 12; return 0</li>
+<li>B. 12; throw a <code>NumberFormatException</code></li>
+<li>C. An error; return 12</li>
+<li>D. ” 12”; throw a <code>NullPointerException</code></li>
+</ul></li>
+<li><p>What is the main benefit of separating a <code>GatePricer</code>
+model from the <code>GateWindow</code> view?</p>
+<ul>
+<li>A. The program runs faster.</li>
+<li>B. The pricing rules can be tested and changed without touching or
+opening the window.</li>
+<li>C. The window no longer needs a layout manager.</li>
+<li>D. Lambdas become unnecessary.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a lambda that could be passed to
+<code>addActionListener</code> to set a <code>JLabel</code> field named
+<code>status</code> to the text <code>"Saved"</code>.</li>
+<li>Sketch, in code, a <code>JPanel</code> that uses
+<code>GridLayout(4, 3)</code> to hold buttons labeled <code>1</code>
+through <code>9</code>, then <code>*</code>, <code>0</code>,
+<code>#</code>, using a loop for the digits 1 through 9.</li>
+<li>Write the model class for a “Huskies scoreboard”: fields for home
+and away scores, methods <code>touchdown(boolean home)</code> (adds 6),
+<code>fieldGoal(boolean home)</code> (adds 3), and
+<code>toString()</code> that returns something like
+<code>Home 9 - Away 6</code>. Include a test <code>main</code>.</li>
+<li>In <code>GateWindow</code>, explain why <code>result</code> can be
+used inside the lambda even though it is a local variable, and describe
+one change that would make the code stop compiling.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li>B. Registering stores the listener; it runs later, on each
+click.</li>
+<li>C. <code>FlowLayout</code> arranges components like words in a
+line.</li>
+<li>C. A region holds one component, so the second <code>add</code>
+replaces the first.</li>
+<li>B. A lambda can implement any functional interface.</li>
+<li>C. Both registered listeners run on each click, so 0 + 2 + 3 = 5.
+(Swing does not promise an order, and in practice it calls the most
+recently added first, so never write listeners that depend on
+order.)</li>
+<li>B. Local variables used in a lambda must be effectively final;
+<code>clicks++</code> changes it.</li>
+<li>B. <code>trim()</code> removes the space, giving 12; non-numeric
+text throws <code>NumberFormatException</code>.</li>
+<li>B. The model is plain Java with no window, so it is easy to test and
+modify.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><p><code>e -&gt; status.setText("Saved")</code></p></li>
+<li><p>One solution:</p></li>
+</ol>
+<pre class="java"><code>JPanel keypad = new JPanel(new GridLayout(4, 3));
+for (int d = 1; d &lt;= 9; d++) {
+    keypad.add(new JButton(&quot;&quot; + d));
+}
+keypad.add(new JButton(&quot;*&quot;));
+keypad.add(new JButton(&quot;0&quot;));
+keypad.add(new JButton(&quot;#&quot;));</code></pre>
+<ol start="3" type="1">
+<li>One solution, with its test output shown after it:</li>
+</ol>
+<pre class="java"><code>public class Scoreboard {
+    private int home;
+    private int away;
+
+    public void touchdown(boolean isHome) {
+        add(isHome, 6);
+    }
+
+    public void fieldGoal(boolean isHome) {
+        add(isHome, 3);
+    }
+
+    private void add(boolean isHome, int points) {
+        if (isHome) {
+            home += points;
+        } else {
+            away += points;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return &quot;Home &quot; + home + &quot; - Away &quot; + away;
+    }
+
+    public static void main(String[] args) {
+        Scoreboard s = new Scoreboard();
+        s.touchdown(true);
+        s.fieldGoal(false);
+        s.fieldGoal(true);
+        s.fieldGoal(false);
+        System.out.println(s);
+    }
+}</code></pre>
+<pre class="text"><code>Home 9 - Away 6</code></pre>
+<ol start="4" type="1">
+<li><code>result</code> is assigned once and never reassigned, so it is
+effectively final; calling <code>result.setText(...)</code> changes the
+label object, not the variable. Adding a line such as
+<code>result = new JLabel();</code> anywhere in <code>main</code> would
+make it no longer effectively final, and the lambda would not
+compile.</li>
+</ol>
+<div class="pager"><a href="java-ch15.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch17.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

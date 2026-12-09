@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Boolean Expressions and if-else Statements | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch06.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch08.html">Next chapter &rarr;</a></div><h1 id="chapter-7-boolean-expressions-and-if-else-statements">Chapter 7:
+Boolean Expressions and if-else Statements</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 2 (Selection and Iteration), topics
+2.2–2.6</p>
+</blockquote>
+<p>At the Steele County Fair gate, the ticket seller makes quick
+decisions. Under 6? Free. A 4-H exhibitor? Free. Tuesday? Half price.
+Each is a yes-or-no question followed by an action that depends on the
+answer. Programs decide the same way. In this chapter you will write the
+questions (<strong>Boolean expressions</strong>) and the decisions
+(<strong>if</strong> and <strong>if-else</strong> statements), combine
+conditions with <em>and</em>, <em>or</em>, and <em>not</em>, and
+recognize when two differently written conditions mean the same
+thing.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Write Boolean expressions using the relational operators
+<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>,
+<code>&lt;=</code>, and <code>&gt;=</code>.</li>
+<li>Use one-way (<code>if</code>), two-way (<code>if-else</code>), and
+multiway (<code>if-else-if</code>) selection, and trace their
+execution.</li>
+<li>Write and trace nested <code>if</code> statements.</li>
+<li>Combine conditions with <code>!</code>, <code>&amp;&amp;</code>, and
+<code>||</code>, and apply their precedence and short-circuit
+evaluation.</li>
+<li>Use truth tables and De Morgan’s laws to decide whether two Boolean
+expressions are equivalent.</li>
+<li>Compare object references with <code>==</code>, <code>!=</code>, and
+<code>null</code>, and explain when to use <code>equals</code>
+instead.</li>
+</ul>
+<h2 id="boolean-expressions">7.1 Boolean Expressions</h2>
+<p>A <strong>Boolean expression</strong> is an expression whose value is
+<code>true</code> or <code>false</code>. It has type
+<code>boolean</code>, named for the mathematician George Boole.</p>
+<h3 id="relational-operators">Relational Operators</h3>
+<p><strong>Relational operators</strong> compare two values:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example (<code>x</code> is 7)</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>==</code></td>
+<td>equal to</td>
+<td><code>x == 7</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>!=</code></td>
+<td>not equal to</td>
+<td><code>x != 7</code></td>
+<td><code>false</code></td>
+</tr>
+<tr class="odd">
+<td><code>&lt;</code></td>
+<td>less than</td>
+<td><code>x &lt; 5</code></td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>&gt;</code></td>
+<td>greater than</td>
+<td><code>x &gt; 5</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="odd">
+<td><code>&lt;=</code></td>
+<td>less than or equal to</td>
+<td><code>x &lt;= 7</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>&gt;=</code></td>
+<td>greater than or equal to</td>
+<td><code>x &gt;= 10</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>The result can be stored in a <code>boolean</code> variable or
+printed:</p>
+<pre class="java"><code>public class RelationalDemo {
+    public static void main(String[] args) {
+        int age = 15;
+        double temp = 88.5;
+        boolean isTeen = age &gt;= 13;
+        boolean tooHot = temp &gt; 90;
+
+        System.out.println(isTeen);
+        System.out.println(tooHot);
+        System.out.println(age == 15);
+        System.out.println(age != 15);
+        System.out.println(age / 2 &lt; 7);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>true
+false
+true
+false
+false</code></pre>
+<p>Arithmetic happens first: <code>age / 2</code> is 7, and
+<code>7 &lt; 7</code> is <code>false</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing <code>=</code> when you mean
+<code>==</code>. A single <code>=</code> assigns; a double
+<code>==</code> compares. <code>if (age = 15)</code> does not compile,
+because an assignment of an <code>int</code> is not a
+<code>boolean</code>.</p>
+</blockquote>
+<p>Because of round-off error, <code>0.1 + 0.2 == 0.3</code> is
+<code>false</code>; compare <code>double</code> values by closeness, as
+in <code>Math.abs(a - b) &lt; 0.000001</code>.</p>
+<h2 id="if-and-if-else-statements">7.2 if and if-else Statements</h2>
+<h3 id="one-way-selection">One-Way Selection</h3>
+<p>A <strong>selection statement</strong> changes the normal
+top-to-bottom flow. The simplest, the <code>if</code> statement, is a
+<strong>one-way selection</strong>: its body runs only when the
+condition is <code>true</code>.</p>
+<pre class="java"><code>if (score &gt;= 100) {
+    System.out.println(&quot;New high score!&quot;);
+}
+System.out.println(&quot;Game over&quot;);</code></pre>
+<p>If <code>score</code> is 80, only <code>Game over</code> prints.</p>
+<h3 id="two-way-selection">Two-Way Selection</h3>
+<p>An <strong>if-else</strong> statement is a <strong>two-way
+selection</strong>: one block runs when the condition is
+<code>true</code>, and the other runs when it is <code>false</code>.
+Exactly one of the two always runs.</p>
+<pre class="java"><code>if (tickets &gt;= 3) {
+    System.out.println(&quot;Enjoy the Ferris wheel!&quot;);
+} else {
+    System.out.println(&quot;You need &quot; + (3 - tickets) + &quot; more tickets.&quot;);
+}</code></pre>
+<h3 id="braces">Braces</h3>
+<p>Java lets you omit braces around a one-statement body, but then
+<em>only that one statement</em> belongs to the <code>if</code>, however
+it is indented. Always use braces.</p>
+<pre class="java"><code>public class BraceTrap {
+    public static void main(String[] args) {
+        int laps = 3;
+        if (laps &gt; 5)
+            System.out.println(&quot;Great endurance!&quot;);
+            System.out.println(&quot;You earned a badge.&quot;);
+
+        if (laps &gt; 5);
+        {
+            System.out.println(&quot;This always prints.&quot;);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>You earned a badge.
+This always prints.</code></pre>
+<p>The second <code>println</code> looks as though it belongs to the
+first <code>if</code>, but without braces it does not, so it always
+runs. In the second <code>if</code>, the stray semicolon <em>is</em> the
+body (an empty statement), and the block below it runs no matter
+what.</p>
+<h2 id="multiway-and-nested-selection">7.3 Multiway and Nested
+Selection</h2>
+<h3 id="if-else-if">if-else-if</h3>
+<p>When there are more than two possibilities, chain conditions with
+<code>else if</code>. This <strong>multiway selection</strong> checks
+the conditions in order and runs the block of the <em>first</em> one
+that is <code>true</code>, then skips the rest. If none is true, the
+final <code>else</code> (if present) runs. At most one block
+executes.</p>
+<pre class="java"><code>public class GatePrice {
+    /** Returns the fair admission price, in dollars, for a visitor of the given age. */
+    public static int price(int age) {
+        int cost;
+        if (age &lt; 6) {
+            cost = 0;
+        } else if (age &lt;= 12) {
+            cost = 5;
+        } else if (age &lt; 65) {
+            cost = 12;
+        } else {
+            cost = 8;
+        }
+        return cost;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;Age 4: $&quot; + price(4));
+        System.out.println(&quot;Age 12: $&quot; + price(12));
+        System.out.println(&quot;Age 13: $&quot; + price(13));
+        System.out.println(&quot;Age 70: $&quot; + price(70));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Age 4: $0
+Age 12: $5
+Age 13: $12
+Age 70: $8</code></pre>
+<p>The second condition needs only <code>age &lt;= 12</code>, because it
+is reached only when <code>age &lt; 6</code> was false.</p>
+<h3 id="order-matters">Order Matters</h3>
+<p>Because the first true condition wins, conditions must be ordered
+carefully. This version of a grading method has a logic error:</p>
+<pre class="java"><code>public class GradeOrder {
+    public static String buggyGrade(int score) {
+        if (score &gt;= 60) {
+            return &quot;D&quot;;
+        } else if (score &gt;= 70) {
+            return &quot;C&quot;;
+        } else if (score &gt;= 80) {
+            return &quot;B&quot;;
+        } else if (score &gt;= 90) {
+            return &quot;A&quot;;
+        }
+        return &quot;F&quot;;
+    }
+
+    public static String grade(int score) {
+        if (score &gt;= 90) {
+            return &quot;A&quot;;
+        } else if (score &gt;= 80) {
+            return &quot;B&quot;;
+        } else if (score &gt;= 70) {
+            return &quot;C&quot;;
+        } else if (score &gt;= 60) {
+            return &quot;D&quot;;
+        }
+        return &quot;F&quot;;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buggyGrade(95) + &quot; &quot; + grade(95));
+        System.out.println(buggyGrade(72) + &quot; &quot; + grade(72));
+        System.out.println(buggyGrade(40) + &quot; &quot; + grade(40));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>D A
+D C
+F F</code></pre>
+<p>In <code>buggyGrade</code>, every score of 60 or more is caught by
+the first condition. Test every branch.</p>
+<h3 id="nested-if-statements">Nested if Statements</h3>
+<p>An <code>if</code> statement can be placed inside another. In a
+<strong>nested if</strong>, the inner condition is checked only when the
+outer condition is <code>true</code>.</p>
+<pre class="java"><code>if (isMember) {
+    if (duesPaid) {
+        System.out.println(&quot;Welcome to the build session.&quot;);
+    } else {
+        System.out.println(&quot;Please pay dues first.&quot;);
+    }
+} else {
+    System.out.println(&quot;Sign up at the club table.&quot;);
+}</code></pre>
+<p>Non-members never reach the <code>duesPaid</code> question.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> When tracing chained or nested
+<code>if</code> statements, cross out branches that cannot run; in an
+<code>if-else-if</code> chain at most one branch runs.</p>
+</blockquote>
+<h2 id="logical-operators">7.4 Logical Operators</h2>
+<h3 id="not-and-or">Not, And, Or</h3>
+<p><strong>Logical operators</strong> combine Boolean values into
+<strong>compound Boolean expressions</strong>:</p>
+<ul>
+<li><code>!a</code> (not) is <code>true</code> when <code>a</code> is
+<code>false</code>, and <code>false</code> when <code>a</code> is
+<code>true</code>.</li>
+<li><code>a &amp;&amp; b</code> (and) is <code>true</code> only when
+<em>both</em> <code>a</code> and <code>b</code> are
+<code>true</code>.</li>
+<li><code>a || b</code> (or) is <code>true</code> when <code>a</code> is
+true, <code>b</code> is true, or both.</li>
+</ul>
+<p>A <strong>truth table</strong> lists every combination of inputs:</p>
+<table>
+<thead>
+<tr class="header">
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>!a</code></th>
+<th><code>a &amp;&amp; b</code></th>
+<th>a or b</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>true</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>true</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr class="odd">
+<td>false</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>false</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>The last column is <code>a || b</code>. Precedence: <code>!</code> is
+evaluated first, then <code>&amp;&amp;</code>, then <code>||</code>.
+Relational and arithmetic operators are evaluated before
+<code>&amp;&amp;</code> and <code>||</code>, so
+<code>age &gt;= 13 &amp;&amp; age &lt;= 19</code> needs no extra
+parentheses. Adding them anyway often makes code clearer.</p>
+<pre class="java"><code>boolean teen = age &gt;= 13 &amp;&amp; age &lt;= 19;
+boolean freeEntry = age &lt; 6 || is4H;
+boolean needsTicket = !freeEntry;</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>13 &lt;= age &lt;= 19</code> as in math class. Java evaluates
+<code>13 &lt;= age</code> to a <code>boolean</code> and then cannot
+compare a <code>boolean</code> with 19, so it does not compile. Write
+<code>age &gt;= 13 &amp;&amp; age &lt;= 19</code>.</p>
+</blockquote>
+<h3 id="short-circuit-evaluation">Short-Circuit Evaluation</h3>
+<p>Java evaluates <code>&amp;&amp;</code> and <code>||</code> from left
+to right and stops as soon as the answer is known. This is
+<strong>short-circuit evaluation</strong>:</p>
+<ul>
+<li>For <code>a &amp;&amp; b</code>, if <code>a</code> is
+<code>false</code>, the whole thing is <code>false</code>, so
+<code>b</code> is not evaluated.</li>
+<li>For <code>a || b</code>, if <code>a</code> is <code>true</code>, the
+whole thing is <code>true</code>, so <code>b</code> is not
+evaluated.</li>
+</ul>
+<p>The left side can guard the right side:</p>
+<pre class="java"><code>public class ShortCircuit {
+    public static boolean check(String label, boolean result) {
+        System.out.println(&quot;  checking &quot; + label);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int total = 240;
+        int count = 0;
+        if (count != 0 &amp;&amp; total / count &gt; 80) {
+            System.out.println(&quot;High average&quot;);
+        } else {
+            System.out.println(&quot;No average yet&quot;);
+        }
+
+        System.out.println(&quot;Test 1:&quot;);
+        boolean r1 = check(&quot;A&quot;, false) &amp;&amp; check(&quot;B&quot;, true);
+        System.out.println(&quot;Test 2:&quot;);
+        boolean r2 = check(&quot;C&quot;, true) || check(&quot;D&quot;, false);
+        System.out.println(&quot;Test 3:&quot;);
+        boolean r3 = check(&quot;E&quot;, true) &amp;&amp; check(&quot;F&quot;, false);
+        System.out.println(r1 + &quot; &quot; + r2 + &quot; &quot; + r3);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>No average yet
+Test 1:
+  checking A
+Test 2:
+  checking C
+Test 3:
+  checking E
+  checking F
+false true false</code></pre>
+<p>Because <code>count != 0</code> is <code>false</code>,
+<code>total / count</code> never runs, so there is no
+<code>ArithmeticException</code>; swapping the sides would crash. B and
+D are never checked; F must be, because E alone cannot decide.</p>
+<h2 id="equivalent-boolean-expressions">7.5 Equivalent Boolean
+Expressions</h2>
+<p>Two Boolean expressions are <strong>equivalent</strong> if they have
+the same value for every possible combination of inputs. A truth table
+can prove it: if the two columns match in every row, the expressions are
+equivalent.</p>
+<h3 id="de-morgans-laws">De Morgan’s Laws</h3>
+<p><strong>De Morgan’s laws</strong> show how to distribute a
+<code>!</code> over <code>&amp;&amp;</code> or <code>||</code>:</p>
+<ul>
+<li><code>!(a &amp;&amp; b)</code> is equivalent to
+<code>!a || !b</code></li>
+<li><code>!(a || b)</code> is equivalent to
+<code>!a &amp;&amp; !b</code></li>
+</ul>
+<p>“Not both” means “at least one is not”; “not either” means “neither.”
+The operator flips. This program checks the first law:</p>
+<pre class="java"><code>public class DeMorganCheck {
+    public static void row(boolean a, boolean b) {
+        boolean left = !(a &amp;&amp; b);
+        boolean right = !a || !b;
+        System.out.println(a + &quot; &quot; + b + &quot; -&gt; &quot; + left + &quot; &quot; + right);
+    }
+
+    public static void main(String[] args) {
+        row(true, true);
+        row(true, false);
+        row(false, true);
+        row(false, false);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>true true -&gt; false false
+true false -&gt; true true
+false true -&gt; true true
+false false -&gt; true true</code></pre>
+<p>The last two columns match in every row, so the expressions are
+equivalent.</p>
+<p>De Morgan’s laws also apply to negated comparisons. The negation of
+<code>x &gt; 5</code> is <code>x &lt;= 5</code> (not
+<code>x &lt; 5</code>). So
+<code>!(age &gt;= 13 &amp;&amp; age &lt;= 19)</code> simplifies to
+<code>age &lt; 13 || age &gt; 19</code>: someone who is not a teen is
+either younger or older.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Questions often present a complicated
+condition and ask which choice is equivalent. Apply De Morgan’s law step
+by step, flipping each comparison, or test a few values in both
+expressions. If any value gives different results, they are not
+equivalent.</p>
+</blockquote>
+<h2 id="comparing-object-references">7.6 Comparing Object
+References</h2>
+<p>For reference types, <code>==</code> and <code>!=</code> compare
+<em>references</em>: do two variables refer to the same object (Chapter
+3)? Compare with <code>null</code> to check whether a variable refers to
+any object, often as a short-circuit guard:
+<code>if (ride != null &amp;&amp; ride.getRiders() &gt; 0)</code>.</p>
+<p>To ask whether two <em>different</em> objects are equivalent, classes
+provide an <code>equals</code> method that compares their contents. The
+<code>String</code> class is the most important example:</p>
+<pre class="java"><code>public class CompareRefs {
+    public static void main(String[] args) {
+        String a = new String(&quot;Huskies&quot;);
+        String b = new String(&quot;Huskies&quot;);
+        String c = a;
+        String d = null;
+
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(a == c);
+        System.out.println(d == null);
+        System.out.println(d != null &amp;&amp; d.equals(a));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>false
+true
+true
+true
+false</code></pre>
+<p><code>a</code> and <code>b</code> are two different objects with the
+same letters, so <code>==</code> is <code>false</code> but
+<code>equals</code> is <code>true</code>. In the last line,
+short-circuiting prevents calling <code>equals</code> on
+<code>null</code>, which would throw a
+<code>NullPointerException</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Comparing strings with
+<code>==</code>. It sometimes appears to work (Java may reuse one object
+for identical literals), but it is not reliable. Use
+<code>equals</code>.</p>
+</blockquote>
+<h2 id="lab-fair-gate-calculator">Lab: Fair Gate Calculator</h2>
+<p>Compute admission at the fair gate. The rules, in priority order:</p>
+<ol type="1">
+<li>4-H exhibitors with a badge get in free.</li>
+<li>Children under 6 get in free.</li>
+<li>Ages 6 to 12 pay $5; ages 13 to 64 pay $12; ages 65 and up pay
+$8.</li>
+<li>On Tuesday, anyone who pays gets half off (use integer
+division).</li>
+</ol>
+<p><strong>Steps:</strong></p>
+<ol type="1">
+<li>In <code>FairGate.java</code>, write
+<code>public static int admission(int age, boolean is4H, boolean isTuesday)</code>,
+returning dollars. Use an <code>if-else-if</code> chain for the age
+rules and a separate <code>if</code> for Tuesday.</li>
+<li>In <code>main</code>, test every branch, then compare with the
+version below.</li>
+</ol>
+<pre class="java"><code>public class FairGate {
+    public static int admission(int age, boolean is4H, boolean isTuesday) {
+        int price;
+        if (is4H || age &lt; 6) {
+            price = 0;
+        } else if (age &lt;= 12) {
+            price = 5;
+        } else if (age &lt;= 64) {
+            price = 12;
+        } else {
+            price = 8;
+        }
+
+        if (isTuesday &amp;&amp; price &gt; 0) {
+            price = price / 2;
+        }
+        return price;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;4-year-old, Monday:  $&quot; + admission(4, false, false));
+        System.out.println(&quot;15-year-old 4-H:     $&quot; + admission(15, true, false));
+        System.out.println(&quot;10-year-old, Tuesday: $&quot; + admission(10, false, true));
+        System.out.println(&quot;40-year-old, Monday: $&quot; + admission(40, false, false));
+        System.out.println(&quot;40-year-old, Tuesday: $&quot; + admission(40, false, true));
+        System.out.println(&quot;70-year-old, Tuesday: $&quot; + admission(70, false, true));
+    }
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>4-year-old, Monday:  $0
+15-year-old 4-H:     $0
+10-year-old, Tuesday: $2
+40-year-old, Monday: $12
+40-year-old, Tuesday: $6
+70-year-old, Tuesday: $4</code></pre>
+<p><strong>Extensions:</strong></p>
+<ol type="1">
+<li>Would the output change without <code>price &gt; 0</code> in the
+Tuesday check? (Hint: what is 0 / 2?)</li>
+<li>Add <em>boundary tests</em> for ages 5, 6, 12, 13, 64, and 65, and
+predict each price first. Most selection bugs hide at boundaries.</li>
+<li>Write “pays full price” (not free and not Tuesday) as
+<code>!(... || ...)</code> and again using De Morgan’s law; check that
+both agree.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Boolean expressions evaluate to <code>true</code> or
+<code>false</code>; relational operators compare values (use
+<code>==</code> carefully with <code>double</code>).</li>
+<li><code>if</code> is one-way, <code>if-else</code> two-way, and
+<code>if-else-if</code> multiway selection, running only the first true
+branch (or the final <code>else</code>). A nested <code>if</code>’s
+inner condition is checked only when the outer one is true.</li>
+<li><code>!</code>, <code>&amp;&amp;</code>, and <code>||</code> combine
+conditions, with precedence <code>!</code>, then
+<code>&amp;&amp;</code>, then <code>||</code>.</li>
+<li>Short-circuit evaluation skips the right side of
+<code>&amp;&amp;</code> when the left is false and of <code>||</code>
+when the left is true; use it to guard against division by zero and
+<code>null</code>.</li>
+<li>Equivalent expressions agree for all inputs; truth tables prove it.
+De Morgan’s laws: <code>!(a &amp;&amp; b)</code> equals
+<code>!a || !b</code>, and <code>!(a || b)</code> equals
+<code>!a &amp;&amp; !b</code>.</li>
+<li>For references, <code>==</code> tests whether two variables refer to
+the same object; compare with <code>null</code> to check for an object;
+use <code>equals</code> to compare contents.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Boolean expression</td>
+<td>An expression whose value is <code>true</code> or
+<code>false</code>.</td>
+</tr>
+<tr class="even">
+<td>Relational operator</td>
+<td>An operator that compares two values: <code>==</code>,
+<code>!=</code>, <code>&lt;</code>, <code>&gt;</code>,
+<code>&lt;=</code>, <code>&gt;=</code>.</td>
+</tr>
+<tr class="odd">
+<td>Selection statement</td>
+<td>A statement that chooses which code to run based on a
+condition.</td>
+</tr>
+<tr class="even">
+<td>One-way selection</td>
+<td>An <code>if</code> statement whose body runs only when its condition
+is true.</td>
+</tr>
+<tr class="odd">
+<td>Two-way selection</td>
+<td>An <code>if-else</code> statement that runs one of two blocks.</td>
+</tr>
+<tr class="even">
+<td>Multiway selection</td>
+<td>An <code>if-else-if</code> chain that runs at most one of several
+blocks.</td>
+</tr>
+<tr class="odd">
+<td>Nested if</td>
+<td>An <code>if</code> statement inside another <code>if</code> or
+<code>else</code> block.</td>
+</tr>
+<tr class="even">
+<td>Logical operator</td>
+<td><code>!</code>, <code>&amp;&amp;</code>, or <code>||</code>, used to
+combine Boolean values.</td>
+</tr>
+<tr class="odd">
+<td>Compound Boolean expression</td>
+<td>A Boolean expression built with logical operators.</td>
+</tr>
+<tr class="even">
+<td>Truth table</td>
+<td>A table listing an expression’s value for every combination of
+inputs.</td>
+</tr>
+<tr class="odd">
+<td>Short-circuit evaluation</td>
+<td>Skipping the right operand of <code>&amp;&amp;</code> or
+<code>||</code> when the left operand decides the result.</td>
+</tr>
+<tr class="even">
+<td>Equivalent expressions</td>
+<td>Boolean expressions that have the same value in all cases.</td>
+</tr>
+<tr class="odd">
+<td>De Morgan’s laws</td>
+<td>Rules for negating <code>&amp;&amp;</code> and <code>||</code>:
+<code>!(a &amp;&amp; b)</code> is <code>!a || !b</code>;
+<code>!(a || b)</code> is <code>!a &amp;&amp; !b</code>.</td>
+</tr>
+<tr class="even">
+<td>equals method</td>
+<td>A method that compares two objects’ contents, such as
+<code>String</code>’s <code>equals</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int x = 8;
+int y = 3;
+boolean result = x % y == 2 &amp;&amp; x / y &gt; 2;
+System.out.println(result);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>true</code></li>
+<li>B. <code>false</code></li>
+<li>C. <code>2</code></li>
+<li>D. Nothing; the code does not compile.</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int temp = 75;
+if (temp &gt; 90) {
+    System.out.print(&quot;Hot &quot;);
+} else if (temp &gt; 70) {
+    System.out.print(&quot;Warm &quot;);
+} else if (temp &gt; 50) {
+    System.out.print(&quot;Mild &quot;);
+} else {
+    System.out.print(&quot;Cold &quot;);
+}
+System.out.print(&quot;Day&quot;);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>Warm Day</code></li>
+<li>B. <code>Warm Mild Day</code></li>
+<li>C. <code>Hot Warm Mild Day</code></li>
+<li>D. <code>Day</code></li>
+</ul></li>
+<li><p>Which expression is equivalent to <code>!(a || !b)</code>?</p>
+<ul>
+<li>A. <code>!a || b</code></li>
+<li>B. <code>a &amp;&amp; !b</code></li>
+<li>C. <code>!a &amp;&amp; !b</code></li>
+<li>D. <code>!a &amp;&amp; b</code></li>
+</ul></li>
+<li><p>Which expression is equivalent to
+<code>!(score &gt;= 60 &amp;&amp; score &lt; 90)</code>?</p>
+<ul>
+<li>A. <code>score &lt; 60 &amp;&amp; score &gt;= 90</code></li>
+<li>B. <code>score &lt; 60 || score &gt;= 90</code></li>
+<li>C. <code>score &lt;= 60 || score &gt; 90</code></li>
+<li>D. <code>score &gt;= 60 || score &lt; 90</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int a = 5;
+int b = 0;
+if (b != 0 &amp;&amp; a / b &gt; 1) {
+    System.out.println(&quot;big&quot;);
+} else {
+    System.out.println(&quot;safe&quot;);
+}</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>safe</code></li>
+<li>B. <code>big</code></li>
+<li>C. Nothing; an <code>ArithmeticException</code> occurs.</li>
+<li>D. Nothing; the code does not compile.</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int n = 12;
+if (n &gt; 10) {
+    if (n % 2 == 1) {
+        System.out.println(&quot;A&quot;);
+    } else {
+        System.out.println(&quot;B&quot;);
+    }
+} else {
+    System.out.println(&quot;C&quot;);
+}</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>C</code></li>
+<li>B. <code>A</code></li>
+<li>C. <code>B</code></li>
+<li>D. <code>B</code> and then <code>C</code></li>
+</ul></li>
+<li><p>Assume <code>boolean p</code> and <code>boolean q</code> have
+been initialized. For which values is
+<code>p &amp;&amp; !q || !p &amp;&amp; q</code> true?</p>
+<ul>
+<li>A. Only when both are <code>true</code></li>
+<li>B. Only when both are <code>false</code></li>
+<li>C. Exactly when <code>p</code> and <code>q</code> have different
+values</li>
+<li>D. For all values of <code>p</code> and <code>q</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>String s1 = new String(&quot;OHS&quot;);
+String s2 = new String(&quot;OHS&quot;);
+String s3 = s1;
+System.out.println((s1 == s2) + &quot; &quot; + (s1 == s3) + &quot; &quot; + s1.equals(s2));</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>true true true</code></li>
+<li>B. <code>false true true</code></li>
+<li>C. <code>false false true</code></li>
+<li>D. <code>true true false</code></li>
+</ul></li>
+<li><p>Consider the following code segment, where <code>x</code> is an
+<code>int</code>.</p>
+<pre class="java"><code>int count = 0;
+if (x &gt; 0) {
+    count++;
+}
+if (x &gt; 5) {
+    count++;
+}
+if (x &gt; 10) {
+    count++;
+}</code></pre>
+<p>If <code>x</code> is 7, what is the value of <code>count</code>
+afterward?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 1</li>
+<li>C. 2</li>
+<li>D. 3</li>
+</ul></li>
+<li><p>Which condition is true exactly when <code>n</code> is between 1
+and 100, inclusive?</p>
+<ul>
+<li>A. <code>n &gt;= 1 &amp;&amp; n &lt;= 100</code></li>
+<li>B. <code>n &gt;= 1 || n &lt;= 100</code></li>
+<li>C. <code>1 &lt;= n &lt;= 100</code></li>
+<li>D. <code>!(n &lt; 1 &amp;&amp; n &gt; 100)</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write a Boolean expression for each: (a) <code>n</code> is odd
+(assume <code>n &gt;= 0</code>); (b) <code>t</code> is outside the range
+32 to 212, inclusive; (c) <code>name</code> refers to an object and its
+contents equal <code>"Owatonna"</code>.</p></li>
+<li><p>Use a truth table to show whether <code>!(a &amp;&amp; b)</code>
+is equivalent to <code>!a &amp;&amp; !b</code>.</p></li>
+<li><p>Rewrite the following without using <code>!</code>:
+<code>!(x &lt; 10 || y == 0)</code></p></li>
+<li><p>Find and fix the error: the code should print <code>"Even"</code>
+only for even numbers.</p>
+<pre class="java"><code>if (num % 2 == 0);
+{
+    System.out.println(&quot;Even&quot;);
+}</code></pre></li>
+<li><p><strong>FRQ-style.</strong> The robotics league needs two
+methods.</p>
+<ol type="a">
+<li>Write
+<code>public static boolean qualifies(int wins, int losses, boolean inspected)</code>.
+A team qualifies for playoffs if its robot passed inspection and the
+team has at least 5 wins or more than twice as many wins as losses. For
+example, <code>qualifies(4, 1, true)</code> returns <code>true</code>,
+<code>qualifies(6, 6, false)</code> returns <code>false</code>, and
+<code>qualifies(3, 2, true)</code> returns <code>false</code>.</li>
+<li>Write <code>public static String award(int points)</code> that
+returns <code>"Gold"</code> for 90 points or more, <code>"Silver"</code>
+for 75 to 89, <code>"Bronze"</code> for 60 to 74, and
+<code>"Participant"</code> otherwise.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> <code>8 % 3 == 2</code> is true, but
+<code>8 / 3</code> is 2 and <code>2 &gt; 2</code> is false, so
+<code>&amp;&amp;</code> gives false.</li>
+<li><strong>A.</strong> 75 &gt; 90 is false; 75 &gt; 70 is true, so only
+<code>Warm</code> prints, then <code>Day</code>.</li>
+<li><strong>D.</strong> De Morgan: <code>!a &amp;&amp; !!b</code>, which
+is <code>!a &amp;&amp; b</code>.</li>
+<li><strong>B.</strong> Negate each comparison and change
+<code>&amp;&amp;</code> to <code>||</code>.</li>
+<li><strong>A.</strong> <code>b != 0</code> is false, so the division is
+skipped by short-circuiting.</li>
+<li><strong>C.</strong> 12 &gt; 10, then 12 % 2 is 0, so the inner
+<code>else</code> runs.</li>
+<li><strong>C.</strong> <code>&amp;&amp;</code> is evaluated before
+<code>||</code>; this is true when exactly one is true.</li>
+<li><strong>B.</strong> Different objects, same object, same
+contents.</li>
+<li><strong>C.</strong> These are three separate <code>if</code>
+statements, not a chain; 7 &gt; 0 and 7 &gt; 5 are true.</li>
+<li><strong>A.</strong> C does not compile; B and D are true for every
+<code>n</code>.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><ol type="a">
+<li><code>n % 2 == 1</code> (b) <code>t &lt; 32 || t &gt; 212</code> (c)
+<code>name != null &amp;&amp; name.equals("Owatonna")</code></li>
+</ol></li>
+<li>Not equivalent. When <code>a</code> is true and <code>b</code> is
+false, <code>!(a &amp;&amp; b)</code> is true but
+<code>!a &amp;&amp; !b</code> is false.</li>
+<li><code>x &gt;= 10 &amp;&amp; y != 0</code></li>
+<li>Remove the semicolon after the condition:
+<code>if (num % 2 == 0) {</code>. With it, the block always runs.</li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static boolean qualifies(int wins, int losses, boolean inspected) {
+    return inspected &amp;&amp; (wins &gt;= 5 || wins &gt; 2 * losses);
+}</code></pre>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static String award(int points) {
+    if (points &gt;= 90) {
+        return &quot;Gold&quot;;
+    } else if (points &gt;= 75) {
+        return &quot;Silver&quot;;
+    } else if (points &gt;= 60) {
+        return &quot;Bronze&quot;;
+    } else {
+        return &quot;Participant&quot;;
+    }
+}</code></pre></li>
+</ol>
+<div class="pager"><a href="java-ch06.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch08.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

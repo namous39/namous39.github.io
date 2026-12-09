@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11: Class Hierarchies and Interfaces | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch10.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch12.html">Next chapter &rarr;</a></div><h1 id="chapter-11-class-hierarchies-and-interfaces">Chapter 11: Class
+Hierarchies and Interfaces</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>The Steele County Fair has rides, grandstand shows, and food stands.
+They are different, but they share a lot: every attraction has a name,
+every one costs some number of tickets, and every one belongs in the
+fair guide. Writing three unrelated classes would mean copying the same
+code three times. Java offers a better way: write the shared part once,
+then build specialized classes on top of it. This chapter covers
+<strong>inheritance</strong>, <strong>polymorphism</strong>,
+<strong>abstract classes</strong>, and <strong>interfaces</strong>.
+These ideas were removed from the AP exam in 2025, but they remain
+central to how real Java programs (including the Swing graphics in
+Chapters 15–17 and the collections in Chapter 19) are organized.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Distinguish “is-a” relationships (inheritance) from “has-a”
+relationships (instance variables).</li>
+<li>Write a subclass that uses <code>extends</code>, calls a superclass
+constructor with <code>super</code>, and inherits methods.</li>
+<li>Override a method and call the superclass version with
+<code>super.methodName()</code>.</li>
+<li>Explain polymorphism: how the declared type of a variable and the
+actual type of an object work together.</li>
+<li>Write and use abstract classes and interfaces, including
+<code>Comparable</code>.</li>
+</ul>
+<h2 id="is-a-and-has-a">11.1 Is-a and Has-a</h2>
+<p>A <strong>superclass</strong> describes what a whole family of
+objects has in common. A <strong>subclass</strong> describes one more
+specific kind. The test for inheritance is the phrase “is a”: a ride
+<em>is an</em> attraction, and a grandstand show <em>is an</em>
+attraction. By contrast, a fair <em>has</em> attractions; “has a”
+relationships are modeled with instance variables, not inheritance.</p>
+<pre class="text"><code>            Attraction
+           /          \
+        Ride          Show</code></pre>
+<p>In Java, the subclass names its superclass with the keyword
+<code>extends</code>. A class can extend only <strong>one</strong>
+class, but the family can be many levels deep. Every class without an
+<code>extends</code> clause automatically extends <code>Object</code>,
+the root of all Java classes.</p>
+<h2 id="writing-a-superclass-and-subclasses">11.2 Writing a Superclass
+and Subclasses</h2>
+<p>Here is the superclass. It is declared <code>abstract</code>, which
+Section 11.5 explains; for now, read it as an ordinary class.</p>
+<pre class="java"><code>public abstract class Attraction
+{
+    private String name;
+    private int tickets;
+
+    public Attraction(String name, int tickets)
+    {
+        this.name = name;
+        this.tickets = tickets;
+    }
+
+    public String getName()
+    {
+        return name;
+    }
+
+    public int getTickets()
+    {
+        return tickets;
+    }
+
+    /** Returns a short category word such as &quot;Ride&quot; or &quot;Show&quot;. */
+    public abstract String category();
+
+    public String describe()
+    {
+        return category() + &quot;: &quot; + name + &quot; (&quot; + tickets + &quot; tickets)&quot;;
+    }
+}</code></pre>
+<p>A subclass inherits the public methods of its superclass and adds its
+own variables and methods:</p>
+<pre class="java"><code>public class Ride extends Attraction
+{
+    private int minHeight;   // inches
+
+    public Ride(String name, int tickets, int minHeight)
+    {
+        super(name, tickets);          // must be the first statement
+        this.minHeight = minHeight;
+    }
+
+    public boolean canRide(int height)
+    {
+        return height &gt;= minHeight;
+    }
+
+    public String category()
+    {
+        return &quot;Ride&quot;;
+    }
+
+    @Override
+    public String describe()
+    {
+        return super.describe() + &quot;, must be &quot; + minHeight + &quot; in.&quot;;
+    }
+}</code></pre>
+<pre class="java"><code>public class Show extends Attraction
+{
+    private String startTime;
+
+    public Show(String name, int tickets, String startTime)
+    {
+        super(name, tickets);
+        this.startTime = startTime;
+    }
+
+    public String category()
+    {
+        return &quot;Show&quot;;
+    }
+
+    public String getStartTime()
+    {
+        return startTime;
+    }
+}</code></pre>
+<p>Key rules:</p>
+<ul>
+<li><strong>Constructors are not inherited.</strong> A subclass
+constructor calls a superclass constructor with <code>super(...)</code>
+as its <strong>first</strong> statement. If you leave it out, Java
+inserts <code>super()</code> with no arguments, which fails to compile
+if the superclass has no such constructor.</li>
+<li><strong>Private members are inherited but not accessible.</strong> A
+<code>Ride</code> object <em>contains</em> <code>name</code> and
+<code>tickets</code>, but code in <code>Ride</code> cannot write
+<code>name</code> directly. It must use <code>getName()</code>. This
+keeps the superclass in control of its own data.</li>
+<li><strong>Public methods are inherited.</strong> <code>Show</code>
+never defines <code>describe</code> or <code>getTickets</code>, but
+every <code>Show</code> object has them.</li>
+</ul>
+<h2 id="overriding-methods">11.3 Overriding Methods</h2>
+<p>A subclass <strong>overrides</strong> a method by defining one with
+the same signature. <code>Ride</code> overrides <code>describe</code> to
+add height information. Inside the override,
+<code>super.describe()</code> calls the superclass version, so
+<code>Ride</code> adds to the description instead of rewriting it.</p>
+<p>The <code>@Override</code> annotation is optional but valuable: it
+asks the compiler to confirm that you really are overriding something.
+If you misspell the name (<code>describ</code>) or change the
+parameters, the compiler reports an error instead of quietly creating a
+new, unrelated method.</p>
+<p>Do not confuse overriding with <strong>overloading</strong>.
+Overriding replaces an inherited method with the same signature;
+overloading adds a method with the same name but different
+parameters.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Overriding <code>equals</code> with
+the wrong parameter type, as in
+<code>public boolean equals(Ride other)</code>. That overloads
+<code>equals</code> instead of overriding <code>Object</code>’s
+<code>equals(Object other)</code>, and code that stores rides in
+collections will not use it. <code>@Override</code> catches this mistake
+immediately.</p>
+</blockquote>
+<h2 id="polymorphism">11.4 Polymorphism</h2>
+<p>A variable whose declared type is a superclass can refer to an object
+of any subclass:</p>
+<pre class="java"><code>Attraction a = new Ride(&quot;Zipper&quot;, 5, 54);</code></pre>
+<p>Two types are now in play. The <strong>declared type</strong>
+(<code>Attraction</code>) decides which methods the compiler allows you
+to call. The <strong>actual type</strong> of the object
+(<code>Ride</code>) decides which version of a method runs. This
+run-time choice is called <strong>dynamic binding</strong>, and the
+ability of one call such as <code>a.describe()</code> to behave
+differently depending on the object is <strong>polymorphism</strong>
+(“many forms”).</p>
+<pre class="java"><code>public class FairGuide
+{
+    public static void main(String[] args)
+    {
+        Attraction[] guide = new Attraction[3];
+        guide[0] = new Ride(&quot;Zipper&quot;, 5, 54);
+        guide[1] = new Show(&quot;Tractor Pull&quot;, 8, &quot;7:00 PM&quot;);
+        guide[2] = new Ride(&quot;Carousel&quot;, 2, 0);
+
+        int total = 0;
+        for (Attraction a : guide)
+        {
+            System.out.println(a.describe());
+            total += a.getTickets();
+        }
+        System.out.println(&quot;Tickets for everything: &quot; + total);
+
+        Attraction first = guide[0];
+        // first.canRide(50) would not compile: Attraction has no canRide
+        Ride r = (Ride) first;
+        System.out.println(&quot;Can a 50-inch rider go? &quot; + r.canRide(50));
+        System.out.println(guide[1] instanceof Ride);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Ride: Zipper (5 tickets), must be 54 in.
+Show: Tractor Pull (8 tickets)
+Ride: Carousel (2 tickets), must be 0 in.
+Tickets for everything: 15
+Can a 50-inch rider go? false
+false</code></pre>
+<p>(The array and the enhanced <code>for</code> loop are covered in
+Chapter 12; here they simply hold a list of attractions.) The single
+line <code>a.describe()</code> ran <code>Ride</code>’s version for the
+rides and the inherited version for the show. Polymorphism lets the
+guide loop work for any kind of attraction, including ones written next
+year, without changing a line of it.</p>
+<p>Because the compiler checks only the declared type,
+<code>first.canRide(50)</code> is rejected even though the object really
+is a <code>Ride</code>. A <strong>cast</strong>,
+<code>(Ride) first</code>, tells the compiler to treat the reference as
+a <code>Ride</code>. If the object is not actually a <code>Ride</code>,
+the cast fails at run time with a <code>ClassCastException</code>, so
+check first with <code>instanceof</code>. Needing many casts is usually
+a sign that a method belongs in the superclass.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Thinking the declared type controls
+which version runs. It only controls what <em>compiles</em>. The
+object’s actual class decides what <em>runs</em>.</p>
+</blockquote>
+<h2 id="abstract-classes">11.5 Abstract Classes</h2>
+<p>There is no such thing as a plain “attraction” at the fair; every
+real one is a ride, a show, or something else specific. Declaring the
+class <code>abstract</code> says exactly that: you
+<strong>cannot</strong> write <code>new Attraction(...)</code>.</p>
+<p>An abstract class can declare <strong>abstract methods</strong>,
+which have a header and a semicolon but no body, such as
+<code>category()</code>. Every concrete (non-abstract) subclass must
+supply a body, or it will not compile. This is how
+<code>Attraction</code> guarantees that <code>describe()</code> can
+always call <code>category()</code>: the superclass knows the step
+exists even though each subclass decides what it does.</p>
+<p>Abstract classes can still have instance variables, constructors, and
+ordinary methods; they are partly finished blueprints.</p>
+<h2 id="interfaces">11.6 Interfaces</h2>
+<p>An <strong>interface</strong> is a list of method headers that a
+class promises to provide. A class <code>implements</code> an interface
+and must define every method in it. A class can extend only one class
+but can implement <strong>many</strong> interfaces, so interfaces
+describe <em>abilities</em> that unrelated classes can share.</p>
+<p>The most useful interface you will meet is
+<code>Comparable&lt;T&gt;</code>, from <code>java.lang</code>. It
+contains one method, <code>int compareTo(T other)</code>, with the same
+negative/zero/positive meaning as <code>String</code>’s
+<code>compareTo</code> from Chapter 10. Any class that implements it can
+be sorted by Java’s library methods.</p>
+<pre class="java"><code>public class Contestant implements Comparable&lt;Contestant&gt;
+{
+    private String name;
+    private int score;
+
+    public Contestant(String name, int score)
+    {
+        this.name = name;
+        this.score = score;
+    }
+
+    public String getName()
+    {
+        return name;
+    }
+
+    /** Orders contestants from highest score to lowest. */
+    public int compareTo(Contestant other)
+    {
+        return other.score - score;
+    }
+
+    @Override
+    public String toString()
+    {
+        return name + &quot;=&quot; + score;
+    }
+}</code></pre>
+<pre class="java"><code>import java.util.Arrays;
+
+public class PieContest
+{
+    public static void main(String[] args)
+    {
+        Contestant[] entries = {
+            new Contestant(&quot;Rhubarb&quot;, 88),
+            new Contestant(&quot;Apple&quot;, 95),
+            new Contestant(&quot;Cherry&quot;, 91)
+        };
+        Arrays.sort(entries);
+        System.out.println(Arrays.toString(entries));
+        System.out.println(&quot;Winner: &quot; + entries[0].getName());
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>[Apple=95, Cherry=91, Rhubarb=88]
+Winner: Apple</code></pre>
+<p><code>Arrays.sort</code> knows nothing about pie contests. It only
+knows that every element is <code>Comparable</code>, so it can ask any
+two of them which comes first. That is the power of an interface: code
+written against the interface works with any class that implements it.
+Overriding <code>toString</code> (inherited from <code>Object</code>)
+lets <code>Arrays.toString</code> and string concatenation display each
+contestant meaningfully; without it, Java would print a class name and a
+code like <code>Contestant@1b6d3586</code>.</p>
+<p>Modern Java interfaces may also contain <code>default</code> methods
+with bodies, and Java 21 adds features such as <code>record</code>
+classes and sealed hierarchies. Those are useful in industry but beyond
+this book.</p>
+<h2 id="the-object-class">11.7 The Object Class</h2>
+<p>Every class inherits from <code>Object</code>, so every object has
+<code>toString()</code> and <code>equals(Object other)</code>. The
+inherited <code>equals</code> simply compares references, the same as
+<code>==</code>. Classes such as <code>String</code> override
+<code>equals</code> to compare contents, which is why
+<code>"fair".equals(word)</code> works. When you write your own class
+and want two objects with the same data to count as equal, override
+<code>equals(Object other)</code>, and also <code>hashCode()</code>, as
+Chapter 24 explains.</p>
+<h2 id="lab-food-stands-join-the-guide">Lab: Food Stands Join the
+Guide</h2>
+<p>Add a third kind of attraction to the fair guide.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li>Write <code>FoodStand extends Attraction</code> with an extra
+<code>private String specialty</code>. Its constructor takes a name, a
+ticket cost, and the specialty.</li>
+<li>Make <code>category()</code> return <code>"Food"</code>.</li>
+<li>Override <code>describe()</code> so it adds
+<code>", try the "</code> and the specialty, using
+<code>super.describe()</code>.</li>
+<li>Write an interface <code>Accessible</code> with one method,
+<code>boolean isAccessible()</code>. Make <code>Show</code> and
+<code>FoodStand</code> implement it (both return <code>true</code>).
+Leave <code>Ride</code> alone.</li>
+<li>In a new <code>main</code>, put a <code>Ride</code>, a
+<code>Show</code>, and a <code>FoodStand</code> in an
+<code>Attraction[]</code>. Print each description. Then print the names
+of the attractions that are <code>Accessible</code> (use
+<code>instanceof Accessible</code> and a cast).</li>
+</ol>
+<p>Use these objects: <code>new Ride("Zipper", 5, 54)</code>,
+<code>new Show("Tractor Pull", 8, "7:00 PM")</code>,
+<code>new FoodStand("Cheese Curd Hut", 3, "cheese curds")</code>.</p>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Ride: Zipper (5 tickets), must be 54 in.
+Show: Tractor Pull (8 tickets)
+Food: Cheese Curd Hut (3 tickets), try the cheese curds
+Accessible: Tractor Pull
+Accessible: Cheese Curd Hut</code></pre>
+<p><strong>Think about it:</strong> which classes did you have to
+change, and which did the guide loop need to know about?</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Inheritance models “is-a” relationships; <code>extends</code> names
+the single superclass, and every class ultimately extends
+<code>Object</code>.</li>
+<li>Subclass constructors call <code>super(...)</code> first. Private
+superclass variables are inherited but must be reached through
+methods.</li>
+<li>Overriding redefines an inherited method with the same signature;
+<code>super.method()</code> calls the parent version;
+<code>@Override</code> asks the compiler to check.</li>
+<li>Polymorphism: the declared type decides what compiles; the actual
+object decides which method runs (dynamic binding).</li>
+<li>Casting a reference to a subclass needs care; check with
+<code>instanceof</code>.</li>
+<li>Abstract classes cannot be instantiated and may declare abstract
+methods that subclasses must define.</li>
+<li>Interfaces list methods a class promises to implement; a class may
+implement many. <code>Comparable</code> lets library code such as
+<code>Arrays.sort</code> order your objects.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inheritance</td>
+<td>Defining a new class from an existing one so it gains that class’s
+members.</td>
+</tr>
+<tr class="even">
+<td>Superclass</td>
+<td>The more general class that another class extends.</td>
+</tr>
+<tr class="odd">
+<td>Subclass</td>
+<td>A more specific class that extends a superclass.</td>
+</tr>
+<tr class="even">
+<td>extends</td>
+<td>The keyword that names a class’s superclass.</td>
+</tr>
+<tr class="odd">
+<td>super</td>
+<td>A keyword to call a superclass constructor or a superclass version
+of a method.</td>
+</tr>
+<tr class="even">
+<td>Overriding</td>
+<td>Redefining an inherited method with the same signature in a
+subclass.</td>
+</tr>
+<tr class="odd">
+<td>Polymorphism</td>
+<td>One method call behaving differently depending on the actual
+object’s class.</td>
+</tr>
+<tr class="even">
+<td>Dynamic binding</td>
+<td>Choosing which overridden method to run at run time, based on the
+object.</td>
+</tr>
+<tr class="odd">
+<td>Declared type</td>
+<td>The type written in a variable’s declaration; it limits which
+methods compile.</td>
+</tr>
+<tr class="even">
+<td>Cast</td>
+<td>An expression such as <code>(Ride) a</code> that treats a reference
+as a more specific type.</td>
+</tr>
+<tr class="odd">
+<td>Abstract class</td>
+<td>A class that cannot be instantiated and may contain abstract
+methods.</td>
+</tr>
+<tr class="even">
+<td>Abstract method</td>
+<td>A method header with no body that subclasses must implement.</td>
+</tr>
+<tr class="odd">
+<td>Interface</td>
+<td>A type listing methods that implementing classes must provide.</td>
+</tr>
+<tr class="even">
+<td>Comparable</td>
+<td>A standard interface whose <code>compareTo</code> method defines a
+natural ordering.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which relationship is best modeled with inheritance?</p>
+<ul>
+<li>A. A fair and its attractions</li>
+<li>B. A ride and its operator</li>
+<li>C. A Ferris wheel and a ride</li>
+<li>D. A ticket booth and its cash drawer</li>
+</ul></li>
+<li><p>Which statement must be first in a <code>Show</code> constructor
+that sets up the inherited name and tickets?</p>
+<ul>
+<li>A. <code>this(name, tickets);</code></li>
+<li>B. <code>super(name, tickets);</code></li>
+<li>C. <code>Attraction(name, tickets);</code></li>
+<li>D. <code>super.Attraction(name, tickets);</code></li>
+</ul></li>
+<li><p>Inside <code>Ride</code>, which line compiles?</p>
+<ul>
+<li>A. <code>name = "Tilt";</code></li>
+<li>B. <code>return getName();</code></li>
+<li>C. <code>return super.name;</code></li>
+<li>D. <code>tickets++;</code></li>
+</ul></li>
+<li><p><code>Attraction a = new Ride("Scrambler", 4, 48);</code> What
+does <code>a.describe()</code> return?</p>
+<ul>
+<li>A. <code>"Ride: Scrambler (4 tickets)"</code></li>
+<li>B. <code>"Ride: Scrambler (4 tickets), must be 48 in."</code></li>
+<li>C. <code>"Attraction: Scrambler (4 tickets)"</code></li>
+<li>D. Nothing; the call does not compile.</li>
+</ul></li>
+<li><p>With <code>a</code> declared as in question 4, why does
+<code>a.canRide(50)</code> fail to compile?</p>
+<ul>
+<li>A. <code>canRide</code> is private.</li>
+<li>B. The declared type <code>Attraction</code> has no
+<code>canRide</code> method.</li>
+<li>C. The object is not really a <code>Ride</code>.</li>
+<li>D. <code>canRide</code> must be called with <code>super</code>.</li>
+</ul></li>
+<li><p>Which statement about <code>Attraction</code> is true?</p>
+<ul>
+<li>A. <code>new Attraction("Booth", 1)</code> compiles because it has a
+constructor.</li>
+<li>B. A subclass may leave out <code>category()</code> and still be
+concrete.</li>
+<li>C. It can be the declared type of a variable.</li>
+<li>D. It cannot have instance variables.</li>
+</ul></li>
+<li><p>What happens when this code runs?
+<code>Attraction s = new Show("Rodeo", 6, "2:00 PM"); Ride r = (Ride) s;</code></p>
+<ul>
+<li>A. <code>r</code> refers to a new <code>Ride</code> copied from the
+show.</li>
+<li>B. A compile-time error occurs.</li>
+<li>C. A <code>ClassCastException</code> is thrown.</li>
+<li>D. <code>r</code> is <code>null</code>.</li>
+</ul></li>
+<li><p>Which is the main advantage of an interface such as
+<code>Comparable</code>?</p>
+<ul>
+<li>A. It lets a class extend several superclasses.</li>
+<li>B. It lets general code, such as a sort, work with any class that
+implements it.</li>
+<li>C. It makes instance variables public.</li>
+<li>D. It replaces the need for constructors.</li>
+</ul></li>
+<li><p>A class <code>Pie</code> has a method
+<code>public boolean equals(Pie other)</code>. What has happened?</p>
+<ul>
+<li>A. It overrides <code>Object</code>’s <code>equals</code>.</li>
+<li>B. It overloads <code>equals</code>; <code>Object</code>’s
+<code>equals(Object)</code> is still inherited.</li>
+<li>C. It does not compile.</li>
+<li>D. It makes <code>==</code> compare contents.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a constructor for a subclass
+<code>KiddieRide extends Ride</code> that takes only a name and sets
+tickets to 1 and minimum height to 0.</li>
+<li>Explain in two or three sentences the difference between overriding
+and overloading, with an example of each from this chapter.</li>
+<li>Write an interface <code>Discountable</code> with a method
+<code>int discountedTickets()</code>. Then show how <code>Ride</code>
+would implement it so rides cost one fewer ticket, but never less than
+1.</li>
+<li>Predict the output, then explain it:
+<code>Object o = "fair"; System.out.println(o.equals("fair") + " " + o.toString().length());</code></li>
+<li>Change <code>Contestant.compareTo</code> so ties in score are broken
+alphabetically by name.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> A Ferris wheel <em>is a</em> ride. The others
+are “has-a” relationships.</li>
+<li><strong>B.</strong> <code>super(...)</code> calls the superclass
+constructor and must come first.</li>
+<li><strong>B.</strong> Private inherited variables are reached through
+public methods.</li>
+<li><strong>B.</strong> Dynamic binding runs <code>Ride</code>’s
+override.</li>
+<li><strong>B.</strong> The compiler checks methods against the declared
+type.</li>
+<li><strong>C.</strong> Abstract classes can be declared types; they
+cannot be instantiated.</li>
+<li><strong>C.</strong> The object is a <code>Show</code>, so the cast
+fails at run time.</li>
+<li><strong>B.</strong> Code written to the interface works with every
+implementing class.</li>
+<li><strong>B.</strong> The parameter type differs, so it is an
+overload, not an override.</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><p><code>public KiddieRide(String name) { super(name, 1, 0); }</code></p></li>
+<li><p>Overriding: <code>Ride.describe()</code> has the same signature
+as <code>Attraction.describe()</code> and replaces it for rides.
+Overloading: <code>StoreItem</code> in Chapter 9 has two constructors
+with different parameter lists. Overriding is chosen at run time by the
+object’s class; overloading is chosen at compile time by the
+arguments.</p></li>
+<li><p>The interface and the method added to <code>Ride</code> (along
+with <code>implements Discountable</code> in its header):</p>
+<pre class="java"><code>public interface Discountable
+{
+    int discountedTickets();
+}</code></pre>
+<pre class="java"><code>public int discountedTickets()
+{
+    if (getTickets() &gt; 1)
+    {
+        return getTickets() - 1;
+    }
+    return 1;
+}</code></pre></li>
+<li><p>It prints <code>true 4</code>. The object is a
+<code>String</code>, so dynamic binding runs <code>String</code>’s
+<code>equals</code> (contents) and <code>toString</code> (the string
+itself), even though the declared type is <code>Object</code>.</p></li>
+<li><p>Compare scores first, then names:</p>
+<pre class="java"><code>public int compareTo(Contestant other)
+{
+    if (score != other.score)
+    {
+        return other.score - score;
+    }
+    return name.compareTo(other.name);
+}</code></pre></li>
+</ol>
+<p><strong>Lab model solution</strong> (the new classes;
+<code>Show</code> also gains <code>implements Accessible</code> and the
+method <code>public boolean isAccessible() { return true; }</code>)</p>
+<pre class="java"><code>public interface Accessible
+{
+    boolean isAccessible();
+}</code></pre>
+<pre class="java"><code>public class FoodStand extends Attraction implements Accessible
+{
+    private String specialty;
+
+    public FoodStand(String name, int tickets, String specialty)
+    {
+        super(name, tickets);
+        this.specialty = specialty;
+    }
+
+    public String category()
+    {
+        return &quot;Food&quot;;
+    }
+
+    @Override
+    public String describe()
+    {
+        return super.describe() + &quot;, try the &quot; + specialty;
+    }
+
+    public boolean isAccessible()
+    {
+        return true;
+    }
+}</code></pre>
+<pre class="java"><code>public class FairGuide2
+{
+    public static void main(String[] args)
+    {
+        Attraction[] guide = {
+            new Ride(&quot;Zipper&quot;, 5, 54),
+            new Show(&quot;Tractor Pull&quot;, 8, &quot;7:00 PM&quot;),
+            new FoodStand(&quot;Cheese Curd Hut&quot;, 3, &quot;cheese curds&quot;)
+        };
+        for (Attraction a : guide)
+        {
+            System.out.println(a.describe());
+        }
+        for (Attraction a : guide)
+        {
+            if (a instanceof Accessible &amp;&amp; ((Accessible) a).isAccessible())
+            {
+                System.out.println(&quot;Accessible: &quot; + a.getName());
+            }
+        }
+    }
+}</code></pre>
+<pre class="text"><code>Ride: Zipper (5 tickets), must be 54 in.
+Show: Tractor Pull (8 tickets)
+Food: Cheese Curd Hut (3 tickets), try the cheese curds
+Accessible: Tractor Pull
+Accessible: Cheese Curd Hut</code></pre>
+<div class="pager"><a href="java-ch10.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch12.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19: The Java Collections Framework | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch18.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch20.html">Next chapter &rarr;</a></div><h1 id="chapter-19-the-java-collections-framework">Chapter 19: The Java
+Collections Framework</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>The robotics club tracks attendance, parts in the bin, and each
+member’s logged hours. With <code>ArrayList</code>s from Unit 4, “is
+this part already in the bin?” is a linear search, and “add 2 hours to
+Sam’s total” means hunting for Sam first. Java ships with a whole
+toolbox of data structures, the <strong>Java Collections
+Framework</strong>, and picking the right tool turns those slow, clumsy
+jobs into one-line, nearly instant ones.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Describe the main collection interfaces (<code>List</code>,
+<code>Set</code>, <code>Map</code>) and their common
+implementations.</li>
+<li>Use generics and the diamond operator to create type-safe
+collections.</li>
+<li>Choose between <code>ArrayList</code>, <code>HashSet</code>,
+<code>TreeSet</code>, <code>HashMap</code>, and <code>TreeMap</code>
+based on what a program needs.</li>
+<li>Count and look up data with a <code>Map</code>, and iterate over its
+keys and entries.</li>
+<li>Use an <code>Iterator</code> to remove elements safely while
+traversing.</li>
+<li>Explain why classes used in hash-based collections must override
+<code>equals</code> and <code>hashCode</code>.</li>
+</ul>
+<h2 id="interfaces-and-implementations">19.1 Interfaces and
+Implementations</h2>
+<p>The framework separates <em>what</em> a collection does from
+<em>how</em> it does it. The “what” is an interface; the “how” is a
+class that implements it.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>Promise</th>
+<th>Common implementations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>List&lt;E&gt;</code></td>
+<td>ordered, indexed, duplicates allowed</td>
+<td><code>ArrayList</code>, <code>LinkedList</code></td>
+</tr>
+<tr class="even">
+<td><code>Set&lt;E&gt;</code></td>
+<td>no duplicates</td>
+<td><code>HashSet</code>, <code>TreeSet</code>,
+<code>LinkedHashSet</code></td>
+</tr>
+<tr class="odd">
+<td><code>Map&lt;K, V&gt;</code></td>
+<td>each key maps to one value</td>
+<td><code>HashMap</code>, <code>TreeMap</code>,
+<code>LinkedHashMap</code></td>
+</tr>
+<tr class="even">
+<td><code>Queue&lt;E&gt;</code></td>
+<td>remove in a set order</td>
+<td><code>ArrayDeque</code>, <code>LinkedList</code>,
+<code>PriorityQueue</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>List</code>, <code>Set</code>, and <code>Queue</code> all
+extend <code>Collection&lt;E&gt;</code>, which supplies methods every
+collection shares: <code>add</code>, <code>remove</code>,
+<code>contains</code>, <code>size</code>, <code>isEmpty</code>, and
+<code>clear</code>. <code>Map</code> stands apart because it stores
+pairs.</p>
+<p>Experienced programmers declare variables with the interface type and
+pick the class only at <code>new</code>:</p>
+<pre class="java"><code>List&lt;String&gt; members = new ArrayList&lt;&gt;();
+Set&lt;String&gt; parts = new HashSet&lt;&gt;();
+Map&lt;String, Integer&gt; hours = new HashMap&lt;&gt;();</code></pre>
+<p>This is <strong>programming to an interface</strong>, the
+polymorphism from Chapter 11: switching to a <code>TreeSet</code>
+changes one word, because the rest of the program only uses
+<code>Set</code> methods. The empty <code>&lt;&gt;</code> is the
+<strong>diamond operator</strong>: Java infers the type arguments from
+the left side.</p>
+<h2 id="generics">19.2 Generics</h2>
+<p>The <code>&lt;String&gt;</code> in <code>List&lt;String&gt;</code> is
+a <strong>type argument</strong>, and <code>List&lt;E&gt;</code> is a
+<strong>generic</strong> interface with <strong>type parameter</strong>
+<code>E</code>. Generics let the compiler check types for you:</p>
+<pre class="java"><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add(&quot;Avery&quot;);
+String first = names.get(0);     // no cast needed
+// names.add(42);                // compile-time error: 42 is not a String</code></pre>
+<p>Type arguments must be reference types, so you write
+<code>List&lt;Integer&gt;</code>, not <code>List&lt;int&gt;</code>;
+autoboxing (Chapter 12) converts between <code>int</code> and
+<code>Integer</code> for you.</p>
+<p>You can write your own generic methods, too. The
+<code>&lt;T&gt;</code> before the return type declares a type parameter
+for just this method:</p>
+<pre class="java"><code>public static &lt;T&gt; T lastItem(List&lt;T&gt; list) {
+    return list.get(list.size() - 1);
+}</code></pre>
+<p>Called with a <code>List&lt;String&gt;</code>, it returns a
+<code>String</code>; with a <code>List&lt;Integer&gt;</code>, an
+<code>Integer</code>.</p>
+<h2 id="lists">19.3 Lists</h2>
+<p>You already know <code>ArrayList</code> from Unit 4, and everything
+you learned still applies through the <code>List</code> interface:
+<code>get</code>, <code>set</code>, <code>add</code>,
+<code>add(index, x)</code>, <code>remove</code>, <code>size</code>, and
+traversal with loops. Java also offers <code>LinkedList</code>, which
+stores elements in a chain of nodes (Chapter 20 builds one). The two
+trade strengths:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th><code>ArrayList</code></th>
+<th><code>LinkedList</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get(i)</code></td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>add or remove at the end</td>
+<td>O(1) on average</td>
+<td>O(1)</td>
+</tr>
+<tr class="odd">
+<td>add or remove at the front</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr class="even">
+<td><code>contains(x)</code></td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><code>ArrayList</code> is the right default; use
+<code>LinkedList</code> or <code>ArrayDeque</code> when you mostly work
+at the ends. The handy static method <code>Collections.sort(list)</code>
+sorts any list of <code>Comparable</code> elements in O(n log n).</p>
+<h2 id="sets">19.4 Sets</h2>
+<p>A <strong>set</strong> holds each value at most once. Adding a
+duplicate is not an error; <code>add</code> simply returns
+<code>false</code> and the set is unchanged.</p>
+<ul>
+<li><code>HashSet</code> uses a hash table (Chapter 24).
+<code>add</code>, <code>remove</code>, and <code>contains</code> are
+O(1) on average, but the iteration order looks random.</li>
+<li><code>TreeSet</code> keeps elements sorted, using a balanced binary
+tree (Chapter 23). Those operations are O(log n), and iteration is in
+sorted order.</li>
+</ul>
+<pre class="java"><code>import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class PartsBin {
+    public static void main(String[] args) {
+        String[] delivered = {&quot;servo&quot;, &quot;wheel&quot;, &quot;battery&quot;, &quot;servo&quot;, &quot;gear&quot;, &quot;wheel&quot;, &quot;servo&quot;};
+        Set&lt;String&gt; bin = new HashSet&lt;&gt;();
+        int repeats = 0;
+        for (String part : delivered) {
+            if (!bin.add(part)) {        // add returns false for a duplicate
+                repeats++;
+            }
+        }
+        System.out.println(&quot;distinct parts: &quot; + bin.size() + &quot;, repeats: &quot; + repeats);
+        System.out.println(&quot;have a gear? &quot; + bin.contains(&quot;gear&quot;));
+        System.out.println(&quot;have a motor? &quot; + bin.contains(&quot;motor&quot;));
+        Set&lt;String&gt; sorted = new TreeSet&lt;&gt;(bin);
+        System.out.println(&quot;sorted: &quot; + sorted);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>distinct parts: 4, repeats: 3
+have a gear? true
+have a motor? false
+sorted: [battery, gear, servo, wheel]</code></pre>
+<p><code>new TreeSet&lt;&gt;(bin)</code> copies the set into sorted
+order; printing the <code>HashSet</code> itself could show any
+order.</p>
+<p>This also fixes the slow <code>unique</code> method from Chapter 18.
+Checking <code>contains</code> on a <code>HashSet</code> instead of an
+<code>ArrayList</code> drops the whole method from O(n^2) to O(n).</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Of this chapter’s classes, only
+<code>ArrayList</code> appears on the AP exam. Sets, maps, and iterators
+are enrichment, so use <code>ArrayList</code> in exam answers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common Mistake:</strong> Expecting a <code>HashSet</code> to
+remember insertion order. It does not. Use <code>LinkedHashSet</code>
+for insertion order or <code>TreeSet</code> for sorted order.</p>
+</blockquote>
+<h2 id="maps">19.5 Maps</h2>
+<p>A <strong>map</strong> stores <strong>key-value pairs</strong> and
+finds a value by its key, the way a locker number finds a locker. Keys
+are unique; putting a new value under an existing key replaces the old
+value.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>put(k, v)</code></td>
+<td>store v under k; returns the old value or <code>null</code></td>
+</tr>
+<tr class="even">
+<td><code>get(k)</code></td>
+<td>the value for k, or <code>null</code> if absent</td>
+</tr>
+<tr class="odd">
+<td><code>getOrDefault(k, d)</code></td>
+<td>the value for k, or d if absent</td>
+</tr>
+<tr class="even">
+<td><code>containsKey(k)</code></td>
+<td>is k a key?</td>
+</tr>
+<tr class="odd">
+<td><code>remove(k)</code></td>
+<td>delete the pair with key k</td>
+</tr>
+<tr class="even">
+<td><code>keySet()</code>, <code>values()</code>,
+<code>entrySet()</code></td>
+<td>views for traversing keys, values, or pairs</td>
+</tr>
+</tbody>
+</table>
+<p><code>HashMap</code> gives O(1) average operations in unpredictable
+order; <code>TreeMap</code> gives O(log n) operations with keys in
+sorted order.</p>
+<p>The most common map pattern is <strong>counting</strong>. Here the
+club tallies votes for its favorite Steele County Fair food:</p>
+<pre class="java"><code>import java.util.Map;
+import java.util.TreeMap;
+
+public class FairFoodVotes {
+    public static void main(String[] args) {
+        String[] votes = {&quot;cheese curds&quot;, &quot;corn dog&quot;, &quot;mini donuts&quot;, &quot;cheese curds&quot;,
+                          &quot;pork chop on a stick&quot;, &quot;mini donuts&quot;, &quot;cheese curds&quot;, &quot;corn dog&quot;};
+        Map&lt;String, Integer&gt; tally = new TreeMap&lt;&gt;();
+        for (String v : votes) {
+            tally.put(v, tally.getOrDefault(v, 0) + 1);
+        }
+        String winner = null;
+        for (Map.Entry&lt;String, Integer&gt; e : tally.entrySet()) {
+            System.out.println(e.getKey() + &quot;: &quot; + e.getValue());
+            if (winner == null || e.getValue() &gt; tally.get(winner)) {
+                winner = e.getKey();
+            }
+        }
+        System.out.println(&quot;Winner: &quot; + winner);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>cheese curds: 3
+corn dog: 2
+mini donuts: 2
+pork chop on a stick: 1
+Winner: cheese curds</code></pre>
+<p>The <code>put</code> line reads “look up the count, using 0 if this
+food is new, add one, and store it back.” A <code>Map.Entry</code> holds
+one key-value pair, so traversing <code>entrySet()</code> gives both
+halves at once.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>tally.put(v, tally.get(v) + 1)</code> for a key that is not in the
+map yet. <code>get</code> returns <code>null</code>, and unboxing
+<code>null</code> to add 1 throws a
+<code>NullPointerException</code>.</p>
+</blockquote>
+<h2 id="iterators">19.6 Iterators</h2>
+<p>Every <code>Collection</code> can hand you an
+<strong>iterator</strong>, an object that walks through it one element
+at a time with <code>hasNext()</code> and <code>next()</code>. The
+enhanced <code>for</code> loop uses one behind the scenes. Iterators
+matter when you need to remove elements while traversing. Changing a
+collection inside a for-each loop confuses the hidden iterator, which
+throws a <code>ConcurrentModificationException</code>. An iterator’s own
+<code>remove()</code> method deletes the element it just returned,
+safely:</p>
+<pre class="java"><code>import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class RemoveAbsent {
+    public static void main(String[] args) {
+        List&lt;String&gt; roster = new ArrayList&lt;&gt;(List.of(&quot;Avery&quot;, &quot;Blake&quot;, &quot;Casey&quot;, &quot;Drew&quot;));
+        try {
+            for (String name : roster) {
+                if (name.startsWith(&quot;B&quot;)) {
+                    roster.remove(name);       // modifying during for-each
+                }
+            }
+        } catch (java.util.ConcurrentModificationException e) {
+            System.out.println(&quot;for-each removal failed: &quot; + e.getClass().getSimpleName());
+        }
+        Iterator&lt;String&gt; it = roster.iterator();
+        while (it.hasNext()) {
+            if (it.next().startsWith(&quot;C&quot;)) {
+                it.remove();                   // safe
+            }
+        }
+        System.out.println(&quot;after iterator removal: &quot; + roster);
+        roster.removeIf(name -&gt; name.length() &gt; 4);   // modern, uses a lambda
+        System.out.println(&quot;after removeIf: &quot; + roster);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>for-each removal failed: ConcurrentModificationException
+after iterator removal: [Avery, Drew]
+after removeIf: [Drew]</code></pre>
+<p>Look closely: the for-each loop removed “Blake” <em>before</em> the
+exception was thrown on the next step, so the list was already changed.
+That is why the iterator version later sees only Avery, Casey, and Drew.
+<code>List.of(...)</code> builds a small fixed list, and copying it into
+an <code>ArrayList</code> makes it changeable. <code>removeIf</code>
+takes a lambda (Chapter 16) that answers “should this element go?”</p>
+<h2 id="your-own-objects-as-keys">19.7 Your Own Objects as Keys</h2>
+<p>Strings and wrapper classes work as set elements and map keys out of
+the box. For your own class, a <code>HashSet</code> or
+<code>HashMap</code> needs two methods overridden consistently:</p>
+<ul>
+<li><code>equals(Object other)</code> decides when two objects count as
+the same.</li>
+<li><code>hashCode()</code> returns an <code>int</code> that must be
+equal for any two equal objects.</li>
+</ul>
+<p>If you override <code>equals</code> but not <code>hashCode</code>,
+two “equal” <code>Member</code> objects will likely land in different
+spots of the hash table, and <code>contains</code> will say
+<code>false</code> for an object that is plainly there. Java’s
+<code>Objects.hash(...)</code> makes a correct <code>hashCode</code>
+easy:</p>
+<pre class="java"><code>@Override
+public boolean equals(Object other) {
+    if (!(other instanceof Member)) {
+        return false;
+    }
+    Member m = (Member) other;
+    return id == m.id;
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(id);
+}</code></pre>
+<p>For a <code>TreeSet</code> or <code>TreeMap</code>, the class must
+instead implement <code>Comparable</code> (Chapter 11), so the tree
+knows which element comes first.</p>
+<h2 id="lab-build-night-tracker">Lab: Build Night Tracker</h2>
+<p>The robotics club logs who attended each build night and for how
+long. Each record is a string such as <code>"Avery 3"</code>.</p>
+<ol type="1">
+<li>Start with this array in <code>main</code>:
+<code>{"Avery 3", "Blake 2", "Avery 2", "Casey 4", "Drew 1", "Blake 3", "Avery 1", "Casey 2"}</code>.</li>
+<li>Use <code>split(" ")</code> and <code>Integer.parseInt</code> to
+break each record into a name and hours.</li>
+<li>Build a <code>Map&lt;String, Integer&gt;</code> named
+<code>totalHours</code> (use a <code>TreeMap</code> so the output is
+alphabetical) that sums each member’s hours.</li>
+<li>Build a <code>Set&lt;String&gt;</code> of members who logged 5 or
+more hours in total.</li>
+<li>Print each member and total with <code>entrySet()</code>, then print
+the set.</li>
+<li>Use an iterator over <code>totalHours.keySet()</code> to remove
+anyone with fewer than 3 hours, and print the map again.</li>
+</ol>
+<p>Expected output:</p>
+<pre class="text"><code>Avery: 6
+Blake: 5
+Casey: 6
+Drew: 1
+5+ hours: [Avery, Blake, Casey]
+3+ hours: {Avery=6, Blake=5, Casey=6}</code></pre>
+<p><strong>Extension:</strong> Read the records from a file with
+<code>Scanner</code> (Chapter 14) and add a
+<code>Map&lt;String, List&lt;Integer&gt;&gt;</code> that keeps every
+session, not just the total.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The Collections Framework separates interfaces (<code>List</code>,
+<code>Set</code>, <code>Map</code>, <code>Queue</code>) from
+implementations (<code>ArrayList</code>, <code>HashSet</code>,
+<code>TreeMap</code>, and more).</li>
+<li>Declare variables with interface types and choose the class at
+<code>new</code>; the diamond <code>&lt;&gt;</code> infers type
+arguments.</li>
+<li>Generics give compile-time type safety; type arguments must be
+reference types.</li>
+<li><code>HashSet</code>/<code>HashMap</code> offer O(1) average
+operations in no particular order;
+<code>TreeSet</code>/<code>TreeMap</code> offer O(log n) operations in
+sorted order.</li>
+<li>Maps excel at counting and lookup; traverse pairs with
+<code>entrySet()</code>.</li>
+<li>Remove during traversal with an <code>Iterator</code>’s
+<code>remove()</code> or with <code>removeIf</code>, never inside a
+for-each loop.</li>
+<li>Objects used in hash collections must override <code>equals</code>
+and <code>hashCode</code> consistently.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Collections Framework</td>
+<td>Java’s library of interfaces and classes for storing groups of
+objects.</td>
+</tr>
+<tr class="even">
+<td>Generic</td>
+<td>A class, interface, or method written with type parameters, such as
+<code>List&lt;E&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td>Type parameter</td>
+<td>A placeholder for a type, such as <code>E</code> in
+<code>List&lt;E&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td>Diamond operator</td>
+<td>The empty <code>&lt;&gt;</code> after <code>new</code>, which lets
+Java infer type arguments.</td>
+</tr>
+<tr class="odd">
+<td>Programming to an interface</td>
+<td>Declaring variables with an interface type so the implementation can
+change.</td>
+</tr>
+<tr class="even">
+<td>Set</td>
+<td>A collection that contains no duplicates.</td>
+</tr>
+<tr class="odd">
+<td>HashSet</td>
+<td>A set backed by a hash table; fast, unordered.</td>
+</tr>
+<tr class="even">
+<td>TreeSet</td>
+<td>A set backed by a balanced tree; kept in sorted order.</td>
+</tr>
+<tr class="odd">
+<td>Map</td>
+<td>A structure that associates each unique key with a value.</td>
+</tr>
+<tr class="even">
+<td>Iterator</td>
+<td>An object that traverses a collection with <code>hasNext()</code>,
+<code>next()</code>, and <code>remove()</code>.</td>
+</tr>
+<tr class="odd">
+<td>ConcurrentModificationException</td>
+<td>The exception thrown when a collection changes during a for-each
+traversal.</td>
+</tr>
+<tr class="even">
+<td>hashCode</td>
+<td>A method returning an <code>int</code> used to place an object in a
+hash table; equal objects need equal codes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which collection is the best choice for storing the names of club
+members with no duplicates, printed in alphabetical order?</p>
+<ul>
+<li>A. <code>ArrayList&lt;String&gt;</code></li>
+<li>B. <code>HashSet&lt;String&gt;</code></li>
+<li>C. <code>TreeSet&lt;String&gt;</code></li>
+<li>D. <code>HashMap&lt;String, String&gt;</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>Set&lt;Integer&gt; s = new HashSet&lt;&gt;();
+s.add(4);
+s.add(7);
+s.add(4);
+s.add(9);
+s.remove(7);
+System.out.println(s.size());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 4</li>
+<li>D. 5</li>
+</ul></li>
+<li><p>Which declaration does NOT compile?</p>
+<ul>
+<li>A.
+<code>List&lt;Integer&gt; a = new ArrayList&lt;&gt;();</code></li>
+<li>B. <code>List&lt;int&gt; a = new ArrayList&lt;&gt;();</code></li>
+<li>C.
+<code>Map&lt;String, Double&gt; m = new TreeMap&lt;&gt;();</code></li>
+<li>D.
+<code>Set&lt;String&gt; s = new HashSet&lt;String&gt;();</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+m.put(&quot;A&quot;, 1);
+m.put(&quot;B&quot;, 2);
+m.put(&quot;A&quot;, m.get(&quot;A&quot;) + 10);
+System.out.println(m.get(&quot;A&quot;) + &quot; &quot; + m.size());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. 1 2</li>
+<li>B. 11 2</li>
+<li>C. 11 3</li>
+<li>D. 10 3</li>
+</ul></li>
+<li><p>What does <code>map.get(key)</code> return when <code>key</code>
+is not in a <code>HashMap</code>?</p>
+<ul>
+<li>A. 0</li>
+<li>B. An empty string</li>
+<li>C. <code>null</code></li>
+<li>D. It throws an exception.</li>
+</ul></li>
+<li><p>Why should a program remove elements with an
+<code>Iterator</code> rather than inside an enhanced <code>for</code>
+loop?</p>
+<ul>
+<li>A. Iterators are faster for all operations.</li>
+<li>B. Removing inside a for-each loop can throw a
+<code>ConcurrentModificationException</code>.</li>
+<li>C. Enhanced <code>for</code> loops cannot read elements.</li>
+<li>D. <code>Iterator.remove()</code> sorts the list.</li>
+</ul></li>
+<li><p>A programmer writes
+<code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code>. What
+is the main advantage of declaring <code>names</code> as a
+<code>List</code>?</p>
+<ul>
+<li>A. It uses less memory.</li>
+<li>B. The implementation can be changed in one place without changing
+code that uses <code>names</code>.</li>
+<li>C. It allows <code>int</code> elements.</li>
+<li>D. It keeps the elements sorted.</li>
+</ul></li>
+<li><p>A class overrides <code>equals</code> but not
+<code>hashCode</code>. What is the likely result when its objects are
+stored in a <code>HashSet</code>?</p>
+<ul>
+<li>A. A compile-time error</li>
+<li>B. <code>contains</code> may return <code>false</code> for an object
+equal to one in the set.</li>
+<li>C. The set becomes sorted.</li>
+<li>D. Nothing changes; <code>hashCode</code> is never used.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a method <code>countLetters(String s)</code> that returns a
+<code>Map&lt;Character, Integer&gt;</code> counting each letter in
+<code>s</code>, ignoring spaces.</li>
+<li>Write a method
+<code>commonParts(Set&lt;String&gt; a, Set&lt;String&gt; b)</code> that
+returns a new set containing only parts in both sets, without changing
+<code>a</code> or <code>b</code>. (Hint: copy, then use
+<code>retainAll</code>.)</li>
+<li>Rewrite the <code>unique</code> method from Chapter 18 so it is O(n)
+on average while keeping the original order of first appearance.</li>
+<li>A teacher stores scores in a
+<code>Map&lt;String, Integer&gt;</code>. Write a loop that prints every
+student whose score is at least 90, using <code>entrySet()</code>.</li>
+<li>Explain why <code>TreeSet&lt;String&gt;</code> works with no extra
+code but a <code>TreeSet&lt;Member&gt;</code> needs <code>Member</code>
+to implement <code>Comparable</code>.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li>C. A <code>TreeSet</code> rejects duplicates and iterates in sorted
+order.</li>
+<li>A. The set holds {4, 7, 9} after the adds (the second 4 is ignored),
+then 7 is removed.</li>
+<li>B. Type arguments must be reference types; use
+<code>Integer</code>.</li>
+<li>B. “A” is replaced with 1 + 10 = 11, and there are still two
+keys.</li>
+<li>C. A missing key gives <code>null</code>, which is why
+<code>getOrDefault</code> is handy.</li>
+<li>B. The for-each loop’s hidden iterator detects the change and
+throws.</li>
+<li>B. Code that uses only <code>List</code> methods works with any
+<code>List</code> implementation.</li>
+<li>B. Equal objects may get different hash codes and be looked for in
+the wrong place.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static Map&lt;Character, Integer&gt; countLetters(String s) {
+    Map&lt;Character, Integer&gt; counts = new TreeMap&lt;&gt;();
+    for (int i = 0; i &lt; s.length(); i++) {
+        char c = s.charAt(i);
+        if (c != &#39; &#39;) {
+            counts.put(c, counts.getOrDefault(c, 0) + 1);
+        }
+    }
+    return counts;
+}</code></pre>
+<ol start="2" type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static Set&lt;String&gt; commonParts(Set&lt;String&gt; a, Set&lt;String&gt; b) {
+    Set&lt;String&gt; result = new HashSet&lt;&gt;(a);
+    result.retainAll(b);
+    return result;
+}</code></pre>
+<ol start="3" type="1">
+<li>Use a <code>HashSet</code> for fast “seen it?” checks and a list for
+order:</li>
+</ol>
+<pre class="java"><code>public static ArrayList&lt;String&gt; unique(ArrayList&lt;String&gt; names) {
+    ArrayList&lt;String&gt; result = new ArrayList&lt;&gt;();
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    for (String name : names) {
+        if (seen.add(name)) {
+            result.add(name);
+        }
+    }
+    return result;
+}</code></pre>
+<p>(A <code>LinkedHashSet</code> alone would also work.)</p>
+<ol start="4" type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>for (Map.Entry&lt;String, Integer&gt; e : scores.entrySet()) {
+    if (e.getValue() &gt;= 90) {
+        System.out.println(e.getKey());
+    }
+}</code></pre>
+<ol start="5" type="1">
+<li>A <code>TreeSet</code> must compare elements to keep them sorted.
+<code>String</code> already implements
+<code>Comparable&lt;String&gt;</code>, but Java has no idea how to order
+<code>Member</code> objects until <code>Member</code> implements
+<code>compareTo</code>. Without it, adding a <code>Member</code> throws
+a <code>ClassCastException</code> at run time.</li>
+</ol>
+<p><strong>Lab reference solution:</strong></p>
+<pre class="java"><code>import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+public class BuildNightTracker {
+    public static void main(String[] args) {
+        String[] records = {&quot;Avery 3&quot;, &quot;Blake 2&quot;, &quot;Avery 2&quot;, &quot;Casey 4&quot;,
+                            &quot;Drew 1&quot;, &quot;Blake 3&quot;, &quot;Avery 1&quot;, &quot;Casey 2&quot;};
+        Map&lt;String, Integer&gt; totalHours = new TreeMap&lt;&gt;();
+        for (String r : records) {
+            String[] parts = r.split(&quot; &quot;);
+            int h = Integer.parseInt(parts[1]);
+            totalHours.put(parts[0], totalHours.getOrDefault(parts[0], 0) + h);
+        }
+        Set&lt;String&gt; dedicated = new TreeSet&lt;&gt;();
+        for (Map.Entry&lt;String, Integer&gt; e : totalHours.entrySet()) {
+            System.out.println(e.getKey() + &quot;: &quot; + e.getValue());
+            if (e.getValue() &gt;= 5) {
+                dedicated.add(e.getKey());
+            }
+        }
+        System.out.println(&quot;5+ hours: &quot; + dedicated);
+        Iterator&lt;String&gt; it = totalHours.keySet().iterator();
+        while (it.hasNext()) {
+            if (totalHours.get(it.next()) &lt; 3) {
+                it.remove();
+            }
+        }
+        System.out.println(&quot;3+ hours: &quot; + totalHours);
+    }
+}</code></pre>
+<p>Removing through the <code>keySet()</code> iterator also removes the
+pair from the map.</p>
+<div class="pager"><a href="java-ch18.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch20.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

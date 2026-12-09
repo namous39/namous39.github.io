@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Data Types, Variables, and Arithmetic | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch05.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch07.html">Next chapter &rarr;</a></div><h1 id="chapter-6-data-types-variables-and-arithmetic">Chapter 6: Data
+Types, Variables, and Arithmetic</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 1 (Using Objects and Methods), topics
+1.2–1.6, 1.10–1.11</p>
+</blockquote>
+<p>The school store sells Huskies water bottles for $8.75. If a club
+buys 14, how much do they owe? Java can compute it, but only if you tell
+it what <em>kind</em> of numbers you are using. Should 7 divided by 2 be
+3 or 3.5? What happens when a number gets too big to store? Why might
+adding ten dimes give $0.9999999999999999? This chapter answers those
+questions. Nearly every AP exam question depends on this material, so
+take your time with the code traces.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Choose an appropriate data type (<code>int</code>,
+<code>double</code>, <code>boolean</code>, or a reference type) for a
+value.</li>
+<li>Declare, initialize, and assign variables, and trace how their
+values change.</li>
+<li>Evaluate arithmetic expressions involving integer division, the
+remainder operator, and operator precedence.</li>
+<li>Use casting to convert between <code>int</code> and
+<code>double</code>, and round a <code>double</code> to the nearest
+integer.</li>
+<li>Explain integer overflow and round-off error.</li>
+<li>Use compound assignment operators and the increment and decrement
+operators.</li>
+<li>Call class methods, including <code>Math.abs</code>,
+<code>Math.pow</code>, <code>Math.sqrt</code>, and
+<code>Math.random</code>.</li>
+</ul>
+<h2 id="data-types-and-variables">6.1 Data Types and Variables</h2>
+<h3 id="primitive-and-reference-types">Primitive and Reference
+Types</h3>
+<p>A <strong>data type</strong> is a set of values together with the
+operations allowed on them. Java’s types fall into two categories:</p>
+<ul>
+<li><strong>Primitive types</strong> hold simple values directly. This
+course uses three:
+<ul>
+<li><code>int</code>: whole numbers, such as <code>42</code>,
+<code>-7</code>, and <code>0</code>.</li>
+<li><code>double</code>: real numbers that may have a decimal part, such
+as <code>8.75</code>, <code>-0.5</code>, and <code>3.0</code>.</li>
+<li><code>boolean</code>: exactly two values, <code>true</code> and
+<code>false</code>.</li>
+</ul></li>
+<li><strong>Reference types</strong> are classes, like
+<code>String</code>, <code>Scanner</code>, and <code>FairRide</code>. A
+reference variable holds a reference to an object (Chapter 3).</li>
+</ul>
+<p>Java’s five other primitive types (<code>long</code>,
+<code>short</code>, <code>byte</code>, <code>float</code>,
+<code>char</code>) are outside the AP course.</p>
+<h3 id="declaring-and-initializing-variables">Declaring and Initializing
+Variables</h3>
+<p>A <strong>variable</strong> is a named storage location whose value
+can change while the program runs. Every variable has a name and a type,
+given in a <strong>declaration</strong>:</p>
+<pre class="java"><code>int bottlesSold;
+double price = 8.75;
+boolean onSale = false;</code></pre>
+<p>The first line declares <code>bottlesSold</code> without a value. The
+second and third declare a variable <em>and</em>
+<strong>initialize</strong> it, giving it its first value. A variable
+must be assigned a value before it is used in an expression. The
+compiler enforces this:</p>
+<pre class="java"><code>public class NoValue {
+    public static void main(String[] args) {
+        int bottlesSold;
+        System.out.println(bottlesSold * 2);
+    }
+}</code></pre>
+<pre class="text"><code>NoValue.java:4: error: variable bottlesSold might not have been initialized
+        System.out.println(bottlesSold * 2);
+                           ^
+1 error</code></pre>
+<h3 id="assignment">Assignment</h3>
+<p>The <strong>assignment operator</strong> <code>=</code> evaluates the
+expression on its right and stores the result in the variable on its
+left. It is not a statement of equality; read <code>x = x + 1</code> as
+“x gets x plus 1.”</p>
+<pre class="java"><code>public class StoreTally {
+    public static void main(String[] args) {
+        int bottlesSold = 0;
+        double price = 8.75;
+        boolean onSale = false;
+
+        bottlesSold = bottlesSold + 14;
+        double total = bottlesSold * price;
+
+        System.out.println(&quot;Bottles: &quot; + bottlesSold);
+        System.out.println(&quot;Total: $&quot; + total);
+        System.out.println(&quot;On sale? &quot; + onSale);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Bottles: 14
+Total: $122.5
+On sale? false</code></pre>
+<p>Java prints <code>122.5</code>, not <code>122.50</code>. The value
+must be compatible with the variable’s type:
+<code>int count = 3.5;</code> does not compile, because a
+<code>double</code> cannot be stored in an <code>int</code> without an
+explicit conversion.</p>
+<h2 id="arithmetic-expressions">6.2 Arithmetic Expressions</h2>
+<h3 id="the-operators">The Operators</h3>
+<p>Java’s arithmetic operators are <code>+</code> (addition),
+<code>-</code> (subtraction), <code>*</code> (multiplication),
+<code>/</code> (division), and <code>%</code> (remainder). The type of
+the result depends on the operands:</p>
+<ul>
+<li>If both operands are <code>int</code>, the result is an
+<code>int</code>.</li>
+<li>If at least one operand is a <code>double</code>, the result is a
+<code>double</code>.</li>
+</ul>
+<h3 id="integer-division">Integer Division</h3>
+<p>When both operands of <code>/</code> are <code>int</code>, Java
+performs <strong>integer division</strong>: the result is only the
+whole-number part of the quotient. Anything after the decimal point is
+thrown away, not rounded.</p>
+<h3 id="the-remainder-operator">The Remainder Operator</h3>
+<p>The <strong>remainder operator</strong> <code>%</code> gives what is
+left over after integer division. <code>17 % 5</code> is 2, because 5
+goes into 17 three times with 2 left over. Remainder is surprisingly
+useful:</p>
+<ul>
+<li><code>n % 2</code> is 0 when <code>n</code> is even and 1 when
+<code>n</code> is a positive odd number.</li>
+<li><code>n % 10</code> is the last digit of a non-negative
+<code>n</code>, and <code>n / 10</code> removes that digit.</li>
+<li><code>cents / 100</code> and <code>cents % 100</code> split cents
+into dollars and leftover cents.</li>
+</ul>
+<h3 id="precedence">Precedence</h3>
+<p>As in math class, <code>*</code>, <code>/</code>, and <code>%</code>
+have higher <strong>precedence</strong> than <code>+</code> and
+<code>-</code>, so they are done first. Operators with the same
+precedence are evaluated left to right. Parentheses override
+precedence.</p>
+<pre class="java"><code>public class DivisionDemo {
+    public static void main(String[] args) {
+        System.out.println(7 / 2);
+        System.out.println(7.0 / 2);
+        System.out.println(7 % 2);
+        System.out.println(2 / 5);
+        System.out.println(17 % 5);
+        System.out.println(5 % 17);
+        System.out.println(2 + 3 * 4);
+        System.out.println((2 + 3) * 4);
+        System.out.println(20 / 4 * 2);
+        System.out.println(10 - 4 - 3);
+        System.out.println(1 + 7 % 3 * 2);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>3
+3.5
+1
+0
+2
+5
+14
+20
+10
+3
+3</code></pre>
+<p><code>2 / 5</code> is 0 because 5 goes into 2 zero times;
+<code>5 % 17</code> is 5. <code>20 / 4 * 2</code> is evaluated left to
+right: 20 / 4 is 5, then 5 * 2 is 10. In <code>1 + 7 % 3 * 2</code>, the
+<code>%</code> and <code>*</code> go first, left to right: 7 % 3 is 1, 1
+* 2 is 2, then 1 + 2 is 3.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Integer division is one of the most
+tested ideas on the exam. Before evaluating any <code>/</code>, check
+the types of both operands. <code>(a + b) / 2</code> with
+<code>int</code> values throws away the fraction;
+<code>(a + b) / 2.0</code> keeps it.</p>
+</blockquote>
+<h3 id="division-by-zero">Division by Zero</h3>
+<p>Dividing an <code>int</code> by the integer 0 causes an
+<code>ArithmeticException</code> at run time, as you saw in Chapter 2.
+The same is true of <code>% 0</code>. (Dividing a <code>double</code> by
+zero behaves differently, but that is outside the AP course.)</p>
+<h2 id="casting-and-range">6.3 Casting and Range</h2>
+<h3 id="casting">Casting</h3>
+<p>A <strong>cast</strong> converts a value to a different type. Write
+the target type in parentheses before the value:</p>
+<ul>
+<li><code>(int)</code> converts a <code>double</code> to an
+<code>int</code> by <strong>truncating</strong>, cutting off everything
+after the decimal point. <code>(int) 7.9</code> is 7 and
+<code>(int) -7.9</code> is -7.</li>
+<li><code>(double)</code> converts an <code>int</code> to a
+<code>double</code>. <code>(double) 7</code> is <code>7.0</code>.</li>
+</ul>
+<p>Java also converts some values automatically. When an
+<code>int</code> meets a <code>double</code> in an expression, or when
+you store an <code>int</code> in a <code>double</code> variable, the
+<code>int</code> is <strong>widened</strong> to a <code>double</code>
+without a cast. The reverse never happens automatically, because it
+could lose information.</p>
+<p>A cast applies only to the value immediately after it. Compare:</p>
+<pre class="java"><code>public class CastingDemo {
+    public static void main(String[] args) {
+        int total = 7;
+        int count = 2;
+
+        System.out.println((double) total / count);
+        System.out.println((double) (total / count));
+        System.out.println((int) 7.9);
+        System.out.println((int) -7.9);
+
+        double average = 83.6;
+        System.out.println((int) (average + 0.5));
+
+        double change = -2.7;
+        System.out.println((int) (change - 0.5));
+
+        double widened = count;
+        System.out.println(widened);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>3.5
+3.0
+7
+-7
+84
+-3
+2.0</code></pre>
+<p>In the first line, <code>total</code> becomes 7.0 <em>before</em> the
+division, so the result is 3.5. In the second, the parentheses force
+integer division first (7 / 2 is 3), and only then is 3 converted to
+3.0. The fraction is already gone.</p>
+<h3 id="rounding">Rounding</h3>
+<p>Because <code>(int)</code> truncates, you can round a
+<code>double</code> to the nearest integer by adding 0.5 first:
+<code>(int) (x + 0.5)</code> for non-negative <code>x</code>, and
+<code>(int) (x - 0.5)</code> for negative <code>x</code>. Above, 83.6 +
+0.5 is 84.1, which truncates to 84; and -2.7 - 0.5 is -3.2, which
+truncates to -3.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing <code>(int) x + 0.5</code>.
+The cast applies only to <code>x</code>, so this truncates
+<code>x</code> and then adds 0.5, giving a <code>double</code> that is
+not rounded at all. Wrap the whole sum in parentheses.</p>
+</blockquote>
+<h3 id="integer-range-and-overflow">Integer Range and Overflow</h3>
+<p>An <code>int</code> is stored in 4 bytes (32 bits), so it can only
+hold values from <code>Integer.MIN_VALUE</code> (-2147483648) through
+<code>Integer.MAX_VALUE</code> (2147483647). If an <code>int</code>
+expression would produce a value outside that range, <strong>integer
+overflow</strong> occurs: the result is a value inside the range, but
+not the one you expected. Java does not warn you.</p>
+<h3 id="round-off-error">Round-Off Error</h3>
+<p>A <code>double</code> also has a fixed amount of memory, so most
+decimal fractions, like 0.1, are stored only approximately, and results
+are rounded to the nearest storable value. This is <strong>round-off
+error</strong>.</p>
+<pre class="java"><code>public class LimitsDemo {
+    public static void main(String[] args) {
+        int big = Integer.MAX_VALUE;
+        System.out.println(big + 1);
+        System.out.println(Integer.MIN_VALUE - 1);
+
+        int population = 50000;
+        System.out.println(population * population);
+
+        double dimes = 0.1 + 0.1 + 0.1 + 0.1 + 0.1
+                + 0.1 + 0.1 + 0.1 + 0.1 + 0.1;
+        System.out.println(dimes);
+
+        int dimeCents = 10 * 10;
+        System.out.println(dimeCents);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>-2147483648
+2147483647
+-1794967296
+0.9999999999999999
+100</code></pre>
+<p>50,000 squared is 2.5 billion, too big for an <code>int</code>. Ten
+<code>double</code> dimes add up to slightly less than 1. When exact
+answers matter, as with money, store <code>int</code> cents.</p>
+<h2 id="compound-assignment-and-increment">6.4 Compound Assignment and
+Increment</h2>
+<p>A <strong>compound assignment operator</strong> combines an operation
+on a variable’s current value with storing the result back in it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x += 5;</code></td>
+<td><code>x = x + 5;</code></td>
+</tr>
+<tr class="even">
+<td><code>x -= 5;</code></td>
+<td><code>x = x - 5;</code></td>
+</tr>
+<tr class="odd">
+<td><code>x *= 5;</code></td>
+<td><code>x = x * 5;</code></td>
+</tr>
+<tr class="even">
+<td><code>x /= 5;</code></td>
+<td><code>x = x / 5;</code></td>
+</tr>
+<tr class="odd">
+<td><code>x %= 5;</code></td>
+<td><code>x = x % 5;</code></td>
+</tr>
+<tr class="even">
+<td><code>x++;</code></td>
+<td><code>x = x + 1;</code></td>
+</tr>
+<tr class="odd">
+<td><code>x--;</code></td>
+<td><code>x = x - 1;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>++</code> and <code>--</code> are the
+<strong>increment</strong> and <strong>decrement</strong> operators.</p>
+<pre class="java"><code>public class CompoundDemo {
+    public static void main(String[] args) {
+        int score = 10;
+        score += 6;
+        System.out.println(score);
+        score *= 2;
+        System.out.println(score);
+        score /= 5;
+        System.out.println(score);
+        score %= 4;
+        System.out.println(score);
+        score++;
+        score++;
+        score--;
+        System.out.println(score);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>16
+32
+6
+2
+3</code></pre>
+<p>Note that <code>score /= 5</code> with <code>score</code> equal to 32
+uses integer division, giving 6.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> On the exam, <code>++</code> and
+<code>--</code> appear only after the variable (<code>x++</code>) and
+only as standalone statements. Forms like <code>++x</code> or
+<code>y = x++ * 2</code> are outside the course, and it is good style to
+avoid them anyway.</p>
+</blockquote>
+<h2 id="class-methods-and-the-math-class">6.5 Class Methods and the Math
+Class</h2>
+<h3 id="calling-class-methods">Calling Class Methods</h3>
+<p>Some methods belong to a class rather than to any object. These
+<strong>class methods</strong> have the keyword <code>static</code> in
+their headers and are called with the class name and a dot, without
+creating an object. You have written some already (<code>gcd</code> in
+Chapter 4). Inside the defining class the class name is optional, which
+is why <code>main</code> could call <code>gcd(84, 36)</code>
+directly.</p>
+<h3 id="the-math-class">The Math Class</h3>
+<p>The <code>Math</code> class, in the automatically available
+<code>java.lang</code> package, contains only class methods. These are
+part of the AP Java Quick Reference:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>static int abs(int x)</code></td>
+<td>the absolute value of an <code>int</code></td>
+</tr>
+<tr class="even">
+<td><code>static double abs(double x)</code></td>
+<td>the absolute value of a <code>double</code></td>
+</tr>
+<tr class="odd">
+<td><code>static double pow(double base, double exponent)</code></td>
+<td><code>base</code> raised to the power <code>exponent</code></td>
+</tr>
+<tr class="even">
+<td><code>static double sqrt(double x)</code></td>
+<td>the non-negative square root of <code>x</code></td>
+</tr>
+<tr class="odd">
+<td><code>static double random()</code></td>
+<td>a <code>double</code> greater than or equal to 0.0 and less than
+1.0</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that <code>abs</code> is overloaded: Java picks the version
+that matches the argument’s type. Also note that <code>pow</code> and
+<code>sqrt</code> always return a <code>double</code>, even when the
+answer is a whole number.</p>
+<pre class="java"><code>public class MathDemo {
+    public static void main(String[] args) {
+        System.out.println(Math.abs(-12));
+        System.out.println(Math.abs(-3.5));
+        System.out.println(Math.pow(2, 10));
+        System.out.println(Math.sqrt(144));
+
+        // distance between points (1, 2) and (4, 6)
+        double dx = 4 - 1;
+        double dy = 6 - 2;
+        double distance = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
+        System.out.println(distance);
+
+        int squared = (int) Math.pow(9, 2);
+        System.out.println(squared);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>12
+3.5
+1024.0
+12.0
+5.0
+81</code></pre>
+<h3 id="random-integers">Random Integers</h3>
+<p><code>Math.random()</code> returns a <code>double</code> in the range
+[0.0, 1.0). To get a random integer from <code>min</code> to
+<code>max</code>, inclusive:</p>
+<ol type="1">
+<li>Multiply by the number of possible values,
+<code>(max - min + 1)</code>, to get a <code>double</code> in [0.0,
+count).</li>
+<li>Cast to <code>int</code> to get a whole number from 0 to
+<code>count - 1</code>.</li>
+<li>Add <code>min</code> to shift the range.</li>
+</ol>
+<pre class="java"><code>public class DiceRoller {
+    public static void main(String[] args) {
+        int die1 = (int) (Math.random() * 6) + 1;
+        int die2 = (int) (Math.random() * 6) + 1;
+        System.out.println(&quot;You rolled &quot; + die1 + &quot; and &quot; + die2);
+
+        // a random raffle ticket number from 100 to 199
+        int ticket = (int) (Math.random() * 100) + 100;
+        System.out.println(&quot;Winning ticket: &quot; + ticket);
+    }
+}</code></pre>
+<p>Sample output (yours will differ):</p>
+<pre class="text"><code>You rolled 4 and 6
+Winning ticket: 137</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>(int) Math.random() * 6 + 1</code>. The cast applies to
+<code>Math.random()</code> alone, which always truncates to 0, so this
+“die” always rolls 1.</p>
+</blockquote>
+<h2 id="lab-fair-food-budget">Lab: Fair Food Budget</h2>
+<p>You have $25.00 for food at the Steele County Fair. Write
+<code>FairBudget.java</code>, using integer cents to avoid round-off
+error, that:</p>
+<ol type="1">
+<li>declares <code>final int</code> constants for the budget (2500), a
+corn dog (450), and a $20.00 spending goal;</li>
+<li>computes how many corn dogs you can afford and the cents left over,
+using <code>/</code> and <code>%</code>;</li>
+<li>prints the leftover money as dollars and cents;</li>
+<li>prints the percent of the budget spent, rounded to one decimal place
+(multiply by 10, add 0.5, cast to <code>int</code>, divide by
+10.0);</li>
+<li>uses <code>Math.abs</code> to report how far your spending is from
+the goal.</li>
+</ol>
+<p>Then compare your program with this one:</p>
+<pre class="java"><code>public class FairBudget {
+    public static void main(String[] args) {
+        final int BUDGET = 2500;      // cents
+        final int CORN_DOG = 450;     // cents
+        final int GOAL = 2000;        // cents
+
+        int cornDogs = BUDGET / CORN_DOG;
+        int spent = cornDogs * CORN_DOG;
+        int left = BUDGET % CORN_DOG;
+
+        System.out.println(&quot;Corn dogs: &quot; + cornDogs);
+        System.out.println(&quot;Spent: &quot; + spent + &quot; cents&quot;);
+        System.out.println(&quot;Left: $&quot; + left / 100 + &quot; and &quot; + left % 100 + &quot; cents&quot;);
+
+        double percent = 100.0 * spent / BUDGET;
+        double rounded = (int) (percent * 10 + 0.5) / 10.0;
+        System.out.println(&quot;Percent of budget: &quot; + rounded + &quot;%&quot;);
+
+        System.out.println(&quot;Off from goal by &quot; + Math.abs(spent - GOAL) + &quot; cents&quot;);
+    }
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Corn dogs: 5
+Spent: 2250 cents
+Left: $2 and 50 cents
+Percent of budget: 90.0%
+Off from goal by 250 cents</code></pre>
+<p><strong>Extensions:</strong></p>
+<ol type="1">
+<li>Change the corn dog price to 475. Predict every line of output
+first, then run it.</li>
+<li>In the <code>percent</code> line, change <code>100.0</code> to
+<code>100</code>. Run it and explain why the result is still correct
+here, then explain why <code>spent / BUDGET * 100</code> would print
+0.</li>
+<li>Add a random “prize” amount from 50 to 150 cents, inclusive, using
+<code>Math.random()</code>, and add it to the money left.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The AP primitive types are <code>int</code>, <code>double</code>,
+and <code>boolean</code>; classes are reference types. Variables must be
+assigned before use; <code>=</code> stores the right side’s value in the
+left side’s variable.</li>
+<li>An operation on two <code>int</code> values gives an
+<code>int</code>; with at least one <code>double</code>, the result is a
+<code>double</code>. Integer division discards the fractional part.</li>
+<li><code>%</code> gives the remainder. <code>*</code>, <code>/</code>,
+and <code>%</code> come before <code>+</code> and <code>-</code>; equal
+precedence goes left to right.</li>
+<li>Integer division or remainder by zero throws an
+<code>ArithmeticException</code>.</li>
+<li><code>(int)</code> truncates a <code>double</code>;
+<code>(double)</code> converts an <code>int</code>. <code>int</code>
+values widen to <code>double</code> automatically. Round with
+<code>(int) (x + 0.5)</code> or <code>(int) (x - 0.5)</code>.</li>
+<li>An <code>int</code> ranges from <code>Integer.MIN_VALUE</code> to
+<code>Integer.MAX_VALUE</code>; exceeding it causes overflow.
+<code>double</code> arithmetic can have round-off error.</li>
+<li>Compound assignment (<code>+=</code>, <code>-=</code>,
+<code>*=</code>, <code>/=</code>, <code>%=</code>) and
+<code>x++</code>/<code>x--</code> update a variable in place.</li>
+<li>Class methods are <code>static</code> and called with the class
+name. The <code>Math</code> class provides <code>abs</code>,
+<code>pow</code>, <code>sqrt</code>, and <code>random</code>;
+<code>(int) (Math.random() * count) + min</code> gives a random
+integer.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data type</td>
+<td>A set of values and the operations allowed on them.</td>
+</tr>
+<tr class="even">
+<td>Primitive type</td>
+<td>A basic type that holds its value directly; in this course,
+<code>int</code>, <code>double</code>, and <code>boolean</code>.</td>
+</tr>
+<tr class="odd">
+<td>Variable</td>
+<td>A named storage location with a type, whose value can change.</td>
+</tr>
+<tr class="even">
+<td>Initialize</td>
+<td>To assign a variable its first value.</td>
+</tr>
+<tr class="odd">
+<td>Assignment operator</td>
+<td><code>=</code>, which stores the value of the right-hand expression
+in the variable on the left.</td>
+</tr>
+<tr class="even">
+<td>Integer division</td>
+<td>Division of two <code>int</code> values, which discards the
+fractional part.</td>
+</tr>
+<tr class="odd">
+<td>Remainder operator</td>
+<td><code>%</code>, which gives the remainder after integer
+division.</td>
+</tr>
+<tr class="even">
+<td>Precedence</td>
+<td>The rules for which operators are evaluated first.</td>
+</tr>
+<tr class="odd">
+<td>Cast</td>
+<td>An explicit conversion of a value to another type, such as
+<code>(int)</code> or <code>(double)</code>.</td>
+</tr>
+<tr class="even">
+<td>Truncate</td>
+<td>To drop the digits after the decimal point.</td>
+</tr>
+<tr class="odd">
+<td>Integer overflow</td>
+<td>An <code>int</code> result outside the range
+<code>Integer.MIN_VALUE</code> to <code>Integer.MAX_VALUE</code>, which
+produces an unexpected value.</td>
+</tr>
+<tr class="even">
+<td>Round-off error</td>
+<td>Inaccuracy caused by storing a <code>double</code> with limited
+precision.</td>
+</tr>
+<tr class="odd">
+<td>Compound assignment operator</td>
+<td>An operator such as <code>+=</code> that combines an operation with
+assignment.</td>
+</tr>
+<tr class="even">
+<td>Class method</td>
+<td>A <code>static</code> method that belongs to a class and is called
+with the class name.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>What is the value of <code>17 / 4 + 17 % 4</code>?</p>
+<ul>
+<li>A. 4</li>
+<li>B. 5</li>
+<li>C. 5.25</li>
+<li>D. 6</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int a = 9;
+int b = 2;
+double c = a / b;
+System.out.println(c);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>4</code></li>
+<li>B. <code>4.0</code></li>
+<li>C. <code>4.5</code></li>
+<li>D. <code>5.0</code></li>
+</ul></li>
+<li><p>Which expression evaluates to <code>2.5</code>?</p>
+<ul>
+<li>A. <code>5 / 2</code></li>
+<li>B. <code>(double) (5 / 2)</code></li>
+<li>C. <code>(double) 5 / 2</code></li>
+<li>D. <code>(int) 5.0 / 2</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int x = 20;
+x -= 4;
+x /= 3;
+x *= 2;
+x++;
+System.out.println(x);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. 9</li>
+<li>B. 10</li>
+<li>C. 11</li>
+<li>D. 12</li>
+</ul></li>
+<li><p>What is the value of <code>(int) (6.7 + 0.5)</code>?</p>
+<ul>
+<li>A. 6</li>
+<li>B. 6.7</li>
+<li>C. 7</li>
+<li>D. 7.2</li>
+</ul></li>
+<li><p>Which expression produces a random integer from 5 to 15,
+inclusive?</p>
+<ul>
+<li>A. <code>(int) (Math.random() * 15) + 5</code></li>
+<li>B. <code>(int) (Math.random() * 11) + 5</code></li>
+<li>C. <code>(int) (Math.random() * 10) + 5</code></li>
+<li>D. <code>(int) Math.random() * 11 + 5</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int n = Integer.MAX_VALUE;
+n = n + 2;</code></pre>
+<p>Which best describes the value of <code>n</code> afterward?</p>
+<ul>
+<li>A. 2147483649</li>
+<li>B. <code>Integer.MAX_VALUE</code></li>
+<li>C. A negative number, because of integer overflow</li>
+<li>D. The code throws an <code>ArithmeticException</code>.</li>
+</ul></li>
+<li><p>What is printed by
+<code>System.out.println(Math.pow(3, 2) + Math.abs(-4));</code>?</p>
+<ul>
+<li>A. <code>13</code></li>
+<li>B. <code>13.0</code></li>
+<li>C. <code>10.0</code></li>
+<li>D. <code>5.0</code></li>
+</ul></li>
+<li><p>A program needs to store whether a student has paid robotics club
+dues. Which type is most appropriate?</p>
+<ul>
+<li>A. <code>int</code></li>
+<li>B. <code>double</code></li>
+<li>C. <code>boolean</code></li>
+<li>D. <code>String</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int total = 47;
+int dollars = total / 10;
+int rest = total % 10;
+System.out.println(dollars + rest);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>11</code></li>
+<li>B. <code>47</code></li>
+<li>C. <code>4.7</code></li>
+<li>D. <code>407</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Evaluate each expression and give its type: (a)
+<code>14 / 4</code> (b) <code>14 / 4.0</code> (c) <code>14 % 4</code>
+(d) <code>(double) 14 / 4</code> (e) <code>3 + 10 / 3 * 2</code> (f)
+<code>(int) 9.99 + 0.5</code></p></li>
+<li><p>A robotics match lasts 150 seconds. Write two statements that
+compute <code>minutes</code> and <code>seconds</code> (2 and 30) from an
+<code>int</code> variable <code>matchLength</code> holding 150.</p></li>
+<li><p>Explain, using an example, why storing prices in cents as
+<code>int</code> values is safer than storing dollars as
+<code>double</code> values.</p></li>
+<li><p>Write an expression that gives a random even number from 2 to 20,
+inclusive. (Hint: start with a random integer from 1 to 10.)</p></li>
+<li><p><strong>FRQ-style.</strong> A robotics club tracks match
+results.</p>
+<ol type="a">
+<li>Write a method
+<code>public static int toSeconds(int minutes, int seconds)</code> that
+returns the total number of seconds. Precondition:
+<code>minutes &gt;= 0</code> and <code>0 &lt;= seconds &lt; 60</code>.
+For example, <code>toSeconds(2, 30)</code> returns 150.</li>
+<li>Write a method
+<code>public static double averageScore(int totalPoints, int matches)</code>
+that returns the average points per match as a <code>double</code>,
+rounded to the nearest tenth. Precondition:
+<code>totalPoints &gt;= 0</code> and <code>matches &gt; 0</code>. For
+example, <code>averageScore(250, 3)</code> returns 83.3.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> 17 / 4 is 4 and 17 % 4 is 1; 4 + 1 = 5.</li>
+<li><strong>B.</strong> <code>a / b</code> is integer division (4), then
+widened to 4.0 when stored.</li>
+<li><strong>C.</strong> The cast makes 5 into 5.0 before dividing. B
+casts after integer division.</li>
+<li><strong>C.</strong> 20 - 4 = 16; 16 / 3 = 5; 5 * 2 = 10; then
+11.</li>
+<li><strong>C.</strong> 6.7 + 0.5 = 7.2, which truncates to 7.</li>
+<li><strong>B.</strong> There are 15 - 5 + 1 = 11 values, starting at 5.
+D always gives 5.</li>
+<li><strong>C.</strong> Adding past <code>Integer.MAX_VALUE</code>
+overflows and wraps to a negative value.</li>
+<li><strong>B.</strong> <code>Math.pow</code> returns 9.0; 9.0 + 4 is
+13.0, a <code>double</code>.</li>
+<li><strong>C.</strong> Paid or not paid is a true/false value.</li>
+<li><strong>A.</strong> 47 / 10 is 4 and 47 % 10 is 7; 4 + 7 = 11 (both
+are <code>int</code>, so they are added, not joined).</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><ol type="a">
+<li>3, <code>int</code>. (b) 3.5, <code>double</code>. (c) 2,
+<code>int</code>. (d) 3.5, <code>double</code>. (e) 3 + 3 * 2 = 9,
+<code>int</code>. (f) 9 + 0.5 = 9.5, <code>double</code> (the cast
+applies only to 9.99).</li>
+</ol></li>
+<li><code>int minutes = matchLength / 60;</code> and
+<code>int seconds = matchLength % 60;</code></li>
+<li>Many decimal amounts, like 0.10, cannot be stored exactly as
+<code>double</code> values, so adding ten dimes gives 0.9999999999999999
+instead of 1.0. As <code>int</code> cents, ten dimes are exactly
+100.</li>
+<li><code>((int) (Math.random() * 10) + 1) * 2</code></li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static int toSeconds(int minutes, int seconds) {
+    return minutes * 60 + seconds;
+}</code></pre>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static double averageScore(int totalPoints, int matches) {
+    double average = (double) totalPoints / matches;
+    return (int) (average * 10 + 0.5) / 10.0;
+}</code></pre>
+For 250 and 3: 83.333… times 10 is 833.33…, plus 0.5 is 833.83…,
+truncated to 833, divided by 10.0 is 83.3.</li>
+</ol>
+<div class="pager"><a href="java-ch05.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch07.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
