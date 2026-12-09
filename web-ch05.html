@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Images | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch04.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch06.html">Next chapter &rarr;</a></div><h1 id="chapter-5-images">Chapter 5: Images</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD (Creative Development), DAT
+(Data), CSN (Computer Systems and Networks), IOC (Impact of
+Computing)</p>
+</blockquote>
+<p>People remember pictures. A photo of the robotics team holding their
+trophy, a diagram of the water cycle, a logo for your club: images tell
+a story fast. They also bring responsibilities. Every image has to
+travel across the network to reach your visitor, some visitors cannot
+see images at all, and every image was made by someone who may own the
+rights to it. This chapter covers all three sides: how to put images on
+a page, how to make them fast and accessible, and how to use them
+legally and fairly.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Add images to a page with the <code>&lt;img&gt;</code> element and
+its <code>src</code>, <code>alt</code>, <code>width</code>, and
+<code>height</code> attributes.</li>
+<li>Write alt text that actually helps someone who cannot see the image,
+and know when alt text should be empty.</li>
+<li>Choose between JPEG, PNG, GIF, SVG, and WebP for a given picture,
+and explain why.</li>
+<li>Explain how file size and compression affect load time, and shrink
+an image before publishing it.</li>
+<li>Group an image with its caption using <code>&lt;figure&gt;</code>
+and <code>&lt;figcaption&gt;</code>.</li>
+<li>Explain copyright and Creative Commons licenses, and find images you
+are allowed to use.</li>
+</ul>
+<h2 id="adding-an-image-with-img">5.1 Adding an Image with
+<code>&lt;img&gt;</code></h2>
+<p>The <code>&lt;img&gt;</code> element places an image on the page. It
+is an <strong>empty element</strong>, which means it has no closing tag
+and no content between tags. Everything it needs lives in its
+attributes.</p>
+<pre class="html"><code>&lt;img src=&quot;images/owatonna-water-tower.jpg&quot; alt=&quot;The Owatonna water tower against a clear blue sky&quot;&gt;</code></pre>
+<p>The two attributes you must always include are:</p>
+<ul>
+<li><strong><code>src</code></strong> (source): the path to the image
+file. This works exactly like the <code>href</code> of a link from
+Chapter 4. It can be a relative path like <code>images/tower.jpg</code>
+or a full URL like <code>https://example.com/tower.jpg</code>.</li>
+<li><strong><code>alt</code></strong> (alternative text): a short text
+replacement for the image. It is read aloud by screen readers, shown if
+the image fails to load, and used by search engines to understand the
+picture.</li>
+</ul>
+<h3 id="where-to-keep-your-image-files">Where to keep your image
+files</h3>
+<p>Most web designers put images in a folder called <code>images</code>
+(or <code>img</code>) next to their HTML files. That keeps your project
+tidy and makes paths predictable.</p>
+<pre class="text"><code>my-site/
+├── index.html
+├── about.html
+└── images/
+    ├── logo.svg
+    ├── team-photo.jpg
+    └── map.png</code></pre>
+<p>From <code>index.html</code>, the team photo’s path is
+<code>images/team-photo.jpg</code>. Two rules save a lot of headaches:
+use only lowercase letters, numbers, and hyphens in file names (no
+spaces), and remember that many web servers treat <code>Photo.JPG</code>
+and <code>photo.jpg</code> as two different files.</p>
+<h3 id="worked-example-a-simple-profile-page">Worked example: a simple
+profile page</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Meet Our Mascot&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Meet Our Mascot&lt;/h1&gt;
+  &lt;img src=&quot;images/husky-mascot.jpg&quot; alt=&quot;A gray and white husky wearing an orange school scarf&quot;&gt;
+  &lt;p&gt;Our mascot shows up at every home game and most pep rallies.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>If the file <code>images/husky-mascot.jpg</code> is missing, the
+browser shows a broken-image icon and the alt text instead. That is one
+quick way to spot a typo in your path.</p>
+<blockquote>
+<p><strong>Key idea:</strong> An image is one element with two required
+attributes: <code>src</code> says where the file is, and
+<code>alt</code> says what it means.</p>
+</blockquote>
+<h2 id="alt-text-done-well">5.2 Alt Text Done Well</h2>
+<p>Alt text is one of the most important accessibility tools on the web,
+and one of the most often done badly. People who are blind or have low
+vision use <strong>screen readers</strong>, programs that read the page
+aloud. When a screen reader reaches an image, it reads the alt text. If
+the alt text is missing, many screen readers read the file name instead:
+“IMG underscore 4 0 7 7 dot J P G.” Not helpful.</p>
+<h3 id="describe-the-purpose-not-just-the-pixels">Describe the purpose,
+not just the pixels</h3>
+<p>Good alt text answers: <em>what would I tell a friend over the phone
+so they don’t miss anything important?</em> The answer depends on why
+the image is there.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Image and context</th>
+<th>Weak alt text</th>
+<th>Better alt text</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Photo on a news story about a snow day</td>
+<td>“snow”</td>
+<td>“Buses parked in a snow-covered school lot”</td>
+</tr>
+<tr class="even">
+<td>Bar chart of club membership</td>
+<td>“chart”</td>
+<td>“Bar chart: Chess Club grew from 12 members in 2024 to 31 in
+2026”</td>
+</tr>
+<tr class="odd">
+<td>Logo that links to the home page</td>
+<td>“logo.png”</td>
+<td>“Owatonna Robotics home”</td>
+</tr>
+<tr class="even">
+<td>Photo of the cafeteria menu board</td>
+<td>“menu”</td>
+<td>the actual menu text, or a link to it in text</td>
+</tr>
+</tbody>
+</table>
+<p>Some tips:</p>
+<ul>
+<li><strong>Skip “image of” or “picture of.”</strong> Screen readers
+already announce that it is an image.</li>
+<li><strong>Keep it short</strong>, usually one sentence. If the image
+holds a lot of information, like a detailed chart, put the full
+explanation in the page text or a caption and keep the alt text
+brief.</li>
+<li><strong>Include text that appears in the image.</strong> If a poster
+says “Spring Concert, May 14,” the alt text should too.</li>
+<li><strong>For linked images, describe where the link goes.</strong>
+The alt text becomes the link’s name.</li>
+</ul>
+<h3 id="decorative-images-get-empty-alt-text">Decorative images get
+empty alt text</h3>
+<p>Some images are pure decoration, like a swirly divider line or a
+background texture. Describing them wastes the listener’s time. For
+these, use an empty alt attribute:</p>
+<pre class="html"><code>&lt;img src=&quot;images/divider-swirl.png&quot; alt=&quot;&quot;&gt;</code></pre>
+<p>Notice the difference: <code>alt=""</code> (empty) tells a screen
+reader “skip this,” while leaving out <code>alt</code> completely is an
+error that makes the screen reader guess. Always include the attribute,
+even when it’s empty.</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Turn on your computer’s screen
+reader (VoiceOver on Mac with Cmd+F5, Narrator on Windows with
+Ctrl+Win+Enter, or ChromeVox on a Chromebook with Ctrl+Alt+Z) and listen
+to your page. If any image makes you think “what?”, rewrite its alt
+text.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Alt text should give a listener the same
+information or purpose a viewer gets from the image. Decorative images
+get <code>alt=""</code>.</p>
+</blockquote>
+<h2 id="width-height-and-image-formats">5.3 Width, Height, and Image
+Formats</h2>
+<h3 id="setting-width-and-height">Setting width and height</h3>
+<p>You can tell the browser how big an image is with the
+<code>width</code> and <code>height</code> attributes. The numbers are
+in pixels, and you write them without “px”.</p>
+<pre class="html"><code>&lt;img src=&quot;images/team-photo.jpg&quot; alt=&quot;Twelve students in team shirts holding a robot&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;</code></pre>
+<p>Why bother, if the browser can figure out the size once the file
+arrives? Because the HTML arrives first. Without <code>width</code> and
+<code>height</code>, the browser doesn’t know how much space to save, so
+the text loads, then the image pops in and shoves everything down.
+You’ve probably experienced this when you tried to tap a link and the
+page jumped. Setting the real dimensions lets the browser reserve the
+right space right away.</p>
+<p>Use the image’s <em>actual</em> proportions. If the real file is 1600
+by 1066 pixels and you write <code>width="800" height="800"</code>, the
+picture gets squished. In later chapters you’ll use CSS to make images
+shrink to fit small screens; the <code>width</code> and
+<code>height</code> attributes still help by telling the browser the
+shape (aspect ratio).</p>
+<h3 id="pixels-and-resolution">Pixels and resolution</h3>
+<p>A digital image is a grid of tiny colored squares called
+<strong>pixels</strong>. An image that is 1600 × 1066 has 1,705,600
+pixels. Each pixel stores a color, often as three numbers for red,
+green, and blue. That is image data, and it connects directly to the AP
+CSP idea that everything in a computer is stored as bits. More pixels
+means more detail, and also more data to send.</p>
+<h3 id="the-five-formats-you-need-to-know">The five formats you need to
+know</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Best for</th>
+<th>Transparency</th>
+<th>Animation</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>JPEG</strong> (.jpg)</td>
+<td>Photographs</td>
+<td>No</td>
+<td>No</td>
+<td>Lossy compression; small files for complex photos</td>
+</tr>
+<tr class="even">
+<td><strong>PNG</strong> (.png)</td>
+<td>Screenshots, logos with sharp edges, images needing
+transparency</td>
+<td>Yes</td>
+<td>No</td>
+<td>Lossless; can be large for photos</td>
+</tr>
+<tr class="odd">
+<td><strong>GIF</strong> (.gif)</td>
+<td>Simple short animations</td>
+<td>Yes (on/off only)</td>
+<td>Yes</td>
+<td>Only 256 colors; old but still common</td>
+</tr>
+<tr class="even">
+<td><strong>SVG</strong> (.svg)</td>
+<td>Logos, icons, diagrams, simple illustrations</td>
+<td>Yes</td>
+<td>Yes (with code)</td>
+<td>Vector, not pixels; stays sharp at any size</td>
+</tr>
+<tr class="odd">
+<td><strong>WebP</strong> (.webp)</td>
+<td>Almost anything: photos and graphics</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Modern format; usually smaller than JPEG or PNG at similar
+quality</td>
+</tr>
+</tbody>
+</table>
+<p>Two big families are hiding in that table:</p>
+<ul>
+<li><strong>Raster (bitmap) images</strong> like JPEG, PNG, GIF, and
+WebP store a grid of pixels. Enlarge one too much and it looks
+blocky.</li>
+<li><strong>Vector images</strong> like SVG store instructions: “draw a
+circle here, this big, in this color.” The browser redraws the shapes at
+whatever size is needed, so they stay crisp on a phone or a projector.
+SVG files are actually text, written in a markup language similar to
+HTML.</li>
+</ul>
+<p>A quick decision guide:</p>
+<pre class="text"><code>Is it a photograph?
+  ├── yes → WebP (or JPEG)
+  └── no → Is it a logo, icon, or simple drawing?
+             ├── yes → SVG (or PNG if you only have a pixel version)
+             └── no → Is it a screenshot or needs transparency?
+                        ├── yes → PNG (or WebP)
+                        └── short animation → GIF or WebP</code></pre>
+<p>All current major browsers support WebP, so it is a safe default for
+photos in this class.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Match the format to the picture: photos as
+JPEG or WebP, sharp graphics as PNG or SVG, simple animations as GIF or
+WebP. And always give width and height.</p>
+</blockquote>
+<h2 id="file-size-and-compression">5.4 File Size and Compression</h2>
+<p>Phone cameras take huge pictures. A single photo can be 4,000 pixels
+wide and 5 megabytes (MB). Put ten of those on a page and a visitor on a
+weak cell connection may wait a long time, and burn through their data
+plan, just to see your gallery. Most pages display images much smaller
+than 4,000 pixels, so most of that data is wasted.</p>
+<h3 id="how-compression-works">How compression works</h3>
+<p><strong>Compression</strong> means storing the same image using fewer
+bits.</p>
+<ul>
+<li><strong>Lossless compression</strong> (PNG, and WebP in lossless
+mode) finds patterns and stores them efficiently, the way you might
+write “20 blue pixels” instead of “blue, blue, blue…” twenty times. When
+the image is opened, every pixel comes back exactly as it was.</li>
+<li><strong>Lossy compression</strong> (JPEG, and WebP in lossy mode)
+throws away detail your eyes are unlikely to notice, such as tiny color
+shifts in a leafy tree. You choose a <em>quality</em> setting. At high
+quality the loss is invisible; push it too low and you see blurry blocks
+and smudges called <strong>artifacts</strong>.</li>
+</ul>
+<p>This is a classic computing trade-off between file size and quality,
+and it shows up on the AP CSP exam: lossy compression usually gives
+smaller files, while lossless compression guarantees the original can be
+perfectly rebuilt.</p>
+<h3 id="prepare-images-before-publishing">Prepare images before
+publishing</h3>
+<p>Before you put a photo on your site:</p>
+<ol type="1">
+<li><strong>Resize</strong> it to about the largest size it will be
+displayed. For a full-width photo on most screens, 1600 pixels wide is
+plenty. For a thumbnail, 400 may be enough.</li>
+<li><strong>Choose the format</strong> using the guide in 5.3.</li>
+<li><strong>Compress</strong> it. Free tools include Squoosh
+(squoosh.app, works in the browser), the Export option in most photo
+editors, and Photopea. Try a quality around 70–80 for photos and compare
+the before and after.</li>
+<li><strong>Check the result.</strong> Look at it at actual size. If it
+looks fine, you’re done.</li>
+</ol>
+<p>A realistic outcome:</p>
+<pre class="text"><code>original phone photo:   4032 × 3024, 4.8 MB (JPEG)
+resized to 1600 wide:   1600 × 1200, 1.1 MB (JPEG, quality 92)
+compressed as WebP:     1600 × 1200, 180 KB (quality 75)</code></pre>
+<p>That’s more than 25 times smaller with no difference most people
+would ever notice.</p>
+<h3 id="letting-the-browser-choose-a-format">Letting the browser choose
+a format</h3>
+<p>The <code>&lt;picture&gt;</code> element lets you offer a modern
+format with a fallback. The browser picks the first
+<code>&lt;source&gt;</code> it understands; otherwise it uses the
+<code>&lt;img&gt;</code>.</p>
+<pre class="html"><code>&lt;picture&gt;
+  &lt;source srcset=&quot;images/garden.webp&quot; type=&quot;image/webp&quot;&gt;
+  &lt;img src=&quot;images/garden.jpg&quot; alt=&quot;Raised garden beds full of tomatoes behind the school&quot; width=&quot;1600&quot; height=&quot;1200&quot;&gt;
+&lt;/picture&gt;</code></pre>
+<p>The <code>&lt;img&gt;</code> is required inside
+<code>&lt;picture&gt;</code>, and it’s where your alt text, width, and
+height go.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Smaller files mean faster, cheaper,
+greener pages. Resize first, then compress, then check.</p>
+</blockquote>
+<h2 id="figures-and-captions">5.5 Figures and Captions</h2>
+<p>Sometimes an image needs a caption: a credit line, an explanation, or
+a label like “Figure 3.” HTML gives you two elements for this.</p>
+<ul>
+<li><strong><code>&lt;figure&gt;</code></strong> wraps self-contained
+content that is referred to from the main text: an image, a diagram, a
+code sample, even a quote.</li>
+<li><strong><code>&lt;figcaption&gt;</code></strong> goes inside the
+<code>&lt;figure&gt;</code> (as the first or last child) and holds the
+caption.</li>
+</ul>
+<h3 id="worked-example-a-science-fair-page">Worked example: a science
+fair page</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Science Fair Winners&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Science Fair Winners&lt;/h1&gt;
+  &lt;p&gt;This year&#39;s top project measured how road salt affects plant growth.
+     The results are shown in Figure 1.&lt;/p&gt;
+
+  &lt;figure&gt;
+    &lt;img src=&quot;images/salt-plants.webp&quot;
+         alt=&quot;Three bean plants side by side; the one watered with salty water is the shortest&quot;
+         width=&quot;900&quot; height=&quot;600&quot;&gt;
+    &lt;figcaption&gt;Figure 1: Bean plants after three weeks with 0 g, 5 g, and 10 g of salt per liter.
+      Photo by Maya R.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;p&gt;Judges praised the careful measurements and clear graphs.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3 id="alt-text-versus-caption">Alt text versus caption</h3>
+<p>They do different jobs, so don’t just copy one into the other. The
+<strong>caption</strong> is visible to everyone and usually adds
+context: who, when, credit. The <strong>alt text</strong> replaces the
+visual content for people who can’t see it. A screen reader reads both,
+so if the caption already fully describes the image, the alt text can be
+shorter.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Use <code>&lt;figure&gt;</code> and
+<code>&lt;figcaption&gt;</code> to tie an image to its caption so both
+humans and software know they belong together.</p>
+</blockquote>
+<h2 id="copyright-creative-commons-and-finding-images">5.6 Copyright,
+Creative Commons, and Finding Images</h2>
+<p>Here’s the part many beginners skip: <strong>just because you can
+download an image doesn’t mean you can use it.</strong> In the United
+States, a photo, drawing, or graphic is protected by
+<strong>copyright</strong> the moment it is created. The creator
+automatically owns the right to decide who can copy and share it. No
+copyright symbol is needed. That meme, that album cover, that photo from
+a sports website: someone owns it.</p>
+<p>Using someone’s work without permission can get a site taken down,
+and businesses have paid real money for using photos they didn’t
+license. Beyond the legal side, it’s about respect. If you take a great
+photo of the homecoming game, you’d want credit too.</p>
+<h3 id="your-options-for-legal-images">Your options for legal
+images</h3>
+<ol type="1">
+<li><strong>Make your own.</strong> Take photos, draw, or design
+graphics. You own them.</li>
+<li><strong>Public domain.</strong> Works whose copyright has expired,
+or that the creator gave away, can be used freely. Many U.S. government
+images (NASA, the National Park Service) are public domain.</li>
+<li><strong>Creative Commons licenses.</strong> Many creators choose to
+share work under a <strong>Creative Commons (CC)</strong> license, which
+gives everyone permission in advance, with conditions.</li>
+<li><strong>Ask permission.</strong> Email the creator. Many people say
+yes, especially for a school project.</li>
+</ol>
+<p><strong>Fair use</strong> is a part of U.S. law that sometimes allows
+limited use of copyrighted material for things like education,
+commentary, or parody. It’s decided case by case, and a public website
+reaches far beyond your classroom, so don’t treat “it’s for school” as
+an automatic pass.</p>
+<h3 id="reading-a-creative-commons-license">Reading a Creative Commons
+license</h3>
+<p>CC licenses are built from four building blocks:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Name</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>BY</strong></td>
+<td>Attribution</td>
+<td>You must credit the creator</td>
+</tr>
+<tr class="even">
+<td><strong>SA</strong></td>
+<td>ShareAlike</td>
+<td>If you change it, you must share your version under the same
+license</td>
+</tr>
+<tr class="odd">
+<td><strong>NC</strong></td>
+<td>NonCommercial</td>
+<td>You can’t use it to make money</td>
+</tr>
+<tr class="even">
+<td><strong>ND</strong></td>
+<td>NoDerivatives</td>
+<td>You can’t change it (no cropping, filters, or remixing)</td>
+</tr>
+</tbody>
+</table>
+<p>These combine into licenses like CC BY, CC BY-SA, or CC BY-NC-ND.
+There’s also <strong>CC0</strong>, where the creator gives up all
+rights, so it works like public domain.</p>
+<h3 id="giving-proper-credit">Giving proper credit</h3>
+<p>A good attribution includes <strong>TASL</strong>: Title, Author,
+Source, License. Put it in the caption.</p>
+<pre class="html"><code>&lt;figure&gt;
+  &lt;img src=&quot;images/lake-kohlmier.jpg&quot; alt=&quot;Sunset over a calm lake with a wooden dock&quot;
+       width=&quot;1200&quot; height=&quot;800&quot;&gt;
+  &lt;figcaption&gt;
+    &quot;Evening at the Dock&quot; by J. Lindqvist, from
+    &lt;a href=&quot;https://example.org/photos/evening-dock&quot;&gt;Example Photo Archive&lt;/a&gt;,
+    licensed under &lt;a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;CC BY 4.0&lt;/a&gt;.
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<h3 id="where-to-find-licensed-images">Where to find licensed
+images</h3>
+<ul>
+<li><strong>Openverse</strong> (openverse.org): searches millions of
+openly licensed images and shows the license and a ready-made credit
+line.</li>
+<li><strong>Wikimedia Commons</strong> (commons.wikimedia.org): images
+used on Wikipedia, each with license details.</li>
+<li><strong>Unsplash</strong> and <strong>Pexels</strong>: free photos
+under their own licenses, which allow most uses without required credit
+(crediting is still polite).</li>
+<li><strong>NASA Image and Video Library</strong>: space images, mostly
+public domain.</li>
+<li><strong>Google Images</strong> with the “Usage rights → Creative
+Commons licenses” filter. Always click through and confirm the license
+on the original page.</li>
+</ul>
+<blockquote>
+<p><strong>Accessibility check:</strong> Images of text (a poster saved
+as a JPEG, a screenshot of a schedule) can’t be resized, translated, or
+searched. When the information matters, put it in real HTML text
+too.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Assume every image is copyrighted unless
+you made it or can point to a license or public-domain status, and
+always credit the creator.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;img&gt;</code></td>
+<td>Empty element that places an image on a page</td>
+</tr>
+<tr class="even">
+<td><code>src</code></td>
+<td>Attribute giving the path or URL of the image file</td>
+</tr>
+<tr class="odd">
+<td>Alt text</td>
+<td>Text alternative read by screen readers and shown when an image
+can’t load</td>
+</tr>
+<tr class="even">
+<td>Decorative image</td>
+<td>An image that adds no information; it should have
+<code>alt=""</code></td>
+</tr>
+<tr class="odd">
+<td>Pixel</td>
+<td>One tiny colored square in a raster image</td>
+</tr>
+<tr class="even">
+<td>Raster image</td>
+<td>An image stored as a grid of pixels (JPEG, PNG, GIF, WebP)</td>
+</tr>
+<tr class="odd">
+<td>Vector image</td>
+<td>An image stored as shape instructions that scale without blurring
+(SVG)</td>
+</tr>
+<tr class="even">
+<td>Lossless compression</td>
+<td>Shrinks a file so the original can be rebuilt exactly</td>
+</tr>
+<tr class="odd">
+<td>Lossy compression</td>
+<td>Shrinks a file by permanently discarding some detail</td>
+</tr>
+<tr class="even">
+<td>Artifacts</td>
+<td>Visible blurry or blocky flaws caused by heavy lossy
+compression</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;figure&gt;</code></td>
+<td>Element wrapping self-contained content such as an image with its
+caption</td>
+</tr>
+<tr class="even">
+<td><code>&lt;figcaption&gt;</code></td>
+<td>Caption for the content of a <code>&lt;figure&gt;</code></td>
+</tr>
+<tr class="odd">
+<td>Copyright</td>
+<td>Legal right of a creator to control copies of their work, automatic
+on creation</td>
+</tr>
+<tr class="even">
+<td>Creative Commons</td>
+<td>A set of free licenses that let creators share work with stated
+conditions</td>
+</tr>
+<tr class="odd">
+<td>Public domain</td>
+<td>Works no longer under copyright, free for anyone to use</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>Which attribute tells the browser where the image file is located?
+<ul>
+<li>A. <code>href</code></li>
+<li>B. <code>alt</code></li>
+<li>C. <code>src</code></li>
+<li>D. <code>link</code></li>
+</ul></li>
+<li>What is the best alt text for a school logo that links to the home
+page?
+<ul>
+<li>A. “logo”</li>
+<li>B. “Image of the Owatonna High School logo”</li>
+<li>C. “Owatonna High School home”</li>
+<li>D. Leave the <code>alt</code> attribute out</li>
+</ul></li>
+<li>A decorative border graphic adds no information. How should it be
+marked up?
+<ul>
+<li>A. <code>&lt;img src="border.png"&gt;</code></li>
+<li>B. <code>&lt;img src="border.png" alt=""&gt;</code></li>
+<li>C.
+<code>&lt;img src="border.png" alt="decorative border image"&gt;</code></li>
+<li>D. <code>&lt;img src="border.png" title="border"&gt;</code></li>
+</ul></li>
+<li>Why should you include <code>width</code> and <code>height</code> on
+an <code>&lt;img&gt;</code>?
+<ul>
+<li>A. So the browser can reserve space and the page doesn’t jump while
+loading</li>
+<li>B. Because the image will not appear without them</li>
+<li>C. To make the file smaller</li>
+<li>D. To add a border</li>
+</ul></li>
+<li>Which format stays sharp at any size because it stores shapes
+instead of pixels?
+<ul>
+<li>A. JPEG</li>
+<li>B. GIF</li>
+<li>C. PNG</li>
+<li>D. SVG</li>
+</ul></li>
+<li>Which statement about lossy compression is true?
+<ul>
+<li>A. The original image can always be rebuilt exactly.</li>
+<li>B. It usually makes smaller files by discarding detail people are
+unlikely to notice.</li>
+<li>C. It only works on SVG files.</li>
+<li>D. It increases image quality.</li>
+</ul></li>
+<li>Where does a <code>&lt;figcaption&gt;</code> belong?
+<ul>
+<li>A. Inside the <code>&lt;img&gt;</code> tag</li>
+<li>B. In the <code>&lt;head&gt;</code></li>
+<li>C. Inside a <code>&lt;figure&gt;</code>, as its first or last
+child</li>
+<li>D. Anywhere on the page</li>
+</ul></li>
+<li>A photo is licensed CC BY-NC. Which use is allowed?
+<ul>
+<li>A. Using it on your class website with credit to the
+photographer</li>
+<li>B. Selling posters of it</li>
+<li>C. Using it without any credit</li>
+<li>D. Claiming you took it</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Hometown gallery.</strong> Build a page called
+<code>gallery.html</code> with a heading and four images of places in
+your town that you photographed yourself. Store them in an
+<code>images</code> folder. Every image needs accurate
+<code>width</code>, <code>height</code>, and meaningful alt
+text.</p></li>
+<li><p><strong>Alt text makeover.</strong> Find five images on a real
+website (your school site, a news site, a store). Write down what you
+think their current alt text is (use your browser’s Inspect tool), then
+write improved alt text for each. Explain one choice in a
+sentence.</p></li>
+<li><p><strong>Compression challenge.</strong> Take one large photo from
+your phone. Make three versions: JPEG at quality 90, JPEG at quality 50,
+and WebP at quality 75, all resized to 1200 pixels wide. Record each
+file size in a table on an HTML page and display all three images. Which
+would you publish, and why?</p></li>
+<li><p><strong>Format sort.</strong> Create a page with a short
+paragraph for each of these: a club logo, a photo of a sunset, a
+screenshot of a spreadsheet, and a three-frame animated “loading” icon.
+Name the best format for each and explain your reasoning.</p></li>
+<li><p><strong>Credited figure.</strong> Use Openverse to find a
+Creative Commons image related to a hobby of yours. Display it inside a
+<code>&lt;figure&gt;</code> with a <code>&lt;figcaption&gt;</code> that
+includes a full TASL credit line with working links.</p></li>
+<li><p><strong>Picture fallback.</strong> Make a WebP and a JPEG version
+of the same photo and display it using <code>&lt;picture&gt;</code> with
+a <code>&lt;source&gt;</code> for the WebP and an
+<code>&lt;img&gt;</code> fallback. Check it in two different
+browsers.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>C</strong> — <code>src</code> (source) holds the path or URL
+of the image file; <code>href</code> is for links.</li>
+<li><strong>C</strong> — For a linked image, the alt text names the
+link’s destination; “image of” is redundant, and missing alt is an
+error.</li>
+<li><strong>B</strong> — Empty alt text tells screen readers to skip the
+image; leaving <code>alt</code> out entirely is not the same thing.</li>
+<li><strong>A</strong> — Dimensions let the browser reserve space before
+the file arrives, preventing layout shifts.</li>
+<li><strong>D</strong> — SVG is a vector format, so it is redrawn
+crisply at any size.</li>
+<li><strong>B</strong> — Lossy compression discards some data
+permanently, trading a little quality for a much smaller file.</li>
+<li><strong>C</strong> — <code>&lt;figcaption&gt;</code> must be a child
+of <code>&lt;figure&gt;</code>, placed first or last.</li>
+<li><strong>A</strong> — CC BY-NC allows non-commercial use as long as
+you credit the creator; selling is commercial.</li>
+</ol>
+<div class="pager"><a href="web-ch04.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch06.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

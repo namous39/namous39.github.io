@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Structure | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch00.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch02.html">Next chapter &rarr;</a></div><h1 id="chapter-1-structure">Chapter 1: Structure</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; CSN —
+Computing Systems and Networks; DAT — Data</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Explain what “markup” means and why browsers need it.</li>
+<li>Identify the parts of an element: opening tag, content, closing tag,
+and attributes.</li>
+<li>Nest elements correctly and spot nesting mistakes.</li>
+<li>Write the basic skeleton of every HTML page: doctype,
+<code>html</code>, <code>head</code>, <code>title</code>, and
+<code>body</code>.</li>
+<li>Save an HTML file, open it in a browser, and view a page’s source
+code.</li>
+<li>Use comments to leave notes in your code.</li>
+</ul>
+<h2 id="what-is-markup">1.1 What Is Markup?</h2>
+<p>Picture a printed recipe card. Even without reading a word, you can
+tell what’s what: the big text at the top is the name of the dish, the
+list with quantities is the ingredients, and the numbered steps are the
+instructions. Your eyes use size, position, and spacing to understand
+the <strong>structure</strong>.</p>
+<p>A browser does not have eyes. If you hand it a plain text file, it
+sees one long stream of characters and has no idea which part is the
+title and which part is a step. <strong>Markup</strong> fixes that. It
+is extra information you add around your content to say what each piece
+<em>is</em>.</p>
+<h3 id="plain-text-versus-marked-up-text">Plain text versus marked-up
+text</h3>
+<p>Here is a recipe written as plain text:</p>
+<pre class="text"><code>Grandma&#39;s Wild Rice Soup
+Ingredients
+1 cup cooked wild rice
+2 cups chicken broth
+Steps
+Melt butter in a pot.
+Add broth and rice and simmer.</code></pre>
+<p>And here is the same recipe with HTML markup:</p>
+<pre class="html"><code>&lt;h1&gt;Grandma&#39;s Wild Rice Soup&lt;/h1&gt;
+&lt;h2&gt;Ingredients&lt;/h2&gt;
+&lt;p&gt;1 cup cooked wild rice&lt;/p&gt;
+&lt;p&gt;2 cups chicken broth&lt;/p&gt;
+&lt;h2&gt;Steps&lt;/h2&gt;
+&lt;p&gt;Melt butter in a pot.&lt;/p&gt;
+&lt;p&gt;Add broth and rice and simmer.&lt;/p&gt;</code></pre>
+<p>The words didn’t change. We just labeled them. <code>h1</code> means
+“the most important heading,” <code>h2</code> means “a section heading,”
+and <code>p</code> means “a paragraph.” Now a browser can show the title
+large, a search engine can tell what the page is about, and a screen
+reader can announce “heading level 1, Grandma’s Wild Rice Soup.”</p>
+<p>(Those ingredient lines really belong in a list. You will learn the
+right way to mark that up in Chapter 3.)</p>
+<h3 id="html-describes-meaning-not-looks">HTML describes meaning, not
+looks</h3>
+<p>It’s tempting to think of <code>h1</code> as “big bold text.” Resist
+that. HTML says what something <em>means</em>. How it <em>looks</em> is
+CSS’s job. Browsers do give headings a default bigger size, but you can
+change that completely with CSS. Choose your tags based on meaning, and
+you’ll never go wrong.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Markup labels each piece of content with
+what it is. HTML describes structure and meaning; appearance comes
+later, from CSS.</p>
+</blockquote>
+<h2 id="elements-tags-and-attributes">1.2 Elements, Tags, and
+Attributes</h2>
+<h3 id="anatomy-of-an-element">Anatomy of an element</h3>
+<p>Every labeled piece of a page is called an <strong>element</strong>.
+Most elements have three parts:</p>
+<pre class="text"><code>   opening tag        content         closing tag
+  +-----------+  +----------------+  +------------+
+  |    &lt;p&gt;    |  | Practice is at |  |    &lt;/p&gt;    |
+  |           |  | 3:30 today.    |  |            |
+  +-----------+  +----------------+  +------------+
+  \_________________ the whole thing is the p element ______/</code></pre>
+<ul>
+<li>A <strong>tag</strong> is a keyword surrounded by angle brackets,
+like <code>&lt;p&gt;</code>.</li>
+<li>The <strong>opening tag</strong> marks where the element
+starts.</li>
+<li>The <strong>closing tag</strong> has a forward slash before the
+name, like <code>&lt;/p&gt;</code>, and marks where it ends.</li>
+<li>The <strong>content</strong> is everything in between.</li>
+</ul>
+<p>People often say “tag” when they mean “element.” That’s fine in
+conversation, but technically the element is the whole package: opening
+tag, content, and closing tag together.</p>
+<p>Tag names are not case-sensitive, so <code>&lt;P&gt;</code> works,
+but the modern standard and almost every professional writes them in
+lowercase. We will too.</p>
+<h3 id="void-empty-elements">Void (empty) elements</h3>
+<p>A few elements don’t wrap any content. They just drop something into
+the page, such as a line break or an image. These are called
+<strong>void elements</strong> and have no closing tag:</p>
+<pre class="html"><code>&lt;br&gt;
+&lt;hr&gt;
+&lt;img src=&quot;robot.jpg&quot; alt=&quot;Our robot lifting a cone at the state tournament&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;</code></pre>
+<p>You may see older code written as <code>&lt;br /&gt;</code> with a
+slash. That style is allowed in HTML5, but it isn’t required, and in
+this book we’ll leave it off.</p>
+<h3 id="attributes">Attributes</h3>
+<p><strong>Attributes</strong> give extra information about an element.
+They always go inside the opening tag and are written as a
+<strong>name=“value”</strong> pair:</p>
+<pre class="text"><code>     attribute name
+         |
+  &lt;html lang=&quot;en&quot;&gt;
+              |
+       attribute value (in quotes)</code></pre>
+<p>Some details to remember:</p>
+<ul>
+<li>Attributes go only in the <strong>opening</strong> tag, never the
+closing tag.</li>
+<li>Put a space between the tag name and each attribute.</li>
+<li>Wrap the value in double quotes. HTML sometimes lets you skip them,
+but quoting every time prevents bugs.</li>
+<li>An element can have several attributes, separated by spaces, in any
+order.</li>
+</ul>
+<p>A few attributes you’ll use constantly:</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 26%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Used on</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lang</code></td>
+<td><code>html</code> (and others)</td>
+<td>Tells browsers and screen readers what language the text is in</td>
+</tr>
+<tr class="even">
+<td><code>href</code></td>
+<td><code>a</code></td>
+<td>The address a link goes to (Chapter 4)</td>
+</tr>
+<tr class="odd">
+<td><code>src</code></td>
+<td><code>img</code></td>
+<td>The file an image comes from</td>
+</tr>
+<tr class="even">
+<td><code>alt</code></td>
+<td><code>img</code></td>
+<td>A text description of an image</td>
+</tr>
+<tr class="odd">
+<td><code>id</code></td>
+<td>any element</td>
+<td>A unique name for one element on the page</td>
+</tr>
+<tr class="even">
+<td><code>class</code></td>
+<td>any element</td>
+<td>A group name you can share across many elements</td>
+</tr>
+</tbody>
+</table>
+<p>Some attributes are <strong>boolean</strong>: just being there turns
+a feature on, and no value is needed. You’ll meet <code>reversed</code>
+in Chapter 3:</p>
+<pre class="html"><code>&lt;ol reversed&gt;
+  &lt;li&gt;Third place&lt;/li&gt;
+  &lt;li&gt;Second place&lt;/li&gt;
+  &lt;li&gt;First place&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<h3 id="worked-example-a-small-page-with-attributes">Worked example: a
+small page with attributes</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Attribute Practice&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;top&quot;&gt;Owatonna Huskies Cross-Country&lt;/h1&gt;
+  &lt;p class=&quot;announcement&quot;&gt;Team photos are Monday before practice.&lt;/p&gt;
+  &lt;p class=&quot;announcement&quot;&gt;Bring your water bottle to every meet.&lt;/p&gt;
+  &lt;p&gt;Questions? Ask Coach at practice.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The <code>id="top"</code> names exactly one heading. The two
+paragraphs share <code>class="announcement"</code>, so later you could
+style all announcements the same way with one CSS rule. Nothing about
+how the page looks changes yet. Attributes like <code>id</code> and
+<code>class</code> are hooks for CSS and links to grab onto.</p>
+<blockquote>
+<p><strong>Key idea:</strong> An element is an opening tag, content, and
+a closing tag. Attributes live inside the opening tag as
+<code>name="value"</code> pairs and add extra information.</p>
+</blockquote>
+<h2 id="nesting-elements">1.3 Nesting Elements</h2>
+<p>Elements can go inside other elements. This is called
+<strong>nesting</strong>, and it is how a page gets its structure. A
+paragraph can contain an emphasized word; a body contains headings and
+paragraphs; the <code>html</code> element contains everything.</p>
+<h3 id="parents-children-and-siblings">Parents, children, and
+siblings</h3>
+<p>We describe nested elements using family words:</p>
+<ul>
+<li>The element that contains another is its
+<strong>parent</strong>.</li>
+<li>The element inside is a <strong>child</strong>.</li>
+<li>Elements that share the same parent are
+<strong>siblings</strong>.</li>
+</ul>
+<pre class="html"><code>&lt;body&gt;
+  &lt;h1&gt;Snow Day Survival Guide&lt;/h1&gt;
+  &lt;p&gt;Step one: check the &lt;em&gt;official&lt;/em&gt; school announcement.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+<p>Here, <code>body</code> is the parent of <code>h1</code> and
+<code>p</code>. The <code>h1</code> and <code>p</code> are siblings. The
+<code>em</code> element is a child of <code>p</code>.</p>
+<p>This family tree has a name: the <strong>DOM tree</strong> (Document
+Object Model). Browsers build it from your HTML, and it’s exactly what
+you see in the Elements panel of dev tools.</p>
+<pre class="text"><code>body
+ ├── h1
+ │    └── &quot;Snow Day Survival Guide&quot;
+ └── p
+      ├── &quot;Step one: check the &quot;
+      ├── em
+      │    └── &quot;official&quot;
+      └── &quot; school announcement.&quot;</code></pre>
+<h3 id="close-in-the-reverse-order-you-opened">Close in the reverse
+order you opened</h3>
+<p>The golden rule of nesting: <strong>the last element you opened is
+the first one you close.</strong> Think of it like putting on a jacket
+over a hoodie. You have to take the jacket off before the hoodie.</p>
+<p>Correct:</p>
+<pre class="html"><code>&lt;p&gt;This is &lt;strong&gt;really &lt;em&gt;important&lt;/em&gt;&lt;/strong&gt; news.&lt;/p&gt;</code></pre>
+<p>Incorrect (the tags cross over each other):</p>
+<pre class="text"><code>&lt;p&gt;This is &lt;strong&gt;really &lt;em&gt;important&lt;/strong&gt;&lt;/em&gt; news.&lt;/p&gt;</code></pre>
+<p>In the broken version, <code>strong</code> closes while
+<code>em</code> is still open. Browsers try to guess what you meant, but
+different guesses can produce odd results, and your CSS may not apply
+where you expect. Indenting your code, with each child two spaces
+further in than its parent, makes these mistakes easy to spot.</p>
+<h3 id="worked-example-finding-nesting-bugs">Worked example: finding
+nesting bugs</h3>
+<p>This code has two mistakes. Can you find them before reading on?</p>
+<pre class="text"><code>&lt;body&gt;
+  &lt;h1&gt;Pep Rally Schedule&lt;/h2&gt;
+  &lt;p&gt;Doors open at &lt;strong&gt;2:15 pm&lt;/p&gt;&lt;/strong&gt;
+&lt;/body&gt;</code></pre>
+<ol type="1">
+<li>The heading opens with <code>&lt;h1&gt;</code> but closes with
+<code>&lt;/h2&gt;</code>. The opening and closing names must match.</li>
+<li><code>strong</code> is opened inside <code>p</code> but closed after
+<code>p</code>. It should be
+<code>&lt;strong&gt;2:15 pm&lt;/strong&gt;&lt;/p&gt;</code>.</li>
+</ol>
+<p>Fixed:</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Pep Rally&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Pep Rally Schedule&lt;/h1&gt;
+  &lt;p&gt;Doors open at &lt;strong&gt;2:15 pm&lt;/strong&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Nested elements form a family tree. Always
+close the most recently opened element first, and indent your code so
+the tree is easy to see.</p>
+</blockquote>
+<h2 id="the-html-page-skeleton">1.4 The HTML Page Skeleton</h2>
+<p>Every HTML page you build starts with the same basic skeleton.
+Memorize it, or better yet, type it so many times this semester that
+your fingers know it by heart.</p>
+<h3 id="worked-example-the-minimum-page">Worked example: the minimum
+page</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;About Me | Jordan&#39;s Site&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hi, I&#39;m Jordan&lt;/h1&gt;
+  &lt;p&gt;I&#39;m a sophomore who likes hockey, drawing, and fixing old bikes.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Let’s walk through it line by line.</p>
+<h3 id="doctype-html"><code>&lt;!DOCTYPE html&gt;</code></h3>
+<p>The <strong>doctype</strong> goes on the very first line. It is not
+an HTML element; it’s a note to the browser that says “this is a modern
+HTML5 document, please use standard rules.” Without it, browsers switch
+into an old compatibility mode (nicknamed “quirks mode”) that can make
+your CSS behave strangely. Older versions of HTML had long, confusing
+doctypes. HTML5’s is just these few words.</p>
+<h3 id="html-langen"><code>&lt;html lang="en"&gt;</code></h3>
+<p>The <code>html</code> element wraps the entire page and is called the
+<strong>root element</strong>. Everything except the doctype goes inside
+it. The <code>lang="en"</code> attribute says the page is in English,
+which helps screen readers pronounce words correctly and helps
+translation tools. A page in Spanish would use <code>lang="es"</code>;
+Somali uses <code>lang="so"</code>.</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Always set <code>lang</code> on
+the <code>html</code> element. Without it, a screen reader may read
+English text with the wrong accent rules, or a Spanish page with English
+pronunciation, which can make it hard to understand.</p>
+</blockquote>
+<h3 id="head-information-about-the-page"><code>&lt;head&gt;</code>:
+information <em>about</em> the page</h3>
+<p>The <code>head</code> holds information about the page that mostly
+doesn’t appear in the main browser window. It contains:</p>
+<ul>
+<li><code>&lt;meta charset="utf-8"&gt;</code> – tells the browser which
+<strong>character encoding</strong> to use. UTF-8 covers nearly every
+letter and symbol in every language, plus emoji. Put it first inside
+<code>head</code>.</li>
+<li><code>&lt;meta name="viewport" ...&gt;</code> – tells phones to use
+the device’s real width instead of pretending to be a desktop and
+shrinking everything. You’ll want this on every page.</li>
+<li><code>&lt;title&gt;</code> – the page’s title. It appears on the
+browser tab, in bookmarks, and as the clickable headline in search
+results. Every page needs one, and each page in a site should have a
+different, descriptive title. A common pattern is “Page Name | Site
+Name.”</li>
+<li>Later, <code>head</code> will also hold links to your CSS
+files.</li>
+</ul>
+<h3 id="body-what-people-see"><code>&lt;body&gt;</code>: what people
+see</h3>
+<p>The <code>body</code> holds everything that shows up in the browser
+window: headings, paragraphs, images, links, lists, and so on. There’s
+only one <code>body</code> per page.</p>
+<h3 id="the-whole-structure-as-a-tree">The whole structure as a
+tree</h3>
+<pre class="text"><code>&lt;!DOCTYPE html&gt;
+html
+ ├── head
+ │    ├── meta (charset)
+ │    ├── meta (viewport)
+ │    └── title
+ └── body
+      ├── h1
+      └── p</code></pre>
+<p>Notice that <code>head</code> and <code>body</code> are siblings,
+both children of <code>html</code>. Content never goes between
+<code>&lt;/head&gt;</code> and <code>&lt;body&gt;</code>, or after
+<code>&lt;/body&gt;</code>.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Every page starts with
+<code>&lt;!DOCTYPE html&gt;</code>, then an <code>html</code> element
+containing a <code>head</code> (information about the page, including
+the <code>title</code>) and a <code>body</code> (everything visitors
+see).</p>
+</blockquote>
+<h2 id="saving-opening-and-viewing-source">1.5 Saving, Opening, and
+Viewing Source</h2>
+<h3 id="saving-your-file">Saving your file</h3>
+<ol type="1">
+<li>Make a folder for your work, such as <code>web-design</code>. Inside
+it, make a folder for this project, such as <code>about-me</code>.</li>
+<li>In your code editor, create a new file and type the skeleton from
+Section 1.4.</li>
+<li>Save it as <code>index.html</code>.</li>
+</ol>
+<p>Some naming rules will save you headaches all semester:</p>
+<ul>
+<li>Use the <code>.html</code> extension.</li>
+<li>Use only <strong>lowercase letters, numbers, and hyphens</strong>.
+Write <code>hockey-stats.html</code>, not
+<code>Hockey Stats.html</code>. Spaces turn into <code>%20</code> in
+URLs and many web servers treat <code>About.html</code> and
+<code>about.html</code> as two different files.</li>
+<li>Name the main page of any folder <code>index.html</code>. Web
+servers automatically send <code>index.html</code> when someone visits a
+folder without naming a file. That’s why you can type a domain without
+adding <code>/index.html</code>.</li>
+</ul>
+<h3 id="opening-it-in-a-browser">Opening it in a browser</h3>
+<p>Find the file in your file manager and double-click it, or drag it
+into a browser window. Look at the address bar. Instead of
+<code>https://</code>, it starts with <code>file://</code>, followed by
+the location on your computer. That means the browser is reading
+straight from your drive with no server involved. That’s perfect for
+building and testing. To share your page with the world, you’ll later
+upload it to a web server.</p>
+<h3 id="the-editsaverefresh-loop">The edit–save–refresh loop</h3>
+<p>Here’s how you’ll work most of the time:</p>
+<pre class="text"><code>  +--------+      +--------+      +----------------+
+  |  Edit  | ---&gt; |  Save  | ---&gt; | Refresh browser|
+  +--------+      +--------+      +----------------+
+      ^                                    |
+      +------------------------------------+</code></pre>
+<p>The most common beginner frustration is changing code, forgetting to
+save, and wondering why nothing changed. If the page looks the same
+after an edit, save again and refresh.</p>
+<h3 id="viewing-source">Viewing source</h3>
+<p>You can see the HTML of any public website:</p>
+<ul>
+<li>Right-click an empty part of the page and choose <strong>View Page
+Source</strong>, or press <strong>Ctrl + U</strong> (<strong>Cmd +
+Option + U</strong> on a Mac). This shows the original HTML exactly as
+the server sent it.</li>
+<li>Right-click an element and choose <strong>Inspect</strong> to see
+the live DOM tree in dev tools, which may include changes made by
+JavaScript.</li>
+</ul>
+<p>Reading other people’s source code is one of the oldest ways web
+designers learn. Real sites are often messy and full of code generated
+by tools, so don’t be discouraged. Look for the doctype, the
+<code>head</code>, the <code>title</code>, and the headings. You’ll
+recognize more every week. (Learning from source is great; copying
+someone’s content or design and calling it yours is not.)</p>
+<h3 id="comments">Comments</h3>
+<p>A <strong>comment</strong> is a note in your code that the browser
+ignores. Use comments to explain what a section does, leave reminders,
+or temporarily hide code.</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Comments Demo&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Main heading for the page --&gt;
+  &lt;h1&gt;Weekend Plans&lt;/h1&gt;
+  &lt;p&gt;Saturday: Steele County Free Fair.&lt;/p&gt;
+  &lt;!-- TODO: add Sunday after I check with my family --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Comments start with <code>&lt;!--</code> and end with
+<code>--&gt;</code>. Remember that anyone can read them with View
+Source, so never put passwords or private notes in a comment.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Save pages with lowercase, hyphenated
+<code>.html</code> names (and <code>index.html</code> for a folder’s
+main page), open them in a browser, and use View Source and Inspect to
+learn from any site.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Markup</td>
+<td>Labels added around content to describe what each piece is.</td>
+</tr>
+<tr class="even">
+<td>HTML</td>
+<td>HyperText Markup Language; the language used to give web pages
+structure and meaning.</td>
+</tr>
+<tr class="odd">
+<td>Element</td>
+<td>A piece of a page, usually made of an opening tag, content, and a
+closing tag.</td>
+</tr>
+<tr class="even">
+<td>Tag</td>
+<td>A keyword in angle brackets, like <code>&lt;p&gt;</code> or
+<code>&lt;/p&gt;</code>, that marks the start or end of an element.</td>
+</tr>
+<tr class="odd">
+<td>Void element</td>
+<td>An element with no content and no closing tag, such as
+<code>&lt;br&gt;</code> or <code>&lt;img&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td>Attribute</td>
+<td>Extra information in an opening tag, written as
+<code>name="value"</code>.</td>
+</tr>
+<tr class="odd">
+<td>Boolean attribute</td>
+<td>An attribute that turns a feature on just by being present, such as
+<code>reversed</code>.</td>
+</tr>
+<tr class="even">
+<td>Nesting</td>
+<td>Placing elements inside other elements.</td>
+</tr>
+<tr class="odd">
+<td>Parent / child</td>
+<td>A parent element contains a child element directly inside it.</td>
+</tr>
+<tr class="even">
+<td>DOM tree</td>
+<td>The family-tree structure a browser builds from a page’s HTML.</td>
+</tr>
+<tr class="odd">
+<td>Doctype</td>
+<td>The first line of a page, <code>&lt;!DOCTYPE html&gt;</code>,
+telling the browser to use modern HTML rules.</td>
+</tr>
+<tr class="even">
+<td>Root element</td>
+<td>The <code>html</code> element, which contains everything else on the
+page.</td>
+</tr>
+<tr class="odd">
+<td>head</td>
+<td>The element holding information about the page, such as the title
+and character set.</td>
+</tr>
+<tr class="even">
+<td>body</td>
+<td>The element holding all the content visitors see in the browser
+window.</td>
+</tr>
+<tr class="odd">
+<td>Comment</td>
+<td>A note in code, written <code>&lt;!-- like this --&gt;</code>, that
+the browser does not display.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>Which part of an element holds attributes?
+<ul>
+<li>A. The closing tag</li>
+<li>B. The content</li>
+<li>C. The opening tag</li>
+<li>D. The doctype</li>
+</ul></li>
+<li>What does <code>&lt;!DOCTYPE html&gt;</code> do?
+<ul>
+<li>A. Creates a heading</li>
+<li>B. Tells the browser to use modern HTML5 standards</li>
+<li>C. Links the page to a stylesheet</li>
+<li>D. Sets the language of the page</li>
+</ul></li>
+<li>Which code is nested correctly?
+<ul>
+<li>A.
+<code>&lt;p&gt;&lt;em&gt;Go team!&lt;/p&gt;&lt;/em&gt;</code></li>
+<li>B.
+<code>&lt;p&gt;&lt;em&gt;Go team!&lt;/em&gt;&lt;/p&gt;</code></li>
+<li>C.
+<code>&lt;em&gt;&lt;p&gt;Go team!&lt;/em&gt;&lt;/p&gt;</code></li>
+<li>D. <code>&lt;p&gt;&lt;em&gt;Go team!&lt;p&gt;&lt;/em&gt;</code></li>
+</ul></li>
+<li>Where does the text in the <code>title</code> element appear?
+<ul>
+<li>A. As the biggest heading in the page body</li>
+<li>B. On the browser tab, in bookmarks, and in search results</li>
+<li>C. Only in the source code, nowhere else</li>
+<li>D. At the bottom of every page</li>
+</ul></li>
+<li>Which of these is a void element?
+<ul>
+<li>A. <code>p</code></li>
+<li>B. <code>title</code></li>
+<li>C. <code>body</code></li>
+<li>D. <code>br</code></li>
+</ul></li>
+<li>A student saves a file as <code>My Page.HTML</code>. What is the
+best advice?
+<ul>
+<li>A. It’s perfect as is.</li>
+<li>B. Rename it to something like <code>my-page.html</code>: lowercase,
+no spaces.</li>
+<li>C. Remove the extension entirely.</li>
+<li>D. Change it to <code>My_Page.txt</code>.</li>
+</ul></li>
+<li>In
+<code>&lt;body&gt;&lt;h1&gt;Menu&lt;/h1&gt;&lt;p&gt;Tacos today&lt;/p&gt;&lt;/body&gt;</code>,
+what is the relationship between <code>h1</code> and <code>p</code>?
+<ul>
+<li>A. Parent and child</li>
+<li>B. Siblings</li>
+<li>C. <code>p</code> is the parent of <code>h1</code></li>
+<li>D. They are not related</li>
+</ul></li>
+<li>Why should every page have <code>lang</code> set on the
+<code>html</code> element?
+<ul>
+<li>A. It makes text bigger.</li>
+<li>B. It is required for the page to load at all.</li>
+<li>C. It helps screen readers and translation tools handle the language
+correctly.</li>
+<li>D. It changes the page’s background color.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Skeleton from memory.</strong> Without looking, type a
+complete HTML page skeleton with a doctype, <code>html</code> with
+<code>lang</code>, a <code>head</code> with <code>charset</code>,
+<code>viewport</code>, and <code>title</code>, and a <code>body</code>
+containing one heading and one paragraph. Then check it against Section
+1.4 and fix anything you missed.</p></li>
+<li><p><strong>About Me page.</strong> Create a folder named
+<code>about-me</code> and inside it a file named
+<code>index.html</code>. Build a page with an <code>h1</code> of your
+name (or a nickname), two <code>h2</code> section headings of your
+choice (for example “Things I Like” and “Goals This Year”), and at least
+one paragraph under each. Give the page a descriptive
+<code>title</code>.</p></li>
+<li><p><strong>Bug hunt.</strong> The following code has at least four
+errors. Copy it, fix it, and add a comment above each fix explaining
+what was wrong.</p>
+<pre class="text"><code>&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Bug Hunt&lt;/title&gt;
+&lt;body&gt;
+  &lt;h1&gt;Spring Musical&lt;h1&gt;
+  &lt;p&gt;Tickets are &lt;strong&gt;$8&lt;/p&gt;&lt;/strong&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></li>
+<li><p><strong>Draw the tree.</strong> Choose your page from Problem 2
+and draw its DOM tree, like the diagrams in this chapter. Then open the
+page, open dev tools, and compare your drawing to the Elements
+panel.</p></li>
+<li><p><strong>Source safari.</strong> View the source of three websites
+(for example, a school district, a local business, and a big brand). For
+each, record the exact text of the <code>title</code>, whether the
+<code>html</code> element has a <code>lang</code> attribute, and one tag
+you don’t recognize yet. Share your strangest find with a
+partner.</p></li>
+<li><p><strong>Attribute practice.</strong> Add <code>id</code>
+attributes to each <code>h2</code> on your About Me page and give two or
+more paragraphs a shared <code>class</code>. Write a comment at the top
+of the body explaining what you added and why it might be useful
+later.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>C</strong> — Attributes always go in the opening tag, never
+the closing tag.</li>
+<li><strong>B</strong> — The doctype switches the browser into standard
+HTML5 mode.</li>
+<li><strong>B</strong> — <code>em</code> opens inside <code>p</code>, so
+it must close before <code>p</code> closes.</li>
+<li><strong>B</strong> — The title shows on the tab, in bookmarks, and
+as the headline in search results, not in the page body.</li>
+<li><strong>D</strong> — <code>br</code> has no content and no closing
+tag; the others all wrap content.</li>
+<li><strong>B</strong> — Use lowercase, hyphens instead of spaces, and
+the <code>.html</code> extension.</li>
+<li><strong>B</strong> — Both are children of <code>body</code>, which
+makes them siblings.</li>
+<li><strong>C</strong> — The <code>lang</code> attribute tells assistive
+technology and translation tools what language the text is in.</li>
+</ol>
+<div class="pager"><a href="web-ch00.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch02.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

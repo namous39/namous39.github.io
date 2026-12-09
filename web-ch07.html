@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Forms | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch06.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch08.html">Next chapter &rarr;</a></div><h1 id="chapter-7-forms">Chapter 7: Forms</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> DAT (Data), CSN (Computer Systems
+and Networks), AAP (Algorithms and Programming), IOC (Impact of
+Computing)</p>
+</blockquote>
+<p>Up to now, information on your pages has flowed one way: from you to
+the visitor. Forms reverse that. Every time you sign in to an account,
+search for a video, order food, or register for a class, you’re filling
+out a form. Forms are how websites collect <strong>input</strong>, and
+input is what turns a page from a poster into an application. This
+chapter shows you how to build forms that are clear, accessible, and
+easy to fill out, and it asks you to think hard about something just as
+important: what happens to the data people give you.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Explain how a form sends data to a server, and choose between the
+<code>GET</code> and <code>POST</code> methods.</li>
+<li>Build forms with text, email, password, number, date, checkbox,
+radio, file, and submit inputs.</li>
+<li>Connect every control to a visible <code>&lt;label&gt;</code> so the
+form is accessible.</li>
+<li>Use <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>,
+<code>&lt;option&gt;</code>, <code>&lt;fieldset&gt;</code>, and
+<code>&lt;legend&gt;</code> to collect and group longer or structured
+answers.</li>
+<li>Add built-in validation with <code>required</code>,
+<code>min</code>, <code>max</code>, <code>minlength</code>, and
+<code>pattern</code>, and use <code>placeholder</code>
+appropriately.</li>
+<li>Describe responsible practices for collecting, storing, and
+protecting personal data.</li>
+</ul>
+<h2 id="how-forms-work">7.1 How Forms Work</h2>
+<p>A form is a set of <strong>controls</strong> (text boxes, checkboxes,
+buttons) wrapped in a <code>&lt;form&gt;</code> element. When the user
+presses the submit button, the browser gathers each control’s
+<strong>name</strong> and <strong>value</strong> and sends them to a
+program on a web server. That program does something with the data, such
+as saving a new account or searching a database, and sends back a new
+page.</p>
+<pre class="text"><code>  Browser                                  Server
+ +-----------------+   name=Ava&amp;grade=10   +-------------------+
+ | [Ava        ]   | --------------------&gt; | program reads the |
+ | [10 ▼]          |   (HTTP request)      | data, saves it,   |
+ | [ Submit ]      | &lt;-------------------- | builds a reply    |
+ +-----------------+   &quot;Thanks, Ava!&quot;      +-------------------+
+                       (HTTP response)</code></pre>
+<p>The data travels as <strong>name/value pairs</strong>. If a text box
+has <code>name="first_name"</code> and the user types “Ava”, the server
+receives <code>first_name=Ava</code>. A control with no
+<code>name</code> attribute is not sent at all, which is a very common
+beginner bug.</p>
+<h3 id="the-form-element-and-action">The <code>&lt;form&gt;</code>
+element and <code>action</code></h3>
+<pre class="html"><code>&lt;form action=&quot;https://example.com/signup&quot; method=&quot;post&quot;&gt;
+  &lt;!-- controls go here --&gt;
+&lt;/form&gt;</code></pre>
+<ul>
+<li><strong><code>action</code></strong> is the URL of the program that
+receives the data.</li>
+<li><strong><code>method</code></strong> says <em>how</em> to send it:
+<code>get</code> or <code>post</code>.</li>
+</ul>
+<p>In this class, you’re writing HTML and CSS, not server programs, so
+your forms won’t have a real program to receive them. That’s fine. You
+can still build and test everything on the browser side. If you’d like
+to see what gets sent, you can point <code>action</code> at a free
+form-testing service your teacher recommends, or leave
+<code>action</code> out, which makes the form submit back to the same
+page. With <code>GET</code>, you’ll see the data appear in the address
+bar.</p>
+<h3 id="get-versus-post">GET versus POST</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><code>GET</code></th>
+<th><code>POST</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Where data goes</td>
+<td>Added to the end of the URL: <code>search?q=lake+trout</code></td>
+<td>Inside the body of the request, not in the URL</td>
+</tr>
+<tr class="even">
+<td>Can be bookmarked or shared</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Good for</td>
+<td>Searches, filters, anything that only <em>reads</em> data</td>
+<td>Sign-ups, logins, uploads, anything that <em>changes</em> data or is
+private</td>
+</tr>
+<tr class="even">
+<td>Size limit</td>
+<td>Limited by URL length</td>
+<td>Can be very large (needed for files)</td>
+</tr>
+</tbody>
+</table>
+<p>A simple rule: <strong>if submitting the form changes something or
+includes private information, use <code>POST</code>.</strong> Never use
+<code>GET</code> for passwords, since URLs are saved in browser history
+and server logs. Note that <code>POST</code> hides data from the address
+bar, but it does not encrypt it; that’s the job of HTTPS (the “S” means
+the connection is encrypted).</p>
+<blockquote>
+<p><strong>Key idea:</strong> A form packages name/value pairs and sends
+them to the <code>action</code> URL; use <code>GET</code> for searches
+and <code>POST</code> for anything private or that changes data.</p>
+</blockquote>
+<h2 id="text-inputs-and-labels">7.2 Text Inputs and Labels</h2>
+<p>Most form controls use the <code>&lt;input&gt;</code> element. Like
+<code>&lt;img&gt;</code>, it’s an empty element. Its <code>type</code>
+attribute decides what kind of control it is.</p>
+<h3 id="labels-come-first">Labels come first</h3>
+<p>Every control needs a <strong><code>&lt;label&gt;</code></strong>,
+visible text that says what to enter. Connect them by giving the input
+an <code>id</code> and the label a matching <code>for</code>:</p>
+<pre class="html"><code>&lt;label for=&quot;first-name&quot;&gt;First name&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;first-name&quot; name=&quot;first_name&quot;&gt;</code></pre>
+<p>A connected label does three things:</p>
+<ol type="1">
+<li>A screen reader announces “First name, edit text” when the user
+reaches the box.</li>
+<li>Clicking or tapping the label puts the cursor in the box, a bigger
+target that helps everyone, especially on phones.</li>
+<li>Voice-control users can say “click First name.”</li>
+</ol>
+<p>Don’t confuse <code>id</code> and <code>name</code>. The
+<code>id</code> links the label to the input inside the page; the
+<code>name</code> is the key sent to the server. They’re often similar,
+but they do different jobs.</p>
+<h3 id="text-style-input-types">Text-style input types</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>What it’s for</th>
+<th>What the browser adds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>text</code></td>
+<td>Any short text</td>
+<td>Nothing special</td>
+</tr>
+<tr class="even">
+<td><code>email</code></td>
+<td>An email address</td>
+<td>Checks for an @ sign; phones show an @ key</td>
+</tr>
+<tr class="odd">
+<td><code>password</code></td>
+<td>A password</td>
+<td>Hides characters as dots</td>
+</tr>
+<tr class="even">
+<td><code>number</code></td>
+<td>A number</td>
+<td>Up/down arrows; phones show a number pad</td>
+</tr>
+<tr class="odd">
+<td><code>date</code></td>
+<td>A date</td>
+<td>A calendar picker</td>
+</tr>
+</tbody>
+</table>
+<p>Choosing the right type is free usability. A phone user entering a
+number gets a number keyboard instead of hunting for digits.</p>
+<h3 id="worked-example-a-club-sign-up">Worked example: a club
+sign-up</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Coding Club Sign-Up&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Join Coding Club&lt;/h1&gt;
+  &lt;form action=&quot;https://example.com/club-signup&quot; method=&quot;post&quot;&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;student-name&quot;&gt;Full name&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;text&quot; id=&quot;student-name&quot; name=&quot;student_name&quot; autocomplete=&quot;name&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;student-email&quot;&gt;School email&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;email&quot; id=&quot;student-email&quot; name=&quot;student_email&quot; autocomplete=&quot;email&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;grade&quot;&gt;Grade (9–12)&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;number&quot; id=&quot;grade&quot; name=&quot;grade&quot; min=&quot;9&quot; max=&quot;12&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;start-date&quot;&gt;Date you can start&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;date&quot; id=&quot;start-date&quot; name=&quot;start_date&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;label for=&quot;pw&quot;&gt;Create a password&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;password&quot; id=&quot;pw&quot; name=&quot;password&quot; autocomplete=&quot;new-password&quot;&gt;
+    &lt;/p&gt;
+    &lt;p&gt;
+      &lt;button type=&quot;submit&quot;&gt;Sign me up&lt;/button&gt;
+    &lt;/p&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The <code>autocomplete</code> attribute tells the browser what kind
+of information belongs in a field, so it can offer to fill in a saved
+name or email, or suggest a strong password.</p>
+<h3 id="submit-buttons">Submit buttons</h3>
+<p>There are two ways to make a submit button:</p>
+<pre class="html"><code>&lt;input type=&quot;submit&quot; value=&quot;Send&quot;&gt;
+&lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;</code></pre>
+<p>Both work. The <code>&lt;button&gt;</code> element is more flexible
+because you can put other markup inside it, like an icon with text.
+Whichever you use, make the button text describe the action: “Sign me
+up” or “Search recipes” beats “Submit.”</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Never use
+<code>placeholder</code> text instead of a label. Placeholder text
+disappears as soon as someone starts typing, is usually light gray and
+hard to read, and isn’t reliably announced by all screen readers. Use a
+real <code>&lt;label&gt;</code> every time.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Every input needs a matching
+<code>&lt;label&gt;</code> (with <code>for</code> equal to the input’s
+<code>id</code>) and a <code>name</code>; choose the <code>type</code>
+that fits the data.</p>
+</blockquote>
+<h2 id="choices-checkboxes-radio-buttons-and-drop-downs">7.3 Choices:
+Checkboxes, Radio Buttons, and Drop-downs</h2>
+<p>When the answer comes from a fixed set of options, don’t make people
+type. Give them choices.</p>
+<h3 id="radio-buttons-pick-exactly-one">Radio buttons: pick exactly
+one</h3>
+<p>Radio buttons are named after old car radios, where pushing in one
+station button popped the others out. All radio buttons in a group share
+the same <code>name</code>; each has its own <code>value</code>. Only
+one in the group can be selected.</p>
+<pre class="html"><code>&lt;input type=&quot;radio&quot; id=&quot;size-s&quot; name=&quot;shirt_size&quot; value=&quot;S&quot;&gt;
+&lt;label for=&quot;size-s&quot;&gt;Small&lt;/label&gt;
+&lt;input type=&quot;radio&quot; id=&quot;size-m&quot; name=&quot;shirt_size&quot; value=&quot;M&quot; checked&gt;
+&lt;label for=&quot;size-m&quot;&gt;Medium&lt;/label&gt;
+&lt;input type=&quot;radio&quot; id=&quot;size-l&quot; name=&quot;shirt_size&quot; value=&quot;L&quot;&gt;
+&lt;label for=&quot;size-l&quot;&gt;Large&lt;/label&gt;</code></pre>
+<p>If the user picks Large, the server gets <code>shirt_size=L</code>.
+The <code>checked</code> attribute pre-selects an option.</p>
+<h3 id="checkboxes-pick-any-number">Checkboxes: pick any number</h3>
+<p>Checkboxes let users choose zero, one, or several options. Each one
+that is checked sends its name and value.</p>
+<pre class="html"><code>&lt;input type=&quot;checkbox&quot; id=&quot;int-games&quot; name=&quot;interests&quot; value=&quot;games&quot;&gt;
+&lt;label for=&quot;int-games&quot;&gt;Game design&lt;/label&gt;
+&lt;input type=&quot;checkbox&quot; id=&quot;int-web&quot; name=&quot;interests&quot; value=&quot;web&quot;&gt;
+&lt;label for=&quot;int-web&quot;&gt;Websites&lt;/label&gt;
+&lt;input type=&quot;checkbox&quot; id=&quot;int-robots&quot; name=&quot;interests&quot; value=&quot;robots&quot;&gt;
+&lt;label for=&quot;int-robots&quot;&gt;Robotics&lt;/label&gt;</code></pre>
+<p>A single checkbox also works well for yes/no questions, like “I agree
+to the club rules.”</p>
+<h3 id="grouping-with-fieldset-and-legend">Grouping with
+<code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></h3>
+<p>A group of radio buttons needs a question, like “T-shirt size.” Wrap
+the group in a <strong><code>&lt;fieldset&gt;</code></strong> and put
+the question in a <strong><code>&lt;legend&gt;</code></strong>, which
+must be the first thing inside the fieldset. Screen readers announce the
+legend along with each option: “T-shirt size, Medium, radio button,
+selected.”</p>
+<pre class="html"><code>&lt;fieldset&gt;
+  &lt;legend&gt;T-shirt size&lt;/legend&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;tee-s&quot; name=&quot;tee&quot; value=&quot;S&quot;&gt;
+  &lt;label for=&quot;tee-s&quot;&gt;Small&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;tee-m&quot; name=&quot;tee&quot; value=&quot;M&quot;&gt;
+  &lt;label for=&quot;tee-m&quot;&gt;Medium&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+<p>Fieldsets are also great for breaking a long form into sections, such
+as “Student information” and “Parent or guardian contact.”</p>
+<h3 id="drop-down-lists-with-select">Drop-down lists with
+<code>&lt;select&gt;</code></h3>
+<p>A <strong><code>&lt;select&gt;</code></strong> element creates a
+drop-down menu. Each choice is an
+<strong><code>&lt;option&gt;</code></strong>. Use a drop-down when there
+are many options (like a list of states) and a radio group would take
+too much space.</p>
+<pre class="html"><code>&lt;label for=&quot;lunch&quot;&gt;Lunch period&lt;/label&gt;
+&lt;select id=&quot;lunch&quot; name=&quot;lunch_period&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;-- Choose one --&lt;/option&gt;
+  &lt;option value=&quot;A&quot;&gt;A lunch&lt;/option&gt;
+  &lt;option value=&quot;B&quot;&gt;B lunch&lt;/option&gt;
+  &lt;option value=&quot;C&quot;&gt;C lunch&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+<p>For four or fewer options, radio buttons are usually easier because
+all choices are visible at once without an extra click.</p>
+<h3 id="longer-text-with-textarea">Longer text with
+<code>&lt;textarea&gt;</code></h3>
+<p>For a comment or a paragraph-length answer, use
+<strong><code>&lt;textarea&gt;</code></strong>. Unlike
+<code>&lt;input&gt;</code>, it has a closing tag, and any text between
+the tags appears as starting content (usually you’ll leave it empty).
+The <code>rows</code> attribute sets its visible height.</p>
+<pre class="html"><code>&lt;label for=&quot;why&quot;&gt;Why do you want to join?&lt;/label&gt;
+&lt;textarea id=&quot;why&quot; name=&quot;why_join&quot; rows=&quot;5&quot;&gt;&lt;/textarea&gt;</code></pre>
+<h3 id="file-uploads">File uploads</h3>
+<p><code>type="file"</code> lets the user choose a file from their
+device. The <code>accept</code> attribute suggests which file types are
+allowed. Forms with file inputs must use <code>method="post"</code> and
+<code>enctype="multipart/form-data"</code>, which tells the browser to
+send the file’s contents properly.</p>
+<pre class="html"><code>&lt;form action=&quot;https://example.com/upload&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+  &lt;label for=&quot;art&quot;&gt;Upload your artwork (PNG or JPEG)&lt;/label&gt;
+  &lt;input type=&quot;file&quot; id=&quot;art&quot; name=&quot;artwork&quot; accept=&quot;image/png, image/jpeg&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Use radio buttons for one choice,
+checkboxes for many, <code>&lt;select&gt;</code> for long lists,
+<code>&lt;textarea&gt;</code> for long answers, and
+<code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code> to give each
+group its question.</p>
+</blockquote>
+<h2 id="built-in-validation">7.4 Built-in Validation</h2>
+<p><strong>Validation</strong> means checking that input makes sense
+before using it. Is the email really an email? Did the user skip a
+required question? HTML5 can check many things in the browser with no
+programming, and the browser shows a helpful message if something’s
+wrong.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>What it checks</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>required</code></td>
+<td>Field can’t be empty</td>
+<td><code>&lt;input type="text" name="team" required&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>min</code> / <code>max</code></td>
+<td>Number or date range</td>
+<td><code>&lt;input type="number" min="1" max="5"&gt;</code></td>
+</tr>
+<tr class="odd">
+<td><code>minlength</code> / <code>maxlength</code></td>
+<td>Text length</td>
+<td><code>&lt;input type="text" minlength="3"&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>pattern</code></td>
+<td>Text must match a pattern (a <em>regular expression</em>)</td>
+<td><code>pattern="[0-9]{5}"</code> for a 5-digit ZIP</td>
+</tr>
+<tr class="odd">
+<td><code>type="email"</code></td>
+<td>Looks like an email address</td>
+<td><code>&lt;input type="email"&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="patterns">Patterns</h3>
+<p>A <strong>regular expression</strong> is a tiny language for
+describing text patterns. You only need a few pieces to get started:</p>
+<pre class="text"><code>[0-9]      any one digit
+[A-Za-z]   any one letter
+{5}        exactly 5 of the previous thing
+{3,8}      between 3 and 8 of the previous thing
++          one or more of the previous thing</code></pre>
+<p>So <code>[0-9]{5}</code> means “exactly five digits,” and
+<code>[A-Za-z0-9]{3,12}</code> means “3 to 12 letters or numbers.” When
+you use <code>pattern</code>, also explain the rule in plain words near
+the field. A good way is a hint connected with
+<code>aria-describedby</code>, so screen readers read it too.</p>
+<h3 id="worked-example-a-field-trip-permission-form">Worked example: a
+field trip permission form</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Field Trip Permission&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Science Museum Field Trip&lt;/h1&gt;
+  &lt;form action=&quot;https://example.com/permission&quot; method=&quot;post&quot;&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Student&lt;/legend&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;s-name&quot;&gt;Student name (required)&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;text&quot; id=&quot;s-name&quot; name=&quot;student_name&quot; required&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;s-id&quot;&gt;Student ID&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;text&quot; id=&quot;s-id&quot; name=&quot;student_id&quot; pattern=&quot;[0-9]{6}&quot;
+               aria-describedby=&quot;id-hint&quot; required&gt;
+        &lt;br&gt;&lt;small id=&quot;id-hint&quot;&gt;Six digits, found on your school ID card.&lt;/small&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Parent or guardian&lt;/legend&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;g-email&quot;&gt;Email (required)&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;email&quot; id=&quot;g-email&quot; name=&quot;guardian_email&quot; required
+               placeholder=&quot;name@example.com&quot;&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;g-phone&quot;&gt;Phone&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;tel&quot; id=&quot;g-phone&quot; name=&quot;guardian_phone&quot; autocomplete=&quot;tel&quot;&gt;
+      &lt;/p&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Lunch&lt;/legend&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;lunch-pack&quot; name=&quot;lunch&quot; value=&quot;packed&quot; required&gt;
+      &lt;label for=&quot;lunch-pack&quot;&gt;Packing a lunch&lt;/label&gt;&lt;br&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;lunch-school&quot; name=&quot;lunch&quot; value=&quot;school&quot;&gt;
+      &lt;label for=&quot;lunch-school&quot;&gt;School sack lunch&lt;/label&gt;
+    &lt;/fieldset&gt;
+
+    &lt;p&gt;
+      &lt;label for=&quot;notes&quot;&gt;Allergies or other notes for the chaperones&lt;/label&gt;&lt;br&gt;
+      &lt;textarea id=&quot;notes&quot; name=&quot;notes&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;agree&quot; name=&quot;permission&quot; value=&quot;yes&quot; required&gt;
+      &lt;label for=&quot;agree&quot;&gt;I give permission for my student to attend.&lt;/label&gt;
+    &lt;/p&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Send permission form&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Try submitting it empty. The browser stops you and points to the
+first problem. Type five digits in the student ID box and you’ll get a
+message too. Notice that <code>placeholder</code> is used here only for
+an <em>example</em> of the format, while the label still says what the
+field is.</p>
+<h3 id="client-side-checks-arent-enough">Client-side checks aren’t
+enough</h3>
+<p>Browser validation is for <em>convenience</em>, helping honest users
+fix mistakes quickly. It is not security. Anyone can turn it off, edit
+the HTML in their browser’s developer tools, or send data to the server
+without using your form at all. A real website always checks the data
+again on the server. Keep this in mind for AP CSP: you can never fully
+trust input that comes from outside your program.</p>
+<blockquote>
+<p><strong>Key idea:</strong> HTML validation catches mistakes early and
+kindly, but the server must always check the data again, because the
+browser is controlled by the user.</p>
+</blockquote>
+<h2 id="collecting-data-responsibly">7.5 Collecting Data
+Responsibly</h2>
+<p>The moment your form collects names, emails, birthdays, or photos,
+you’re handling <strong>personally identifiable information
+(PII)</strong>: data that can identify a real person. That’s a big
+responsibility, and it’s one of the most important “impact of computing”
+topics on the AP CSP exam.</p>
+<h3 id="ask-for-less">Ask for less</h3>
+<p>The safest data is data you never collect. Before adding a field,
+ask: <em>Do I actually need this?</em> A newsletter sign-up needs an
+email, not a birthday, home address, and phone number. Every extra field
+is something that could leak, and also one more reason people give up
+and leave the form.</p>
+<h3 id="tell-people-what-youll-do-with-it">Tell people what you’ll do
+with it</h3>
+<p>Next to the form, explain in plain language what the data is for, who
+will see it, and how long you’ll keep it. Larger sites post a full
+<strong>privacy policy</strong>. For a school club, a sentence or two is
+enough:</p>
+<pre class="html"><code>&lt;p&gt;&lt;small&gt;We use your email only to send club announcements. Only the club
+advisor can see the list, and we delete it at the end of the school year.&lt;/small&gt;&lt;/p&gt;</code></pre>
+<h3 id="protect-it-in-transit-and-in-storage">Protect it in transit and
+in storage</h3>
+<ul>
+<li><strong>Use HTTPS.</strong> If a form is on an <code>http://</code>
+page, anyone on the same Wi-Fi network could potentially read what’s
+typed. Browsers now warn users about forms on insecure pages.</li>
+<li><strong>Never store passwords as plain text.</strong> Real systems
+store a scrambled version called a <em>hash</em>. You won’t build that
+in this class, but you should know that a site that can email you your
+old password is doing something wrong.</li>
+<li><strong>Limit access.</strong> Only people who need the data should
+see it.</li>
+</ul>
+<h3 id="know-the-rules">Know the rules</h3>
+<p>Laws protect certain kinds of data. In the U.S., COPPA restricts
+collecting data from children under 13 without parent consent, and FERPA
+protects student education records. Many websites also follow Europe’s
+GDPR because they have visitors from there. You don’t need to memorize
+these, but you should know that collecting data about people comes with
+legal duties.</p>
+<h3 id="phishing-awareness">Phishing awareness</h3>
+<p>Forms are also the main tool of <strong>phishing</strong>: fake pages
+that look like a real login screen to steal passwords. Since you now
+know how easy it is to build a convincing form, check the address bar
+before you type a password anywhere, and never put a fake login form on
+a site as a “prank.”</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Make error messages and
+instructions visible as text, not just a red border. Color alone doesn’t
+help people who are color-blind or using a screen reader.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Collect only what you need, explain how
+you’ll use it, protect it with HTTPS and limited access, and respect the
+people behind the data.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Form</td>
+<td>A set of controls, wrapped in <code>&lt;form&gt;</code>, that
+collects input and sends it to a server</td>
+</tr>
+<tr class="even">
+<td><code>action</code></td>
+<td>Attribute giving the URL where form data is sent</td>
+</tr>
+<tr class="odd">
+<td><code>method</code></td>
+<td>Attribute choosing how data is sent: <code>get</code> (in the URL)
+or <code>post</code> (in the request body)</td>
+</tr>
+<tr class="even">
+<td>Name/value pair</td>
+<td>The unit of form data sent to the server, such as
+<code>grade=10</code></td>
+</tr>
+<tr class="odd">
+<td><code>&lt;label&gt;</code></td>
+<td>Visible text that names a control; linked with <code>for</code>
+matching the control’s <code>id</code></td>
+</tr>
+<tr class="even">
+<td>Radio button</td>
+<td>Control where users pick exactly one option from a group sharing a
+<code>name</code></td>
+</tr>
+<tr class="odd">
+<td>Checkbox</td>
+<td>Control that can be turned on or off; users may select several</td>
+</tr>
+<tr class="even">
+<td><code>&lt;select&gt;</code></td>
+<td>A drop-down list containing <code>&lt;option&gt;</code>
+elements</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;textarea&gt;</code></td>
+<td>A multi-line text box for longer answers</td>
+</tr>
+<tr class="even">
+<td><code>&lt;fieldset&gt;</code> / <code>&lt;legend&gt;</code></td>
+<td>A group of related controls and the caption that names the
+group</td>
+</tr>
+<tr class="odd">
+<td>Placeholder</td>
+<td>Hint text shown inside an empty field; never a replacement for a
+label</td>
+</tr>
+<tr class="even">
+<td>Validation</td>
+<td>Checking that input is complete and correctly formatted</td>
+</tr>
+<tr class="odd">
+<td><code>pattern</code></td>
+<td>Attribute requiring input to match a regular expression</td>
+</tr>
+<tr class="even">
+<td>PII</td>
+<td>Personally identifiable information: data that can identify a
+specific person</td>
+</tr>
+<tr class="odd">
+<td>HTTPS</td>
+<td>Encrypted version of HTTP that protects data traveling between
+browser and server</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>A search box sends <code>?q=pizza+recipes</code> in the URL. Which
+method is it using?
+<ul>
+<li>A. <code>POST</code></li>
+<li>B. <code>GET</code></li>
+<li>C. <code>SEND</code></li>
+<li>D. <code>FILE</code></li>
+</ul></li>
+<li>Which method should a login form use?
+<ul>
+<li>A. <code>GET</code>, so the password is visible for checking</li>
+<li>B. <code>GET</code>, because it is faster</li>
+<li>C. <code>POST</code>, so the password is not placed in the URL</li>
+<li>D. Either one; it makes no difference</li>
+</ul></li>
+<li>A text input is missing its <code>name</code> attribute. What
+happens when the form is submitted?
+<ul>
+<li>A. Its value is not sent to the server.</li>
+<li>B. The browser uses the <code>id</code> instead.</li>
+<li>C. The form will not submit.</li>
+<li>D. The value is sent with the name “input.”</li>
+</ul></li>
+<li>How do you connect a <code>&lt;label&gt;</code> to an
+<code>&lt;input&gt;</code>?
+<ul>
+<li>A. Give both the same <code>name</code></li>
+<li>B. Put the label after the input</li>
+<li>C. Set the label’s <code>for</code> to the input’s
+<code>id</code></li>
+<li>D. Use the <code>placeholder</code> attribute</li>
+</ul></li>
+<li>Users must choose exactly one pizza size from Small, Medium, and
+Large. Which control fits best?
+<ul>
+<li>A. Three checkboxes</li>
+<li>B. Three radio buttons with the same <code>name</code></li>
+<li>C. A <code>&lt;textarea&gt;</code></li>
+<li>D. Three radio buttons with different <code>name</code> values</li>
+</ul></li>
+<li>What does <code>pattern="[0-9]{4}"</code> require?
+<ul>
+<li>A. Any four characters</li>
+<li>B. A number less than 4</li>
+<li>C. Exactly four digits</li>
+<li>D. Up to four digits</li>
+</ul></li>
+<li>Why must a server check form data even when HTML validation is used?
+<ul>
+<li>A. HTML validation only works in Firefox.</li>
+<li>B. Users can bypass browser checks, so the browser can’t be
+trusted.</li>
+<li>C. Servers can’t read HTML.</li>
+<li>D. The <code>required</code> attribute is deprecated.</li>
+</ul></li>
+<li>A club newsletter sign-up asks for name, email, home address, and
+date of birth. What’s the best advice?
+<ul>
+<li>A. Keep all fields in case they are useful later.</li>
+<li>B. Add a phone number field too.</li>
+<li>C. Remove the fields that aren’t needed and explain how the email
+will be used.</li>
+<li>D. Switch the form to <code>GET</code>.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Pizza order.</strong> Build an order form with a
+<code>&lt;fieldset&gt;</code> of radio buttons for size, checkboxes for
+at least four toppings, a <code>&lt;select&gt;</code> for pickup or
+delivery, and a <code>&lt;textarea&gt;</code> for special instructions.
+Every control must have a label.</p></li>
+<li><p><strong>Account creation.</strong> Create a sign-up form with
+username (3–15 letters or numbers, using <code>pattern</code>), email,
+password (<code>minlength="10"</code>), and birthday
+(<code>type="date"</code>). Add a visible hint for each rule. Test it by
+entering bad data on purpose and screenshot the browser’s
+messages.</p></li>
+<li><p><strong>GET detective.</strong> Build a simple search form with
+<code>method="get"</code> and no <code>action</code>. Submit it and copy
+the resulting URL into your notes. Then change it to <code>post</code>
+and describe what’s different.</p></li>
+<li><p><strong>Accessibility audit.</strong> Take the field trip
+permission form, remove all the <code>for</code> attributes, and try
+using it with a screen reader and by clicking labels. Write down what
+broke. Then restore them.</p></li>
+<li><p><strong>Data minimization.</strong> Design a form for a school
+lost-and-found where students report a missing item. Include only the
+fields you truly need, and write a short privacy note under the form
+explaining what is collected and when it’s deleted. Explain in two or
+three sentences why you left out at least one field.</p></li>
+<li><p><strong>Portfolio upload.</strong> Build a form where a student
+uploads a project file (accept PDF or images only), picks their class
+period from a drop-down, and confirms with a required checkbox that the
+work is their own. Use the correct <code>method</code> and
+<code>enctype</code>.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — <code>GET</code> adds form data to the end of
+the URL as a query string.</li>
+<li><strong>C</strong> — <code>POST</code> keeps the password out of the
+URL, history, and logs (and HTTPS encrypts it).</li>
+<li><strong>A</strong> — Only controls with a <code>name</code> are
+included in the submitted data.</li>
+<li><strong>C</strong> — The label’s <code>for</code> must equal the
+input’s <code>id</code>.</li>
+<li><strong>B</strong> — Radio buttons sharing one <code>name</code>
+allow exactly one choice in the group.</li>
+<li><strong>C</strong> — <code>[0-9]</code> is one digit and
+<code>{4}</code> means exactly four of them.</li>
+<li><strong>B</strong> — Browser validation can be turned off or
+skipped, so the server must validate again.</li>
+<li><strong>C</strong> — Collect only what’s needed and tell people how
+their data will be used.</li>
+</ol>
+<div class="pager"><a href="web-ch06.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch08.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
