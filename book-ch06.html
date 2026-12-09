@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Programming with Python | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch05.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch07.html">Next chapter &rarr;</a></div><h1 id="chapter-6-programming-with-python">Chapter 6: Programming with
+Python</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> AAP — Algorithms and Programming;
+DAT — Data; CRD — Creative Development</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Use variables, assignment, and data types to store and update
+information in a program.</li>
+<li>Evaluate arithmetic expressions, including MOD, and Boolean
+expressions using AND, OR, and NOT.</li>
+<li>Write programs that use conditionals, nested conditionals, and
+loops, in both Python and AP pseudocode.</li>
+<li>Define and call procedures that take parameters and return
+values.</li>
+<li>Use libraries and APIs, including random number generation, to build
+simulations.</li>
+</ul>
+<h2 id="variables-data-and-expressions">6.1 Variables, Data, and
+Expressions</h2>
+<p>A program is a set of instructions, but instructions are useless
+without data to work on. This section covers how programs store and
+calculate with data.</p>
+<h3 id="variables-and-assignment">6.1.1 Variables and Assignment</h3>
+<p>A <strong>variable</strong> is an abstraction inside a program that
+holds a value. You can think of it as a labeled box: the label is the
+variable’s name, and the contents are its value. Each variable holds
+exactly one value at a time, and that value can change while the program
+runs.</p>
+<p>Putting a value into a variable is called
+<strong>assignment</strong>. AP pseudocode uses a left-pointing arrow;
+Python uses a single equals sign.</p>
+<table>
+<thead>
+<tr class="header">
+<th>AP pseudocode</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>score ← 0</code></td>
+<td><code>score = 0</code></td>
+</tr>
+<tr class="even">
+<td><code>score ← score + 10</code></td>
+<td><code>score = score + 10</code></td>
+</tr>
+<tr class="odd">
+<td><code>name ← "Jordan"</code></td>
+<td><code>name = "Jordan"</code></td>
+</tr>
+</tbody>
+</table>
+<p>The statement <code>score ← score + 10</code> might look like a
+broken math equation, but it is an instruction: “take the current value
+of <code>score</code>, add 10, and store the result back in
+<code>score</code>.” The right side is always evaluated first.</p>
+<p><strong>Worked example.</strong> Trace this code and track each
+variable:</p>
+<pre class="python"><code>a = 4
+b = 7
+a = b        # a is now 7
+b = a + 2    # b is now 9
+a = a * b    # a is now 63
+print(a, b)  # 63 9</code></pre>
+<p>Once <code>a</code> is assigned the value of <code>b</code>, its old
+value (4) is gone. A common beginner mistake is assuming variables
+“remember” older values or update automatically when other variables
+change. They do not; <code>b = a + 2</code> uses whatever <code>a</code>
+holds at that exact moment.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Assignment copies a value into a variable,
+replacing what was there. The right side is evaluated first, using the
+current values of any variables.</p>
+</blockquote>
+<h3 id="data-types">6.1.2 Data Types</h3>
+<p>Values come in different <strong>data types</strong>. The type
+determines what operations make sense.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Python name</th>
+<th>Examples</th>
+<th>What it represents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Integer</td>
+<td><code>int</code></td>
+<td><code>42</code>, <code>-7</code>, <code>0</code></td>
+<td>Whole numbers</td>
+</tr>
+<tr class="even">
+<td>Floating-point</td>
+<td><code>float</code></td>
+<td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td>
+<td>Numbers with a decimal part</td>
+</tr>
+<tr class="odd">
+<td>String</td>
+<td><code>str</code></td>
+<td><code>"hello"</code>, <code>"42"</code></td>
+<td>Text</td>
+</tr>
+<tr class="even">
+<td>Boolean</td>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>Logical true/false values</td>
+</tr>
+<tr class="odd">
+<td>List</td>
+<td><code>list</code></td>
+<td><code>[90, 85, 77]</code></td>
+<td>An ordered collection of values</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that <code>42</code> and <code>"42"</code> are different: the
+first is a number you can do arithmetic with; the second is text made of
+the characters 4 and 2. Python’s <code>input()</code> function always
+returns a string, so you must convert it with <code>int()</code> or
+<code>float()</code> before doing math.</p>
+<p>Choosing good variable names matters. <code>averageScore</code> or
+<code>average_score</code> tells a reader much more than <code>x</code>.
+Python programmers usually write names in lowercase with underscores
+(<code>average_score</code>), while AP pseudocode tends to use camelCase
+(<code>averageScore</code>).</p>
+<h3 id="arithmetic-expressions-and-mod">6.1.3 Arithmetic Expressions and
+MOD</h3>
+<p>An <strong>expression</strong> is any combination of values,
+variables, operators, and procedure calls that evaluates to a single
+value. Arithmetic operators follow the usual order of operations:
+parentheses first, then multiplication, division, and MOD (left to
+right), then addition and subtraction.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>AP pseudocode</th>
+<th>Python</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Addition</td>
+<td><code>a + b</code></td>
+<td><code>a + b</code></td>
+<td><code>7 + 3</code> → 10</td>
+</tr>
+<tr class="even">
+<td>Subtraction</td>
+<td><code>a - b</code></td>
+<td><code>a - b</code></td>
+<td><code>7 - 3</code> → 4</td>
+</tr>
+<tr class="odd">
+<td>Multiplication</td>
+<td><code>a * b</code></td>
+<td><code>a * b</code></td>
+<td><code>7 * 3</code> → 21</td>
+</tr>
+<tr class="even">
+<td>Division</td>
+<td><code>a / b</code></td>
+<td><code>a / b</code></td>
+<td><code>7 / 2</code> → 3.5</td>
+</tr>
+<tr class="odd">
+<td>Integer division</td>
+<td>(none)</td>
+<td><code>a // b</code></td>
+<td><code>7 // 2</code> → 3</td>
+</tr>
+<tr class="even">
+<td>Remainder</td>
+<td><code>a MOD b</code></td>
+<td><code>a % b</code></td>
+<td><code>7 MOD 2</code> → 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MOD</strong> gives the remainder after division.
+<code>17 MOD 5</code> is 2, because 17 ÷ 5 = 3 with 2 left over. MOD
+shows up constantly in programming:</p>
+<ul>
+<li><strong>Even or odd:</strong> <code>n MOD 2</code> is 0 if
+<code>n</code> is even and 1 if <code>n</code> is odd.</li>
+<li><strong>Divisibility:</strong> <code>n MOD 3 = 0</code> is true
+exactly when <code>n</code> is divisible by 3.</li>
+<li><strong>Wrapping around:</strong> a clock uses MOD 12; the day of
+the week uses MOD 7. If today is day 5 of the week (counting from 0),
+then 10 days from now is day <code>(5 + 10) MOD 7 = 1</code>.</li>
+<li><strong>Digits:</strong> <code>n MOD 10</code> gives the last digit
+of a positive integer.</li>
+</ul>
+<p><strong>Worked example.</strong> Evaluate
+<code>3 + 14 MOD 4 * 2</code>. MOD and multiplication have the same
+precedence and go left to right: <code>14 MOD 4</code> is 2, then
+<code>2 * 2</code> is 4, then <code>3 + 4</code> is 7.</p>
+<h3 id="strings-and-concatenation">6.1.4 Strings and Concatenation</h3>
+<p>A <strong>string</strong> is an ordered sequence of characters.
+<strong>Concatenation</strong> joins two strings end to end. In Python,
+the <code>+</code> operator concatenates strings:</p>
+<pre class="python"><code>first = &quot;Ada&quot;
+last = &quot;Lovelace&quot;
+full = first + &quot; &quot; + last
+print(full)              # Ada Lovelace
+print(len(full))         # 12
+print(full[0])           # A   (Python strings start at index 0)
+print(full[0:3])         # Ada (a substring: indexes 0, 1, 2)
+age = 36
+print(full + &quot; was &quot; + str(age))   # numbers must be converted with str()</code></pre>
+<p>A <strong>substring</strong> is part of an existing string. Python’s
+slice <code>full[0:3]</code> takes characters starting at index 0 up to,
+but not including, index 3. Trying <code>"Age: " + 36</code> causes an
+error because Python will not add a string to a number; you must write
+<code>"Age: " + str(36)</code>.</p>
+<h2 id="boolean-logic-and-conditionals">6.2 Boolean Logic and
+Conditionals</h2>
+<p>Programs become interesting when they make decisions. Decisions
+depend on Boolean values.</p>
+<h3 id="boolean-expressions">6.2.1 Boolean Expressions</h3>
+<p>A <strong>Boolean value</strong> is either true or false.
+<strong>Relational operators</strong> compare two values and produce a
+Boolean:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Meaning</th>
+<th>AP pseudocode</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>equal to</td>
+<td><code>a = b</code></td>
+<td><code>a == b</code></td>
+</tr>
+<tr class="even">
+<td>not equal to</td>
+<td><code>a ≠ b</code></td>
+<td><code>a != b</code></td>
+</tr>
+<tr class="odd">
+<td>greater than</td>
+<td><code>a &gt; b</code></td>
+<td><code>a &gt; b</code></td>
+</tr>
+<tr class="even">
+<td>less than</td>
+<td><code>a &lt; b</code></td>
+<td><code>a &lt; b</code></td>
+</tr>
+<tr class="odd">
+<td>greater than or equal</td>
+<td><code>a ≥ b</code></td>
+<td><code>a &gt;= b</code></td>
+</tr>
+<tr class="even">
+<td>less than or equal</td>
+<td><code>a ≤ b</code></td>
+<td><code>a &lt;= b</code></td>
+</tr>
+</tbody>
+</table>
+<p>Be careful: in Python, a single <code>=</code> means assignment and a
+double <code>==</code> means “is equal to.” In AP pseudocode, assignment
+is the arrow <code>←</code> and <code>=</code> is comparison.</p>
+<p><strong>Logical operators</strong> combine Boolean values:</p>
+<ul>
+<li><code>NOT condition</code> is true when the condition is false
+(Python: <code>not</code>).</li>
+<li><code>condition1 AND condition2</code> is true only when
+<strong>both</strong> are true (Python: <code>and</code>).</li>
+<li><code>condition1 OR condition2</code> is true when <strong>at least
+one</strong> is true (Python: <code>or</code>).</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+<th>A OR B</th>
+<th>NOT A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="even">
+<td>true</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> A theme park ride requires riders to
+be at least 48 inches tall, and riders under 10 must have an adult. Let
+<code>height ← 50</code>, <code>age ← 8</code>,
+<code>withAdult ← false</code>.</p>
+<ul>
+<li><code>height ≥ 48</code> → true</li>
+<li><code>age ≥ 10 OR withAdult</code> → false OR false → false</li>
+<li><code>(height ≥ 48) AND (age ≥ 10 OR withAdult)</code> → true AND
+false → <strong>false</strong>. The child may not ride alone.</li>
+</ul>
+<h3 id="if-and-ifelse">6.2.2 IF and IF/ELSE</h3>
+<p><strong>Selection</strong> lets a program choose which code to run.
+Here is the ride check in both languages:</p>
+<pre class="text"><code>IF ((height ≥ 48) AND (age ≥ 10 OR withAdult))
+{
+   DISPLAY(&quot;Enjoy the ride!&quot;)
+}
+ELSE
+{
+   DISPLAY(&quot;Sorry, you can&#39;t ride yet.&quot;)
+}</code></pre>
+<pre class="python"><code>if height &gt;= 48 and (age &gt;= 10 or with_adult):
+    print(&quot;Enjoy the ride!&quot;)
+else:
+    print(&quot;Sorry, you can&#39;t ride yet.&quot;)</code></pre>
+<p>If the condition is true, only the first block runs. If it is false,
+only the ELSE block runs. An IF without an ELSE simply does nothing when
+its condition is false.</p>
+<h3 id="nested-conditionals-and-elif">6.2.3 Nested Conditionals and
+elif</h3>
+<p>A <strong>nested conditional</strong> is a conditional inside another
+conditional. Python also offers <code>elif</code> (“else if”) to check
+several conditions in order. Only the first true branch runs.</p>
+<pre class="python"><code>def letter_grade(score):
+    if score &gt;= 90:
+        return &quot;A&quot;
+    elif score &gt;= 80:
+        return &quot;B&quot;
+    elif score &gt;= 70:
+        return &quot;C&quot;
+    else:
+        return &quot;Not passing yet&quot;</code></pre>
+<p>AP pseudocode has no <code>elif</code>, so the same logic uses nested
+IF/ELSE blocks:</p>
+<pre class="text"><code>PROCEDURE letterGrade(score)
+{
+   IF (score ≥ 90)
+   {
+      RETURN (&quot;A&quot;)
+   }
+   ELSE
+   {
+      IF (score ≥ 80)
+      {
+         RETURN (&quot;B&quot;)
+      }
+      ELSE
+      {
+         IF (score ≥ 70)
+         {
+            RETURN (&quot;C&quot;)
+         }
+         ELSE
+         {
+            RETURN (&quot;Not passing yet&quot;)
+         }
+      }
+   }
+}</code></pre>
+<p>Order matters. If we checked <code>score &gt;= 70</code> first, a
+score of 95 would get a “C,” because that branch would be true and run
+before the others were reached.</p>
+<blockquote>
+<p><strong>Key idea:</strong> In a chain of conditions, only the first
+true branch runs. Put the most specific (or highest) cases first.</p>
+</blockquote>
+<h2 id="loops-and-lists">6.3 Loops and Lists</h2>
+<p><strong>Iteration</strong> repeats code. Combined with lists, loops
+let a short program process thousands of values.</p>
+<h3 id="three-kinds-of-loops">6.3.1 Three Kinds of Loops</h3>
+<p>AP pseudocode has three loop forms, each with a Python
+equivalent:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>AP pseudocode</th>
+<th>Python</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>REPEAT n TIMES { ... }</code></td>
+<td><code>for i in range(n):</code></td>
+<td>You know how many times to repeat</td>
+</tr>
+<tr class="even">
+<td><code>REPEAT UNTIL (condition) { ... }</code></td>
+<td><code>while not condition:</code></td>
+<td>You repeat until something becomes true</td>
+</tr>
+<tr class="odd">
+<td><code>FOR EACH item IN aList { ... }</code></td>
+<td><code>for item in a_list:</code></td>
+<td>You want to visit every element of a list</td>
+</tr>
+</tbody>
+</table>
+<p>Watch out for one difference: <code>REPEAT UNTIL</code> stops when
+its condition becomes <strong>true</strong>, while Python’s
+<code>while</code> keeps going as long as its condition is
+<strong>true</strong>. That is why the translation uses
+<code>not</code>.</p>
+<p><strong>Worked example: doubling savings.</strong> Start with $1.
+Each day, the amount doubles. How many days until you have at least
+$1,000?</p>
+<pre class="text"><code>money ← 1
+days ← 0
+REPEAT UNTIL (money ≥ 1000)
+{
+   money ← money * 2
+   days ← days + 1
+}
+DISPLAY(days)</code></pre>
+<pre class="python"><code>money = 1
+days = 0
+while money &lt; 1000:
+    money = money * 2
+    days = days + 1
+print(days)    # 10, since 2**10 = 1024</code></pre>
+<p>If a loop’s condition can never become false (in Python) or never
+become true (in <code>REPEAT UNTIL</code>), you get an <strong>infinite
+loop</strong>. For example, if we forgot <code>money = money * 2</code>,
+the loop would run forever.</p>
+<h3 id="working-with-lists">6.3.2 Working with Lists</h3>
+<p>A <strong>list</strong> is an ordered sequence of elements. Each
+element has an <strong>index</strong>. The AP exam uses 1-based
+indexing; Python uses 0-based indexing. Accessing an index that does not
+exist is an error in both.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>AP pseudocode</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create a list</td>
+<td><code>scores ← [88, 92, 75]</code></td>
+<td><code>scores = [88, 92, 75]</code></td>
+</tr>
+<tr class="even">
+<td>Access first element</td>
+<td><code>scores[1]</code></td>
+<td><code>scores[0]</code></td>
+</tr>
+<tr class="odd">
+<td>Add to the end</td>
+<td><code>APPEND(scores, 100)</code></td>
+<td><code>scores.append(100)</code></td>
+</tr>
+<tr class="even">
+<td>Insert at position</td>
+<td><code>INSERT(scores, 2, 60)</code></td>
+<td><code>scores.insert(1, 60)</code></td>
+</tr>
+<tr class="odd">
+<td>Remove at position</td>
+<td><code>REMOVE(scores, 1)</code></td>
+<td><code>scores.pop(0)</code></td>
+</tr>
+<tr class="even">
+<td>Length</td>
+<td><code>LENGTH(scores)</code></td>
+<td><code>len(scores)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example: average of a list.</strong> Using lists lets
+one variable manage many values, which reduces complexity. Without a
+list, we would need <code>score1</code>, <code>score2</code>,
+<code>score3</code>, and so on.</p>
+<pre class="text"><code>total ← 0
+FOR EACH s IN scores
+{
+   total ← total + s
+}
+average ← total / LENGTH(scores)</code></pre>
+<pre class="python"><code>scores = [88, 92, 75, 100]
+total = 0
+for s in scores:
+    total = total + s
+average = total / len(scores)
+print(average)    # 88.75</code></pre>
+<p>A common pattern called <strong>filtering</strong> builds a new list
+containing only some elements:</p>
+<pre class="python"><code>passing = []
+for s in scores:
+    if s &gt;= 80:
+        passing.append(s)
+print(passing)    # [88, 92, 100]</code></pre>
+<h3 id="common-loop-and-list-mistakes">6.3.3 Common Loop and List
+Mistakes</h3>
+<p>Loops and lists are powerful, but they are also where many bugs hide.
+Watch for these three classic mistakes.</p>
+<p><strong>Off-by-one errors.</strong> These happen when a loop runs one
+time too many or one time too few. Python’s <code>range(n)</code>
+produces the numbers 0 through n − 1, not 1 through n. So
+<code>range(1, 10)</code> gives 1 through 9 and leaves out 10. If you
+want 1 through 10, you need <code>range(1, 11)</code>. When translating
+AP pseudocode, remember that a list’s last element is
+<code>aList[LENGTH(aList)]</code> in AP pseudocode but
+<code>a_list[len(a_list) - 1]</code> in Python.</p>
+<p><strong>Forgetting to update the loop variable.</strong> A
+<code>while</code> loop depends on something changing inside it. If
+nothing in the loop body moves the condition toward false, the loop
+never ends. Before running a <code>while</code> loop, ask yourself:
+“What changes each time through, and how will this eventually stop?”</p>
+<p><strong>Resetting an accumulator inside the loop.</strong> An
+<strong>accumulator</strong> is a variable, like <code>total</code> or
+<code>count</code>, that collects a result as the loop runs. It must be
+set to its starting value <em>before</em> the loop. If you write
+<code>total = 0</code> inside the loop, the total is erased on every
+pass, and the final answer will be just the last value.</p>
+<p><strong>Worked example.</strong> A student wants to add the numbers 1
+through 5 and writes:</p>
+<pre class="python"><code>for i in range(5):
+    total = 0
+    total = total + i
+print(total)    # prints 4, not 15</code></pre>
+<p>There are two bugs. <code>total = 0</code> is inside the loop, so the
+sum is reset every time, and <code>range(5)</code> produces 0 through 4
+instead of 1 through 5. The fixed version moves the accumulator out and
+adjusts the range:</p>
+<pre class="python"><code>total = 0
+for i in range(1, 6):
+    total = total + i
+print(total)    # 15</code></pre>
+<p>Tracing a loop by hand, writing down each variable’s value after
+every pass, is the most reliable way to catch these mistakes before the
+computer does.</p>
+<h2 id="procedures-parameters-and-return-values">6.4 Procedures,
+Parameters, and Return Values</h2>
+<p>As programs grow, repeating the same code in many places becomes
+messy and error-prone. <strong>Procedures</strong> fix this.</p>
+<h3 id="defining-and-calling-procedures">6.4.1 Defining and Calling
+Procedures</h3>
+<p>A <strong>procedure</strong> is a named group of instructions that
+may have parameters and may return a value. (Python calls them
+<strong>functions</strong>, and other languages may call them methods.)
+Defining a procedure creates it; <strong>calling</strong> it runs
+it.</p>
+<p>A <strong>parameter</strong> is an input variable listed in the
+procedure’s definition. An <strong>argument</strong> is the actual value
+passed in when the procedure is called.</p>
+<pre class="text"><code>PROCEDURE area(length, width)
+{
+   RETURN (length * width)
+}
+
+roomArea ← area(12, 10)
+DISPLAY(roomArea)</code></pre>
+<pre class="python"><code>def area(length, width):
+    return length * width
+
+room_area = area(12, 10)
+print(room_area)    # 120</code></pre>
+<p>Here <code>length</code> and <code>width</code> are parameters;
+<code>12</code> and <code>10</code> are arguments. The
+<code>RETURN</code> statement sends a value back to the place where the
+procedure was called and immediately ends the procedure.</p>
+<h3 id="why-procedures-matter-procedural-abstraction">6.4.2 Why
+Procedures Matter: Procedural Abstraction</h3>
+<p><strong>Procedural abstraction</strong> means you can use a procedure
+knowing only <em>what</em> it does, not <em>how</em> it does it. You
+call <code>len()</code> in Python constantly without ever seeing its
+code. Procedures help in several ways:</p>
+<ul>
+<li><strong>Reuse:</strong> write the code once, call it many
+times.</li>
+<li><strong>Readability:</strong> a call like
+<code>is_leap_year(2028)</code> explains itself.</li>
+<li><strong>Easier changes:</strong> fix a bug in one place, and every
+call benefits.</li>
+<li><strong>Generalization:</strong> parameters let one procedure handle
+many situations. Instead of <code>area_of_12_by_10()</code>, we write
+<code>area(length, width)</code>.</li>
+</ul>
+<p><strong>Worked example: a procedure with selection
+inside.</strong></p>
+<pre class="python"><code>def is_leap_year(year):
+    if year % 400 == 0:
+        return True
+    elif year % 100 == 0:
+        return False
+    else:
+        return year % 4 == 0
+
+print(is_leap_year(2024))   # True
+print(is_leap_year(1900))   # False
+print(is_leap_year(2000))   # True</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Parameters make a procedure general;
+return values let its result be used elsewhere in the program.
+Displaying a value is not the same as returning it.</p>
+</blockquote>
+<p>That last point trips up many students. A procedure that only
+<code>print</code>s a result shows it on the screen, but the rest of the
+program cannot store or use that value. A procedure that
+<code>return</code>s a value hands it back so it can be saved in a
+variable, compared, or passed to another procedure.</p>
+<h2 id="libraries-randomness-and-simulations">6.5 Libraries, Randomness,
+and Simulations</h2>
+<p>You rarely need to build everything from scratch. Programmers rely on
+code that others have already written and tested.</p>
+<h3 id="libraries-and-apis">6.5.1 Libraries and APIs</h3>
+<p>A <strong>software library</strong> is a collection of procedures
+that can be used in programs. Python includes a large standard library
+(<code>math</code>, <code>random</code>, <code>datetime</code>, and
+more), and thousands of additional libraries are available online. To
+use a library, you import it:</p>
+<pre class="python"><code>import math
+print(math.sqrt(144))    # 12.0
+print(math.pi)           # 3.141592653589793</code></pre>
+<p>An <strong>API (Application Program Interface)</strong> is the
+specification of how the procedures in a library or service behave and
+how they can be used: their names, parameters, return values, and any
+rules. Good <strong>documentation</strong> for an API is essential,
+because it tells you how to use the procedures without reading their
+code. Web services also offer APIs; a weather app might call a weather
+service’s API to request today’s forecast for a ZIP code.</p>
+<h3 id="random-values">6.5.2 Random Values</h3>
+<p>AP pseudocode includes <code>RANDOM(a, b)</code>, which returns a
+random integer from <code>a</code> to <code>b</code>, <strong>including
+both ends</strong>. Python’s <code>random.randint(a, b)</code> works the
+same way.</p>
+<pre class="python"><code>import random
+die = random.randint(1, 6)     # 1, 2, 3, 4, 5, or 6, each equally likely
+print(die)</code></pre>
+<p>Because the output changes from run to run, programs that use
+randomness can produce different results each time. When testing such
+programs, think about every possible value. For example,
+<code>RANDOM(1, 6) + RANDOM(1, 6)</code> can produce any integer from 2
+to 12, but 7 is much more likely than 2 or 12, because more combinations
+add up to 7.</p>
+<h3 id="simulations">6.5.3 Simulations</h3>
+<p>A <strong>simulation</strong> is a program that imitates a real-world
+event or process, usually simplified, so that we can study it.
+Simulations let us experiment when the real thing is too expensive,
+dangerous, slow, or impossible: modeling disease spread, traffic,
+weather, or a new game’s balance. Simulations always involve
+<strong>abstraction</strong>: they leave out details. That makes them
+practical but can introduce bias or inaccuracy if important details are
+removed.</p>
+<p><strong>Worked example: flipping coins.</strong> What fraction of the
+time do we get at least 7 heads in 10 coin flips? Instead of flipping
+real coins thousands of times, we simulate:</p>
+<pre class="python"><code>import random
+
+def heads_in_ten():
+    heads = 0
+    for flip in range(10):
+        if random.randint(1, 2) == 1:    # 1 means heads
+            heads = heads + 1
+    return heads
+
+trials = 100000
+count = 0
+for t in range(trials):
+    if heads_in_ten() &gt;= 7:
+        count = count + 1
+
+print(&quot;Estimated probability:&quot;, count / trials)</code></pre>
+<p>The exact answer is 176/1024, about 0.172, and the simulation’s
+estimate typically lands very close to that. The more trials we run, the
+closer the estimate tends to get. Here is the inner procedure in AP
+pseudocode:</p>
+<pre class="text"><code>PROCEDURE headsInTen()
+{
+   heads ← 0
+   REPEAT 10 TIMES
+   {
+      IF (RANDOM(1, 2) = 1)
+      {
+         heads ← heads + 1
+      }
+   }
+   RETURN (heads)
+}</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Simulations use abstraction and randomness
+to model real-world situations. They can produce useful estimates
+quickly, but they are only as accurate as the assumptions built into
+them.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variable</td>
+<td>A named abstraction in a program that holds one value at a
+time.</td>
+</tr>
+<tr class="even">
+<td>Assignment</td>
+<td>Storing a value in a variable, replacing its previous value.</td>
+</tr>
+<tr class="odd">
+<td>Data type</td>
+<td>The kind of value, such as integer, float, string, Boolean, or
+list.</td>
+</tr>
+<tr class="even">
+<td>Expression</td>
+<td>A combination of values, variables, operators, and calls that
+evaluates to a single value.</td>
+</tr>
+<tr class="odd">
+<td>MOD</td>
+<td>An operator that returns the remainder after dividing one integer by
+another.</td>
+</tr>
+<tr class="even">
+<td>String</td>
+<td>An ordered sequence of characters.</td>
+</tr>
+<tr class="odd">
+<td>Concatenation</td>
+<td>Joining two or more strings end to end.</td>
+</tr>
+<tr class="even">
+<td>Boolean value</td>
+<td>A value that is either true or false.</td>
+</tr>
+<tr class="odd">
+<td>Nested conditional</td>
+<td>A conditional statement placed inside another conditional
+statement.</td>
+</tr>
+<tr class="even">
+<td>Iteration</td>
+<td>Repeating a portion of a program, as in a loop.</td>
+</tr>
+<tr class="odd">
+<td>List</td>
+<td>An ordered sequence of elements, each with an index.</td>
+</tr>
+<tr class="even">
+<td>Procedure</td>
+<td>A named group of instructions that may have parameters and return a
+value.</td>
+</tr>
+<tr class="odd">
+<td>Parameter</td>
+<td>An input variable in a procedure’s definition that receives an
+argument’s value when called.</td>
+</tr>
+<tr class="even">
+<td>API</td>
+<td>The specification of how the procedures in a library or service
+behave and can be used.</td>
+</tr>
+<tr class="odd">
+<td>Simulation</td>
+<td>A program that imitates a real-world process, using abstraction, to
+study it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> What is displayed by the following code
+segment?</p>
+<pre class="text"><code>x ← 5
+y ← 3
+x ← x + y
+y ← x - y
+DISPLAY(y)</code></pre>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 5</li>
+<li>D. 8</li>
+</ul>
+<p><strong>2.</strong> What is the value of <code>23 MOD 6</code>?</p>
+<ul>
+<li>A. 3</li>
+<li>B. 4</li>
+<li>C. 5</li>
+<li>D. 17</li>
+</ul>
+<p><strong>3.</strong> Which expression is true when <code>n</code> is
+an even number greater than 10, and false otherwise?</p>
+<ul>
+<li>A. <code>(n MOD 2 = 0) OR (n &gt; 10)</code></li>
+<li>B. <code>(n MOD 2 = 0) AND (n &gt; 10)</code></li>
+<li>C. <code>(n MOD 2 = 1) AND (n &gt; 10)</code></li>
+<li>D. <code>NOT (n MOD 2 = 0) AND (n &gt; 10)</code></li>
+</ul>
+<p><strong>4.</strong> What does the following Python code print?</p>
+<pre class="python"><code>word = &quot;code&quot;
+result = &quot;&quot;
+for ch in word:
+    result = ch + result
+print(result)</code></pre>
+<ul>
+<li>A. code</li>
+<li>B. edoc</li>
+<li>C. cccc</li>
+<li>D. e</li>
+</ul>
+<p><strong>5.</strong> The list <code>nums ← [10, 20, 30]</code> is used
+in the code below. What is <code>nums</code> afterward?</p>
+<pre class="text"><code>APPEND(nums, 40)
+INSERT(nums, 1, 5)
+REMOVE(nums, 3)</code></pre>
+<ul>
+<li>A. [5, 10, 30, 40]</li>
+<li>B. [5, 10, 20, 40]</li>
+<li>C. [10, 5, 30, 40]</li>
+<li>D. [5, 20, 30, 40]</li>
+</ul>
+<p><strong>6.</strong> Which of the following best explains why a
+programmer would use a parameter in a procedure?</p>
+<ul>
+<li>A. It allows the procedure to work with different input values,
+making it more general.</li>
+<li>B. It guarantees the procedure runs faster.</li>
+<li>C. It prevents the procedure from returning a value.</li>
+<li>D. It is required for a procedure to display output.</li>
+</ul>
+<p><strong>7.</strong> A program contains the statement
+<code>roll ← RANDOM(1, 4) + RANDOM(1, 4)</code>. Which of the following
+values can <code>roll</code> NOT be?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 5</li>
+<li>C. 8</li>
+<li>D. 9</li>
+</ul>
+<p><strong>8.</strong> A simulation models the spread of a cold through
+a school but ignores the fact that some students are absent. Which
+statement is most accurate?</p>
+<ul>
+<li>A. The simulation is useless because all simulations must include
+every detail.</li>
+<li>B. The simulation is an abstraction; leaving out details makes it
+simpler but may make its results less accurate.</li>
+<li>C. The simulation will always give the exact real-world answer.</li>
+<li>D. Simulations cannot use random numbers.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Trace it.</strong> Trace the following and give the final
+values of <code>a</code>, <code>b</code>, and <code>c</code>:
+<code>a ← 2</code>, <code>b ← a * 3</code>, <code>c ← b MOD 4</code>,
+<code>a ← c + b</code>, <code>b ← a - c</code>.</p></li>
+<li><p><strong>Even or odd.</strong> Write a Python function
+<code>describe(n)</code> that returns the string <code>"even"</code> or
+<code>"odd"</code> using MOD. Then write the same procedure in AP
+pseudocode.</p></li>
+<li><p><strong>Ticket prices.</strong> A movie theater charges $6 for
+children under 12, $8 for seniors 65 and older, and $11 for everyone
+else. On Tuesdays, everyone gets $2 off. Write a Python function
+<code>ticket_price(age, is_tuesday)</code> that returns the correct
+price. Test it with at least four different inputs.</p></li>
+<li><p><strong>List processing.</strong> Write a Python function
+<code>count_above(numbers, limit)</code> that returns how many values in
+the list are greater than <code>limit</code>. Then rewrite it in AP
+pseudocode using <code>FOR EACH</code>.</p></li>
+<li><p><strong>Dice simulation.</strong> Write a program that rolls two
+six-sided dice 10,000 times and counts how often each total from 2 to 12
+appears. Which total occurs most often? Explain why using the number of
+combinations.</p></li>
+<li><p><strong>Return vs. display.</strong> Explain the difference
+between a procedure that displays a result and one that returns a
+result. Give a short example where only the returning version would
+work.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>C</strong> — After <code>x ← 8</code>,
+<code>y ← 8 − 3 = 5</code>, so 5 is displayed.</li>
+<li><strong>C</strong> — 23 ÷ 6 is 3 with remainder 5.</li>
+<li><strong>B</strong> — Both conditions (even, and greater than 10)
+must be true, which requires AND.</li>
+<li><strong>B</strong> — Each character is added to the front of
+<code>result</code>, building the word in reverse.</li>
+<li><strong>A</strong> — After APPEND: [10, 20, 30, 40]; after INSERT at
+1: [5, 10, 20, 30, 40]; removing index 3 (20) gives [5, 10, 30,
+40].</li>
+<li><strong>A</strong> — Parameters let one procedure handle many
+inputs, which generalizes it.</li>
+<li><strong>D</strong> — The largest possible sum is 4 + 4 = 8, so 9 is
+impossible.</li>
+<li><strong>B</strong> — Simulations are abstractions; removing details
+simplifies them but can reduce accuracy or introduce bias.</li>
+</ol>
+<div class="pager"><a href="book-ch05.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch07.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Algorithms | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch04.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch06.html">Next chapter &rarr;</a></div><h1 id="chapter-5-algorithms">Chapter 5: Algorithms</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> AAP — Algorithms and Programming;
+CRD — Creative Development</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Define an algorithm and identify sequencing, selection, and
+iteration in an algorithm.</li>
+<li>Express algorithms in natural language, AP pseudocode, flowcharts,
+and Python.</li>
+<li>Trace linear search and binary search and count the number of steps
+each requires.</li>
+<li>Explain how a simple sorting algorithm puts a list in order.</li>
+<li>Compare algorithms that run in reasonable time with those that run
+in unreasonable time, and explain why heuristics are sometimes
+used.</li>
+<li>Recognize that some problems are undecidable and cannot be solved by
+any algorithm in every case.</li>
+</ul>
+<h2 id="what-is-an-algorithm">5.1 What Is an Algorithm?</h2>
+<p>You follow algorithms every day without calling them that. A recipe
+for pancakes, the steps to tie a shoe, and the instructions for
+assembling a bookshelf are all step-by-step procedures designed to reach
+a goal. In computer science, we use a more careful definition.</p>
+<h3 id="a-working-definition">5.1.1 A Working Definition</h3>
+<p>An <strong>algorithm</strong> is a finite set of instructions that
+accomplishes a specific task. A good algorithm has a few important
+properties:</p>
+<ul>
+<li><strong>Finite:</strong> it eventually stops. A procedure that runs
+forever is not a useful algorithm.</li>
+<li><strong>Unambiguous:</strong> each step means exactly one thing.
+“Add some salt” is fine for a cook but not for a computer; “add 2 grams
+of salt” is precise.</li>
+<li><strong>Has inputs and outputs:</strong> it takes in data (possibly
+none) and produces a result.</li>
+<li><strong>Effective:</strong> each step can actually be carried
+out.</li>
+</ul>
+<p>An algorithm is an idea, not a program. The same algorithm can be
+written in English, drawn as a flowchart, written in AP pseudocode, or
+coded in Python, Java, or any other language. A <strong>program</strong>
+is an algorithm written in a language a computer can execute.</p>
+<blockquote>
+<p><strong>Key idea:</strong> An algorithm is the plan; a program is one
+way of writing that plan for a computer. Different programming languages
+can express the same algorithm.</p>
+</blockquote>
+<h3 id="the-three-building-blocks">5.1.2 The Three Building Blocks</h3>
+<p>Remarkably, every algorithm can be built from just three kinds of
+structure:</p>
+<ol type="1">
+<li><strong>Sequencing</strong> — doing steps in order, one after
+another.</li>
+<li><strong>Selection</strong> — choosing which steps to do based on a
+condition (an “if”).</li>
+<li><strong>Iteration</strong> — repeating steps, either a set number of
+times or until a condition is met (a loop).</li>
+</ol>
+<p>Consider an algorithm for a school’s late-arrival desk:</p>
+<ol type="1">
+<li>Scan the student ID. <em>(sequencing)</em></li>
+<li>If the student has a parent note, record “excused”; otherwise record
+“unexcused.” <em>(selection)</em></li>
+<li>Repeat steps 1–2 for every student in line.
+<em>(iteration)</em></li>
+</ol>
+<p>Sequencing matters more than it looks. Changing the order of steps
+can change the result. “Add 5, then double” applied to 3 gives (3 + 5) ×
+2 = 16, but “double, then add 5” gives 3 × 2 + 5 = 11.</p>
+<h3 id="combining-and-reusing-algorithms">5.1.3 Combining and Reusing
+Algorithms</h3>
+<p>Algorithms can be built from other algorithms. Once you have an
+algorithm that finds the largest number in a list, you can use it inside
+a bigger algorithm that ranks the top students in a class. Reusing
+algorithms that are already known to be correct saves time and reduces
+errors. Some algorithms are so common that you should recognize them on
+sight: finding a maximum or minimum, computing a sum or average,
+checking whether a number is divisible by another (using MOD), and
+searching a list for a value.</p>
+<p>It is also true that different algorithms can solve the same problem.
+Two students might write completely different steps to find the average
+of a list, and both can be correct. Later in this chapter we will see
+that correct algorithms can differ greatly in how <em>efficient</em>
+they are.</p>
+<h2 id="expressing-algorithms">5.2 Expressing Algorithms</h2>
+<p>Before writing code, programmers often sketch an algorithm in a form
+that is easier to think about. The AP CSP exam uses its own pseudocode,
+and flowcharts are a common visual tool.</p>
+<h3 id="natural-language">5.2.1 Natural Language</h3>
+<p>The simplest way is plain language with numbered steps. Here is an
+algorithm to find the largest number in a list:</p>
+<ol type="1">
+<li>Set <code>max</code> to the first number in the list.</li>
+<li>For each number in the list, if the number is greater than
+<code>max</code>, set <code>max</code> to that number.</li>
+<li>When every number has been checked, report <code>max</code>.</li>
+</ol>
+<p>Natural language is easy to read but can be imprecise. For example,
+what should happen if the list is empty?</p>
+<h3 id="ap-pseudocode-and-python">5.2.2 AP Pseudocode and Python</h3>
+<p>AP pseudocode is a simple, language-neutral notation that appears on
+the exam reference sheet. Arrows (←) mean assignment, and <strong>lists
+start at index 1</strong>. Here is the same “find the maximum”
+algorithm:</p>
+<pre class="text"><code>PROCEDURE findMax(numList)
+{
+   max ← numList[1]
+   FOR EACH num IN numList
+   {
+      IF (num &gt; max)
+      {
+         max ← num
+      }
+   }
+   RETURN (max)
+}</code></pre>
+<p>And in Python, where lists start at index <strong>0</strong>:</p>
+<pre class="python"><code>def find_max(num_list):
+    largest = num_list[0]
+    for num in num_list:
+        if num &gt; largest:
+            largest = num
+    return largest
+
+print(find_max([12, 45, 7, 88, 23]))   # 88</code></pre>
+<p>Notice how closely the two match. Python uses indentation where AP
+pseudocode uses curly braces, and Python’s first element is
+<code>num_list[0]</code> while the AP version is
+<code>numList[1]</code>. (We use the name <code>largest</code> in Python
+because <code>max</code> is already the name of a built-in Python
+function.)</p>
+<h3 id="flowcharts">5.2.3 Flowcharts</h3>
+<p>A <strong>flowchart</strong> represents an algorithm as a diagram of
+shapes connected by arrows. By convention, ovals mark start and end,
+rectangles are actions, diamonds are decisions with “yes/no” or
+“true/false” branches, and arrows show which step comes next. Here is a
+text version of a flowchart for a guessing game:</p>
+<pre class="text"><code>        ( START )
+            |
+   [ secret ← RANDOM(1, 10) ]
+            |
+   [ guess ← INPUT() ]  &lt;---------------+
+            |                           |
+    &lt; guess = secret ? &gt; --- false ---&gt; [ DISPLAY(&quot;Try again&quot;) ]
+            |
+          true
+            |
+   [ DISPLAY(&quot;You got it!&quot;) ]
+            |
+         ( END )</code></pre>
+<p>The arrow looping back from “Try again” to the input step is
+iteration. The diamond is selection. The top-to-bottom flow is
+sequencing. Flowcharts are especially useful for spotting loops that
+never end and decisions that are missing a branch.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Natural language, pseudocode, flowcharts,
+and programming languages are different ways to express the same
+algorithm. Choose the one that helps you think clearly and communicate
+with others.</p>
+</blockquote>
+<h2 id="searching-linear-vs.-binary">5.3 Searching: Linear
+vs. Binary</h2>
+<p>Searching is one of the most common tasks a computer performs.
+Whenever you search your contacts, look up a product, or check whether a
+username is taken, a search algorithm is at work. We will compare two
+approaches.</p>
+<h3 id="linear-sequential-search">5.3.1 Linear (Sequential) Search</h3>
+<p><strong>Linear search</strong> checks each element of a list one at a
+time, from the beginning, until it finds the target or reaches the
+end.</p>
+<pre class="text"><code>PROCEDURE linearSearch(list, target)
+{
+   index ← 1
+   REPEAT UNTIL (index &gt; LENGTH(list))
+   {
+      IF (list[index] = target)
+      {
+         RETURN (index)
+      }
+      index ← index + 1
+   }
+   RETURN (-1)
+}</code></pre>
+<pre class="python"><code>def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i          # position in Python (0-based)
+    return -1                 # not found</code></pre>
+<p>Linear search works on <strong>any</strong> list, sorted or not. Its
+cost depends on where the target is:</p>
+<ul>
+<li><strong>Best case:</strong> the target is first: 1 comparison.</li>
+<li><strong>Worst case:</strong> the target is last or not in the list:
+n comparisons for a list of n elements.</li>
+</ul>
+<p>For a list of 1,000 names, linear search may need up to 1,000
+comparisons. For a list of 1,000,000 names, it may need 1,000,000.</p>
+<h3 id="binary-search">5.3.2 Binary Search</h3>
+<p>If the list is <strong>sorted</strong>, we can do much better.
+<strong>Binary search</strong> checks the middle element. If the middle
+element is the target, it is done. If the target is smaller, it throws
+away the right half; if larger, it throws away the left half. Then it
+repeats on the remaining half.</p>
+<p>You already use this idea when guessing a number between 1 and 100: a
+smart guesser starts with 50, then 25 or 75, and so on, cutting the
+possibilities in half each time.</p>
+<p><strong>Worked example.</strong> Search for 52 in this sorted list of
+15 numbers (positions use AP-style 1-based indexing):</p>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Position</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Value</td>
+<td>3</td>
+<td>8</td>
+<td>12</td>
+<td>17</td>
+<td>21</td>
+<td>25</td>
+<td>30</td>
+<td>34</td>
+<td>40</td>
+<td>47</td>
+<td>52</td>
+<td>58</td>
+<td>63</td>
+<td>71</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Low</th>
+<th>High</th>
+<th>Middle</th>
+<th>Value at middle</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>15</td>
+<td>8</td>
+<td>34</td>
+<td>52 &gt; 34, search right half</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>9</td>
+<td>15</td>
+<td>12</td>
+<td>58</td>
+<td>52 &lt; 58, search left half</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>9</td>
+<td>11</td>
+<td>10</td>
+<td>47</td>
+<td>52 &gt; 47, search right half</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>11</td>
+<td>11</td>
+<td>11</td>
+<td>52</td>
+<td>Found it!</td>
+</tr>
+</tbody>
+</table>
+<p>Binary search found 52 in <strong>4</strong> comparisons. Linear
+search would have needed <strong>11</strong> (checking positions 1
+through 11).</p>
+<p>Here is binary search in Python:</p>
+<pre class="python"><code>def binary_search(items, target):
+    low = 0
+    high = len(items) - 1
+    steps = 0
+    while low &lt;= high:
+        steps = steps + 1
+        mid = (low + high) // 2
+        if items[mid] == target:
+            print(&quot;Found in&quot;, steps, &quot;steps&quot;)
+            return mid
+        elif target &lt; items[mid]:
+            high = mid - 1
+        else:
+            low = mid + 1
+    print(&quot;Not found after&quot;, steps, &quot;steps&quot;)
+    return -1
+
+data = [3, 8, 12, 17, 21, 25, 30, 34, 40, 47, 52, 58, 63, 71, 80]
+binary_search(data, 52)    # Found in 4 steps</code></pre>
+<h3 id="counting-the-steps">5.3.3 Counting the Steps</h3>
+<p>Each comparison in binary search cuts the remaining list roughly in
+half. So the worst-case number of comparisons grows like the number of
+times you can halve n before reaching 1, which is about log₂(n). More
+precisely, binary search needs at most ⌊log₂ n⌋ + 1 comparisons.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>List size (n)</th>
+<th>Linear search, worst case</th>
+<th>Binary search, worst case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15</td>
+<td>15</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>1,000</td>
+<td>1,000</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>1,000,000</td>
+<td>1,000,000</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>1,000,000,000</td>
+<td>1,000,000,000</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>Doubling the list size adds only <strong>one</strong> extra step to
+binary search, but doubles the work for linear search.</p>
+<p>There is a catch: binary search only works on sorted data. If a list
+is unsorted and you will only search it once, sorting it first may cost
+more than a single linear search. If you will search it many times,
+sorting once and then using binary search pays off.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Binary search is far faster than linear
+search on large lists, but it requires the data to be sorted. Linear
+search works on any list.</p>
+</blockquote>
+<h3 id="choosing-a-search-in-practice">5.3.4 Choosing a Search in
+Practice</h3>
+<p>Which search should a programmer actually use? It depends on the
+situation, and thinking through the tradeoffs is a skill the AP exam
+tests directly.</p>
+<p>Suppose a school library keeps a list of 20,000 book titles in
+alphabetical order, and students search it hundreds of times a day.
+Binary search is the clear winner: each lookup takes at most 15
+comparisons instead of up to 20,000. Keeping the list sorted costs a
+little extra work whenever a new book is added, but that cost is paid
+rarely while the savings are enjoyed constantly.</p>
+<p>Now suppose a teacher has a short, unsorted list of 25 students who
+turned in a permission slip and wants to check one name, once. Linear
+search is perfectly fine. Even in the worst case, it takes 25
+comparisons, which a computer finishes in a tiny fraction of a second.
+Sorting the list first would be wasted effort.</p>
+<p>A third case: a fitness app records your heart rate every second in
+the order the readings arrive. The data is ordered by time, not by heart
+rate, so if you ask “Was my heart rate ever above 180?”, binary search
+cannot help. You must check the readings one by one, using linear
+search.</p>
+<p>The lesson is that “faster” depends on the size of the data, whether
+it is sorted, and how often it will be searched. For small lists, the
+difference between algorithms barely matters. For large lists searched
+often, the difference can be the gap between an instant answer and an
+app that feels broken.</p>
+<h2 id="an-introduction-to-sorting">5.4 An Introduction to Sorting</h2>
+<p>Sorting means arranging items in order, such as numbers from smallest
+to largest or names alphabetically. Many different sorting algorithms
+exist; they all produce the same final order but differ in how much work
+they do.</p>
+<h3 id="selection-sort">5.4.1 Selection Sort</h3>
+<p><strong>Selection sort</strong> repeatedly finds the smallest
+remaining item and moves it into the next position at the front.</p>
+<p><strong>Worked example.</strong> Sort
+<code>[29, 10, 14, 37, 13]</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Pass</th>
+<th>Smallest remaining</th>
+<th>List after swap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td>—</td>
+<td>[29, 10, 14, 37, 13]</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>10</td>
+<td>[<strong>10</strong>, 29, 14, 37, 13]</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>13</td>
+<td>[<strong>10, 13</strong>, 14, 37, 29]</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>14</td>
+<td>[<strong>10, 13, 14</strong>, 37, 29]</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>29</td>
+<td>[<strong>10, 13, 14, 29</strong>, 37]</td>
+</tr>
+</tbody>
+</table>
+<p>After four passes, the last item is automatically in place.</p>
+<pre class="python"><code>def selection_sort(items):
+    n = len(items)
+    for i in range(n - 1):
+        smallest = i
+        for j in range(i + 1, n):
+            if items[j] &lt; items[smallest]:
+                smallest = j
+        items[i], items[smallest] = items[smallest], items[i]
+    return items
+
+print(selection_sort([29, 10, 14, 37, 13]))   # [10, 13, 14, 29, 37]</code></pre>
+<h3 id="how-much-work-does-sorting-take">5.4.2 How Much Work Does
+Sorting Take?</h3>
+<p>For a list of n items, selection sort makes (n − 1) + (n − 2) + … + 1
+comparisons, which equals n(n − 1)/2. For 5 items that is 10
+comparisons; for 1,000 items it is 499,500. The number of steps grows
+roughly like n², so doubling the list size roughly quadruples the work.
+Faster sorting algorithms, such as merge sort, grow more like n × log₂
+n, which is a big improvement for large lists. You do not need to
+memorize these algorithms for the AP exam, but you should understand
+that algorithms solving the same problem can have very different
+costs.</p>
+<h2 id="algorithmic-efficiency">5.5 Algorithmic Efficiency</h2>
+<p><strong>Efficiency</strong> is an estimate of how much of a
+computer’s resources (usually time, sometimes memory) an algorithm uses
+as the size of its input grows. We usually measure time by counting
+basic steps rather than seconds, because seconds depend on the computer,
+but step counts depend only on the algorithm.</p>
+<h3 id="reasonable-vs.-unreasonable-time">5.5.1 Reasonable
+vs. Unreasonable Time</h3>
+<p>Computer scientists sort algorithms into two broad groups:</p>
+<ul>
+<li>An algorithm runs in <strong>reasonable time</strong> if its number
+of steps grows at a <strong>polynomial</strong> rate or slower, such as
+n, n², n³, or log n.</li>
+<li>An algorithm runs in <strong>unreasonable time</strong> if its
+number of steps grows at an <strong>exponential</strong> or
+<strong>factorial</strong> rate, such as 2ⁿ or n!.</li>
+</ul>
+<p>Look how quickly these grow:</p>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>n²</th>
+<th>2ⁿ</th>
+<th>n!</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>25</td>
+<td>32</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>100</td>
+<td>1,024</td>
+<td>3,628,800</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>400</td>
+<td>1,048,576</td>
+<td>about 2.4 × 10^18</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>2,500</td>
+<td>about 1.1 × 10^15</td>
+<td>about 3.0 × 10^64</td>
+</tr>
+</tbody>
+</table>
+<p>An algorithm needing n² steps handles 50 items in 2,500 steps, an
+instant for any computer. One needing 2ⁿ steps would need about a
+quadrillion steps for the same 50 items. One needing n! steps would not
+finish before the sun burns out, no matter how fast computers
+become.</p>
+<p><strong>Example of an unreasonable algorithm.</strong> A delivery
+driver must visit 20 addresses and return home using the shortest
+possible route. The brute-force approach tries every possible ordering
+of the stops. With 20 stops there are about 20! ≈ 2.4 × 10^18 orderings
+(somewhat fewer after removing duplicates, but still astronomically
+many). This is a famous problem called the <strong>traveling salesperson
+problem</strong>, and no one knows an algorithm that always finds the
+exact best route in reasonable time.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Whether an algorithm runs in reasonable
+time depends on how fast its step count grows as the input grows, not on
+how fast today’s computer is. Polynomial growth is reasonable;
+exponential and factorial growth are not.</p>
+</blockquote>
+<h3 id="heuristics">5.5.2 Heuristics</h3>
+<p>When the exact solution would take unreasonable time, programmers
+often use a <strong>heuristic</strong>: an approach that produces a
+solution that is not guaranteed to be the best (optimal) but is good
+enough, and runs in reasonable time.</p>
+<p>For the delivery route, a simple heuristic is <strong>nearest
+neighbor</strong>: from wherever you are, drive to the closest address
+you have not visited yet. Repeat until every address is visited, then go
+home. This takes roughly n² steps, which is reasonable, and usually
+produces a decent route, though sometimes noticeably longer than the
+best one.</p>
+<p>Heuristics are everywhere: GPS apps estimating the fastest route,
+chess programs deciding which moves are worth exploring, and spam
+filters guessing whether an email is junk. They trade a guarantee of
+perfection for speed.</p>
+<h3 id="decision-problems-and-undecidable-problems">5.5.3 Decision
+Problems and Undecidable Problems</h3>
+<p>A <strong>decision problem</strong> is a problem with a yes/no
+answer, such as “Is 97 a prime number?” An <strong>optimization
+problem</strong> asks for the best solution, such as “What is the
+shortest route?”</p>
+<p>Some decision problems are <strong>undecidable</strong>: it has been
+mathematically proven that no algorithm can give a correct yes/no answer
+for every possible input. The most famous example is the <strong>halting
+problem</strong>, proven undecidable by Alan Turing in 1936: there is no
+general algorithm that can look at any program and its input and always
+correctly decide whether that program will eventually stop or run
+forever. An undecidable problem may still be solvable for some specific
+inputs; it is the “for every input” part that is impossible.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Some problems can be solved efficiently,
+some can only be solved efficiently with approximate answers
+(heuristics), and some cannot be solved by any algorithm at all in every
+case.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Algorithm</td>
+<td>A finite set of instructions that accomplishes a specific task.</td>
+</tr>
+<tr class="even">
+<td>Sequencing</td>
+<td>Carrying out steps in the order they are written.</td>
+</tr>
+<tr class="odd">
+<td>Selection</td>
+<td>Choosing which steps to run based on whether a condition is true or
+false.</td>
+</tr>
+<tr class="even">
+<td>Iteration</td>
+<td>Repeating a set of steps a certain number of times or until a
+condition is met.</td>
+</tr>
+<tr class="odd">
+<td>Pseudocode</td>
+<td>An informal, language-neutral way of writing an algorithm, such as
+the AP CSP exam notation.</td>
+</tr>
+<tr class="even">
+<td>Flowchart</td>
+<td>A diagram that represents an algorithm with shapes for actions and
+decisions connected by arrows.</td>
+</tr>
+<tr class="odd">
+<td>Linear search</td>
+<td>A search that checks each element in order until the target is found
+or the list ends.</td>
+</tr>
+<tr class="even">
+<td>Binary search</td>
+<td>A search on sorted data that repeatedly checks the middle element
+and eliminates half of the remaining data.</td>
+</tr>
+<tr class="odd">
+<td>Selection sort</td>
+<td>A sorting algorithm that repeatedly moves the smallest remaining
+item to the front.</td>
+</tr>
+<tr class="even">
+<td>Efficiency</td>
+<td>An estimate of how many computational resources an algorithm uses as
+its input grows.</td>
+</tr>
+<tr class="odd">
+<td>Reasonable time</td>
+<td>Running time that grows at a polynomial rate or slower.</td>
+</tr>
+<tr class="even">
+<td>Unreasonable time</td>
+<td>Running time that grows at an exponential or factorial rate.</td>
+</tr>
+<tr class="odd">
+<td>Heuristic</td>
+<td>An approach that finds a good-enough solution in reasonable time
+when an optimal solution is impractical.</td>
+</tr>
+<tr class="even">
+<td>Undecidable problem</td>
+<td>A problem for which no algorithm can give a correct yes/no answer
+for every input.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which of the following is NOT one of the three
+building blocks from which every algorithm can be constructed?</p>
+<ul>
+<li>A. Sequencing</li>
+<li>B. Selection</li>
+<li>C. Iteration</li>
+<li>D. Encryption</li>
+</ul>
+<p><strong>2.</strong> A list contains 64 elements sorted in increasing
+order. What is the maximum number of elements binary search will examine
+to determine whether a value is in the list?</p>
+<ul>
+<li>A. 6</li>
+<li>B. 7</li>
+<li>C. 32</li>
+<li>D. 64</li>
+</ul>
+<p><strong>3.</strong> Which of the following is a requirement for using
+binary search?</p>
+<ul>
+<li>A. The list must contain only numbers.</li>
+<li>B. The list must be sorted.</li>
+<li>C. The list must have an even number of elements.</li>
+<li>D. The list must have fewer than 1,000 elements.</li>
+</ul>
+<p><strong>4.</strong> Consider the following code segment.</p>
+<pre class="text"><code>total ← 0
+FOR EACH n IN [4, 7, 2, 9]
+{
+   IF (n &gt; 5)
+   {
+      total ← total + n
+   }
+}
+DISPLAY(total)</code></pre>
+<p>What is displayed?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 9</li>
+<li>C. 16</li>
+<li>D. 22</li>
+</ul>
+<p><strong>5.</strong> An algorithm’s number of steps for an input of
+size n is 2ⁿ. Which statement is true?</p>
+<ul>
+<li>A. It runs in reasonable time because 2 is a small number.</li>
+<li>B. It runs in reasonable time on fast computers only.</li>
+<li>C. It runs in unreasonable time because its steps grow
+exponentially.</li>
+<li>D. It is undecidable.</li>
+</ul>
+<p><strong>6.</strong> A programmer uses a strategy that quickly finds a
+short route between cities but does not guarantee the shortest route.
+This strategy is best described as</p>
+<ul>
+<li>A. a heuristic.</li>
+<li>B. an undecidable problem.</li>
+<li>C. a binary search.</li>
+<li>D. a syntax error.</li>
+</ul>
+<p><strong>7.</strong> A list of 1,000 unsorted names will be searched
+exactly once. Which approach is most appropriate?</p>
+<ul>
+<li>A. Binary search, because it is always faster.</li>
+<li>B. Linear search, because the list is unsorted and only one search
+is needed.</li>
+<li>C. Neither; unsorted lists cannot be searched.</li>
+<li>D. Sort the list with selection sort, then use binary search,
+because this always takes fewer steps.</li>
+</ul>
+<p><strong>8.</strong> Which statement about the halting problem is
+true?</p>
+<ul>
+<li>A. It can be solved with a fast enough computer.</li>
+<li>B. It can be solved with a heuristic that is always correct.</li>
+<li>C. No algorithm can correctly determine, for every program and
+input, whether the program will halt.</li>
+<li>D. It is a sorting problem.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Building blocks.</strong> Write an algorithm in numbered
+natural-language steps for deciding what to wear based on the weather
+forecast. Label each step as sequencing, selection, or
+iteration.</p></li>
+<li><p><strong>Trace binary search.</strong> Using the 15-element list
+from Section 5.3.2, trace binary search for the value 21. Show low,
+high, middle, and the decision at each step. How many comparisons were
+needed? How many would linear search need?</p></li>
+<li><p><strong>Programming.</strong> Write a Python function
+<code>count_steps_linear(items, target)</code> that returns the number
+of comparisons linear search makes. Test it with a list of 20 numbers
+for a target at the start, middle, end, and not present.</p></li>
+<li><p><strong>AP pseudocode.</strong> Write an AP pseudocode procedure
+<code>findMin(numList)</code> that returns the smallest value in a list.
+Then translate it into Python.</p></li>
+<li><p><strong>Growth rates.</strong> An algorithm takes n³ steps and
+another takes 3ⁿ steps. Compute both for n = 5, 10, and 20. Which is
+reasonable and which is unreasonable? Explain.</p></li>
+<li><p><strong>Heuristic design.</strong> A teacher wants to split 30
+students into two teams whose average test scores are as close as
+possible. Checking every possible split is unreasonable. Describe a
+heuristic the teacher could use instead.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>D</strong> — Every algorithm can be built from sequencing,
+selection, and iteration; encryption is an application, not a building
+block.</li>
+<li><strong>B</strong> — ⌊log₂ 64⌋ + 1 = 6 + 1 = 7 comparisons in the
+worst case.</li>
+<li><strong>B</strong> — Binary search eliminates half the list based on
+order, so the data must be sorted.</li>
+<li><strong>C</strong> — Only 7 and 9 are greater than 5, and 7 + 9 =
+16.</li>
+<li><strong>C</strong> — Exponential growth (2ⁿ) is classified as
+unreasonable time regardless of computer speed.</li>
+<li><strong>A</strong> — A heuristic gives a good-enough solution in
+reasonable time without guaranteeing the optimal one.</li>
+<li><strong>B</strong> — Sorting costs more than one linear search;
+binary search cannot be used on unsorted data.</li>
+<li><strong>C</strong> — Turing proved that no algorithm can decide
+halting correctly for every program and input.</li>
+</ol>
+<div class="pager"><a href="book-ch04.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch06.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

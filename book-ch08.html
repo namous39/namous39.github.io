@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Data Abstractions | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch07.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch09.html">Next chapter &rarr;</a></div><h1 id="chapter-8-data-abstractions">Chapter 8: Data Abstractions</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> AAP — Algorithms and Programming;
+CRD — Creative Development; DAT — Data</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Explain how abstraction helps programmers manage complexity, and
+identify abstractions in programs you read and write.</li>
+<li>Create and modify lists using indexing, <code>APPEND</code>,
+<code>INSERT</code>, and <code>REMOVE</code>, in both Python and AP CSP
+pseudocode, keeping in mind that AP pseudocode lists start at index
+1.</li>
+<li>Traverse a list to compute results such as a sum, an average, a
+maximum, or a filtered sublist.</li>
+<li>Describe how stacks, queues, trees, and dictionaries organize data,
+and choose a reasonable structure for a given task.</li>
+<li>Write procedures with parameters and return values, and explain why
+procedural abstraction makes programs easier to read, test, reuse, and
+change.</li>
+</ul>
+<h2 id="abstraction-hiding-details-so-you-can-think">8.1 Abstraction:
+Hiding Details So You Can Think</h2>
+<h3 id="what-abstraction-means">What abstraction means</h3>
+<p>Think about the last time you sent a text message. You typed some
+words and tapped “send.” You did not think about how your phone turned
+each letter into binary, how the radio inside your phone encoded those
+bits as waves, or how cell towers and routers passed the message along.
+All of those details exist, but you never had to deal with them. That is
+<strong>abstraction</strong>: hiding the details you don’t need right
+now so that you can focus on the details you do need.</p>
+<p>Computer scientists use abstraction constantly, because computing
+systems are far too complicated for any single person to hold in their
+head at once. A modern phone runs software made of many millions of
+lines of code. Nobody understands every line. Instead, each piece of the
+system offers a simple “face” to the pieces around it, and the messy
+inner workings stay hidden behind that face.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Abstraction reduces complexity by letting
+you use something based on <em>what it does</em> without needing to know
+<em>how it does it</em>.</p>
+</blockquote>
+<h3 id="layers-of-abstraction">Layers of abstraction</h3>
+<p>Computing systems are built in layers, and each layer is an
+abstraction over the one beneath it:</p>
+<ol type="1">
+<li><strong>Electricity and transistors</strong> — tiny switches that
+are on or off.</li>
+<li><strong>Bits and logic gates</strong> — on/off becomes 1/0, and
+gates combine bits.</li>
+<li><strong>Machine instructions</strong> — the processor follows simple
+commands like “add these two numbers.”</li>
+<li><strong>Programming languages</strong> — you write
+<code>total = price * 2</code> instead of raw machine instructions.</li>
+<li><strong>Apps</strong> — a user taps a button and never sees the code
+at all.</li>
+</ol>
+<p>When you write Python, you are standing on top of several of these
+layers. You do not need to know how your laptop’s processor multiplies
+numbers in order to write <code>price * 2</code>. The language handles
+it.</p>
+<h3 id="two-kinds-of-abstraction-in-your-programs">Two kinds of
+abstraction in your programs</h3>
+<p>In this course, you will mostly work with two kinds of
+abstraction:</p>
+<ul>
+<li><strong>Data abstraction</strong> gives a name to a collection of
+data so you can work with the collection as a whole. A list called
+<code>scores</code> might hold 30 test scores, but you can pass
+<code>scores</code> around, loop through it, or count it without writing
+30 separate variables.</li>
+<li><strong>Procedural abstraction</strong> gives a name to a block of
+code so you can use it without thinking about the steps inside. When you
+call <code>len(scores)</code>, you get the length; you don’t care how
+Python figures it out.</li>
+</ul>
+<p>The rest of this chapter explores both.</p>
+<h2 id="lists-the-workhorse-data-abstraction">8.2 Lists: The Workhorse
+Data Abstraction</h2>
+<h3 id="why-lists">Why lists?</h3>
+<p>Suppose you want to store the high temperatures in Owatonna for each
+day of a week. Without lists, you might write:</p>
+<pre class="python"><code>day1 = 28
+day2 = 31
+day3 = 25
+day4 = 19
+day5 = 22
+day6 = 30
+day7 = 33</code></pre>
+<p>This works, but it doesn’t scale. What if you wanted a whole year?
+Writing 365 variables is miserable, and computing the average would
+require a giant expression that adds every one of them by name. A
+<strong>list</strong> solves this by storing an ordered sequence of
+values under a single name:</p>
+<pre class="python"><code>temps = [28, 31, 25, 19, 22, 30, 33]</code></pre>
+<p>Now the program can treat the week’s temperatures as one thing. If
+you later add more days, the code that processes the list does not need
+to change. That is the power of data abstraction: the name
+<code>temps</code> stands for the whole collection, and the details of
+how many items there are stay out of your way.</p>
+<p>An individual value in a list is called an <strong>element</strong>,
+and each element has a position called its <strong>index</strong>.</p>
+<h3 id="indexing-python-vs.-ap-pseudocode">Indexing: Python vs. AP
+pseudocode</h3>
+<p>Here is something that trips up nearly every AP CSP student at least
+once: <strong>Python and the AP exam pseudocode number list positions
+differently.</strong></p>
+<ul>
+<li>In <strong>Python</strong>, the first element is at index
+<strong>0</strong>.</li>
+<li>In <strong>AP CSP pseudocode</strong>, the first element is at index
+<strong>1</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>28</th>
+<th>31</th>
+<th>25</th>
+<th>19</th>
+<th>22</th>
+<th>30</th>
+<th>33</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python index</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>AP pseudocode index</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>So in Python, <code>temps[0]</code> is <code>28</code>. In AP
+pseudocode, <code>temps[1]</code> is <code>28</code>. In Python, the
+last element of a list of length 7 is at index 6; in pseudocode, it is
+at index 7, which equals <code>LENGTH(temps)</code>.</p>
+<p>Here is the same idea written in AP pseudocode:</p>
+<pre class="text"><code>temps ← [28, 31, 25, 19, 22, 30, 33]
+DISPLAY(temps[1])           // displays 28
+DISPLAY(temps[LENGTH(temps)])  // displays 33
+temps[4] ← 21               // replaces 19 with 21</code></pre>
+<p>What happens if you use an index that doesn’t exist? In AP
+pseudocode, an index less than 1 or greater than the length of the list
+causes an error, and the program stops. In Python, an index that is too
+large raises an <code>IndexError</code>. (Python also allows
+<em>negative</em> indexes, where <code>temps[-1]</code> means “the last
+element,” but the AP pseudocode has no such feature.)</p>
+<blockquote>
+<p><strong>Key idea:</strong> On the AP exam, lists start at index 1. In
+Python, lists start at index 0. Always check which one you are
+reading.</p>
+</blockquote>
+<h3 id="changing-a-list-append-insert-remove">Changing a list: append,
+insert, remove</h3>
+<p>Lists are useful because they can grow and shrink while a program
+runs. Three operations do most of the work.</p>
+<p><strong>Append</strong> adds an element to the end of the list.</p>
+<ul>
+<li>Python: <code>temps.append(27)</code></li>
+<li>AP: <code>APPEND(temps, 27)</code></li>
+</ul>
+<p><strong>Insert</strong> puts an element at a specific position and
+shifts everything from that position onward one spot to the right.</p>
+<ul>
+<li>Python: <code>temps.insert(1, 40)</code> puts 40 at index 1 (the
+<em>second</em> spot).</li>
+<li>AP: <code>INSERT(temps, 2, 40)</code> puts 40 at index 2 (also the
+<em>second</em> spot).</li>
+</ul>
+<p><strong>Remove</strong> deletes the element at a specific position
+and shifts everything after it one spot to the left.</p>
+<ul>
+<li>Python: <code>temps.pop(2)</code> removes the element at index 2
+(the third spot). Python’s <code>temps.remove(25)</code> is different:
+it removes the first element <em>equal to</em> 25.</li>
+<li>AP: <code>REMOVE(temps, 3)</code> removes the element at index 3
+(the third spot).</li>
+</ul>
+<h3 id="worked-example-tracing-list-changes">Worked example: tracing
+list changes</h3>
+<p>Let’s trace a short AP pseudocode program step by step. Tracing by
+hand is one of the most important skills for the exam.</p>
+<pre class="text"><code>pets ← [&quot;cat&quot;, &quot;dog&quot;, &quot;fish&quot;]
+APPEND(pets, &quot;hamster&quot;)
+INSERT(pets, 1, &quot;parrot&quot;)
+REMOVE(pets, 3)
+pets[2] ← &quot;turtle&quot;
+DISPLAY(pets)</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Statement</th>
+<th><code>pets</code> afterward</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>pets ← ["cat", "dog", "fish"]</code></td>
+<td><code>["cat", "dog", "fish"]</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>APPEND(pets, "hamster")</code></td>
+<td><code>["cat", "dog", "fish", "hamster"]</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>INSERT(pets, 1, "parrot")</code></td>
+<td><code>["parrot", "cat", "dog", "fish", "hamster"]</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>REMOVE(pets, 3)</code></td>
+<td><code>["parrot", "cat", "fish", "hamster"]</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>pets[2] ← "turtle"</code></td>
+<td><code>["parrot", "turtle", "fish", "hamster"]</code></td>
+</tr>
+</tbody>
+</table>
+<p>The program displays <code>parrot turtle fish hamster</code>. Notice
+in step 4 that index 3 held <code>"dog"</code> <em>after</em> the insert
+shifted everything right. Positions change as you insert and remove, so
+trace one line at a time.</p>
+<h2 id="list-traversal-and-common-list-algorithms">8.3 List Traversal
+and Common List Algorithms</h2>
+<h3 id="what-traversal-means">What traversal means</h3>
+<p>A <strong>traversal</strong> visits the elements of a list one at a
+time, usually from first to last. A <strong>complete traversal</strong>
+visits every element; a <strong>partial traversal</strong> stops early
+or visits only some of them (for example, stopping as soon as you find
+what you were looking for).</p>
+<p>In AP pseudocode, the cleanest traversal is
+<code>FOR EACH</code>:</p>
+<pre class="text"><code>FOR EACH item IN aList
+{
+    &lt;do something with item&gt;
+}</code></pre>
+<p>In Python, the matching loop is <code>for item in a_list:</code>. You
+can also traverse by index, which is useful when you need to know
+<em>where</em> an element is:</p>
+<pre class="python"><code>for i in range(len(temps)):
+    print(&quot;Day&quot;, i + 1, &quot;high:&quot;, temps[i])</code></pre>
+<h3 id="algorithm-1-sum-and-average">Algorithm 1: Sum and average</h3>
+<p>To add up a list, start a running total at 0 and add each element to
+it.</p>
+<pre class="python"><code>def average(numbers):
+    total = 0
+    for n in numbers:
+        total = total + n
+    return total / len(numbers)
+
+temps = [28, 31, 25, 19, 22, 30, 33]
+print(average(temps))   # 26.857142857142858</code></pre>
+<p>The same algorithm in AP pseudocode:</p>
+<pre class="text"><code>PROCEDURE average(numbers)
+{
+    total ← 0
+    FOR EACH n IN numbers
+    {
+        total ← total + n
+    }
+    RETURN(total / LENGTH(numbers))
+}</code></pre>
+<p>(Careful: this procedure divides by zero if the list is empty. A more
+robust version checks <code>LENGTH(numbers) = 0</code> first.)</p>
+<h3 id="algorithm-2-finding-the-maximum">Algorithm 2: Finding the
+maximum</h3>
+<p>To find the largest value, keep track of the “biggest so far” and
+update it whenever you see something bigger. The subtle part is choosing
+the starting value.</p>
+<pre class="python"><code>def find_max(numbers):
+    biggest = numbers[0]        # start with the first element
+    for n in numbers:
+        if n &gt; biggest:
+            biggest = n
+    return biggest
+
+print(find_max([-8, -3, -12]))   # -3</code></pre>
+<p>A common mistake is to start with <code>biggest = 0</code>. That
+works for lists of positive numbers, but if every number is negative,
+the procedure wrongly returns 0, a value that isn’t even in the list.
+Starting with the first element of the list avoids this bug. Spotting
+starting-value errors like this is a classic AP exam question.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Many list algorithms follow the same
+pattern: set up a variable before the loop, update it inside the loop,
+and use it after the loop. Choose the starting value carefully.</p>
+</blockquote>
+<h3 id="algorithm-3-filtering">Algorithm 3: Filtering</h3>
+<p>A <strong>filter</strong> builds a new list containing only the
+elements that meet a condition. For example, which days were below
+freezing (32°F)?</p>
+<pre class="python"><code>def below_freezing(temps):
+    cold_days = []
+    for t in temps:
+        if t &lt; 32:
+            cold_days.append(t)
+    return cold_days
+
+print(below_freezing([28, 31, 25, 19, 22, 30, 33]))   # [28, 31, 25, 19, 22, 30]</code></pre>
+<pre class="text"><code>PROCEDURE belowFreezing(temps)
+{
+    coldDays ← []
+    FOR EACH t IN temps
+    {
+        IF(t &lt; 32)
+        {
+            APPEND(coldDays, t)
+        }
+    }
+    RETURN(coldDays)
+}</code></pre>
+<p>Notice that the original list is not changed. Filtering creates a new
+list, which is usually safer than removing items from a list while you
+are looping through it. (Removing items mid-loop shifts the indexes and
+can cause elements to be skipped.)</p>
+<h3 id="algorithm-4-linear-search">Algorithm 4: Linear search</h3>
+<p>A <strong>linear search</strong> (also called sequential search)
+checks each element in order until it finds a target or runs out of
+elements. It works on any list, sorted or not.</p>
+<pre class="text"><code>PROCEDURE contains(aList, target)
+{
+    FOR EACH item IN aList
+    {
+        IF(item = target)
+        {
+            RETURN(true)
+        }
+    }
+    RETURN(false)
+}</code></pre>
+<p>Because <code>RETURN</code> immediately ends the procedure, this is a
+partial traversal whenever the target is found early. If the list has
+<em>n</em> elements, linear search may need to check all <em>n</em> in
+the worst case. (A faster method, binary search, works only on sorted
+lists; you studied it in the algorithms chapter.)</p>
+<h2 id="other-ways-to-organize-data">8.4 Other Ways to Organize
+Data</h2>
+<p>Lists are flexible, but sometimes a more specialized structure fits a
+problem better. The structures below are often built <em>on top of</em>
+lists, which is itself another example of abstraction: a stack is “just
+a list” with rules about how you are allowed to use it.</p>
+<h3 id="stacks-last-in-first-out">Stacks: last in, first out</h3>
+<p>A <strong>stack</strong> works like a stack of cafeteria trays. You
+add a tray to the top, and you take a tray from the top. The last item
+added is the first one removed, a rule called <strong>LIFO</strong>
+(last in, first out). The two main operations are usually called
+<strong>push</strong> (add to the top) and <strong>pop</strong> (remove
+from the top).</p>
+<p>Stacks appear all over computing:</p>
+<ul>
+<li>The <strong>Undo</strong> button keeps your recent actions on a
+stack; Undo pops the most recent one.</li>
+<li>A web browser’s <strong>Back</strong> button uses a stack of pages
+you visited.</li>
+<li>When one procedure calls another, the computer keeps track of where
+to return using a “call stack.”</li>
+</ul>
+<p>In Python, a plain list makes a perfectly good stack:</p>
+<pre class="python"><code>history = []
+history.append(&quot;home page&quot;)     # push
+history.append(&quot;search results&quot;)
+history.append(&quot;article&quot;)
+print(history.pop())            # &quot;article&quot;  (last in, first out)
+print(history.pop())            # &quot;search results&quot;</code></pre>
+<h3 id="queues-first-in-first-out">Queues: first in, first out</h3>
+<p>A <strong>queue</strong> is a waiting line. Items join at the back
+and leave from the front, so the first item added is the first removed:
+<strong>FIFO</strong> (first in, first out). The operations are often
+called <strong>enqueue</strong> (join the back) and
+<strong>dequeue</strong> (leave the front).</p>
+<p>Queues model anything that should be handled in arrival order: print
+jobs sent to a shared printer, students waiting for help in class, or
+messages waiting to be processed by a server. Python’s
+<code>collections</code> module provides <code>deque</code>, which
+handles both ends efficiently:</p>
+<pre class="python"><code>from collections import deque
+
+help_line = deque()
+help_line.append(&quot;Ava&quot;)       # enqueue
+help_line.append(&quot;Ben&quot;)
+help_line.append(&quot;Carlos&quot;)
+print(help_line.popleft())    # &quot;Ava&quot;  (first in, first out)</code></pre>
+<h3 id="trees-a-brief-look">Trees: a brief look</h3>
+<p>A <strong>tree</strong> organizes data in a hierarchy. It starts at a
+single top element called the <strong>root</strong>, and each element
+(called a <strong>node</strong>) can have “children” below it. Nodes
+with no children are called <strong>leaves</strong>. (Yes, computer
+science trees grow upside down.)</p>
+<p>You use trees every day. The folders on your computer form a tree: a
+drive contains folders, which contain more folders and files. An
+organization chart is a tree. So is a family tree. A special kind, the
+binary search tree, keeps data sorted so that searching can skip large
+portions of the data, much as binary search does on a sorted list.</p>
+<pre class="text"><code>              Documents
+             /         \
+        School          Photos
+       /      \            \
+    CSP      English     vacation.jpg
+     |
+  project.py</code></pre>
+<p>You won’t need to code trees for the AP exam, but recognizing
+hierarchical data and knowing a tree can represent it is useful.</p>
+<h3 id="dictionaries-keyvalue-pairs">Dictionaries: key–value pairs</h3>
+<p>A list finds data by <em>position</em>. But often you want to find
+data by a <em>name</em>. If you want the phone number for “Jordan,” you
+don’t care whether Jordan is the 4th or the 400th contact. A
+<strong>dictionary</strong> (also called a map or associative array)
+stores <strong>key–value pairs</strong>: each unique key is linked to a
+value, and you look up the value using the key.</p>
+<pre class="python"><code>grades = {&quot;Maya&quot;: 94, &quot;Leo&quot;: 87, &quot;Priya&quot;: 91}
+
+print(grades[&quot;Leo&quot;])          # 87
+grades[&quot;Sam&quot;] = 78            # add a new pair
+grades[&quot;Leo&quot;] = 89            # update an existing value
+
+for name in grades:
+    print(name, &quot;earned&quot;, grades[name])</code></pre>
+<p>Keys must be unique: a dictionary can’t have two entries for “Leo.”
+Values, though, can repeat. Dictionaries are excellent for counting
+things. Here is a word counter:</p>
+<pre class="python"><code>def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        if word in counts:
+            counts[word] = counts[word] + 1
+        else:
+            counts[word] = 1
+    return counts
+
+print(count_words(&quot;the cat saw the other cat&quot;))
+# {&#39;the&#39;: 2, &#39;cat&#39;: 2, &#39;saw&#39;: 1, &#39;other&#39;: 1}</code></pre>
+<p>The AP CSP reference sheet does not include dictionaries, so you
+won’t see them in exam pseudocode. But they are among the most-used
+tools in real Python programs, including the Create performance
+task.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Choose a data structure based on how you
+need to access the data: by position (list), most-recent-first (stack),
+first-come-first-served (queue), by hierarchy (tree), or by name
+(dictionary).</p>
+</blockquote>
+<h2 id="procedural-abstraction-naming-your-work">8.5 Procedural
+Abstraction: Naming Your Work</h2>
+<h3 id="procedures-parameters-and-return-values">Procedures, parameters,
+and return values</h3>
+<p>A <strong>procedure</strong> is a named group of instructions that
+may take inputs and may produce a result. (Python calls them functions;
+the AP exam calls them procedures; the ideas are the same.) The inputs
+listed in the procedure’s definition are called
+<strong>parameters</strong>. The actual values you pass in when you call
+it are called <strong>arguments</strong>. A procedure can send a value
+back to the caller with <code>RETURN</code> in pseudocode or
+<code>return</code> in Python.</p>
+<pre class="text"><code>PROCEDURE fahrenheitToCelsius(f)
+{
+    RETURN((f - 32) * 5 / 9)
+}
+
+DISPLAY(fahrenheitToCelsius(212))   // displays 100</code></pre>
+<pre class="python"><code>def fahrenheit_to_celsius(f):
+    return (f - 32) * 5 / 9
+
+print(fahrenheit_to_celsius(212))   # 100.0</code></pre>
+<p>Here <code>f</code> is the parameter and <code>212</code> is the
+argument.</p>
+<h3 id="why-procedural-abstraction-matters">Why procedural abstraction
+matters</h3>
+<p>Using procedures is not just about saving typing. It changes how you
+think about a program.</p>
+<ol type="1">
+<li><strong>Readability.</strong> <code>if is_valid_password(pw):</code>
+tells a reader exactly what is being checked. A dozen lines of character
+tests in the same spot would not.</li>
+<li><strong>Reuse.</strong> Write <code>average</code> once, then use it
+for temperatures, test scores, and game times. Fewer copies of code mean
+fewer places for bugs to hide.</li>
+<li><strong>Easier testing.</strong> You can test a small procedure by
+itself with known inputs before relying on it in a big program.</li>
+<li><strong>Easier changes.</strong> If you find a better way to compute
+something, you change the inside of one procedure, and every part of the
+program that calls it benefits automatically, as long as the procedure
+still takes the same inputs and returns the same kind of result.</li>
+<li><strong>Teamwork.</strong> On a team, one person can write a
+procedure while another uses it, as long as they agree on what it does.
+This agreement, the name, parameters, and what it returns, is sometimes
+called the procedure’s <strong>interface</strong>.</li>
+</ol>
+<p>Parameters are what make procedures <em>general</em>. A procedure
+that only computes the average of one specific list is barely useful; a
+procedure that takes any list as a parameter can solve a whole family of
+problems. This process of taking several specific cases and finding the
+general pattern they share is called
+<strong>generalization</strong>.</p>
+<h3 id="worked-example-refactoring-with-procedures">Worked example:
+refactoring with procedures</h3>
+<p>Imagine a student’s grade program that repeats the same logic three
+times:</p>
+<pre class="python"><code>quiz_total = 0
+for q in quizzes:
+    quiz_total = quiz_total + q
+quiz_avg = quiz_total / len(quizzes)
+
+test_total = 0
+for t in tests:
+    test_total = test_total + t
+test_avg = test_total / len(tests)
+
+lab_total = 0
+for l in labs:
+    lab_total = lab_total + l
+lab_avg = lab_total / len(labs)</code></pre>
+<p>All three blocks follow the same pattern with different lists. Using
+the <code>average</code> procedure from Section 8.3, the program
+becomes:</p>
+<pre class="python"><code>quiz_avg = average(quizzes)
+test_avg = average(tests)
+lab_avg = average(labs)</code></pre>
+<p>Shorter, clearer, and if you later decide to drop each category’s
+lowest score, you update <code>average</code> (or write a new procedure)
+in one place.</p>
+<h3 id="libraries-and-apis-abstraction-at-scale">Libraries and APIs:
+abstraction at scale</h3>
+<p>A <strong>library</strong> is a collection of procedures someone else
+already wrote and tested, such as Python’s <code>math</code> or
+<code>random</code> modules. An <strong>API</strong> (application
+programming interface) is the documentation that explains how to use a
+library or service: which procedures exist, what parameters they take,
+and what they return. When you call <code>random.randint(1, 6)</code>,
+you rely on the API’s promise that you’ll get a whole number from 1 to
+6, without ever reading how it works inside. On the AP exam, the
+matching procedure is <code>RANDOM(1, 6)</code>, which also returns a
+random integer from 1 to 6, inclusive.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A well-named procedure with clear
+parameters and a clear return value lets you, your teammates, and your
+future self use it without re-reading how it works. That is procedural
+abstraction.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Abstraction</td>
+<td>Reducing complexity by hiding details that are not needed for the
+current purpose.</td>
+</tr>
+<tr class="even">
+<td>Data abstraction</td>
+<td>Giving a name to a collection of data so it can be used as a single
+unit without managing each individual piece.</td>
+</tr>
+<tr class="odd">
+<td>List</td>
+<td>An ordered sequence of elements stored under one name.</td>
+</tr>
+<tr class="even">
+<td>Element</td>
+<td>A single value stored in a list.</td>
+</tr>
+<tr class="odd">
+<td>Index</td>
+<td>A number giving the position of an element in a list (starts at 1 in
+AP pseudocode, 0 in Python).</td>
+</tr>
+<tr class="even">
+<td>Traversal</td>
+<td>Visiting elements of a list one at a time; complete traversals visit
+all elements, partial traversals visit only some.</td>
+</tr>
+<tr class="odd">
+<td>Filter</td>
+<td>An algorithm that creates a new list containing only the elements
+that meet a condition.</td>
+</tr>
+<tr class="even">
+<td>Linear search</td>
+<td>Checking each element of a list in order until the target is found
+or the list ends.</td>
+</tr>
+<tr class="odd">
+<td>Stack</td>
+<td>A data structure where the last item added is the first removed
+(LIFO).</td>
+</tr>
+<tr class="even">
+<td>Queue</td>
+<td>A data structure where the first item added is the first removed
+(FIFO).</td>
+</tr>
+<tr class="odd">
+<td>Tree</td>
+<td>A hierarchical structure with a single root node, where each node
+may have child nodes.</td>
+</tr>
+<tr class="even">
+<td>Dictionary</td>
+<td>A data structure that stores key–value pairs and looks up values by
+unique keys.</td>
+</tr>
+<tr class="odd">
+<td>Procedure</td>
+<td>A named group of instructions that may take parameters and may
+return a value.</td>
+</tr>
+<tr class="even">
+<td>Parameter</td>
+<td>A variable in a procedure’s definition that receives an input value
+when the procedure is called.</td>
+</tr>
+<tr class="odd">
+<td>Procedural abstraction</td>
+<td>Using a procedure based on what it does, without needing to know how
+it does it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Consider the following code segment.</p>
+<pre class="text"><code>nums ← [10, 20, 30, 40]
+DISPLAY(nums[2])</code></pre>
+<p>What is displayed?</p>
+<ul>
+<li>A. 10</li>
+<li>B. 20</li>
+<li>C. 30</li>
+<li>D. An error message, because index 2 is invalid</li>
+</ul>
+<p><strong>2.</strong> Consider the following code segment.</p>
+<pre class="text"><code>nums ← [3, 7, 9]
+INSERT(nums, 2, 5)
+APPEND(nums, 1)
+REMOVE(nums, 3)</code></pre>
+<p>What is the value of <code>nums</code> after the code runs?</p>
+<ul>
+<li>A. <code>[3, 5, 9, 1]</code></li>
+<li>B. <code>[3, 7, 5, 1]</code></li>
+<li>C. <code>[3, 5, 7, 1]</code></li>
+<li>D. <code>[5, 7, 9, 1]</code></li>
+</ul>
+<p><strong>3.</strong> A programmer replaces 50 separate variables, each
+holding one student’s score, with a single list named
+<code>scores</code>. Which of the following is the best explanation of
+how this change manages complexity?</p>
+<ul>
+<li>A. The list uses less memory than 50 variables in all programming
+languages.</li>
+<li>B. The program can process all scores with a single loop, and the
+code does not need to change if the number of students changes.</li>
+<li>C. Lists prevent any errors from occurring when scores are
+entered.</li>
+<li>D. The list automatically sorts the scores from lowest to
+highest.</li>
+</ul>
+<p><strong>4.</strong> The following procedure is intended to return the
+largest number in <code>numList</code>.</p>
+<pre class="text"><code>PROCEDURE findMax(numList)
+{
+    max ← 0
+    FOR EACH num IN numList
+    {
+        IF(num &gt; max)
+        {
+            max ← num
+        }
+    }
+    RETURN(max)
+}</code></pre>
+<p>For which of the following lists does the procedure NOT return the
+intended result?</p>
+<ul>
+<li>A. <code>[1, 2, 3]</code></li>
+<li>B. <code>[0, 4, 2]</code></li>
+<li>C. <code>[-5, -2, -8]</code></li>
+<li>D. <code>[7, 7, 7]</code></li>
+</ul>
+<p><strong>5.</strong> A text editor lets the user undo actions, always
+undoing the most recent action first. Which data structure best fits
+this behavior?</p>
+<ul>
+<li>A. Queue</li>
+<li>B. Stack</li>
+<li>C. Dictionary</li>
+<li>D. Tree</li>
+</ul>
+<p><strong>6.</strong> A school’s tutoring center wants to help students
+in the exact order in which they sign in. Which data structure best
+models the waiting list?</p>
+<ul>
+<li>A. Stack</li>
+<li>B. Queue</li>
+<li>C. Tree</li>
+<li>D. Dictionary</li>
+</ul>
+<p><strong>7.</strong> A program needs to look up a book’s price using
+the book’s unique ISBN number. Which data structure allows this most
+directly?</p>
+<ul>
+<li>A. A dictionary with ISBNs as keys and prices as values</li>
+<li>B. A stack of prices</li>
+<li>C. A list of prices in the order the books were added</li>
+<li>D. A queue of ISBNs</li>
+</ul>
+<p><strong>8.</strong> A programmer writes a procedure
+<code>isValidEmail(address)</code> and uses it in five different places
+in an app. Later, she improves the procedure’s checking rules. Which of
+the following is a benefit of procedural abstraction in this
+situation?</p>
+<ul>
+<li>A. The five calls must each be rewritten to use the improved
+rules.</li>
+<li>B. The improvement only needs to be made inside the procedure, and
+all five calls benefit without being changed.</li>
+<li>C. The procedure will now run without using any memory.</li>
+<li>D. The app no longer needs to be tested after the change.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Trace it.</strong> Trace the following AP pseudocode and
+give the final contents of <code>colors</code>. Show the list after each
+line.</p>
+<pre class="text"><code>colors ← [&quot;red&quot;, &quot;blue&quot;]
+APPEND(colors, &quot;green&quot;)
+INSERT(colors, 1, &quot;yellow&quot;)
+REMOVE(colors, 2)
+colors[LENGTH(colors)] ← &quot;purple&quot;</code></pre></li>
+<li><p><strong>Count matches.</strong> Write a Python function
+<code>count_above(numbers, limit)</code> that returns how many elements
+in <code>numbers</code> are greater than <code>limit</code>. Then write
+the same procedure in AP pseudocode. Example:
+<code>count_above([5, 12, 8, 20], 10)</code> returns
+<code>2</code>.</p></li>
+<li><p><strong>Fix the bug.</strong> A student writes a procedure to
+find the <em>smallest</em> value in a list by starting with
+<code>smallest ← 100</code>. Describe a list for which this procedure
+gives a wrong answer, and explain how to fix it.</p></li>
+<li><p><strong>Choose a structure.</strong> For each scenario, name the
+most appropriate data structure (list, stack, queue, tree, or
+dictionary) and justify your choice in one sentence: (a) a playlist that
+plays songs in the order they were requested; (b) a contact app that
+finds a phone number by name; (c) the menus and submenus of a video
+game’s settings screen; (d) checking whether parentheses in a math
+expression are balanced.</p></li>
+<li><p><strong>Generalize.</strong> A program contains three loops that
+each count how many times a particular letter (“a”, “e”, and “o”)
+appears in a word. Write one Python function with appropriate parameters
+that replaces all three loops, and explain why your version is easier to
+maintain.</p></li>
+<li><p><strong>Word frequency.</strong> Write a Python program that asks
+the user to type a sentence and then uses a dictionary to display each
+word and the number of times it appears.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — AP pseudocode lists start at index 1, so
+<code>nums[2]</code> is the second element, 20.</li>
+<li><strong>A</strong> — After <code>INSERT</code> the list is
+<code>[3, 5, 7, 9]</code>, after <code>APPEND</code> it is
+<code>[3, 5, 7, 9, 1]</code>, and <code>REMOVE(nums, 3)</code> deletes
+7, giving <code>[3, 5, 9, 1]</code>.</li>
+<li><strong>B</strong> — A list lets one loop handle any number of
+elements, so the code stays the same no matter how many scores there
+are.</li>
+<li><strong>C</strong> — Every number is less than the starting value 0,
+so the procedure returns 0 instead of the true maximum, -2.</li>
+<li><strong>B</strong> — Undo removes the most recently added action
+first, which is last in, first out: a stack.</li>
+<li><strong>B</strong> — Serving students in sign-in order is first in,
+first out: a queue.</li>
+<li><strong>A</strong> — A dictionary looks up a value (price) directly
+by a unique key (ISBN).</li>
+<li><strong>B</strong> — Because callers depend only on what the
+procedure does, improving its inside updates every call
+automatically.</li>
+</ol>
+<div class="pager"><a href="book-ch07.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch09.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Data, Databases, and Information | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch08.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch10.html">Next chapter &rarr;</a></div><h1 id="chapter-9-data-databases-and-information">Chapter 9: Data,
+Databases, and Information</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> DAT — Data; IOC — Impact of
+Computing; AAP — Algorithms and Programming</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Distinguish between data and information, and explain how metadata
+describes data.</li>
+<li>Describe how data is collected and cleaned, and identify common
+problems such as missing, inconsistent, or duplicated values.</li>
+<li>Use filtering, sorting, and combining to extract information from a
+dataset, and choose an appropriate visualization to communicate it.</li>
+<li>Explain why correlation does not prove causation, and evaluate
+claims made from data.</li>
+<li>Describe big data and scalability, and explain how databases
+organize data into tables that can be searched with simple SQL
+queries.</li>
+<li>Read and process data stored in CSV files using Python.</li>
+</ul>
+<h2 id="from-data-to-information">9.1 From Data to Information</h2>
+<h3 id="raw-data-vs.-useful-information">Raw data vs. useful
+information</h3>
+<p>Imagine your school’s attendance system records a line every time a
+student badges into the building: a student ID number, a door number,
+and a timestamp. By the end of a single school year, that system holds
+hundreds of thousands of lines. On its own, each line is just
+<strong>data</strong>: raw facts, numbers, and values that have been
+recorded. “Student 40213, Door 3, 7:52:08 AM” doesn’t mean much by
+itself.</p>
+<p><strong>Information</strong> is what you get when data is processed,
+organized, and interpreted so that it answers a question. If you take
+all those badge records and discover that “students who arrive through
+Door 3 are late twice as often as students who use the other doors,” you
+now have information. That information might lead the principal to check
+whether Door 3 is far from the bus drop-off or has a slow badge
+reader.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Data is recorded facts. Information is the
+meaning we get by processing data to answer questions. Computers are
+powerful tools for turning large amounts of data into information.</p>
+</blockquote>
+<h3 id="knowledge-comes-from-asking-good-questions">Knowledge comes from
+asking good questions</h3>
+<p>Data doesn’t hand you insights; people have to ask questions and then
+design ways to answer them with data. A useful habit is to ask, before
+touching a dataset, “What question am I trying to answer, and does this
+data actually contain what I need?” A dataset of cafeteria sales can
+tell you which lunch is most popular, but it can’t tell you <em>why</em>
+students like it, and it can’t tell you anything about students who
+bring lunch from home. Knowing what a dataset <em>cannot</em> answer is
+just as important as knowing what it can.</p>
+<h3 id="metadata-data-about-data">Metadata: data about data</h3>
+<p><strong>Metadata</strong> is data that describes other data. A photo
+you take on your phone is data (the colors of millions of pixels). But
+the phone also stores metadata with it: the date and time, the phone
+model, the image dimensions, and often the GPS location where you took
+it.</p>
+<p>Other examples of metadata:</p>
+<ul>
+<li>A song file’s title, artist, album, and length.</li>
+<li>A document’s author, creation date, and last-modified date.</li>
+<li>An email’s sender, recipient, and timestamp (separate from the
+message body).</li>
+<li>A dataset’s column names, units, and a note about how and when it
+was collected.</li>
+</ul>
+<p>Metadata is useful for organizing and searching. Your phone can show
+“all photos from last July” because of metadata. Changing or deleting
+metadata does not change the main data: if you remove the location tag
+from a photo, the image looks exactly the same.</p>
+<p>Metadata can also raise privacy concerns. Even without reading the
+contents of anyone’s messages, the metadata of who contacted whom, when,
+and from where can reveal a great deal about a person’s life. Before
+posting a photo publicly, it is worth knowing whether it carries a
+location tag pointing to your home.</p>
+<h2 id="collecting-and-cleaning-data">9.2 Collecting and Cleaning
+Data</h2>
+<h3 id="where-data-comes-from">Where data comes from</h3>
+<p>Data can be collected in many ways:</p>
+<ul>
+<li><strong>Surveys and forms</strong>, like a Google Form asking
+students about their sleep habits.</li>
+<li><strong>Sensors</strong>, such as thermometers, fitness trackers,
+traffic cameras, or soil moisture probes.</li>
+<li><strong>Transactions</strong>, like purchases, library checkouts, or
+website clicks.</li>
+<li><strong>Public datasets</strong> published by governments,
+scientists, and organizations (for example, weather records or census
+data).</li>
+</ul>
+<p>How data is collected affects what conclusions you can draw. If a
+survey about school lunches is only handed out to students eating in the
+cafeteria, the results will miss students who skip the cafeteria
+entirely. This is a form of <strong>sampling bias</strong>: the data
+collected doesn’t represent the whole group you want to learn about. No
+amount of clever processing can fully fix data that was collected from
+the wrong group.</p>
+<h3 id="why-data-is-messy">Why data is messy</h3>
+<p>Real data is almost never clean. Here are the most common problems
+you’ll meet:</p>
+<ul>
+<li><strong>Missing values:</strong> a student skipped a survey
+question, or a sensor went offline for an hour.</li>
+<li><strong>Inconsistent formats:</strong> one person typed “MN,”
+another “Minnesota,” another “minn.” To a computer, these are three
+different values.</li>
+<li><strong>Typos and invalid values:</strong> someone entered their age
+as 155, or their grade as “eleventh” when the form expected a
+number.</li>
+<li><strong>Duplicates:</strong> the same person submitted the form
+twice.</li>
+<li><strong>Mixed units:</strong> some heights in inches, others in
+centimeters.</li>
+</ul>
+<h3 id="cleaning-data">Cleaning data</h3>
+<p><strong>Data cleaning</strong> is the process of making data uniform
+and correct without changing its meaning. That might mean converting
+“MN,” “Minnesota,” and “minn” to one standard value; removing exact
+duplicate submissions; or flagging impossible values for review.</p>
+<p>Cleaning requires judgment. If a student’s age is listed as 155, you
+probably can’t know whether they meant 15 or 16, so it may be better to
+mark the value as missing than to guess. Good data scientists keep a
+record of every cleaning step so that others can check their work.</p>
+<h3 id="worked-example-a-messy-survey">Worked example: a messy
+survey</h3>
+<p>Here is a small slice of raw survey data from students reporting
+hours of sleep on a school night:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Grade</th>
+<th>Hours of sleep</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana</td>
+<td>10</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Ben</td>
+<td>tenth</td>
+<td>6.5</td>
+</tr>
+<tr class="odd">
+<td>Chloe</td>
+<td>11</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Ana</td>
+<td>10</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Dev</td>
+<td>12</td>
+<td>70</td>
+</tr>
+</tbody>
+</table>
+<p>Problems: Ben’s grade is a word instead of a number; Chloe’s sleep is
+missing; Ana’s row is duplicated; and Dev’s 70 hours is impossible
+(perhaps he meant 7.0). A cleaned version would convert “tenth” to 10,
+remove the duplicate Ana row, and mark both Chloe’s value and Dev’s
+value as missing or flag them for follow-up, rather than silently
+inventing numbers.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Cleaning makes data consistent so that a
+computer can process it correctly. Clean carefully, document what you
+change, and never invent values to fill gaps.</p>
+</blockquote>
+<h2
+id="finding-patterns-filtering-sorting-combining-and-visualizing">9.3
+Finding Patterns: Filtering, Sorting, Combining, and Visualizing</h2>
+<h3 id="filtering">Filtering</h3>
+<p><strong>Filtering</strong> keeps only the rows that match a
+condition. If you have a dataset of every book checked out from the
+school library this year, you might filter to keep only checkouts from
+September, or only books in the “science fiction” genre. Filtering is
+the same idea as the list filter algorithm from Chapter 8, applied to
+rows of a table.</p>
+<h3 id="sorting">Sorting</h3>
+<p><strong>Sorting</strong> arranges rows in order by some column:
+alphabetically by title, from most to fewest checkouts, or from earliest
+to latest date. Sorting makes it easy to spot the top and bottom of a
+list and to notice outliers.</p>
+<h3 id="combining-data">Combining data</h3>
+<p>Sometimes the answer to a question requires two datasets. Suppose one
+table lists each student’s ID and their bus route, and another lists
+each student’s ID and the number of tardies. To ask “Are students on
+certain bus routes late more often?” you need to
+<strong>combine</strong> them. The two tables can be matched only
+because they share a common field, the student ID. Without a shared
+field, there’s no reliable way to know which rows belong together.</p>
+<p>Combining datasets is powerful, but it also carries privacy risks.
+Two datasets that each seem harmless on their own can, when combined,
+identify individual people. For example, researchers have shown that a
+person’s ZIP code, birth date, and gender together are enough to
+uniquely identify a large share of people in the United States.</p>
+<h3 id="visualizing-data">Visualizing data</h3>
+<p>People are much better at seeing patterns in pictures than in long
+tables of numbers. A <strong>data visualization</strong> presents data
+as a chart, graph, or map. Choosing the right type matters:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Good choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Show change over time (temperatures across a month)</td>
+<td>Line graph</td>
+</tr>
+<tr class="even">
+<td>Compare amounts across categories (votes per candidate)</td>
+<td>Bar chart</td>
+</tr>
+<tr class="odd">
+<td>Show parts of a whole (how students get to school)</td>
+<td>Pie chart or stacked bar</td>
+</tr>
+<tr class="even">
+<td>Look for a relationship between two numeric variables (study time
+vs. test score)</td>
+<td>Scatter plot</td>
+</tr>
+<tr class="odd">
+<td>Show data tied to places (rainfall by county)</td>
+<td>Map</td>
+</tr>
+</tbody>
+</table>
+<p>Visualizations can mislead as well as inform. A bar chart whose
+vertical axis starts at 95 instead of 0 can make a difference of 2% look
+enormous. When you read a chart, check the axes, the units, and the
+source.</p>
+<h3 id="correlation-is-not-causation">Correlation is not causation</h3>
+<p>A <strong>correlation</strong> is a relationship between two
+variables: when one changes, the other tends to change too. Data can
+reveal correlations, but a correlation alone does not prove that one
+thing <em>causes</em> the other.</p>
+<p>A classic example: across the months of a year, ice cream sales and
+swimming accidents rise and fall together. Does ice cream cause swimming
+accidents? Of course not. A third factor, hot weather, causes both:
+people buy more ice cream and swim more when it’s hot. A hidden factor
+like this is called a <strong>confounding variable</strong>.</p>
+<p>Here is a school example. Suppose data shows that students who eat
+breakfast have higher grades. It’s tempting to conclude “breakfast
+raises grades.” But students who eat breakfast might also get more
+sleep, have more stable morning routines, or live closer to school. To
+show cause and effect, researchers usually need a carefully designed
+experiment, not just patterns found in existing data.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Data can show that two things are related
+(correlation). It takes more evidence, usually a controlled experiment,
+to show that one thing causes another (causation).</p>
+</blockquote>
+<h2 id="big-data-and-databases">9.4 Big Data and Databases</h2>
+<h3 id="what-makes-data-big">What makes data “big”</h3>
+<p><strong>Big data</strong> refers to datasets so large, fast-growing,
+or varied that ordinary tools like a spreadsheet on one laptop can’t
+handle them. People often describe big data with three V’s:</p>
+<ul>
+<li><strong>Volume:</strong> huge amounts, such as billions of online
+searches or years of satellite images.</li>
+<li><strong>Velocity:</strong> data arriving very quickly, like streams
+of sensor readings or social media posts every second.</li>
+<li><strong>Variety:</strong> many types of data at once, including
+text, images, video, numbers, and locations.</li>
+</ul>
+<p>Big data powers weather forecasting, traffic apps that reroute
+drivers around accidents, streaming recommendations, and medical
+research that looks for patterns across many patients.</p>
+<h3 id="scalability">Scalability</h3>
+<p>A solution is <strong>scalable</strong> if it keeps working well as
+the amount of data (or number of users) grows. A spreadsheet that’s
+perfect for 500 rows may freeze at 50 million. To handle big data,
+organizations split the work across many computers that process
+different pieces at the same time, an approach called parallel or
+distributed computing. Big data often requires this kind of processing,
+because no single machine could finish in a reasonable amount of
+time.</p>
+<h3 id="databases-and-tables">Databases and tables</h3>
+<p>A <strong>database</strong> is an organized collection of data
+designed to be stored, searched, and updated efficiently, often by many
+users at once. Most databases you’ll encounter are <strong>relational
+databases</strong>, which store data in <strong>tables</strong>.</p>
+<ul>
+<li>Each <strong>row</strong> (also called a record) represents one
+item, such as one student.</li>
+<li>Each <strong>column</strong> (also called a field) represents one
+attribute, such as a name or grade level.</li>
+<li>A <strong>primary key</strong> is a column whose value is unique for
+each row, like a student ID. It lets the database tell rows apart even
+if two students share the same name.</li>
+</ul>
+<p>Here is a small table called <code>students</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>student_id</th>
+<th>name</th>
+<th>grade</th>
+<th>club</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>101</td>
+<td>Maya</td>
+<td>11</td>
+<td>Robotics</td>
+</tr>
+<tr class="even">
+<td>102</td>
+<td>Leo</td>
+<td>10</td>
+<td>Band</td>
+</tr>
+<tr class="odd">
+<td>103</td>
+<td>Priya</td>
+<td>11</td>
+<td>Band</td>
+</tr>
+<tr class="even">
+<td>104</td>
+<td>Sam</td>
+<td>12</td>
+<td>Robotics</td>
+</tr>
+<tr class="odd">
+<td>105</td>
+<td>Jordan</td>
+<td>10</td>
+<td>Robotics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-few-simple-sql-queries">A few simple SQL queries</h3>
+<p><strong>SQL</strong> (Structured Query Language, often pronounced
+“sequel”) is the standard language for asking questions of a relational
+database. A request for data is called a <strong>query</strong>. SQL
+reads a lot like English.</p>
+<p>Get every column of every row:</p>
+<pre class="sql"><code>SELECT * FROM students;</code></pre>
+<p>Get only the names of students in grade 11 (a filter):</p>
+<pre class="sql"><code>SELECT name FROM students
+WHERE grade = 11;</code></pre>
+<p>Result: Maya, Priya.</p>
+<p>Get names and grades of Robotics members, sorted by name:</p>
+<pre class="sql"><code>SELECT name, grade FROM students
+WHERE club = &#39;Robotics&#39;
+ORDER BY name;</code></pre>
+<p>Result: Jordan (10), Maya (11), Sam (12).</p>
+<p>Count how many students are in each club:</p>
+<pre class="sql"><code>SELECT club, COUNT(*) FROM students
+GROUP BY club;</code></pre>
+<p>Result: Band 2, Robotics 3.</p>
+<p>Databases can also combine tables with a <strong>JOIN</strong>,
+matching rows that share a common field. If a second table
+<code>tardies</code> stores <code>student_id</code> and
+<code>count</code>, this query lists each student’s name with their
+tardy count:</p>
+<pre class="sql"><code>SELECT students.name, tardies.count
+FROM students
+JOIN tardies ON students.student_id = tardies.student_id;</code></pre>
+<p>This is the “combining data on a common field” idea from Section 9.3,
+written in SQL.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A database stores data in tables of rows
+and columns. SQL queries filter (<code>WHERE</code>), sort
+(<code>ORDER BY</code>), summarize (<code>COUNT</code>,
+<code>GROUP BY</code>), and combine (<code>JOIN</code>) that data.</p>
+</blockquote>
+<h2 id="working-with-csv-data-in-python">9.5 Working with CSV Data in
+Python</h2>
+<h3 id="what-is-a-csv-file">What is a CSV file?</h3>
+<p>Not all data lives in a big database. A very common, simple format is
+the <strong>CSV</strong> file, which stands for comma-separated values.
+A CSV is a plain text file where each line is a row and commas separate
+the columns. The first line usually holds the column names (which is a
+bit of metadata!).</p>
+<p>Here’s a file named <code>sleep.csv</code>:</p>
+<pre class="text"><code>name,grade,hours
+Ana,10,7
+Ben,10,6.5
+Chloe,11,8
+Dev,12,5.5
+Ella,11,
+Finn,12,7.5</code></pre>
+<p>Notice that Ella’s hours value is empty, a missing value we’ll need
+to handle.</p>
+<h3 id="reading-a-csv-and-filtering-rows">Reading a CSV and filtering
+rows</h3>
+<p>Python’s built-in <code>csv</code> module reads CSV files.
+<code>csv.DictReader</code> turns each row into a dictionary whose keys
+are the column names, which makes the code easy to read.</p>
+<pre class="python"><code>import csv
+
+with open(&quot;sleep.csv&quot;, newline=&quot;&quot;) as file:
+    reader = csv.DictReader(file)
+    rows = list(reader)
+
+print(rows[0])   # {&#39;name&#39;: &#39;Ana&#39;, &#39;grade&#39;: &#39;10&#39;, &#39;hours&#39;: &#39;7&#39;}
+
+# Clean: skip rows with missing hours, convert text to numbers
+clean = []
+for row in rows:
+    if row[&quot;hours&quot;] != &quot;&quot;:
+        clean.append({
+            &quot;name&quot;: row[&quot;name&quot;],
+            &quot;grade&quot;: int(row[&quot;grade&quot;]),
+            &quot;hours&quot;: float(row[&quot;hours&quot;]),
+        })
+
+# Filter: students who sleep fewer than 7 hours
+short_sleepers = [r[&quot;name&quot;] for r in clean if r[&quot;hours&quot;] &lt; 7]
+print(&quot;Fewer than 7 hours:&quot;, short_sleepers)   # [&#39;Ben&#39;, &#39;Dev&#39;]</code></pre>
+<p>Two important details: every value comes in from the file as
+<strong>text</strong>, so you must convert numbers with
+<code>int()</code> or <code>float()</code> before doing math; and
+missing values must be handled on purpose, or your program will crash
+(calling <code>float("")</code> raises an error).</p>
+<h3 id="summarizing-and-sorting">Summarizing and sorting</h3>
+<p>Now let’s find the average hours by grade and sort students from most
+to least sleep.</p>
+<pre class="python"><code># Average sleep per grade, using a dictionary
+totals = {}
+counts = {}
+for r in clean:
+    g = r[&quot;grade&quot;]
+    totals[g] = totals.get(g, 0) + r[&quot;hours&quot;]
+    counts[g] = counts.get(g, 0) + 1
+
+for g in sorted(totals):
+    print(&quot;Grade&quot;, g, &quot;average:&quot;, totals[g] / counts[g])
+# Grade 10 average: 6.75
+# Grade 11 average: 8.0
+# Grade 12 average: 6.5
+
+# Sort from most to least sleep
+by_sleep = sorted(clean, key=lambda r: r[&quot;hours&quot;], reverse=True)
+for r in by_sleep:
+    print(r[&quot;name&quot;], r[&quot;hours&quot;])</code></pre>
+<p>The <code>key=lambda r: r["hours"]</code> part tells
+<code>sorted</code> which value to compare. A <code>lambda</code> is a
+tiny unnamed function; here it simply means “for each row
+<code>r</code>, sort by its hours.”</p>
+<h3 id="writing-results-to-a-new-csv">Writing results to a new CSV</h3>
+<p>You can also save processed data so others can use it, for example in
+a spreadsheet:</p>
+<pre class="python"><code>with open(&quot;grade_averages.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as out:
+    writer = csv.writer(out)
+    writer.writerow([&quot;grade&quot;, &quot;average_hours&quot;])
+    for g in sorted(totals):
+        writer.writerow([g, round(totals[g] / counts[g], 2)])</code></pre>
+<p>With a few dozen lines of Python you’ve performed the full cycle from
+this chapter: collect (read the file), clean (skip missing values,
+convert types), filter, summarize, sort, and share. The exact same
+program works whether the file has 6 rows or 600,000, which is a small
+taste of scalability.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Programs let you process data the same way
+every time, at any size. That consistency and speed is why computing
+transformed how we turn data into information.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data</td>
+<td>Raw recorded facts, such as numbers, text, or measurements.</td>
+</tr>
+<tr class="even">
+<td>Information</td>
+<td>Meaning obtained by processing and interpreting data to answer a
+question.</td>
+</tr>
+<tr class="odd">
+<td>Metadata</td>
+<td>Data that describes other data, such as a photo’s date, size, and
+location.</td>
+</tr>
+<tr class="even">
+<td>Data cleaning</td>
+<td>Making data consistent and correct without changing its meaning,
+such as fixing formats and removing duplicates.</td>
+</tr>
+<tr class="odd">
+<td>Sampling bias</td>
+<td>A problem where collected data does not fairly represent the whole
+group being studied.</td>
+</tr>
+<tr class="even">
+<td>Filtering</td>
+<td>Keeping only the data that meets a given condition.</td>
+</tr>
+<tr class="odd">
+<td>Data visualization</td>
+<td>A chart, graph, or map that presents data so patterns are easier to
+see.</td>
+</tr>
+<tr class="even">
+<td>Correlation</td>
+<td>A relationship in which two variables tend to change together.</td>
+</tr>
+<tr class="odd">
+<td>Causation</td>
+<td>A relationship in which a change in one variable directly produces a
+change in another.</td>
+</tr>
+<tr class="even">
+<td>Big data</td>
+<td>Datasets so large, fast, or varied that they require special tools
+and many computers to process.</td>
+</tr>
+<tr class="odd">
+<td>Scalability</td>
+<td>The ability of a system to keep working well as the amount of data
+or number of users grows.</td>
+</tr>
+<tr class="even">
+<td>Database</td>
+<td>An organized collection of data designed for efficient storage,
+searching, and updating.</td>
+</tr>
+<tr class="odd">
+<td>Primary key</td>
+<td>A field whose value uniquely identifies each row in a database
+table.</td>
+</tr>
+<tr class="even">
+<td>SQL</td>
+<td>Structured Query Language, a language for querying and managing
+relational databases.</td>
+</tr>
+<tr class="odd">
+<td>CSV</td>
+<td>Comma-separated values, a plain-text format where each line is a row
+and commas separate columns.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> A digital photo file contains the image itself
+along with the date it was taken, the camera model, and the GPS
+coordinates. Which of the following is true?</p>
+<ul>
+<li>A. The date, camera model, and GPS coordinates are metadata.</li>
+<li>B. Deleting the GPS coordinates will reduce the quality of the
+image.</li>
+<li>C. The image pixels are metadata, and the date is the data.</li>
+<li>D. Metadata can only be added to photos, not to other files.</li>
+</ul>
+<p><strong>2.</strong> A school collects a survey in which students type
+the state they were born in. Responses include “MN,” “Minnesota,” and
+“minnesota.” Before counting how many students were born in each state,
+which step is most needed?</p>
+<ul>
+<li>A. Encrypting the responses</li>
+<li>B. Cleaning the data so that all versions of the same state are
+represented the same way</li>
+<li>C. Deleting every response that is not “MN”</li>
+<li>D. Sorting the responses alphabetically</li>
+</ul>
+<p><strong>3.</strong> A study finds that cities with more libraries
+also have more crime. Which conclusion is best supported?</p>
+<ul>
+<li>A. Building libraries causes crime.</li>
+<li>B. Reducing crime will cause libraries to close.</li>
+<li>C. The two are correlated, possibly because a third factor, such as
+population size, affects both.</li>
+<li>D. The data must be incorrect, because libraries and crime cannot be
+related.</li>
+</ul>
+<p><strong>4.</strong> A library dataset contains, for each checkout:
+the book title, the genre, the checkout date, and the age group of the
+borrower (child, teen, adult). Which question CANNOT be answered using
+only this dataset?</p>
+<ul>
+<li>A. Which genre was checked out most often in October?</li>
+<li>B. Do teens check out more fantasy books than adults do?</li>
+<li>C. On which day of the week do most checkouts happen?</li>
+<li>D. Which borrowers finished reading the books they checked out?</li>
+</ul>
+<p><strong>5.</strong> Using the <code>students</code> table from
+Section 9.4, what is the result of this query?</p>
+<pre class="sql"><code>SELECT name FROM students
+WHERE club = &#39;Band&#39; AND grade = 10;</code></pre>
+<ul>
+<li>A. Leo</li>
+<li>B. Leo and Priya</li>
+<li>C. Leo and Jordan</li>
+<li>D. Priya</li>
+</ul>
+<p><strong>6.</strong> A researcher has one dataset with student IDs and
+bus routes, and another with student IDs and number of tardies. What
+makes it possible to combine these datasets accurately?</p>
+<ul>
+<li>A. Both datasets are stored in CSV format.</li>
+<li>B. Both datasets share a common field, the student ID.</li>
+<li>C. Both datasets contain numbers.</li>
+<li>D. Both datasets were collected in the same year.</li>
+</ul>
+<p><strong>7.</strong> A company’s data analysis program works well on
+its laptop for 10,000 records but takes days to run on 10 billion
+records. Which approach would most likely improve the program’s
+scalability?</p>
+<ul>
+<li>A. Converting the data from numbers to text</li>
+<li>B. Splitting the work so that many computers process parts of the
+data at the same time</li>
+<li>C. Removing all metadata from the dataset</li>
+<li>D. Displaying the results in a pie chart instead of a bar chart</li>
+</ul>
+<p><strong>8.</strong> A student wants to show how the daily high
+temperature changed over the month of March. Which visualization is most
+appropriate?</p>
+<ul>
+<li>A. Pie chart</li>
+<li>B. Line graph</li>
+<li>C. Single number displayed in large text</li>
+<li>D. Map of the world</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Data vs. information.</strong> Your school’s lunch system
+records each purchase (item, time, price). Give one example of raw data
+from this system and one piece of information that could be found by
+processing it. Then name one question this data could NOT
+answer.</p></li>
+<li><p><strong>Clean it.</strong> The following rows come from a survey
+of favorite sports: <code>Soccer</code>, <code>soccer</code>,
+<code>SOCCER</code>, <code>Basketbal</code>, <code>basketball</code>,
+(blank), <code>Hockey</code>. Describe three cleaning steps you would
+take, and give the cleaned counts for each sport.</p></li>
+<li><p><strong>Correlation detective.</strong> A news headline says,
+“Students who own more books score higher on reading tests.” Suggest two
+possible confounding variables, and describe what kind of study could
+test whether owning books causes higher scores.</p></li>
+<li><p><strong>Write SQL.</strong> Using the <code>students</code>
+table, write a query that (a) lists the names of all seniors (grade 12),
+and (b) lists the names and clubs of all students, sorted by grade from
+lowest to highest.</p></li>
+<li><p><strong>CSV program.</strong> Write a Python program that reads
+<code>sleep.csv</code>, skips rows with missing hours, and prints the
+name of the student who sleeps the most. (Hint: use the find-the-maximum
+pattern from Chapter 8.)</p></li>
+<li><p><strong>Privacy reflection.</strong> In a short paragraph,
+explain how combining two “harmless” datasets, such as a public list of
+race finishers with ages and towns and a fitness app’s anonymized
+running routes, could reveal private information about a
+person.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>A</strong> — The date, camera model, and location describe
+the photo, so they are metadata; deleting them doesn’t change the
+image.</li>
+<li><strong>B</strong> — Different spellings of the same value must be
+standardized before counting, which is data cleaning.</li>
+<li><strong>C</strong> — The data shows a correlation only; a
+confounding variable like population size could explain both.</li>
+<li><strong>D</strong> — The dataset records checkouts but contains
+nothing about whether books were finished.</li>
+<li><strong>A</strong> — Leo is the only student who is both in Band and
+in grade 10 (Priya is in grade 11).</li>
+<li><strong>B</strong> — Rows from two datasets can be matched only
+through a shared field such as the student ID.</li>
+<li><strong>B</strong> — Dividing the work among many computers working
+in parallel lets processing scale to much larger data.</li>
+<li><strong>B</strong> — A line graph is the standard choice for showing
+how a value changes over time.</li>
+</ol>
+<div class="pager"><a href="book-ch08.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch10.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

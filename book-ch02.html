@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Data Manipulation | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch01.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch03.html">Next chapter &rarr;</a></div><h1 id="chapter-2-data-manipulation">Chapter 2: Data Manipulation</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CSN — Computer Systems and
+Networks; AAP — Algorithms and Programming; DAT — Data</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Identify the main parts of a computer — the CPU, main memory, and
+storage — and describe the job of each.</li>
+<li>Explain the stored-program concept and trace the
+fetch–decode–execute cycle.</li>
+<li>Read and trace a short program written in a simple machine
+language.</li>
+<li>Build truth tables for the AND, OR, NOT, and XOR logic gates and
+evaluate Boolean expressions.</li>
+<li>Explain how a half adder uses logic gates to add binary digits.</li>
+<li>Describe how code in a high-level language such as Python becomes
+instructions a processor can execute.</li>
+</ul>
+<h2 id="inside-the-machine">Inside the Machine</h2>
+<h3 id="the-central-processing-unit">The central processing unit</h3>
+<p>In Chapter 1 you saw how data is stored as bits. Storing data is only
+half the story; a computer must also <em>change</em> it — add numbers,
+compare values, move pixels, decide what to do next. That work happens
+in the <strong>central processing unit (CPU)</strong>, also called the
+processor.</p>
+<p>A CPU has three main parts:</p>
+<ul>
+<li>The <strong>arithmetic/logic unit (ALU)</strong> performs the actual
+operations: addition, subtraction, comparison, and logical operations
+such as AND and OR.</li>
+<li>The <strong>control unit</strong> directs the work. It figures out
+what each instruction means and coordinates the other parts so the
+instruction is carried out.</li>
+<li><strong>Registers</strong> are a small number of very fast storage
+cells inside the CPU. They hold the values the ALU is working with right
+now, much like the scratch space where you jot numbers while doing long
+division.</li>
+</ul>
+<p>A CPU keeps time with a <strong>clock</strong> that ticks billions of
+times per second. A processor described as “3.5 GHz” has a clock that
+ticks 3.5 billion times per second. Faster clocks generally mean more
+work per second, though modern chip designers also gain speed by doing
+several things at once (Chapter 3).</p>
+<h3 id="memory-and-storage">Memory and storage</h3>
+<p>Registers hold only a handful of values, so the CPU works closely
+with <strong>main memory</strong>, often called <strong>RAM</strong>
+(random-access memory). Memory is a long row of cells, each holding a
+fixed number of bits (commonly one byte). Every cell has a numbered
+<strong>address</strong>, like a house number on a very long street. To
+read or change a value, the CPU sends an address and either receives the
+cell’s contents or sends new contents to store there. The wires that
+carry addresses and data between the CPU and memory are called a
+<strong>bus</strong>.</p>
+<p>RAM is fast but <strong>volatile</strong>: its contents disappear
+when the power is turned off. For long-term storage, computers use
+<strong>nonvolatile</strong> devices such as solid-state drives (SSDs),
+hard disk drives, and flash memory cards. These keep data without power
+but are much slower to access than RAM. When you open an app, its
+program and data are copied from storage into RAM so the CPU can reach
+them quickly. Many CPUs also include small, extra-fast memory called
+<strong>cache</strong> that holds recently used data, so the processor
+doesn’t have to wait on RAM as often.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Speed</th>
+<th>Size (typical)</th>
+<th>Keeps data without power?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registers</td>
+<td>Fastest</td>
+<td>A few dozen values</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Cache</td>
+<td>Very fast</td>
+<td>Megabytes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>RAM</td>
+<td>Fast</td>
+<td>Gigabytes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>SSD / hard drive</td>
+<td>Slower</td>
+<td>Hundreds of GB to TB</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key idea:</strong> The CPU processes data, main memory holds
+the programs and data in active use, and storage keeps information long
+term. Faster memory is smaller and more expensive, so computers use a
+layered combination.</p>
+</blockquote>
+<h3 id="the-stored-program-concept">The stored-program concept</h3>
+<p>Early electronic computers like ENIAC were programmed by physically
+plugging cables and setting switches. Changing the program could take
+days. The breakthrough described by John von Neumann and his colleagues
+in the mid-1940s was to treat instructions as just another kind of data:
+encode each instruction as a pattern of bits and place the program in
+the same memory as the data it uses. This is the <strong>stored-program
+concept</strong>, and computers built this way are said to follow the
+<strong>von Neumann architecture</strong>.</p>
+<p>The consequences are huge. To run a different program, the computer
+just loads different bits into memory. A program can even be produced by
+another program — which is exactly how compilers work, as you’ll see at
+the end of this chapter. When you download an app, you are copying
+instruction bits into your device’s storage.</p>
+<h2 id="machine-language">Machine Language</h2>
+<h3 id="what-is-an-instruction">What is an instruction?</h3>
+<p>Each CPU understands a fixed set of operations called its
+<strong>instruction set</strong>. Every instruction is encoded as a bit
+pattern. The complete set of these bit-level instructions is the
+processor’s <strong>machine language</strong>. Real instruction sets —
+such as x86-64 in many laptops and ARM in most phones — have hundreds of
+instructions, but they fall into a few broad categories:</p>
+<ul>
+<li><strong>Data transfer:</strong> copy values between memory and
+registers (load, store).</li>
+<li><strong>Arithmetic/logic:</strong> compute with values in registers
+(add, subtract, AND, OR, compare).</li>
+<li><strong>Control:</strong> decide which instruction runs next (jump,
+jump-if-zero, halt).</li>
+</ul>
+<p>Different processor families have different machine languages, which
+is one reason software built for one kind of chip may not run directly
+on another.</p>
+<h3 id="a-tiny-made-up-machine-tiny-16">A tiny made-up machine:
+TINY-16</h3>
+<p>To see how machine language works without hundreds of details, let’s
+invent a small computer called <strong>TINY-16</strong>. It has:</p>
+<ul>
+<li>Four registers, named R0, R1, R2, and R3.</li>
+<li>A memory of 256 cells, with addresses 0 to 255. For simplicity, each
+cell holds one whole 16-bit value.</li>
+<li>A <strong>program counter (PC)</strong>, a special register holding
+the address of the next instruction.</li>
+</ul>
+<p>Every TINY-16 instruction is 16 bits, written as 4 hex digits. The
+first hex digit is the <strong>opcode</strong> (which operation), the
+second names a register, and the last two are an address or a value.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Opcode</th>
+<th>Mnemonic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>HALT</td>
+<td>Stop the program.</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>LOAD R, addr</td>
+<td>Copy the value at memory address <code>addr</code> into register
+R.</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>LOADI R, value</td>
+<td>Put the number <code>value</code> directly into register R.</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>STORE R, addr</td>
+<td>Copy register R’s value into memory address <code>addr</code>.</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>ADD R, S</td>
+<td>R ← R + S (S is given in the third hex digit).</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>SUB R, S</td>
+<td>R ← R − S.</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>JUMP addr</td>
+<td>Set the PC to <code>addr</code> (continue from there).</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>JUMPZ R, addr</td>
+<td>If R equals 0, set the PC to <code>addr</code>; otherwise continue
+normally.</td>
+</tr>
+</tbody>
+</table>
+<p>The mnemonics like LOAD and ADD form an <strong>assembly
+language</strong>, a human-readable version of machine code. A program
+called an <strong>assembler</strong> translates the mnemonics into bit
+patterns.</p>
+<p><strong>Worked example: adding two numbers.</strong> Suppose memory
+address 20 (hex <code>14</code>) holds 7, and address 21 (hex
+<code>15</code>) holds 5. We want their sum stored at address 22 (hex
+<code>16</code>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Address</th>
+<th>Machine code (hex)</th>
+<th>Assembly</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1114</td>
+<td>LOAD R1, 20</td>
+<td>R1 ← 7</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1215</td>
+<td>LOAD R2, 21</td>
+<td>R2 ← 5</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>4120</td>
+<td>ADD R1, R2</td>
+<td>R1 ← 7 + 5 = 12</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3116</td>
+<td>STORE R1, 22</td>
+<td>memory[22] ← 12</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>0000</td>
+<td>HALT</td>
+<td>stop</td>
+</tr>
+</tbody>
+</table>
+<p>Look at <code>4120</code>: the opcode 4 means ADD, the 1 means
+register R1 is the destination, the 2 means R2 is the second operand,
+and the final 0 is unused. In binary that instruction is
+<code>0100 0001 0010 0000</code> — exactly what is stored in memory cell
+2.</p>
+<p>Notice how much work a single line of Python like
+<code>c = a + b</code> hides. At the machine level it becomes four
+separate steps: load, load, add, store.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Machine language consists of very simple
+instructions encoded as bits. High-level statements are built from many
+of these small steps.</p>
+</blockquote>
+<h3 id="the-fetchdecodeexecute-cycle">The fetch–decode–execute
+cycle</h3>
+<p>How does the CPU actually run the program above? It repeats a
+three-step loop called the <strong>machine cycle</strong>:</p>
+<ol type="1">
+<li><strong>Fetch:</strong> Read the instruction at the address in the
+program counter, and then add 1 to the program counter.</li>
+<li><strong>Decode:</strong> The control unit examines the opcode and
+operands to determine what to do.</li>
+<li><strong>Execute:</strong> Carry out the instruction — move data,
+have the ALU compute, or change the program counter.</li>
+</ol>
+<p>Let’s trace the first two cycles:</p>
+<ul>
+<li>PC = 0. <strong>Fetch</strong> <code>1114</code>; PC becomes 1.
+<strong>Decode:</strong> LOAD into R1 from address 20.
+<strong>Execute:</strong> R1 = 7.</li>
+<li>PC = 1. <strong>Fetch</strong> <code>1215</code>; PC becomes 2.
+<strong>Decode:</strong> LOAD into R2 from address 21.
+<strong>Execute:</strong> R2 = 5.</li>
+</ul>
+<p>The cycle continues until it reaches HALT. A real processor repeats
+this cycle billions of times per second.</p>
+<h3 id="making-decisions-and-loops">Making decisions and loops</h3>
+<p>The JUMP and JUMPZ instructions are how machine code implements
+<code>if</code> statements and loops: they change the PC so that the
+next instruction fetched is not the next one in memory. Here is a
+TINY-16 program that counts R1 down from 3 to 0:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Address</th>
+<th>Hex</th>
+<th>Assembly</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>2103</td>
+<td>LOADI R1, 3</td>
+<td>counter ← 3</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>2201</td>
+<td>LOADI R2, 1</td>
+<td>R2 holds the constant 1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>7106</td>
+<td>JUMPZ R1, 6</td>
+<td>if counter = 0, jump to address 6</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>5120</td>
+<td>SUB R1, R2</td>
+<td>counter ← counter − 1</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>6002</td>
+<td>JUMP 2</td>
+<td>go back to the test</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0000</td>
+<td>HALT</td>
+<td>(never reached)</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>0000</td>
+<td>HALT</td>
+<td>done</td>
+</tr>
+</tbody>
+</table>
+<p>The test at address 2 runs four times (with R1 equal to 3, 2, 1, and
+0) and the subtraction runs three times. The same logic in Python and AP
+pseudocode looks like this:</p>
+<pre class="python"><code>counter = 3
+while counter != 0:
+    counter = counter - 1</code></pre>
+<pre class="text"><code>counter ← 3
+REPEAT UNTIL (counter = 0)
+{
+   counter ← counter - 1
+}</code></pre>
+<p>Every loop you write — <code>while</code>, <code>for</code>,
+<code>REPEAT n TIMES</code> — ultimately becomes conditional and
+unconditional jumps like these.</p>
+<h2 id="logic-gates-and-boolean-logic">Logic Gates and Boolean
+Logic</h2>
+<h3 id="from-transistors-to-gates">From transistors to gates</h3>
+<p>The ALU’s ability to add and compare comes from circuits called
+<strong>logic gates</strong>. A gate takes one or more input bits and
+produces an output bit according to a fixed rule. Gates are built from a
+few transistors acting as switches, and billions of gates together form
+a processor.</p>
+<p>We describe each gate with a <strong>truth table</strong>, which
+lists the output for every possible combination of inputs. Using 1 for
+true and 0 for false:</p>
+<p><strong>AND</strong> — output is 1 only when <em>both</em> inputs are
+1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OR</strong> — output is 1 when <em>at least one</em> input is
+1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>A OR B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>XOR</strong> (exclusive or) — output is 1 when the inputs are
+<em>different</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>A XOR B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NOT</strong> — a single input; output is the opposite.</p>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>NOT A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>A truth table with n inputs has 2ⁿ rows — the same counting rule you
+learned for bits in Chapter 1.</p>
+<h3 id="boolean-expressions-in-code">Boolean expressions in code</h3>
+<p>These same operations appear in your programs as
+<strong>Boolean</strong> expressions, named after the 19th-century
+mathematician George Boole. The AP reference sheet uses
+<code>NOT</code>, <code>AND</code>, and <code>OR</code>; Python uses
+<code>not</code>, <code>and</code>, and <code>or</code>.</p>
+<p><strong>Worked example.</strong> A theme park ride requires riders to
+be at least 48 inches tall, and riders under 12 must have an adult with
+them.</p>
+<pre class="python"><code>height = 50
+age = 10
+with_adult = False
+
+can_ride = height &gt;= 48 and (age &gt;= 12 or with_adult)
+print(can_ride)   # False: tall enough, but under 12 with no adult</code></pre>
+<pre class="text"><code>canRide ← (height ≥ 48) AND ((age ≥ 12) OR withAdult)
+DISPLAY (canRide)</code></pre>
+<p>Evaluate it step by step: <code>height &gt;= 48</code> is true;
+<code>age &gt;= 12</code> is false; <code>with_adult</code> is false; so
+the OR is false; and true AND false is <strong>false</strong>.</p>
+<p>Python also has <strong>bitwise</strong> operators that apply a gate
+to each pair of bits in two numbers: <code>&amp;</code> (AND),
+<code>|</code> (OR), <code>^</code> (XOR). For example,
+<code>12 &amp; 10</code> compares <code>1100</code> with
+<code>1010</code> bit by bit to get <code>1000</code>, which is 8, while
+<code>12 ^ 10</code> gives <code>0110</code>, which is 6.</p>
+<h3 id="building-an-adder">Building an adder</h3>
+<p>How does a circuit add? Consider adding two single bits, A and B.
+There are four cases: 0+0 = 0, 0+1 = 1, 1+0 = 1, and 1+1 = 10 in binary
+(a sum bit of 0 with a carry of 1).</p>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>Carry</th>
+<th>Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Compare the columns with the gate tables. The <strong>Sum</strong>
+column is exactly XOR, and the <strong>Carry</strong> column is exactly
+AND. So one XOR gate and one AND gate, wired to the same inputs, form a
+<strong>half adder</strong>. By chaining adders together so that each
+column’s carry feeds into the next column (circuits called <strong>full
+adders</strong> handle that incoming carry), engineers build circuits
+that add 8, 32, or 64 bits at once. That is how the ALU’s ADD operation
+works.</p>
+<pre class="python"><code>def half_adder(a, b):
+    total = a ^ b    # XOR gives the sum bit
+    carry = a &amp; b    # AND gives the carry bit
+    return carry, total
+
+for a in (0, 1):
+    for b in (0, 1):
+        print(a, b, half_adder(a, b))</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Logic gates turn simple true/false rules
+into hardware. Combining gates produces circuits that add, compare, and
+make decisions — the foundation of everything a CPU does.</p>
+</blockquote>
+<h2 id="from-high-level-code-to-machine-code">From High-Level Code to
+Machine Code</h2>
+<h3 id="levels-of-programming-languages">Levels of programming
+languages</h3>
+<p>Writing programs in hex codes like <code>4120</code> would be slow
+and error-prone. <strong>High-level languages</strong> such as Python,
+Java, and JavaScript let you write instructions closer to human language
+and mathematics: <code>total = price * quantity</code>. A single
+high-level statement may correspond to many machine instructions.
+High-level code is also more <strong>portable</strong>: the same Python
+program can run on a laptop with an x86 processor or a computer with an
+ARM processor, because translation to each machine language happens
+behind the scenes.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Example</th>
+<th>Who reads it easily?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High-level language</td>
+<td><code>c = a + b</code></td>
+<td>People</td>
+</tr>
+<tr class="even">
+<td>Assembly language</td>
+<td><code>LOAD R1, 20</code> / <code>ADD R1, R2</code></td>
+<td>Skilled programmers</td>
+</tr>
+<tr class="odd">
+<td>Machine language</td>
+<td><code>0100 0001 0010 0000</code></td>
+<td>The CPU</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compilers-and-interpreters">Compilers and interpreters</h3>
+<p>Translation happens in two main ways:</p>
+<ul>
+<li>A <strong>compiler</strong> translates an entire program into
+machine code (or another lower-level form) <em>before</em> it runs,
+producing a file that can then be executed directly. C and C++ are
+typically compiled. Compiled programs usually run fast, and the
+translation step can catch some errors early.</li>
+<li>An <strong>interpreter</strong> reads a program and carries out its
+instructions as it goes, translating statement by statement while
+running. This makes it easy to test small pieces of code quickly, as you
+do in a Python shell.</li>
+</ul>
+<p>Many real systems blend the two. The standard Python implementation,
+CPython, first compiles your source code into an intermediate form
+called <strong>bytecode</strong> — simple instructions for an imaginary
+“Python virtual machine” — and then an interpreter executes that
+bytecode. Java takes a similar approach with its own bytecode. You can
+peek at Python bytecode with the built-in <code>dis</code> module:</p>
+<pre class="python"><code>import dis
+
+def add(a, b):
+    c = a + b
+    return c
+
+dis.dis(add)</code></pre>
+<p>The output (which varies a little between Python versions) lists
+instructions that load <code>a</code> and <code>b</code>, perform a
+binary add, store the result in <code>c</code>, load <code>c</code>, and
+return it — strikingly similar to the LOAD, ADD, STORE pattern in our
+TINY-16 program.</p>
+<h3 id="errors-at-different-levels">Errors at different levels</h3>
+<p>Because translation happens in stages, errors can show up at
+different times:</p>
+<ul>
+<li>A <strong>syntax error</strong>, such as a missing parenthesis,
+breaks the rules of the language; the translator cannot understand the
+program, so it won’t run.</li>
+<li>A <strong>runtime error</strong>, such as dividing by zero or using
+a list index that doesn’t exist, happens while the program is
+running.</li>
+<li>A <strong>logic error</strong> produces wrong results without
+crashing — for example, using <code>&gt;</code> where you meant
+<code>&gt;=</code>. The computer faithfully runs what you wrote, not
+what you meant.</li>
+<li>An <strong>overflow error</strong> (Chapter 1) can occur when a
+calculation exceeds the bits available.</li>
+</ul>
+<p>Since the computer executes exactly the instructions it is given — at
+the machine level, one tiny step at a time — careful testing with varied
+inputs is the main way programmers find logic errors.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Programmers write in high-level languages
+for readability and portability; compilers and interpreters translate
+that code into the simple machine instructions the CPU actually
+executes.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Central processing unit (CPU)</td>
+<td>The component that executes instructions, made up of the ALU,
+control unit, and registers.</td>
+</tr>
+<tr class="even">
+<td>Arithmetic/logic unit (ALU)</td>
+<td>The part of the CPU that performs arithmetic and logical
+operations.</td>
+</tr>
+<tr class="odd">
+<td>Control unit</td>
+<td>The part of the CPU that decodes instructions and coordinates their
+execution.</td>
+</tr>
+<tr class="even">
+<td>Register</td>
+<td>A small, very fast storage cell inside the CPU.</td>
+</tr>
+<tr class="odd">
+<td>Main memory (RAM)</td>
+<td>Volatile memory that holds programs and data currently in use,
+organized by address.</td>
+</tr>
+<tr class="even">
+<td>Address</td>
+<td>A number that identifies a specific cell in memory.</td>
+</tr>
+<tr class="odd">
+<td>Stored-program concept</td>
+<td>Storing program instructions in memory alongside data, so programs
+can be changed by loading new bits.</td>
+</tr>
+<tr class="even">
+<td>Machine language</td>
+<td>The set of bit-encoded instructions a particular CPU can execute
+directly.</td>
+</tr>
+<tr class="odd">
+<td>Opcode</td>
+<td>The part of a machine instruction that specifies which operation to
+perform.</td>
+</tr>
+<tr class="even">
+<td>Program counter</td>
+<td>A register holding the address of the next instruction to
+fetch.</td>
+</tr>
+<tr class="odd">
+<td>Machine cycle</td>
+<td>The repeated fetch–decode–execute process the CPU uses to run
+instructions.</td>
+</tr>
+<tr class="even">
+<td>Logic gate</td>
+<td>A circuit that produces an output bit from input bits according to a
+rule such as AND, OR, or NOT.</td>
+</tr>
+<tr class="odd">
+<td>Truth table</td>
+<td>A table listing a logical operation’s output for every combination
+of inputs.</td>
+</tr>
+<tr class="even">
+<td>Compiler</td>
+<td>A program that translates an entire high-level program into a
+lower-level form before it runs.</td>
+</tr>
+<tr class="odd">
+<td>Interpreter</td>
+<td>A program that executes high-level code by translating and running
+it statement by statement.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which part of the CPU performs operations such as
+addition and comparison?</p>
+<ul>
+<li>A. The control unit</li>
+<li>B. The arithmetic/logic unit</li>
+<li>C. The program counter</li>
+<li>D. The bus</li>
+</ul>
+<p><strong>2.</strong> Which statement best describes the stored-program
+concept?</p>
+<ul>
+<li>A. Programs are stored permanently in the CPU’s registers.</li>
+<li>B. Program instructions are stored in memory as data, so changing a
+program does not require rewiring.</li>
+<li>C. Each program requires its own dedicated computer.</li>
+<li>D. Programs must be stored on punched cards.</li>
+</ul>
+<p><strong>3.</strong> In the TINY-16 machine, what does the instruction
+<code>2309</code> do?</p>
+<ul>
+<li>A. Loads the value at address 9 into R3</li>
+<li>B. Stores R3 into address 9</li>
+<li>C. Places the number 9 into R3</li>
+<li>D. Adds R3 and R9</li>
+</ul>
+<p><strong>4.</strong> What is the value of
+<code>(A OR B) AND (NOT C)</code> when A = false, B = true, and C =
+false?</p>
+<ul>
+<li>A. true</li>
+<li>B. false</li>
+<li>C. It cannot be determined.</li>
+<li>D. It causes an error.</li>
+</ul>
+<p><strong>5.</strong> Which gate produces an output of 1 only when its
+two inputs are different?</p>
+<ul>
+<li>A. AND</li>
+<li>B. OR</li>
+<li>C. NOT</li>
+<li>D. XOR</li>
+</ul>
+<p><strong>6.</strong> A half adder receives inputs A = 1 and B = 1.
+What are its outputs?</p>
+<ul>
+<li>A. Sum = 1, Carry = 1</li>
+<li>B. Sum = 0, Carry = 1</li>
+<li>C. Sum = 1, Carry = 0</li>
+<li>D. Sum = 0, Carry = 0</li>
+</ul>
+<p><strong>7.</strong> Which of the following is a key difference
+between a compiler and an interpreter?</p>
+<ul>
+<li>A. A compiler translates the whole program before it runs; an
+interpreter translates and executes as it goes.</li>
+<li>B. Only interpreters produce machine code.</li>
+<li>C. Compilers can only be used with Python.</li>
+<li>D. Interpreters can find logic errors automatically.</li>
+</ul>
+<p><strong>8.</strong> Consider the AP pseudocode below. What is
+displayed?</p>
+<pre class="text"><code>x ← 5
+y ← 8
+DISPLAY ((x &gt; 3) AND (NOT (y &lt; 10)))</code></pre>
+<ul>
+<li>A. true</li>
+<li>B. false</li>
+<li>C. 5</li>
+<li>D. 8</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Truth table.</strong> Build a complete truth table for
+the expression <code>(A AND B) OR (NOT A)</code>. How many rows does it
+need? For which input combinations is the result false?</p></li>
+<li><p><strong>Trace a machine program.</strong> Memory address 30 holds
+9 and address 31 holds 4. Trace this TINY-16 program and give the final
+value at address 32: <code>111E</code>, <code>121F</code>,
+<code>5120</code>, <code>3120</code>, <code>0000</code>. (Hint: decode
+each instruction first; <code>1E</code> is 30 and <code>1F</code> is 31
+in hex.)</p></li>
+<li><p><strong>Write a machine program.</strong> Using TINY-16
+instructions, write a program that multiplies 4 × 3 by repeated addition
+(add 4 to a running total three times, using a counter and JUMPZ), then
+stores the result at address 40. Give both the assembly and the hex
+codes.</p></li>
+<li><p><strong>Programming.</strong> Write a Python procedure
+<code>full_adder(a, b, carry_in)</code> that returns
+<code>(carry_out, sum_bit)</code> using only the operators
+<code>&amp;</code>, <code>|</code>, and <code>^</code>. Test it on all 8
+input combinations and print a truth table.</p></li>
+<li><p><strong>Memory hierarchy.</strong> A student says, “If RAM is so
+much faster than an SSD, computers should store everything in RAM.” Give
+two reasons this is not practical.</p></li>
+<li><p><strong>Errors.</strong> For each bug, name the type of error
+(syntax, runtime, or logic): (a) <code>print("hello"</code> ; (b) a
+grade average that divides by the wrong count; (c) accessing the 6th
+item of a 5-item list.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — The ALU carries out arithmetic and logic
+operations.</li>
+<li><strong>B</strong> — Instructions live in memory as bits, so loading
+new bits changes the program.</li>
+<li><strong>C</strong> — Opcode 2 is LOADI, register 3, value hex 09 =
+9.</li>
+<li><strong>A</strong> — (false OR true) is true; NOT false is true;
+true AND true is true.</li>
+<li><strong>D</strong> — XOR outputs 1 exactly when the inputs
+differ.</li>
+<li><strong>B</strong> — 1 + 1 = binary 10, so the sum bit is 0 and the
+carry is 1.</li>
+<li><strong>A</strong> — Compilers translate ahead of time; interpreters
+translate during execution.</li>
+<li><strong>B</strong> — (5 &gt; 3) is true, but (8 &lt; 10) is true so
+NOT gives false; true AND false is false.</li>
+</ol>
+<div class="pager"><a href="book-ch01.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch03.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
