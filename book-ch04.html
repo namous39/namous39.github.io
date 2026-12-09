@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Networking and the Internet | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch03.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch05.html">Next chapter &rarr;</a></div><h1 id="chapter-4-networking-and-the-internet">Chapter 4: Networking and
+the Internet</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CSN — Computer Systems and
+Networks; IOC — Impact of Computing; DAT — Data</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Explain what a computer network is and describe how bandwidth and
+latency affect the speed of communication.</li>
+<li>Compare IPv4 and IPv6 addresses and explain why the Internet needed
+a larger address space.</li>
+<li>Describe how data is broken into packets, routed across the
+Internet, and reassembled using protocols such as IP, TCP, UDP, HTTP,
+and DNS.</li>
+<li>Use path counting to analyze how redundancy makes a network fault
+tolerant.</li>
+<li>Distinguish the Internet from the World Wide Web.</li>
+<li>Explain how symmetric and public key encryption, digital
+certificates, and multifactor authentication protect users, and identify
+threats such as phishing and malware.</li>
+</ul>
+<h2 id="what-is-a-network">4.1 What Is a Network?</h2>
+<p>Picture your school building at 8:00 a.m. Hundreds of laptops connect
+to Wi-Fi, a printer in the library receives a job from a teacher’s
+computer, and the attendance system sends records to the district office
+across town. Every one of those actions depends on a <strong>computer
+network</strong>: a group of computing devices connected so they can
+send and receive data.</p>
+<h3 id="devices-links-and-systems">4.1.1 Devices, Links, and
+Systems</h3>
+<p>A <strong>computing device</strong> is any physical machine that can
+run a program: a laptop, a phone, a game console, a smart thermostat, or
+a server in a data center. A <strong>computing system</strong> is a
+group of devices and programs working together for a common purpose.
+When devices are linked so that they can exchange data, we have a
+<strong>computing network</strong>.</p>
+<p>The connections between devices can be physical (copper Ethernet
+cables, fiber-optic lines that carry light) or wireless (Wi-Fi radio
+signals, cellular towers, satellites). Networks come in many sizes:</p>
+<ul>
+<li>A <strong>local area network (LAN)</strong> covers a small area,
+such as one home or one school building.</li>
+<li>A <strong>wide area network (WAN)</strong> connects devices across
+cities, countries, or continents.</li>
+<li>The <strong>Internet</strong> is a network of networks. It links
+millions of smaller networks owned by schools, businesses, governments,
+and Internet service providers (ISPs) into one global system.</li>
+</ul>
+<blockquote>
+<p><strong>Key idea:</strong> The Internet is not one giant computer or
+one giant cable. It is a huge collection of independently owned networks
+that agree to follow the same rules for communicating.</p>
+</blockquote>
+<h3 id="bandwidth-and-latency">4.1.2 Bandwidth and Latency</h3>
+<p>People often say a connection is “fast” or “slow,” but there are
+really two different measurements hiding inside that word.</p>
+<p><strong>Bandwidth</strong> is the maximum amount of data that can be
+sent over a connection in a fixed amount of time. It is usually measured
+in <strong>bits per second</strong>: kilobits (Kbps), megabits (Mbps),
+or gigabits (Gbps) per second. A home connection advertised at 300 Mbps
+can, at best, move about 300 million bits every second.</p>
+<p><strong>Latency</strong> is the time it takes for a single bit of
+data to travel from the sender to the receiver. It is usually measured
+in milliseconds (ms). Latency depends on physical distance, the number
+of devices the data passes through, and how busy those devices are.</p>
+<p>A helpful comparison is a highway. Bandwidth is how many lanes the
+highway has; latency is how long it takes one car to drive from one end
+to the other. A ten-lane highway can carry a lot of cars at once, but if
+it is 500 miles long, each car still takes hours to arrive.</p>
+<p><strong>Worked example.</strong> Suppose you need to download a
+1,200-megabit video file (that is 150 megabytes, since 1 byte = 8 bits)
+on a 60 Mbps connection. Ignoring latency and other overhead, the
+download takes about</p>
+<p>1,200 megabits ÷ 60 megabits per second = 20 seconds.</p>
+<p>If you upgrade to 300 Mbps, the same file takes about 4 seconds.
+However, if you are playing an online game, bandwidth matters less than
+latency. A game sends small messages constantly, and a 150 ms delay
+between pressing a button and the server noticing it feels laggy even on
+a high-bandwidth connection.</p>
+<h2 id="addresses-packets-and-protocols">4.2 Addresses, Packets, and
+Protocols</h2>
+<p>For any two devices to communicate, they need to agree on the rules.
+A <strong>protocol</strong> is an agreed-upon set of rules that specify
+how data is formatted and transmitted. The Internet works because its
+protocols are <strong>open</strong>: anyone can read them and build
+devices that follow them, which is why a phone made by one company can
+load a website hosted on a server built by a completely different
+company.</p>
+<h3 id="ip-addresses-ipv4-and-ipv6">4.2.1 IP Addresses: IPv4 and
+IPv6</h3>
+<p>Every device on the Internet needs an address so that data can find
+it, just as every house needs a street address for mail. The
+<strong>Internet Protocol (IP)</strong> assigns each connected device an
+<strong>IP address</strong>.</p>
+<p>The original version, <strong>IPv4</strong>, uses 32-bit addresses.
+They are usually written as four decimal numbers from 0 to 255 separated
+by dots, such as <code>192.168.1.25</code>. Each of the four numbers
+represents 8 bits. With 32 bits, there are 2^32 possible addresses,
+which is about 4.3 billion.</p>
+<p>That sounded like plenty in the early 1980s. Today, with phones,
+laptops, smart TVs, watches, doorbells, and sensors, there are far more
+connected devices than that. Engineers used clever tricks to stretch
+IPv4 (such as letting many devices in a home share one public address),
+but a long-term fix was needed.</p>
+<p>The newer version, <strong>IPv6</strong>, uses 128-bit addresses,
+written as eight groups of hexadecimal digits separated by colons, such
+as <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>. With 128 bits
+there are 2^128 possible addresses, roughly 3.4 × 10^38. That is so many
+addresses that every grain of sand on Earth could have trillions of
+them.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Address length</td>
+<td>32 bits</td>
+<td>128 bits</td>
+</tr>
+<tr class="even">
+<td>Number of possible addresses</td>
+<td>2^32 (about 4.3 billion)</td>
+<td>2^128 (about 3.4 × 10^38)</td>
+</tr>
+<tr class="odd">
+<td>Example</td>
+<td><code>172.16.254.1</code></td>
+<td><code>2001:db8::8a2e:370:7334</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key idea:</strong> Adding bits to an address multiplies the
+number of possible addresses. Each extra bit doubles the count, so going
+from 32 to 128 bits does not make four times as many addresses; it makes
+2^96 times as many.</p>
+</blockquote>
+<h3 id="packets">4.2.2 Packets</h3>
+<p>When you send a photo to a friend, your device does not send it as
+one enormous block. Instead, the data is broken into small chunks called
+<strong>packets</strong>. Each packet contains a piece of the actual
+data plus <strong>metadata</strong> in a header, such as the sender’s IP
+address, the destination IP address, and a sequence number that tells
+the receiver where this piece belongs.</p>
+<p>Packets travel independently. Two packets from the same photo might
+take different routes and arrive out of order. Some might be delayed,
+and occasionally some get lost. The receiving device uses the sequence
+numbers to put them back together in the right order. Sending data in
+packets has big advantages:</p>
+<ul>
+<li>Many users can share the same links at once, because packets from
+different conversations are mixed together.</li>
+<li>If one route becomes busy or broken, packets can be sent another
+way.</li>
+<li>If a packet is lost, only that small piece needs to be re-sent, not
+the whole file.</li>
+</ul>
+<h3 id="routing">4.2.3 Routing</h3>
+<p>A <strong>router</strong> is a device that receives packets and
+forwards them toward their destination. <strong>Routing</strong> is the
+process of finding a path from sender to receiver. No single router
+knows the whole map of the Internet. Instead, each router knows which
+neighboring routers are good next steps toward different groups of
+addresses, and routers constantly share updates with one another. This
+is called <strong>dynamic routing</strong>: if a link goes down or
+becomes congested, routers adjust and choose a different path, often
+within seconds.</p>
+<p>Think of a relay race where each runner only knows who the next
+runner should be. No runner needs to see the finish line, but the baton
+still gets there.</p>
+<h3 id="tcp-and-udp">4.2.4 TCP and UDP</h3>
+<p>IP is responsible for addressing and getting packets roughly to the
+right place, but it does not promise that every packet arrives or that
+they arrive in order. Two other protocols sit on top of IP and handle
+this differently.</p>
+<p><strong>TCP (Transmission Control Protocol)</strong> focuses on
+reliability. TCP numbers the packets, the receiver sends back
+acknowledgments, and any packet that is not acknowledged gets sent
+again. TCP also puts packets back in the correct order. This is perfect
+for web pages, emails, and file downloads, where every bit must be
+correct. A file with one missing piece is a broken file.</p>
+<p><strong>UDP (User Datagram Protocol)</strong> focuses on speed. UDP
+sends packets without checking whether they arrived and without
+re-sending lost ones. That sounds careless, but it is exactly what live
+video calls, online games, and live streams need. If one packet of a
+video call is lost, it is better to skip a tiny glitch than to freeze
+the whole call while waiting for an old packet to be re-sent.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Guarantees delivery?</td>
+<td>Yes, re-sends lost packets</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Keeps packets in order?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Speed / overhead</td>
+<td>Slower, more overhead</td>
+<td>Faster, less overhead</td>
+</tr>
+<tr class="even">
+<td>Typical uses</td>
+<td>Web pages, email, downloads</td>
+<td>Video calls, games, live streaming</td>
+</tr>
+</tbody>
+</table>
+<h3 id="http-and-dns">4.2.5 HTTP and DNS</h3>
+<p>Two more protocols come into play every time you open a website.</p>
+<p><strong>DNS (Domain Name System)</strong> translates human-friendly
+domain names like <code>example.com</code> into IP addresses that
+computers use. Remembering <code>93.184.215.14</code> is hard;
+remembering a name is easy. When you type a web address, your device
+asks a DNS server, “What is the IP address for this name?” DNS is
+organized as a hierarchy of servers spread around the world, so no
+single server has to know every name.</p>
+<p><strong>HTTP (HyperText Transfer Protocol)</strong> is the protocol
+web browsers and web servers use to request and send web pages. Your
+browser sends an HTTP request (“Please send me the page at this
+address”), and the server sends back an HTTP response containing the
+page’s content.</p>
+<p><strong>Worked example: loading a web page.</strong> Here is what
+happens, in simplified form, when you type <code>www.example.com</code>
+into a browser:</p>
+<ol type="1">
+<li>Your browser asks DNS for the IP address of
+<code>www.example.com</code>.</li>
+<li>DNS replies with the IP address.</li>
+<li>Your browser sends an HTTP request to that IP address. The request
+is carried by TCP, broken into packets by IP, and routed across many
+networks.</li>
+<li>The server sends back an HTTP response, also in packets.</li>
+<li>TCP on your device reorders the packets, requests any missing ones,
+and hands the complete page to your browser, which displays it.</li>
+</ol>
+<blockquote>
+<p><strong>Key idea:</strong> Internet protocols are layered. HTTP
+describes <em>what</em> is being asked for, TCP or UDP describe <em>how
+reliably</em> it is delivered, and IP describes <em>where</em> each
+packet is going.</p>
+</blockquote>
+<h2 id="redundancy-and-fault-tolerance">4.3 Redundancy and Fault
+Tolerance</h2>
+<p>The Internet was designed so that it would keep working even when
+parts of it fail. Cables get cut by construction crews, routers
+overheat, and data centers lose power. Yet most of the time, you never
+notice.</p>
+<h3 id="redundancy">4.3.1 Redundancy</h3>
+<p><strong>Redundancy</strong> means including extra components or
+connections that are not strictly needed when everything works, but that
+can take over when something fails. In a network, redundancy usually
+means having more than one path between devices.</p>
+<p>A system is <strong>fault tolerant</strong> if it can continue to
+function even when some of its components fail. Redundancy is the main
+tool for building fault tolerance. The cost is that extra connections
+require more equipment and money, so network designers balance
+reliability against expense.</p>
+<h3 id="worked-example-counting-paths">4.3.2 Worked Example: Counting
+Paths</h3>
+<p>On the AP exam, you may be asked to count paths between two devices
+or to decide how many connections can fail before two devices can no
+longer communicate. Consider this small network. Each line below lists a
+direct connection between two devices.</p>
+<pre class="text"><code>A --- B
+A --- C
+B --- C
+B --- D
+C --- D
+D --- E</code></pre>
+<p><strong>Question 1: How many different paths are there from A to
+E?</strong> A path cannot visit the same device twice.</p>
+<p>Every path to E must end with the connection D — E, because that is
+E’s only connection. So we count the paths from A to D:</p>
+<ul>
+<li>A → B → D</li>
+<li>A → C → D</li>
+<li>A → B → C → D</li>
+<li>A → C → B → D</li>
+</ul>
+<p>There are 4 paths from A to D, so there are 4 paths from A to E.</p>
+<p><strong>Question 2: What is the minimum number of connections that
+must fail to stop A from reaching E?</strong> Just one! If the D — E
+connection breaks, E is completely cut off. Even though there are four
+paths, they all share that one link. The connection D — E (and the
+device D itself) is a <strong>single point of failure</strong>.</p>
+<p><strong>Question 3: How could we make the network more fault
+tolerant?</strong> Add a connection C — E. Now E has two connections. To
+cut E off, both D — E and C — E would have to fail. Meanwhile, A has
+connections to both B and C, so A also needs two failures to be cut off.
+With the new link, no single failed connection can separate A from
+E.</p>
+<blockquote>
+<p><strong>Key idea:</strong> The number of paths alone does not tell
+you how fault tolerant a network is. What matters is how many
+connections (or devices) must fail before every path is blocked. Look
+for single points of failure.</p>
+</blockquote>
+<h3 id="scalability">4.3.3 Scalability</h3>
+<p>A related idea is <strong>scalability</strong>: the ability of a
+system to grow in size and handle more users without a big drop in
+performance. The Internet scales because it is decentralized. New
+networks can join simply by connecting to existing ones and following
+the shared protocols. No central authority has to approve each new
+device.</p>
+<h2 id="the-internet-vs.-the-world-wide-web">4.4 The Internet vs. the
+World Wide Web</h2>
+<p>People often use “the Internet” and “the Web” as if they meant the
+same thing. They do not.</p>
+<h3 id="two-different-things">4.4.1 Two Different Things</h3>
+<p>The <strong>Internet</strong> is the physical and logical network
+infrastructure: the cables, routers, wireless links, and protocols like
+IP, TCP, and UDP that move packets between devices.</p>
+<p>The <strong>World Wide Web</strong> is a system of linked pages,
+documents, images, and other files that are accessed through the
+Internet using HTTP. The Web is one service that runs <em>on</em> the
+Internet. Others include email, online gaming, video calling, file
+transfer, and the apps on your phone that talk to servers.</p>
+<p>A good analogy: the Internet is the road system, and the Web is one
+kind of vehicle that drives on those roads. Delivery trucks (email) and
+buses (video calls) use the same roads.</p>
+<h3 id="a-quick-history">4.4.2 A Quick History</h3>
+<p>The Internet grew out of ARPANET, a research network funded by the
+U.S. Department of Defense that began operating in 1969. The core
+Internet protocols, TCP and IP, were designed in the 1970s, and ARPANET
+switched to them on January 1, 1983. The World Wide Web came later: Tim
+Berners-Lee proposed it in 1989 while working at CERN, a physics
+laboratory in Switzerland, so that researchers could easily share linked
+documents. The Web made the Internet friendly for everyday people and
+led to its explosive growth in the 1990s.</p>
+<h3 id="who-makes-the-rules">4.4.3 Who Makes the Rules?</h3>
+<p>The Internet’s open protocols are developed by groups such as the
+<strong>Internet Engineering Task Force (IETF)</strong>, which publishes
+standards anyone can read. Because the standards are open and freely
+available, the Internet is not controlled by any single company. This
+openness allowed rapid innovation, but it also means security was not
+built in from the beginning, which brings us to our final section.</p>
+<h2 id="internet-security">4.5 Internet Security</h2>
+<p>The same openness that makes the Internet powerful also makes it
+risky. Packets pass through many devices owned by many people, and
+anyone along the path could, in principle, read them. Security tools
+protect data and people.</p>
+<h3 id="encryption-symmetric-keys">4.5.1 Encryption: Symmetric Keys</h3>
+<p><strong>Encryption</strong> is the process of encoding data so that
+only authorized parties can read it. <strong>Decryption</strong>
+reverses the process. The unreadable, encrypted version of a message is
+called ciphertext; the original readable version is called
+plaintext.</p>
+<p>In <strong>symmetric key encryption</strong>, the same key is used to
+encrypt and to decrypt. A classic (and very weak) example is the Caesar
+cipher, where each letter is shifted forward by a fixed amount. If the
+key is 3, then A becomes D, B becomes E, and so on.</p>
+<pre class="python"><code>def caesar_encrypt(message, key):
+    result = &quot;&quot;
+    for ch in message.upper():
+        if ch.isalpha():
+            # Shift within A-Z, wrapping around with MOD 26
+            shifted = (ord(ch) - ord(&quot;A&quot;) + key) % 26
+            result = result + chr(shifted + ord(&quot;A&quot;))
+        else:
+            result = result + ch
+    return result
+
+def caesar_decrypt(message, key):
+    return caesar_encrypt(message, -key)
+
+secret = caesar_encrypt(&quot;MEET AT NOON&quot;, 3)
+print(secret)                      # PHHW DW QRRQ
+print(caesar_decrypt(secret, 3))   # MEET AT NOON</code></pre>
+<p>Modern symmetric algorithms, such as AES, are vastly stronger than a
+Caesar cipher, but they share its main weakness: both people must
+already have the same secret key. How do you share a secret key with a
+website you have never visited, without someone in the middle stealing
+it?</p>
+<h3 id="encryption-public-key">4.5.2 Encryption: Public Key</h3>
+<p><strong>Public key encryption</strong> (also called asymmetric
+encryption) solves the key-sharing problem by using a <em>pair</em> of
+keys:</p>
+<ul>
+<li>A <strong>public key</strong>, which anyone may know, is used to
+encrypt messages.</li>
+<li>A <strong>private key</strong>, which only the owner knows, is used
+to decrypt them.</li>
+</ul>
+<p>Imagine a padlock factory. You hand out open padlocks (public keys)
+to anyone who wants one, but you keep the only key that opens them (the
+private key). A friend can put a message in a box, snap your padlock
+shut, and mail it. Anyone who intercepts the box cannot open it, not
+even someone else holding one of your open padlocks. Only you can.</p>
+<p>In practice, websites use public key encryption at the start of a
+connection to safely agree on a fresh symmetric key, and then use fast
+symmetric encryption for the rest of the session. This combines the
+strengths of both methods.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Symmetric encryption uses one shared key
+for both locking and unlocking. Public key encryption uses a public key
+to lock and a separate private key to unlock, so the public key can be
+shared openly.</p>
+</blockquote>
+<h3 id="certificates-and-https">4.5.3 Certificates and HTTPS</h3>
+<p>Public key encryption raises a new question: how do you know a public
+key really belongs to your bank and not to an impostor? The answer is a
+<strong>digital certificate</strong>, an electronic document that
+connects a public key to the identity of its owner. Certificates are
+issued and digitally signed by trusted organizations called
+<strong>certificate authorities (CAs)</strong>. Your browser comes with
+a list of CAs it trusts and checks every website’s certificate against
+that list.</p>
+<p><strong>HTTPS</strong> is HTTP sent over an encrypted connection,
+using a protocol called TLS (Transport Layer Security). When a web
+address begins with <code>https://</code>, the page you receive and the
+data you send (such as passwords) are encrypted in transit, and the
+browser has checked the site’s certificate. HTTPS protects data from
+eavesdroppers on the network. It does <em>not</em> guarantee that the
+site itself is honest; a scam site can also have a valid certificate for
+its own domain name.</p>
+<h3 id="threats-phishing-and-malware">4.5.4 Threats: Phishing and
+Malware</h3>
+<p><strong>Phishing</strong> is a technique that tricks users into
+revealing personal information, such as passwords or credit card
+numbers, usually by imitating a trusted source. A phishing email might
+claim to be from your school’s IT department, warning that your account
+will be deleted unless you “verify your password” at a link. Warning
+signs include urgent or threatening language, misspelled domain names
+(such as <code>rnicrosoft.com</code>), unexpected attachments, and
+requests for information a real organization would never ask for by
+email.</p>
+<p><strong>Malware</strong> is software intended to damage a computing
+system or take partial control of it. Common types include:</p>
+<ul>
+<li><strong>Viruses</strong>, which attach to other programs and spread
+when those programs run.</li>
+<li><strong>Worms</strong>, which spread across networks on their
+own.</li>
+<li><strong>Ransomware</strong>, which encrypts a victim’s files and
+demands payment for the key.</li>
+<li><strong>Keylogging software</strong>, which secretly records
+keystrokes to capture passwords.</li>
+</ul>
+<p>Other risks include <strong>rogue access points</strong>, which are
+wireless networks set up to look legitimate (for example,
+“Free_Airport_WiFi”) so an attacker can watch traffic passing through
+them.</p>
+<h3 id="multifactor-authentication">4.5.5 Multifactor
+Authentication</h3>
+<p>Passwords alone are often not enough, because they can be guessed,
+reused, or phished. <strong>Multifactor authentication (MFA)</strong>
+requires a user to present at least two different kinds of evidence,
+called factors, before getting access:</p>
+<ul>
+<li><strong>Something you know</strong>, such as a password or PIN.</li>
+<li><strong>Something you have</strong>, such as your phone receiving a
+code or a physical security key.</li>
+<li><strong>Something you are</strong>, such as a fingerprint or face
+scan.</li>
+</ul>
+<p>If an attacker steals your password with a phishing email, MFA still
+stops them unless they also have your phone or your fingerprint. Strong,
+unique passwords, MFA, keeping software updated, and thinking before
+clicking are the habits that protect most people from most attacks.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Security is layered. Encryption protects
+data in transit, certificates confirm identity, MFA protects accounts,
+and careful users avoid phishing and malware.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computer network</td>
+<td>A group of interconnected computing devices that can send and
+receive data.</td>
+</tr>
+<tr class="even">
+<td>Bandwidth</td>
+<td>The maximum amount of data that can be sent over a connection in a
+fixed amount of time, usually measured in bits per second.</td>
+</tr>
+<tr class="odd">
+<td>Latency</td>
+<td>The time it takes for a bit of data to travel from sender to
+receiver.</td>
+</tr>
+<tr class="even">
+<td>Protocol</td>
+<td>An agreed-upon set of rules that specify how data is formatted and
+transmitted.</td>
+</tr>
+<tr class="odd">
+<td>IP address</td>
+<td>A unique numerical address assigned to each device on the Internet
+so data can be delivered to it.</td>
+</tr>
+<tr class="even">
+<td>Packet</td>
+<td>A small chunk of data, plus metadata such as source and destination
+addresses, sent independently across a network.</td>
+</tr>
+<tr class="odd">
+<td>Router</td>
+<td>A device that forwards packets toward their destination.</td>
+</tr>
+<tr class="even">
+<td>TCP</td>
+<td>A protocol that guarantees reliable, in-order delivery by numbering
+packets and re-sending lost ones.</td>
+</tr>
+<tr class="odd">
+<td>UDP</td>
+<td>A fast protocol that sends packets without checking for delivery or
+order.</td>
+</tr>
+<tr class="even">
+<td>DNS</td>
+<td>The Domain Name System, which translates domain names into IP
+addresses.</td>
+</tr>
+<tr class="odd">
+<td>Redundancy</td>
+<td>Extra components or connections that allow a system to keep working
+when some parts fail.</td>
+</tr>
+<tr class="even">
+<td>Fault tolerant</td>
+<td>Able to continue functioning even when some components fail.</td>
+</tr>
+<tr class="odd">
+<td>World Wide Web</td>
+<td>A system of linked pages and files accessed over the Internet using
+HTTP.</td>
+</tr>
+<tr class="even">
+<td>Public key encryption</td>
+<td>Encryption that uses a public key to encrypt and a matching private
+key to decrypt.</td>
+</tr>
+<tr class="odd">
+<td>Multifactor authentication</td>
+<td>A login method requiring two or more different kinds of evidence
+(know, have, are).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> A student’s home connection can transfer up to
+500 megabits per second. Which term describes this measurement?</p>
+<ul>
+<li>A. Latency</li>
+<li>B. Bandwidth</li>
+<li>C. Redundancy</li>
+<li>D. Scalability</li>
+</ul>
+<p><strong>2.</strong> Why was IPv6 introduced to replace IPv4?</p>
+<ul>
+<li>A. IPv4 could not send data over wireless connections.</li>
+<li>B. IPv4 addresses could not be translated by DNS.</li>
+<li>C. The number of possible IPv4 addresses was too small for the
+number of connected devices.</li>
+<li>D. IPv4 did not allow data to be broken into packets.</li>
+</ul>
+<p><strong>3.</strong> Packets from the same file arrive at a computer
+out of order. Which statement is true?</p>
+<ul>
+<li>A. The file is corrupted and must be completely re-sent.</li>
+<li>B. This is normal; sequence information allows the packets to be
+reassembled correctly.</li>
+<li>C. This only happens when UDP is used.</li>
+<li>D. This means a router has failed.</li>
+</ul>
+<p><strong>4.</strong> A video-calling app would rather skip a lost
+piece of audio than pause the call to wait for it. Which protocol best
+fits this need?</p>
+<ul>
+<li>A. TCP</li>
+<li>B. UDP</li>
+<li>C. DNS</li>
+<li>D. HTTP</li>
+</ul>
+<p><strong>5.</strong> Consider a network with these direct connections:
+P–Q, P–R, Q–R, Q–S, R–S. What is the minimum number of connections that
+must fail for P to be unable to communicate with S?</p>
+<ul>
+<li>A. 1</li>
+<li>B. 2</li>
+<li>C. 3</li>
+<li>D. 4</li>
+</ul>
+<p><strong>6.</strong> Which of the following best describes the
+relationship between the Internet and the World Wide Web?</p>
+<ul>
+<li>A. They are two names for the same system.</li>
+<li>B. The Internet is a service that runs on the World Wide Web.</li>
+<li>C. The World Wide Web is a service that runs on the Internet.</li>
+<li>D. The World Wide Web was created before the Internet.</li>
+</ul>
+<p><strong>7.</strong> In public key encryption, which key is used to
+decrypt a message sent to Maria?</p>
+<ul>
+<li>A. Maria’s public key</li>
+<li>B. Maria’s private key</li>
+<li>C. The sender’s public key</li>
+<li>D. A key shared publicly by a certificate authority</li>
+</ul>
+<p><strong>8.</strong> An attacker learns a user’s password through a
+phishing email but still cannot log in to the user’s account. Which
+security measure most likely stopped the attacker?</p>
+<ul>
+<li>A. Multifactor authentication</li>
+<li>B. Packet switching</li>
+<li>C. DNS</li>
+<li>D. Redundant routing</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Download time.</strong> A game update is 4,800 megabits.
+Estimate the download time on a 40 Mbps connection and on a 400 Mbps
+connection. Then explain why the faster connection might still feel slow
+while playing the game online.</p></li>
+<li><p><strong>Address space.</strong> How many times more addresses
+does a 34-bit address system have than a 32-bit system? Show your
+reasoning.</p></li>
+<li><p><strong>Path counting.</strong> A network has these connections:
+A–B, A–C, B–D, C–D, D–E, C–E. (a) List every path from A to E that does
+not repeat a device. (b) What is the minimum number of connections that
+must fail to stop A from reaching E? (c) Is there any single point of
+failure?</p></li>
+<li><p><strong>Protocol tour.</strong> In your own words, describe the
+roles of DNS, HTTP, TCP, and IP when you open a news website.</p></li>
+<li><p><strong>Programming.</strong> Use the <code>caesar_encrypt</code>
+function from Section 4.5.1. Write code that tries every key from 1 to
+25 on the ciphertext <code>"KHOOR ZRUOG"</code> and prints each result.
+Which key works? What does this tell you about the security of the
+Caesar cipher?</p></li>
+<li><p><strong>Spot the phish.</strong> Write a short fake phishing
+email (clearly labeled as an example) and then list three warning signs
+it contains that a careful reader should notice.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Bandwidth is the maximum data transferred per
+unit of time, measured in bits per second.</li>
+<li><strong>C</strong> — IPv4’s 32-bit addresses allow only about 4.3
+billion addresses, too few for today’s devices.</li>
+<li><strong>B</strong> — Packets often take different routes; sequence
+numbers in the metadata let the receiver reorder them.</li>
+<li><strong>B</strong> — UDP does not re-send lost packets, which keeps
+live audio and video flowing without pauses.</li>
+<li><strong>B</strong> — P connects to both Q and R, and S connects to
+both Q and R, so cutting any one link leaves another path; cutting P–Q
+and P–R (two links) isolates P.</li>
+<li><strong>C</strong> — The Web is one application that uses the
+Internet’s infrastructure, accessed through HTTP.</li>
+<li><strong>B</strong> — Messages encrypted with Maria’s public key can
+only be decrypted with her private key.</li>
+<li><strong>A</strong> — MFA requires a second factor (such as a phone
+or fingerprint), so a stolen password alone is not enough.</li>
+</ol>
+<div class="pager"><a href="book-ch03.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch05.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

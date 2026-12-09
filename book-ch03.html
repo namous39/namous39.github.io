@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: Operating Systems and Parallel Computing | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch02.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch04.html">Next chapter &rarr;</a></div><h1 id="chapter-3-operating-systems-and-parallel-computing">Chapter 3:
+Operating Systems and Parallel Computing</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CSN — Computer Systems and
+Networks; AAP — Algorithms and Programming; IOC — Impact of
+Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Describe the main responsibilities of an operating system and give
+examples of each.</li>
+<li>Distinguish a program from a process and explain how an operating
+system shares one processor among many processes.</li>
+<li>Explain how a file system organizes data using files, directories,
+and paths.</li>
+<li>Compare sequential, parallel, and distributed computing and explain
+the benefits and limits of each.</li>
+<li>Calculate the total time and the speedup of a parallel solution,
+including cases where some steps must run in order.</li>
+</ul>
+<h2 id="what-an-operating-system-does">What an Operating System
+Does</h2>
+<h3 id="the-manager-behind-the-screen">The manager behind the
+screen</h3>
+<p>When you turn on a laptop or phone, a lot happens before you see a
+single app. The first thing that really takes charge is the
+<strong>operating system (OS)</strong> — software that manages the
+computer’s hardware and provides services to every other program.
+Windows, macOS, Linux, ChromeOS, Android, and iOS are all operating
+systems.</p>
+<p>A helpful way to picture the OS is as the manager of a busy
+restaurant kitchen. The cooks (programs) want to use the stoves, ovens,
+and fridges (the processor, memory, and storage). If every cook grabbed
+whatever they wanted, there would be chaos and burned food. The manager
+decides who uses what and when, keeps the pantry organized, and makes
+sure nobody wanders into someone else’s station. The OS plays the same
+role for software.</p>
+<h3 id="main-jobs-of-an-operating-system">Main jobs of an operating
+system</h3>
+<p>An operating system has several core responsibilities:</p>
+<ul>
+<li><strong>Process management:</strong> starting and stopping programs
+and sharing the CPU among them.</li>
+<li><strong>Memory management:</strong> deciding which parts of RAM each
+program may use and keeping programs from interfering with each other’s
+memory.</li>
+<li><strong>File management:</strong> organizing data on storage devices
+into files and folders.</li>
+<li><strong>Device management:</strong> talking to hardware such as
+keyboards, screens, printers, and Wi-Fi chips through small programs
+called <strong>device drivers</strong>.</li>
+<li><strong>Security and access control:</strong> user accounts,
+passwords, and permissions that decide who may read or change what.</li>
+<li><strong>User interface:</strong> a way for people to give commands,
+either a <strong>graphical user interface (GUI)</strong> with windows,
+icons, and touch gestures, or a <strong>command-line interface
+(CLI)</strong> where you type commands.</li>
+</ul>
+<p>The core of the OS, which runs with full control over the hardware,
+is called the <strong>kernel</strong>. The part you interact with — the
+desktop, home screen, or command prompt — is sometimes called the
+<strong>shell</strong>, because it surrounds the kernel.</p>
+<h3 id="the-os-as-an-abstraction">The OS as an abstraction</h3>
+<p>The OS is one of the most important layers of abstraction in
+computing (Chapter 0). When a Python program runs
+<code>open("notes.txt")</code>, the programmer doesn’t need to know
+whether the file lives on an SSD or a USB stick, which physical blocks
+hold its bytes, or how to send signals to the drive’s controller. The OS
+hides those details behind a simple request: “open this file.”
+Similarly, an app that wants to draw on screen asks the OS rather than
+controlling the graphics hardware directly. This is why the same app can
+run on thousands of different hardware models.</p>
+<blockquote>
+<p><strong>Key idea:</strong> The operating system manages hardware
+resources and provides a simpler, safer abstraction that all other
+programs use.</p>
+</blockquote>
+<h3 id="getting-started-booting">Getting started: booting</h3>
+<p>How does the OS itself start? When you press the power button, RAM is
+empty. A small program stored in nonvolatile memory on the motherboard
+(firmware) runs first. It checks the hardware and then loads the
+operating system from storage into RAM — a process called
+<strong>booting</strong>, from the old phrase “pulling yourself up by
+your bootstraps.” Once the kernel is loaded, it takes over and starts
+the rest of the system.</p>
+<h2 id="processes-and-scheduling">Processes and Scheduling</h2>
+<h3 id="programs-versus-processes">Programs versus processes</h3>
+<p>A <strong>program</strong> is a set of instructions stored in a file,
+like a recipe written in a cookbook. A <strong>process</strong> is a
+program that is actually running, like a cook following that recipe
+right now with real ingredients on the counter. The same program can
+have several processes at once: if you open three browser windows, you
+may have several browser processes, each with its own memory and
+progress.</p>
+<p>For each process, the OS keeps track of information such as where its
+next instruction is (its program counter, from Chapter 2), the values in
+its registers, which memory it owns, and which files it has open.</p>
+<h3 id="sharing-one-processor">Sharing one processor</h3>
+<p>A computer might have dozens of processes running — a music player, a
+browser, a chat app, background updates — but each processor core can
+execute only one instruction stream at a time. So how does everything
+seem to run at once?</p>
+<p>The OS uses <strong>time-sharing</strong>. It gives each process a
+short turn on the CPU, called a <strong>time slice</strong> (often a few
+milliseconds), then pauses it and lets another process run. Switching
+happens so quickly that, to a human, all the programs appear to run
+simultaneously. This ability to keep multiple processes going is called
+<strong>multitasking</strong>.</p>
+<p>When the OS switches from one process to another, it saves the paused
+process’s state (its registers and program counter) and loads the next
+process’s saved state. This is a <strong>context switch</strong>. It’s
+like putting a bookmark in one book before picking up another so you can
+return to the exact spot.</p>
+<p>A hardware timer helps enforce turns: when a time slice runs out, the
+timer sends an <strong>interrupt</strong> — a signal that makes the CPU
+pause what it’s doing and run OS code. Interrupts also arrive when you
+press a key, when a network packet arrives, or when a disk finishes
+reading.</p>
+<h3 id="process-states">Process states</h3>
+<p>At any moment, each process is in one of a few states:</p>
+<ul>
+<li><strong>Running:</strong> currently executing on a processor.</li>
+<li><strong>Ready:</strong> able to run, waiting for its turn on the
+CPU.</li>
+<li><strong>Waiting (blocked):</strong> paused until something happens,
+such as data arriving from the network or the user typing.</li>
+</ul>
+<p>A process waiting for a slow download doesn’t need the CPU, so the OS
+lets other ready processes use it in the meantime. This keeps the
+processor busy and the system responsive.</p>
+<h3 id="scheduling">Scheduling</h3>
+<p>The part of the OS that decides which ready process runs next is the
+<strong>scheduler</strong>. A simple and fair approach is
+<strong>round-robin scheduling</strong>: ready processes wait in a line,
+each gets one time slice, and if it isn’t finished it goes to the back
+of the line.</p>
+<p><strong>Worked example.</strong> Three processes need 5, 2, and 4
+milliseconds of CPU time. The time slice is 2 ms. Ignoring the small
+cost of context switches, round-robin runs them like this:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time (ms)</th>
+<th>Running</th>
+<th>Remaining after its turn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–2</td>
+<td>P1</td>
+<td>P1: 3</td>
+</tr>
+<tr class="even">
+<td>2–4</td>
+<td>P2</td>
+<td>P2: 0 (done at 4)</td>
+</tr>
+<tr class="odd">
+<td>4–6</td>
+<td>P3</td>
+<td>P3: 2</td>
+</tr>
+<tr class="even">
+<td>6–8</td>
+<td>P1</td>
+<td>P1: 1</td>
+</tr>
+<tr class="odd">
+<td>8–10</td>
+<td>P3</td>
+<td>P3: 0 (done at 10)</td>
+</tr>
+<tr class="even">
+<td>10–11</td>
+<td>P1</td>
+<td>P1: 0 (done at 11)</td>
+</tr>
+</tbody>
+</table>
+<p>The short process P2 finishes quickly instead of waiting behind the
+long one. Here is a Python simulation:</p>
+<pre class="python"><code>from collections import deque
+
+def round_robin(burst_times, time_slice):
+    queue = deque(enumerate(burst_times, start=1))  # (process number, time needed)
+    clock = 0
+    while queue:
+        pid, remaining = queue.popleft()
+        run = min(time_slice, remaining)
+        clock += run
+        remaining -= run
+        if remaining &gt; 0:
+            queue.append((pid, remaining))          # back of the line
+        else:
+            print(f&quot;P{pid} finishes at {clock} ms&quot;)
+
+round_robin([5, 2, 4], 2)
+# P2 finishes at 4 ms
+# P3 finishes at 10 ms
+# P1 finishes at 11 ms</code></pre>
+<p>Real schedulers are more sophisticated. They give priority to
+interactive tasks — so your typing never lags — and balance work across
+multiple processor cores.</p>
+<h3 id="memory-protection-and-virtual-memory">Memory protection and
+virtual memory</h3>
+<p>The OS also gives each process its own region of memory and prevents
+processes from reading or writing each other’s memory. This protects
+both stability (one buggy app shouldn’t crash another) and security (a
+malicious app shouldn’t read your password from another app’s
+memory).</p>
+<p>When RAM fills up, many operating systems use <strong>virtual
+memory</strong>: they temporarily move less-used chunks of memory out to
+storage and bring them back when needed. This lets programs use more
+memory than physically exists, at the cost of speed — which is why a
+computer with too little RAM can feel sluggish.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A process is a running program. The OS
+rapidly switches the CPU among processes and keeps their memory
+separate, creating the illusion that everything runs at once.</p>
+</blockquote>
+<h2 id="file-systems">File Systems</h2>
+<h3 id="files-and-directories">Files and directories</h3>
+<p>Storage devices are just huge collections of numbered blocks of
+bytes. A <strong>file system</strong> is the OS’s way of organizing
+those blocks into named <strong>files</strong> that people and programs
+can find. A file is a named collection of related data: an essay, a
+song, a program, a photo.</p>
+<p>Files are grouped into <strong>directories</strong> (also called
+folders), and directories can contain other directories. This creates a
+tree-like <strong>hierarchy</strong>, with a <strong>root
+directory</strong> at the top. On Windows the root of a drive is written
+like <code>C:\</code>; on macOS and Linux it is <code>/</code>.</p>
+<h3 id="paths">Paths</h3>
+<p>A file’s location is given by its <strong>path</strong>, the list of
+directories leading to it.</p>
+<ul>
+<li>An <strong>absolute path</strong> starts at the root:
+<code>/home/maria/school/csp/notes.txt</code>.</li>
+<li>A <strong>relative path</strong> starts from the current directory:
+if you’re already in <code>/home/maria/school</code>, the same file is
+<code>csp/notes.txt</code>.</li>
+</ul>
+<p>Two special names help navigate: <code>.</code> means “this
+directory” and <code>..</code> means “the parent directory.”</p>
+<h3 id="file-metadata-and-permissions">File metadata and
+permissions</h3>
+<p>The file system stores <strong>metadata</strong> about each file: its
+name, size, the dates it was created and modified, its owner, and its
+<strong>permissions</strong> — who may read, write (change), or execute
+(run) it. Permissions are an important security feature: on a shared
+school computer, your files should not be readable or changeable by
+other users.</p>
+<p>A file’s <strong>extension</strong>, like <code>.txt</code>,
+<code>.png</code>, or <code>.py</code>, hints at the type of data
+inside, helping the OS choose which app to open it with. Renaming
+<code>photo.png</code> to <code>photo.txt</code> doesn’t change the
+bytes; it just confuses the programs that rely on the name.</p>
+<p>Python can ask the OS about files through the <code>os</code>
+module:</p>
+<pre class="python"><code>import os
+
+print(os.getcwd())                    # the current working directory
+for name in os.listdir(&quot;.&quot;):          # everything in this directory
+    if os.path.isfile(name):
+        size = os.path.getsize(name)  # metadata: size in bytes
+        print(f&quot;{name}: {size} bytes&quot;)</code></pre>
+<p>Your program never touches the disk hardware directly — it asks the
+OS, which enforces permissions and handles the details.</p>
+<h3 id="deleting-isnt-always-erasing">Deleting isn’t always erasing</h3>
+<p>When you delete a file, many file systems simply mark its blocks as
+available rather than immediately overwriting them. Until those blocks
+are reused, the data may still be recoverable with special tools. This
+helps people recover accidentally deleted work, but it also means that
+selling or recycling a device without securely wiping it can expose
+personal information — a good example of how technical details connect
+to privacy (IOC).</p>
+<h2 id="sequential-parallel-and-distributed-computing">Sequential,
+Parallel, and Distributed Computing</h2>
+<h3 id="sequential-computing">Sequential computing</h3>
+<p>So far we’ve mostly pictured one processor doing one step after
+another. This is <strong>sequential computing</strong>: operations are
+performed in order, one at a time. The total time is the sum of the
+times of all the steps.</p>
+<p>If a program has three independent tasks taking 40, 30, and 50
+seconds, running them sequentially takes 40 + 30 + 50 = <strong>120
+seconds</strong>.</p>
+<h3 id="parallel-computing">Parallel computing</h3>
+<p><strong>Parallel computing</strong> breaks a program into smaller
+parts and runs some of them at the same time on multiple processors (or
+multiple cores within one chip). Today almost every laptop and phone has
+a multi-core processor, so parallel computing is everywhere — rendering
+video, running games, training AI models, and processing large
+datasets.</p>
+<p>For the AP CSP exam, remember this rule:</p>
+<blockquote>
+<p><strong>Key idea:</strong> A parallel solution’s time is the time of
+any steps that must run sequentially plus the time of the
+<em>longest-running</em> processor during the parallel part. The
+processors run at the same time, so you wait for the slowest one, not
+the sum.</p>
+</blockquote>
+<h3 id="worked-example-three-tasks-on-two-processors">Worked example:
+three tasks on two processors</h3>
+<p>A program has three independent tasks: Task A takes 40 seconds, Task
+B takes 30 seconds, and Task C takes 50 seconds. The computer has two
+processors. What is the minimum time to finish all three?</p>
+<p>Since each task must run entirely on one processor, we need to split
+the tasks into two groups. The total time is the larger group’s total.
+Let’s check every option:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Processor 1</th>
+<th>Processor 2</th>
+<th>Finish time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A (40)</td>
+<td>B + C (80)</td>
+<td>80 s</td>
+</tr>
+<tr class="even">
+<td>B (30)</td>
+<td>A + C (90)</td>
+<td>90 s</td>
+</tr>
+<tr class="odd">
+<td>C (50)</td>
+<td>A + B (70)</td>
+<td><strong>70 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The best plan puts C on one processor and A then B on the other.
+Processor 1 finishes at 50 seconds and sits idle; processor 2 finishes
+at 70 seconds. The whole job is done when the <em>last</em> processor
+finishes, so the minimum time is <strong>70 seconds</strong>.</p>
+<h3 id="speedup">Speedup</h3>
+<p>To measure how much parallelism helped, compute the
+<strong>speedup</strong>:</p>
+<p><strong>speedup = (time to complete sequentially) ÷ (time to complete
+in parallel)</strong></p>
+<p>For our example: 120 ÷ 70 ≈ <strong>1.71</strong>. The parallel
+version is about 1.71 times as fast. Even with two processors, the
+speedup is less than 2, because the work couldn’t be split perfectly
+evenly — one processor spent 20 seconds idle.</p>
+<p>What if we had three processors? Each task gets its own processor, so
+the time is the longest task: 50 seconds. The speedup is 120 ÷ 50 =
+<strong>2.4</strong>. And with four processors? Still 50 seconds — the
+extra processor has nothing to do, because no single task can be split.
+This shows an important limit: <strong>adding processors stops helping
+once the time is dominated by the longest piece of work that can’t be
+divided further.</strong></p>
+<p>You can check a split like this by computer. This short Python
+program tries every way of assigning tasks to two processors and finds
+the best:</p>
+<pre class="python"><code>from itertools import product
+
+tasks = [40, 30, 50]
+best = None
+for assignment in product([0, 1], repeat=len(tasks)):   # each task -&gt; processor 0 or 1
+    loads = [0, 0]
+    for time, proc in zip(tasks, assignment):
+        loads[proc] += time
+    finish = max(loads)                                 # wait for the slower processor
+    if best is None or finish &lt; best:
+        best = finish
+
+sequential = sum(tasks)
+print(&quot;Sequential:&quot;, sequential)                        # 120
+print(&quot;Parallel (2 processors):&quot;, best)                 # 70
+print(&quot;Speedup:&quot;, round(sequential / best, 2))          # 1.71</code></pre>
+<h3 id="worked-example-when-some-steps-must-wait">Worked example: when
+some steps must wait</h3>
+<p>Sometimes tasks depend on each other. Suppose a video-processing
+program must first <strong>load</strong> the video (10 seconds), then
+apply three independent filters taking 20, 25, and 15 seconds, and
+finally <strong>save</strong> the result (5 seconds). Loading must
+happen first and saving must happen last; only the filters can run in
+parallel.</p>
+<ul>
+<li><strong>Sequential:</strong> 10 + 20 + 25 + 15 + 5 = <strong>75
+seconds</strong>.</li>
+<li><strong>Parallel with three processors:</strong> 10 (load) + 25 (the
+longest filter) + 5 (save) = <strong>40 seconds</strong>.</li>
+<li><strong>Speedup:</strong> 75 ÷ 40 = <strong>1.875</strong>.</li>
+</ul>
+<p>Notice that the sequential steps (load and save) take 15 seconds no
+matter how many processors we add. As processors are added, the parallel
+part shrinks but the sequential part does not, so the sequential portion
+eventually limits the overall speedup. Computer scientists call this
+general principle <strong>Amdahl’s Law</strong>.</p>
+<p>In AP pseudocode, the parallel step might be described like this (the
+reference sheet has no parallel command, so treat this as a description
+of what each processor does):</p>
+<pre class="text"><code>DISPLAY (&quot;Loading video&quot;)
+FOR EACH filter IN filters
+{
+   (each filter is assigned to its own processor
+    and all of them run at the same time)
+}
+DISPLAY (&quot;Saving video&quot;)</code></pre>
+<h3 id="distributed-computing">Distributed computing</h3>
+<p><strong>Distributed computing</strong> uses multiple <em>separate
+computers</em>, connected by a network, to run a program. Instead of
+several cores inside one machine, the work spreads across many machines
+— sometimes in one data center, sometimes around the world.</p>
+<p>Distributed computing makes it possible to solve problems that would
+take too long or need too much storage for a single computer. Some
+examples:</p>
+<ul>
+<li><strong>Search engines</strong> store and index enormous portions of
+the Web across many thousands of servers, and a single search can
+involve many of them answering in a fraction of a second.</li>
+<li><strong>Cloud services</strong> let you store photos and documents
+on servers spread across data centers.</li>
+<li><strong>Volunteer computing projects</strong> such as Folding@home
+have used the spare processing power of many volunteers’ computers to
+simulate how proteins fold, supporting medical research.</li>
+</ul>
+<p>Distributed systems face extra challenges: sending data over a
+network takes time, computers may fail, and their work must be
+coordinated. Designers often build in <strong>redundancy</strong> so the
+system keeps working when some machines fail — an idea called fault
+tolerance that you’ll study with the Internet.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Sequential</th>
+<th>Parallel</th>
+<th>Distributed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Where it runs</td>
+<td>One processor</td>
+<td>Multiple processors/cores, usually in one computer</td>
+<td>Multiple computers on a network</td>
+</tr>
+<tr class="even">
+<td>Time</td>
+<td>Sum of all steps</td>
+<td>Sequential steps + longest parallel part</td>
+<td>Similar to parallel, plus network communication time</td>
+</tr>
+<tr class="odd">
+<td>Main benefit</td>
+<td>Simple to design</td>
+<td>Faster for divisible work</td>
+<td>Handles problems too big or slow for one machine</td>
+</tr>
+<tr class="even">
+<td>Main limit</td>
+<td>Slow for large jobs</td>
+<td>Limited by sequential steps and uneven splits</td>
+<td>Coordination, communication delays, failures</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key idea:</strong> Parallel and distributed computing speed
+up work by doing parts simultaneously, but the speedup is limited by
+steps that must run in order and by how evenly the work can be
+divided.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Operating system (OS)</td>
+<td>Software that manages a computer’s hardware and provides services to
+other programs.</td>
+</tr>
+<tr class="even">
+<td>Kernel</td>
+<td>The core part of the operating system that has full control over the
+hardware.</td>
+</tr>
+<tr class="odd">
+<td>Device driver</td>
+<td>A program that lets the operating system communicate with a specific
+hardware device.</td>
+</tr>
+<tr class="even">
+<td>Process</td>
+<td>A program that is currently running, along with its current state
+and resources.</td>
+</tr>
+<tr class="odd">
+<td>Time-sharing</td>
+<td>Giving each process a short turn on the processor so many processes
+can make progress.</td>
+</tr>
+<tr class="even">
+<td>Context switch</td>
+<td>Saving the state of one process and loading another’s so the CPU can
+switch between them.</td>
+</tr>
+<tr class="odd">
+<td>Interrupt</td>
+<td>A signal that causes the CPU to pause its current work and run
+operating-system code.</td>
+</tr>
+<tr class="even">
+<td>Scheduler</td>
+<td>The part of the OS that decides which ready process runs next.</td>
+</tr>
+<tr class="odd">
+<td>File system</td>
+<td>The OS’s method for organizing data on storage into named files and
+directories.</td>
+</tr>
+<tr class="even">
+<td>Path</td>
+<td>The sequence of directories that identifies a file’s location.</td>
+</tr>
+<tr class="odd">
+<td>Sequential computing</td>
+<td>A model in which operations are performed one at a time, in
+order.</td>
+</tr>
+<tr class="even">
+<td>Parallel computing</td>
+<td>A model in which a program is broken into parts, some of which run
+simultaneously on multiple processors.</td>
+</tr>
+<tr class="odd">
+<td>Distributed computing</td>
+<td>A model in which multiple networked computers work together to run a
+program.</td>
+</tr>
+<tr class="even">
+<td>Speedup</td>
+<td>The sequential solution’s time divided by the parallel solution’s
+time.</td>
+</tr>
+<tr class="odd">
+<td>Amdahl’s Law</td>
+<td>The principle that the parts of a task that must run sequentially
+limit the total speedup from parallelism.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which of the following is NOT a typical
+responsibility of an operating system?</p>
+<ul>
+<li>A. Deciding which process uses the CPU next</li>
+<li>B. Keeping each program’s memory separate</li>
+<li>C. Organizing data into files and directories</li>
+<li>D. Writing the content of a student’s essay</li>
+</ul>
+<p><strong>2.</strong> What is the best description of a process?</p>
+<ul>
+<li>A. A program file stored on a drive</li>
+<li>B. A program that is currently being executed</li>
+<li>C. A piece of hardware that executes instructions</li>
+<li>D. A folder containing several programs</li>
+</ul>
+<p><strong>3.</strong> Why does it appear that many programs run at the
+same time on a single-core computer?</p>
+<ul>
+<li>A. Each program has its own hidden processor.</li>
+<li>B. The OS rapidly switches the CPU among processes using short time
+slices.</li>
+<li>C. Programs run only when no other program is open.</li>
+<li>D. The programs are combined into one larger program.</li>
+</ul>
+<p><strong>4.</strong> A file’s absolute path is
+<code>/home/sam/csp/project/main.py</code>. If the current directory is
+<code>/home/sam/csp</code>, what is the relative path to the file?</p>
+<ul>
+<li>A. <code>main.py</code></li>
+<li>B. <code>project/main.py</code></li>
+<li>C. <code>/project/main.py</code></li>
+<li>D. <code>../project/main.py</code></li>
+</ul>
+<p><strong>5.</strong> A computer has two processors. It must run three
+independent tasks taking 40, 30, and 50 seconds. Each task runs on a
+single processor. What is the minimum time to complete all three
+tasks?</p>
+<ul>
+<li>A. 50 seconds</li>
+<li>B. 60 seconds</li>
+<li>C. 70 seconds</li>
+<li>D. 120 seconds</li>
+</ul>
+<p><strong>6.</strong> Using the situation in question 5, what is the
+speedup of the best parallel solution compared with running the tasks
+sequentially?</p>
+<ul>
+<li>A. About 1.71</li>
+<li>B. 2.0</li>
+<li>C. 2.4</li>
+<li>D. 3.0</li>
+</ul>
+<p><strong>7.</strong> A program has a 20-second step that must run
+first, then four independent 30-second tasks, then a 10-second step that
+must run last. What is the minimum completion time using four
+processors?</p>
+<ul>
+<li>A. 30 seconds</li>
+<li>B. 60 seconds</li>
+<li>C. 90 seconds</li>
+<li>D. 150 seconds</li>
+</ul>
+<p><strong>8.</strong> Which statement about parallel computing is
+true?</p>
+<ul>
+<li>A. Doubling the number of processors always cuts the running time in
+half.</li>
+<li>B. The speedup is limited by the portions of the program that must
+run sequentially.</li>
+<li>C. A parallel solution always takes the sum of all task times.</li>
+<li>D. Parallel computing requires computers in different
+locations.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>OS jobs.</strong> You plug a new printer into your
+computer, print a document saved in a folder, and continue listening to
+music. List at least three operating-system responsibilities involved
+and explain what the OS does for each.</p></li>
+<li><p><strong>Round-robin by hand.</strong> Four processes need 3, 6,
+1, and 4 ms of CPU time and arrive in that order. With a 2 ms time
+slice, make a timeline table and give each process’s finish time. Then
+check your answer by running the <code>round_robin</code> function from
+this chapter.</p></li>
+<li><p><strong>Speedup.</strong> Tasks take 25, 35, 15, and 45 seconds
+and are independent. Find (a) the sequential time; (b) the minimum time
+with two processors and the best assignment; (c) the speedup; (d) the
+minimum time with four processors and the speedup. Explain why the
+speedup in (d) is less than 4.</p></li>
+<li><p><strong>Dependencies.</strong> A school’s report-card program
+must (1) download all grades (12 seconds), then (2) compute averages for
+five classes, each taking 8 seconds and independent of the others, then
+(3) print a summary (6 seconds). Find the sequential time, the minimum
+time with five processors, and the speedup. Would a sixth processor
+help? Why or why not?</p></li>
+<li><p><strong>Programming.</strong> Extend the Python speedup program
+so it works for any number of processors (hint: use
+<code>product(range(num_processors), repeat=len(tasks))</code>). Use it
+to find the best time for tasks <code>[40, 30, 50, 20]</code> with 2 and
+3 processors.</p></li>
+<li><p><strong>Distributed computing.</strong> Choose a service you use
+(for example, video streaming, online gaming, or cloud storage). Explain
+why it relies on distributed computing, describe one challenge it must
+handle, and identify one benefit and one potential harm to users or
+society.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>D</strong> — Writing an essay’s content is the user’s job;
+the OS only stores and manages the file.</li>
+<li><strong>B</strong> — A process is a program in execution, with its
+own state and resources.</li>
+<li><strong>B</strong> — Time-sharing switches processes so quickly that
+they appear to run at once.</li>
+<li><strong>B</strong> — From <code>/home/sam/csp</code>, go into
+<code>project</code> and then to <code>main.py</code>.</li>
+<li><strong>C</strong> — Put the 50-second task on one processor and the
+40- and 30-second tasks on the other; the slower finishes at 70.</li>
+<li><strong>A</strong> — Sequential time is 120 seconds, and 120 ÷ 70 ≈
+1.71.</li>
+<li><strong>B</strong> — 20 (first step) + 30 (all four tasks at once) +
+10 (last step) = 60 seconds.</li>
+<li><strong>B</strong> — Sequential portions cannot be sped up by extra
+processors, which limits overall speedup.</li>
+</ol>
+<div class="pager"><a href="book-ch02.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch04.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

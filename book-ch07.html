@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: Software Engineering and Creative Development | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch06.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch08.html">Next chapter &rarr;</a></div><h1 id="chapter-7-software-engineering-and-creative-development">Chapter
+7: Software Engineering and Creative Development</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; AAP —
+Algorithms and Programming; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Explain how collaboration, including pair programming, improves
+computing innovations, and practice effective team habits.</li>
+<li>Describe a program’s purpose and function, and identify its inputs,
+outputs, and behavior.</li>
+<li>Apply a development process that includes investigating, designing,
+prototyping, and testing, and compare iterative and incremental
+development.</li>
+<li>Write useful documentation and comments.</li>
+<li>Identify and correct syntax, runtime, logic, and overflow errors
+using debugging strategies and well-chosen test cases.</li>
+<li>Describe the requirements of the AP CSP Create performance
+task.</li>
+</ul>
+<h2 id="collaboration-in-computing">7.1 Collaboration in Computing</h2>
+<p>Movies like to show programmers as lone geniuses typing in dark
+rooms. Real software is almost never built that way. The apps on your
+phone were created by teams of designers, programmers, testers, writers,
+and users who gave feedback. <strong>Software engineering</strong> is
+the discipline of building software in an organized, reliable way, and
+teamwork is at its center.</p>
+<h3 id="why-collaborate">7.1.1 Why Collaborate?</h3>
+<p>A <strong>computing innovation</strong> is any innovation that
+includes a program as an integral part of its function, such as a
+ride-sharing app, a fitness tracker, or a school’s online grade book.
+Collaboration makes these innovations better because:</p>
+<ul>
+<li><strong>Diverse perspectives catch problems.</strong> A teammate who
+uses a screen reader may notice that your buttons have no labels. A
+teammate from a different neighborhood may notice that your bus-tracking
+app assumes every student has a smartphone.</li>
+<li><strong>Different skills combine.</strong> One person may be strong
+at visual design, another at algorithms, another at writing clear
+instructions.</li>
+<li><strong>Bias is reduced.</strong> When only one kind of person
+designs a product, the product often works best for that kind of person.
+Including people with different backgrounds and experiences, including
+future users, helps avoid building bias into the software.</li>
+<li><strong>Work goes faster.</strong> Large tasks can be divided among
+teammates and worked on in parallel.</li>
+</ul>
+<p>Collaboration also includes gathering feedback from people
+<em>outside</em> the team, such as surveys, interviews, and user testing
+with the people who will actually use the program.</p>
+<h3 id="pair-programming">7.1.2 Pair Programming</h3>
+<p><strong>Pair programming</strong> is a collaboration technique where
+two programmers share one computer. One person is the
+<strong>driver</strong>, who types the code. The other is the
+<strong>navigator</strong>, who reviews each line as it is written,
+thinks about the bigger picture, and spots mistakes. Partners switch
+roles frequently, often every 15 to 30 minutes.</p>
+<p>Pair programming may seem slower because two people do the work of
+one keyboard, but pairs often produce code with fewer errors and share
+knowledge, so that nobody is the only person who understands a section
+of the program.</p>
+<h3 id="habits-of-effective-teams">7.1.3 Habits of Effective Teams</h3>
+<p>Good collaboration does not happen by accident. Effective teams:</p>
+<ul>
+<li><strong>Communicate clearly and often</strong>, using shared
+documents, chat channels, or short daily check-ins.</li>
+<li><strong>Agree on goals and roles</strong> at the start, and write
+them down.</li>
+<li><strong>Resolve conflicts respectfully</strong>, focusing on the
+problem rather than the person (“This function returns the wrong value”
+instead of “You broke it”).</li>
+<li><strong>Use shared tools</strong>, such as online code editors or
+version control systems, so everyone works on the latest version.</li>
+<li><strong>Give credit.</strong> When you use code, images, or ideas
+from teammates or other sources, you acknowledge them.</li>
+</ul>
+<blockquote>
+<p><strong>Key idea:</strong> Collaboration brings in diverse talents
+and perspectives, which helps teams build programs that work well for
+more people and contain fewer errors.</p>
+</blockquote>
+<h2 id="program-purpose-and-function">7.2 Program Purpose and
+Function</h2>
+<p>Before you can build a program well, you must be clear about
+<em>why</em> it exists and <em>what</em> it does.</p>
+<h3 id="purpose-vs.-function">7.2.1 Purpose vs. Function</h3>
+<p>A program’s <strong>purpose</strong> is the problem it solves or the
+creative interest it pursues: the “why.” A program’s
+<strong>function</strong> is how it behaves when it runs: the “what it
+does.”</p>
+<p>Consider a study-flashcard app:</p>
+<ul>
+<li><strong>Purpose:</strong> help students memorize vocabulary for
+tests.</li>
+<li><strong>Function:</strong> it shows a term, waits for the user to
+type a definition, checks the answer, shows whether it was correct, and
+keeps track of which terms the user missed so they appear more
+often.</li>
+</ul>
+<p>Purpose answers “Why would someone want this?” Function answers “What
+happens when I use it?” Mixing them up is a common mistake on the AP
+exam’s written responses.</p>
+<h3 id="inputs-outputs-and-events">7.2.2 Inputs, Outputs, and
+Events</h3>
+<p><strong>Program inputs</strong> are data sent to a computer for
+processing. Inputs can come from a user typing or tapping, from a file,
+from a sensor (like a phone’s accelerometer), or from another program.
+<strong>Program outputs</strong> are any data the program sends out,
+such as text on a screen, a sound, a vibration, a saved file, or a
+message to another computer.</p>
+<p>Many modern programs are <strong>event-driven</strong>: instead of
+running from top to bottom and stopping, they wait for
+<strong>events</strong> such as a button click, a key press, or a timer
+going off, and then run the code attached to that event. A calculator
+app does nothing until you tap a key; each tap is an event that triggers
+code.</p>
+<p>A program’s <strong>behavior</strong> is how it acts as it runs and
+how the user interacts with it. Programs can be described by their
+behavior without explaining exactly how the code works inside, which is
+a form of abstraction.</p>
+<p><strong>Worked example.</strong> For a simple tip calculator:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purpose</td>
+<td>Help diners quickly figure out how much to tip and how to split the
+bill.</td>
+</tr>
+<tr class="even">
+<td>Inputs</td>
+<td>Bill amount, tip percentage, number of people</td>
+</tr>
+<tr class="odd">
+<td>Event</td>
+<td>User taps the “Calculate” button</td>
+</tr>
+<tr class="even">
+<td>Processing</td>
+<td>Compute tip = bill × percentage ÷ 100; total = bill + tip; per
+person = total ÷ people</td>
+</tr>
+<tr class="odd">
+<td>Outputs</td>
+<td>Tip amount, total, and amount each person owes, displayed on
+screen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-development-process">7.3 The Development Process</h2>
+<p>Building software is a process with stages. Teams that skip planning
+often spend far more time fixing problems later.</p>
+<h3 id="the-stages">7.3.1 The Stages</h3>
+<p>Most development processes include these activities, though different
+teams name and order them differently:</p>
+<ol type="1">
+<li><p><strong>Investigating and reflecting.</strong> Figure out what
+the program needs to do. Who are the users? What problem are they
+facing? What constraints exist (time, devices, budget)? Investigation
+methods include surveys, interviews with users, direct observation, and
+research into existing solutions. The result is often a list of
+<strong>program requirements</strong>: descriptions of how the program
+must function, sometimes including how users will interact with
+it.</p></li>
+<li><p><strong>Designing.</strong> Plan how the program will meet the
+requirements. Design might include sketching the user interface, listing
+the procedures the program needs, drawing flowcharts or writing
+pseudocode for key algorithms, and dividing the work among
+teammates.</p></li>
+<li><p><strong>Prototyping.</strong> Build a simple, early version,
+called a <strong>prototype</strong>, to try out ideas. A prototype might
+be a paper sketch, a clickable mockup, or a rough program with only the
+core feature working.</p></li>
+<li><p><strong>Testing.</strong> Run the program with chosen inputs to
+check that it behaves correctly, and gather feedback from
+users.</p></li>
+<li><p><strong>Refining.</strong> Fix errors, improve the design based
+on feedback, and add features. Then repeat.</p></li>
+</ol>
+<h3 id="iterative-vs.-incremental-development">7.3.2 Iterative
+vs. Incremental Development</h3>
+<p>These two ideas are often confused, and the AP exam expects you to
+know the difference.</p>
+<p>An <strong>iterative development process</strong> requires refinement
+and revision based on feedback, testing, or reflection throughout the
+process. You build a version, test it, learn from it, and go back to
+earlier stages, possibly even revisiting the design or requirements. The
+key word is <em>repeat</em>: the whole cycle loops many times.</p>
+<p>An <strong>incremental development process</strong> breaks the
+problem into smaller pieces and makes sure each piece works before
+adding it to the whole. You build one feature, test it thoroughly, then
+add the next. The key word is <em>pieces</em>.</p>
+<p><strong>Worked example.</strong> A team is building a school
+lunch-ordering app.</p>
+<ul>
+<li><em>Incremental:</em> First they build and test the menu display.
+Once it works, they add the ability to select items and test that. Then
+they add the order total. Then they add payment. Each piece is finished
+and tested before the next one begins.</li>
+<li><em>Iterative:</em> After building a first version, they let ten
+students try it. Students say the menu is confusing on small screens.
+The team goes back to the design stage, reorganizes the menu, builds a
+new version, and tests again. After another round of feedback, they
+realize students also want to see allergen information, so they revise
+the requirements.</li>
+</ul>
+<p>Real teams usually combine both: they work in small pieces
+(incremental) and revisit their work repeatedly based on feedback
+(iterative).</p>
+<blockquote>
+<p><strong>Key idea:</strong> Incremental development builds a program
+one tested piece at a time. Iterative development cycles through design,
+build, and test repeatedly, using feedback to revise earlier
+decisions.</p>
+</blockquote>
+<h3 id="documentation-and-comments">7.3.3 Documentation and
+Comments</h3>
+<p><strong>Program documentation</strong> is a written description of
+how a program, or a part of a program, works and how to use it.
+Documentation includes user guides, descriptions of what each procedure
+does, explanations of design decisions, and notes about known issues.
+Documentation should be written <em>throughout</em> development, not
+only at the end, because that is when you understand the code best.</p>
+<p><strong>Comments</strong> are a form of documentation written
+directly in the code. The computer ignores them, but people reading the
+code rely on them. In Python, a comment begins with <code>#</code>. Good
+comments explain <em>why</em> the code does something or summarize
+<em>what</em> a block does; they do not repeat what the code obviously
+says.</p>
+<pre class="python"><code># Returns the price after applying a percentage discount.
+# percent should be between 0 and 100.
+def apply_discount(price, percent):
+    # Round to cents so totals display correctly as money
+    return round(price * (1 - percent / 100), 2)
+
+# Poor comment (just repeats the code):
+count = count + 1   # add 1 to count
+
+# Better comment (explains why):
+count = count + 1   # include the header row in the total</code></pre>
+<p>Comments and documentation help teammates collaborate, help your
+future self remember what you were thinking, and make it possible for
+others to use your procedures through abstraction without reading every
+line. When you use code written by someone else, documentation is also
+the right place to give credit to its author and source.</p>
+<h2 id="errors-debugging-and-testing">7.4 Errors, Debugging, and
+Testing</h2>
+<p>Every programmer writes code with mistakes. Skilled programmers are
+not the ones who never make errors; they are the ones who find and fix
+them efficiently.</p>
+<h3 id="four-types-of-errors">7.4.1 Four Types of Errors</h3>
+<p><strong>Syntax errors</strong> happen when code breaks the rules of
+the programming language, such as a missing colon, unmatched
+parenthesis, or misspelled keyword. The program will not run at all;
+Python reports the problem before starting.</p>
+<pre class="python"><code>if score &gt; 90        # SyntaxError: missing colon
+    print(&quot;Great!&quot;)</code></pre>
+<p><strong>Runtime errors</strong> happen while the program is running,
+when it tries to do something impossible. The program starts but crashes
+partway through. Examples include dividing by zero, using a list index
+that does not exist, or converting <code>"hello"</code> to a number.</p>
+<pre class="python"><code>scores = [90, 85, 77]
+print(scores[3])     # IndexError: list index out of range
+average = 100 / 0    # ZeroDivisionError</code></pre>
+<p><strong>Logic errors</strong> are mistakes in the algorithm or
+program that cause it to behave incorrectly or unexpectedly. The program
+runs without crashing but produces the wrong result. These are the
+hardest to find, because the computer gives no error message.</p>
+<pre class="python"><code>def average(a, b):
+    return a + b / 2     # Logic error: computes a + (b / 2)
+
+print(average(80, 90))   # 125.0, but the correct average is 85.0
+# Fix: return (a + b) / 2</code></pre>
+<p><strong>Overflow errors</strong> happen when a computer tries to
+handle a number outside the range it can represent with a fixed number
+of bits. For example, if a value is stored in 8 bits as an unsigned
+integer, the largest possible value is 255. Adding 1 to 255 cannot be
+stored correctly; in many systems it wraps around to 0. Python’s
+integers can grow as large as memory allows, so they do not overflow in
+ordinary programs, but Python’s floating-point numbers do have a
+limit:</p>
+<pre class="python"><code>print(2 ** 1000)     # Works: Python ints have no fixed size limit
+print(10.0 ** 400)   # OverflowError: the result is too large for a float</code></pre>
+<p>Many other languages, such as Java, use fixed-size integers, so
+overflow is a real concern there. A Java <code>int</code> uses 32 bits,
+and adding 1 to its largest value (2,147,483,647) wraps around to a
+large negative number.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Error type</th>
+<th>When it appears</th>
+<th>Does the program run?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Syntax</td>
+<td>Before running</td>
+<td>No</td>
+<td>Missing colon or parenthesis</td>
+</tr>
+<tr class="even">
+<td>Runtime</td>
+<td>While running</td>
+<td>Starts, then crashes</td>
+<td>Divide by zero, bad index</td>
+</tr>
+<tr class="odd">
+<td>Logic</td>
+<td>While running</td>
+<td>Yes, but wrong results</td>
+<td>Wrong formula or condition</td>
+</tr>
+<tr class="even">
+<td>Overflow</td>
+<td>While running</td>
+<td>Depends on language</td>
+<td>Number too large for its bits</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debugging-strategies">7.4.2 Debugging Strategies</h3>
+<p><strong>Debugging</strong> is the process of finding and correcting
+errors. Useful strategies include:</p>
+<ul>
+<li><strong>Read error messages carefully.</strong> Python tells you the
+error type and the line number. The actual mistake is often on that line
+or the line just before it.</li>
+<li><strong>Hand-trace the code.</strong> Walk through the program on
+paper, tracking each variable’s value, as you practiced in earlier
+chapters.</li>
+<li><strong>Add output statements.</strong> Temporarily insert
+<code>print</code> statements to display variable values at key points,
+so you can see where values stop being what you expect.</li>
+<li><strong>Use a debugger tool.</strong> Many editors let you pause the
+program at a line (a <strong>breakpoint</strong>) and step through it
+one line at a time while watching variables.</li>
+<li><strong>Test small pieces.</strong> Check each procedure separately
+before combining them. This is incremental development applied to
+debugging.</li>
+<li><strong>Explain your code out loud.</strong> Describing each line to
+a partner (or even to a rubber duck) often reveals the mistake.</li>
+</ul>
+<h3 id="testing-with-test-cases">7.4.3 Testing with Test Cases</h3>
+<p><strong>Testing</strong> means running a program with chosen inputs
+and comparing the actual output with the <strong>expected
+output</strong>. A <strong>test case</strong> is one specific input
+together with its expected result. Good testers deliberately choose a
+variety of inputs:</p>
+<ul>
+<li><strong>Typical cases:</strong> ordinary values the program will
+usually see.</li>
+<li><strong>Boundary cases (extremes):</strong> values at the edges of
+allowed ranges, such as the minimum, the maximum, and values just beyond
+them.</li>
+<li><strong>Invalid or unusual cases:</strong> empty lists, zero,
+negative numbers, or text where a number is expected.</li>
+</ul>
+<p><strong>Worked example.</strong> A procedure should return
+<code>"pass"</code> for scores 70 to 100 and <code>"fail"</code> for
+scores 0 to 69.</p>
+<pre class="python"><code>def result(score):
+    if score &gt; 70:
+        return &quot;pass&quot;
+    else:
+        return &quot;fail&quot;</code></pre>
+<p>Test cases:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Passed?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>85 (typical)</td>
+<td>pass</td>
+<td>pass</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>40 (typical)</td>
+<td>fail</td>
+<td>fail</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>100 (boundary)</td>
+<td>pass</td>
+<td>pass</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>0 (boundary)</td>
+<td>fail</td>
+<td>fail</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>70 (boundary)</strong></td>
+<td><strong>pass</strong></td>
+<td><strong>fail</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr class="even">
+<td>69 (boundary)</td>
+<td>fail</td>
+<td>fail</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Only the boundary value 70 revealed the logic error: the condition
+should be <code>score &gt;= 70</code>. If the tester had only tried 85
+and 40, the bug would have stayed hidden. This is why boundary testing
+matters so much.</p>
+<p>You can even automate test cases in Python with <code>assert</code>,
+which raises an error if its condition is false:</p>
+<pre class="python"><code>assert result(70) == &quot;pass&quot;
+assert result(69) == &quot;fail&quot;
+assert result(100) == &quot;pass&quot;
+print(&quot;All tests passed!&quot;)</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Testing can show that errors exist, but no
+set of tests can prove a program has none. Choose test cases that
+include typical, boundary, and unusual inputs to give errors the best
+chance of being caught.</p>
+</blockquote>
+<h2 id="the-create-performance-task">7.5 The Create Performance
+Task</h2>
+<p>The <strong>Create performance task</strong> is the through-course
+project in AP Computer Science Principles. It is where you apply the
+creative development process from this chapter to build a program of
+your own. The description below reflects the College Board’s guidelines
+for recent exams; always check your teacher’s materials and the current
+<em>AP CSP Course and Exam Description</em> for the official, up-to-date
+rules, because details can change from year to year.</p>
+<h3 id="what-you-build">7.5.1 What You Build</h3>
+<p>You develop a program of your choice, about a topic that interests
+you, during class time set aside for the task. Your program must
+include:</p>
+<ul>
+<li><strong>Input</strong> from the user, a device, an online data
+stream, or a file.</li>
+<li><strong>A list</strong> (or other collection type) that is used to
+manage complexity in your program, meaning it stores data that would be
+harder to handle without it.</li>
+<li><strong>A student-developed procedure</strong> with at least one
+parameter that affects the procedure’s functionality, and that contains
+an algorithm using <strong>sequencing, selection, and
+iteration</strong>.</li>
+<li><strong>A call</strong> to that procedure.</li>
+<li><strong>Output</strong> based on the input and the program’s
+functionality.</li>
+</ul>
+<h3 id="what-you-submit">7.5.2 What You Submit</h3>
+<p>For the performance task, you submit:</p>
+<ol type="1">
+<li><strong>Your final program code</strong>, with any code you did not
+write yourself (including code from a partner, the internet, or
+generative AI tools) clearly acknowledged.</li>
+<li><strong>A short video</strong> showing the program running,
+demonstrating input, program functionality, and output. The video has
+strict limits on length and file size, and must not include voice
+narration or anything that identifies you.</li>
+<li><strong>A Personalized Project Reference (PPR)</strong>: screen
+captures of specific code segments from your program, namely your
+procedure definition, a call to it, the place where data is stored in
+your list, and code where the list is used. The PPR may not include
+comments or identifying information.</li>
+</ol>
+<p>Then, during the end-of-year AP exam, you answer <strong>written
+response questions</strong> about your program, using your PPR as a
+reference. These questions ask you to explain things such as your
+program’s design, how your procedure and list work, how you tested parts
+of your program, and how you would handle errors or changes. Answering
+well depends on truly understanding your own code, not just having code
+that runs.</p>
+<h3 id="tips-for-success">7.5.3 Tips for Success</h3>
+<ul>
+<li><strong>Pick a purpose you care about.</strong> A quiz on your
+favorite sport, a budget tracker, or a game based on a book you love
+will keep you motivated.</li>
+<li><strong>Start small and build incrementally.</strong> Get the core
+feature working, then add more.</li>
+<li><strong>Make the list essential.</strong> Ask yourself, “How would
+my program be harder to write without this list?” If the answer is “not
+at all,” the list is not managing complexity.</li>
+<li><strong>Make the parameter matter.</strong> Different arguments
+should cause the procedure to behave differently.</li>
+<li><strong>Test with boundary cases</strong> and keep notes on what you
+tested and what you fixed. These notes help with the written
+responses.</li>
+<li><strong>Document and acknowledge.</strong> Comment your code as you
+go, and give credit for anything you did not write yourself.</li>
+</ul>
+<blockquote>
+<p><strong>Key idea:</strong> The Create performance task rewards a
+clear purpose, a meaningful list and procedure, thoughtful testing, and
+your ability to explain your own code.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computing innovation</td>
+<td>An innovation that includes a program as an integral part of its
+function.</td>
+</tr>
+<tr class="even">
+<td>Pair programming</td>
+<td>A technique in which two programmers share one computer, alternating
+between the driver and navigator roles.</td>
+</tr>
+<tr class="odd">
+<td>Program purpose</td>
+<td>The problem a program is meant to solve or the creative interest it
+pursues.</td>
+</tr>
+<tr class="even">
+<td>Program function</td>
+<td>How a program behaves when it runs.</td>
+</tr>
+<tr class="odd">
+<td>Event</td>
+<td>An action, such as a click or key press, that triggers code to run
+in an event-driven program.</td>
+</tr>
+<tr class="even">
+<td>Program requirements</td>
+<td>Descriptions of how a program must function, gathered during
+investigation.</td>
+</tr>
+<tr class="odd">
+<td>Prototype</td>
+<td>An early, simplified version of a program used to test ideas.</td>
+</tr>
+<tr class="even">
+<td>Iterative development</td>
+<td>A process that repeatedly revises and refines a program based on
+feedback, testing, or reflection.</td>
+</tr>
+<tr class="odd">
+<td>Incremental development</td>
+<td>A process that builds a program in small pieces, testing each before
+adding it to the whole.</td>
+</tr>
+<tr class="even">
+<td>Documentation</td>
+<td>A written description of how a program or code segment works and how
+to use it.</td>
+</tr>
+<tr class="odd">
+<td>Syntax error</td>
+<td>A mistake where code breaks the rules of the programming language,
+so it cannot run.</td>
+</tr>
+<tr class="even">
+<td>Runtime error</td>
+<td>A mistake that causes a program to stop while it is running.</td>
+</tr>
+<tr class="odd">
+<td>Logic error</td>
+<td>A mistake in an algorithm that makes the program run but produce
+incorrect results.</td>
+</tr>
+<tr class="even">
+<td>Overflow error</td>
+<td>An error that occurs when a number is too large to be represented
+with the available bits.</td>
+</tr>
+<tr class="odd">
+<td>Test case</td>
+<td>A specific input paired with the expected output, used to check a
+program’s correctness.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which of the following is the best example of how
+collaboration can reduce bias in a computing innovation?</p>
+<ul>
+<li>A. A team assigns one person to write all the code so the style is
+consistent.</li>
+<li>B. A team includes testers with a variety of backgrounds and
+abilities who report problems the original designers did not
+anticipate.</li>
+<li>C. A team stops gathering feedback once the program runs without
+errors.</li>
+<li>D. A team writes all comments at the end of the project.</li>
+</ul>
+<p><strong>2.</strong> A music app’s description says: “Helps beginning
+guitarists learn chords.” Which part of the program does this sentence
+describe?</p>
+<ul>
+<li>A. Its function</li>
+<li>B. Its purpose</li>
+<li>C. Its input</li>
+<li>D. Its output</li>
+</ul>
+<p><strong>3.</strong> A team builds a game’s movement controls, tests
+them until they work, then adds scoring, tests it, and then adds sound.
+This is best described as</p>
+<ul>
+<li>A. incremental development.</li>
+<li>B. pair programming.</li>
+<li>C. a syntax error.</li>
+<li>D. a runtime error.</li>
+</ul>
+<p><strong>4.</strong> A program runs to completion, but when given the
+scores 80 and 90, it reports their average as 125. What type of error is
+this?</p>
+<ul>
+<li>A. Syntax error</li>
+<li>B. Runtime error</li>
+<li>C. Logic error</li>
+<li>D. Overflow error</li>
+</ul>
+<p><strong>5.</strong> A program stores values in 8 bits and can
+represent integers from 0 to 255. Adding 200 + 100 produces an incorrect
+result. What type of error occurred?</p>
+<ul>
+<li>A. Syntax error</li>
+<li>B. Overflow error</li>
+<li>C. Logic error in the algorithm</li>
+<li>D. Phishing error</li>
+</ul>
+<p><strong>6.</strong> A procedure <code>isTeen(age)</code> should
+return true for ages 13 through 19 inclusive. Which set of test inputs
+would be most effective at finding errors at the boundaries?</p>
+<ul>
+<li>A. 15, 16, 17</li>
+<li>B. 1, 50, 100</li>
+<li>C. 12, 13, 19, 20</li>
+<li>D. 13 only</li>
+</ul>
+<p><strong>7.</strong> Which of the following is the most useful
+comment?</p>
+<ul>
+<li>A. <code>total = total + 1  # add one to total</code></li>
+<li>B. <code>x = 5  # x is 5</code></li>
+<li>C.
+<code>tries = 3  # players get three attempts, as required by the game rules</code></li>
+<li>D. <code>print(name)  # print</code></li>
+</ul>
+<p><strong>8.</strong> In the Create performance task, which of the
+following must the student-developed procedure include?</p>
+<ul>
+<li>A. At least one parameter that affects its functionality, and an
+algorithm with sequencing, selection, and iteration</li>
+<li>B. Only a single DISPLAY statement</li>
+<li>C. At least three lists and no loops</li>
+<li>D. A call to a procedure written by another student</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Purpose and function.</strong> Choose an app you use
+regularly. Write one sentence describing its purpose and two to three
+sentences describing its function. List at least two inputs and two
+outputs.</p></li>
+<li><p><strong>Iterative or incremental?</strong> Describe a scenario
+(not from this chapter) in which a team uses iterative development, and
+a different scenario where a team uses incremental development. Explain
+what makes each one fit its label.</p></li>
+<li><p><strong>Find and fix.</strong> The following code is supposed to
+count how many numbers in a list are negative. Identify every error,
+name its type, and write a corrected version.</p>
+<pre class="python"><code>def count_negatives(nums)
+    count = 0
+    for n in nums:
+        if n &gt; 0:
+            count = count + 1
+    return count</code></pre></li>
+<li><p><strong>Design test cases.</strong> A procedure
+<code>shippingCost(weight)</code> charges $5 for packages up to 2
+pounds, $9 for more than 2 up to 10 pounds, and $15 for more than 10
+pounds. Weights must be positive. Write at least six test cases in a
+table with input and expected output, including boundary and invalid
+cases.</p></li>
+<li><p><strong>Comment improvement.</strong> Take a program you wrote in
+Chapter 6 and add comments that explain <em>why</em>, not just
+<em>what</em>. Include a header comment for each procedure describing
+its parameters and return value.</p></li>
+<li><p><strong>Plan your Create task.</strong> Write a one-paragraph
+plan for a possible Create performance task program. State its purpose,
+the input it takes, what its list will store and why the list manages
+complexity, and what your procedure’s parameter will control.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Testers with diverse backgrounds and abilities
+catch problems the designers overlooked, reducing bias.</li>
+<li><strong>B</strong> — The sentence explains why the program exists
+(the problem it solves), which is its purpose.</li>
+<li><strong>A</strong> — Building and testing one piece at a time before
+adding the next is incremental development.</li>
+<li><strong>C</strong> — The program runs but gives a wrong answer
+(likely <code>a + b / 2</code>), which is a logic error.</li>
+<li><strong>B</strong> — 300 exceeds the largest value (255) that 8 bits
+can represent, causing an overflow error.</li>
+<li><strong>C</strong> — 12, 13, 19, and 20 test values just inside and
+just outside each boundary.</li>
+<li><strong>C</strong> — It explains why the value is chosen rather than
+restating what the code does.</li>
+<li><strong>A</strong> — The Create task requires a student-developed
+procedure with a meaningful parameter and an algorithm that uses
+sequencing, selection, and iteration.</li>
+</ol>
+<div class="pager"><a href="book-ch06.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch08.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

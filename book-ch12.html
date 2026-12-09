@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Theory of Computation | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch11.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><span></span></div><h1 id="chapter-12-theory-of-computation">Chapter 12: Theory of
+Computation</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> AAP — Algorithms and Programming;
+CSN — Computer Systems and Networks</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Explain the difference between decision problems and optimization
+problems, and give examples of each.</li>
+<li>Describe what it means for a problem to be undecidable, and explain
+the intuition behind the halting problem.</li>
+<li>Compare algorithms by how the number of steps grows as the input
+grows, and distinguish reasonable (polynomial) from unreasonable
+(exponential or factorial) time.</li>
+<li>Explain why some problems cannot practically be solved exactly,
+using the traveling salesperson problem as an example.</li>
+<li>Describe what a heuristic is and when using one is appropriate.</li>
+</ul>
+<h2 id="what-can-computers-do">12.1 What Can Computers Do?</h2>
+<h3 id="asking-a-bigger-question">Asking a bigger question</h3>
+<p>So far in this course you’ve asked, “How do I write a program to
+solve this problem?” This chapter asks a deeper question: <strong>Can
+this problem be solved by a computer at all? And if it can, can it be
+solved fast enough to matter?</strong></p>
+<p>These questions belong to the <strong>theory of computation</strong>,
+the part of computer science that studies the power and limits of
+computing. It might seem strange that a field would study what computers
+<em>can’t</em> do, especially when computers keep getting faster every
+year. But some limits have nothing to do with speed. They come from the
+nature of computation itself. A faster computer can’t solve a problem
+that no algorithm can solve, and even an enormously fast computer can’t
+finish some algorithms before the sun burns out.</p>
+<h3 id="problems-instances-and-algorithms">Problems, instances, and
+algorithms</h3>
+<p>A <strong>problem</strong> is a general task with many possible
+inputs. “Sort a list of numbers” is a problem. A specific input, such as
+sorting <code>[7, 2, 9, 4]</code>, is called an
+<strong>instance</strong> of the problem. An <strong>algorithm</strong>
+is a finite set of steps that solves a problem, meaning it produces a
+correct result for <em>every</em> instance, not just one.</p>
+<p>That word “every” is crucial. Anyone can answer one instance by hand.
+An algorithm has to work for all possible inputs, including ones its
+author never imagined.</p>
+<h3 id="decision-problems-and-optimization-problems">Decision problems
+and optimization problems</h3>
+<p>Many problems fall into one of two families.</p>
+<p>A <strong>decision problem</strong> has a yes-or-no answer.</p>
+<ul>
+<li>Is the number 1,001 prime? (No: 1,001 = 7 × 11 × 13.)</li>
+<li>Is the name “Priya” in this list of students?</li>
+<li>Is there a route from Owatonna to Duluth that is less than 250 miles
+long?</li>
+</ul>
+<p>An <strong>optimization problem</strong> asks for the <em>best</em>
+solution out of many possible ones.</p>
+<ul>
+<li>What is the shortest route from Owatonna to Duluth?</li>
+<li>What is the cheapest way to schedule buses so every student gets
+picked up?</li>
+<li>Which combination of items fits in a backpack and has the greatest
+total value?</li>
+</ul>
+<p>Optimization problems are often harder, because you aren’t just
+checking whether a good solution exists; you must find the best one and
+know that nothing beats it.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A decision problem asks a yes/no question;
+an optimization problem asks for the best solution. An algorithm must
+give the correct answer for every instance of a problem, not just a
+few.</p>
+</blockquote>
+<h2 id="undecidable-problems">12.2 Undecidable Problems</h2>
+<h3 id="some-problems-have-no-algorithm">Some problems have no
+algorithm</h3>
+<p>Here is one of the most surprising facts in all of computer science:
+there are well-defined problems that <strong>no algorithm can ever
+solve</strong>, no matter how clever the programmer or how powerful the
+computer.</p>
+<p>A decision problem is <strong>undecidable</strong> if it is
+impossible to write an algorithm that always gives a correct yes-or-no
+answer for every instance. Notice the careful wording. An undecidable
+problem might be easy to answer for <em>some</em> instances; what’s
+impossible is a single algorithm that works for <em>all</em> of
+them.</p>
+<h3 id="the-halting-problem">The halting problem</h3>
+<p>The most famous undecidable problem is the <strong>halting
+problem</strong>:</p>
+<blockquote>
+<p>Given any program and an input for it, will the program eventually
+stop (halt), or will it run forever?</p>
+</blockquote>
+<p>This would be an incredibly useful thing to know. Imagine a tool that
+could look at any code and warn you, “This program has an infinite loop
+on this input.” For some programs, it’s obvious:</p>
+<pre class="python"><code># This clearly halts after printing 5 lines
+for i in range(5):
+    print(i)
+
+# This clearly runs forever
+while True:
+    print(&quot;still going&quot;)</code></pre>
+<p>But many programs are not obvious at all. Consider this one, based on
+a famous unsolved math puzzle called the Collatz conjecture:</p>
+<pre class="python"><code>def collatz(n):
+    while n != 1:
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+    print(&quot;Reached 1!&quot;)</code></pre>
+<p>Start with any positive whole number. If it’s even, halve it; if it’s
+odd, triple it and add 1. Repeat until you reach 1. Starting from 6 you
+get 6, 3, 10, 5, 16, 8, 4, 2, 1. Every starting number anyone has ever
+tested eventually reaches 1, and computers have checked enormous ranges
+of numbers. Yet no mathematician has proven that <em>every</em> starting
+number does. So nobody can currently say for certain whether
+<code>collatz</code> halts for every positive input.</p>
+<p>In 1936, the British mathematician <strong>Alan Turing</strong>
+proved that no algorithm can solve the halting problem for all programs
+and inputs. This was proven before modern electronic computers even
+existed.</p>
+<h3 id="the-intuition-behind-turings-proof">The intuition behind
+Turing’s proof</h3>
+<p>Turing’s argument uses a clever trick of self-reference. You don’t
+need to master it for the AP exam, but the idea is worth understanding.
+Here’s a friendly version.</p>
+<ol type="1">
+<li><p><strong>Suppose</strong> someone claims they wrote a perfect
+procedure called <code>halts(program, input)</code> that always
+correctly returns <code>True</code> if the program would halt on that
+input and <code>False</code> if it would run forever.</p></li>
+<li><p>Using <code>halts</code>, we build a mischievous new program
+called <code>contrary</code>:</p></li>
+</ol>
+<pre class="python"><code>def contrary(program):
+    if halts(program, program):   # &quot;Would this program halt if fed itself?&quot;
+        while True:               # If yes, loop forever
+            pass
+    else:
+        return                    # If no, halt immediately</code></pre>
+<p><code>contrary</code> asks <code>halts</code> what a program would do
+when given its own code as input, and then does the
+<strong>opposite</strong>.</p>
+<ol start="3" type="1">
+<li>Now the key question: what happens when we run
+<code>contrary(contrary)</code>?
+<ul>
+<li>If <code>halts</code> says <code>contrary(contrary)</code>
+<strong>halts</strong>, then <code>contrary</code> enters the infinite
+loop and <strong>runs forever</strong>. So <code>halts</code> was
+wrong.</li>
+<li>If <code>halts</code> says <code>contrary(contrary)</code>
+<strong>runs forever</strong>, then <code>contrary</code> immediately
+returns and <strong>halts</strong>. So <code>halts</code> was wrong
+again.</li>
+</ul></li>
+<li>Either way, <code>halts</code> gives the wrong answer for at least
+one input. That contradicts the claim that it’s perfect. So a perfect
+<code>halts</code> procedure <strong>cannot exist</strong>.</li>
+</ol>
+<p>This is similar to the old riddle, “This sentence is false.” If it’s
+true, it’s false; if it’s false, it’s true. Turing showed that
+computation contains the same kind of unavoidable paradox.</p>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>The halting problem tells us there are hard limits on what software
+can check automatically. For example, no program can perfectly detect
+every possible infinite loop, and many questions about what arbitrary
+programs will do are undecidable as well. That’s why real tools that
+check code for bugs use clever approximations: they catch many problems,
+but they sometimes miss problems or raise false alarms. It’s also one
+reason testing your own programs carefully will always matter.</p>
+<blockquote>
+<p><strong>Key idea:</strong> An undecidable problem is one for which no
+algorithm can give a correct yes/no answer for all inputs. The halting
+problem, determining whether any program halts on any input, is the
+classic example. Some instances may still be answerable.</p>
+</blockquote>
+<h2 id="how-fast-is-fast-enough-reasonable-and-unreasonable-time">12.3
+How Fast Is Fast Enough? Reasonable and Unreasonable Time</h2>
+<h3 id="counting-steps-instead-of-seconds">Counting steps instead of
+seconds</h3>
+<p>Even when a problem <em>can</em> be solved, a solution might take far
+too long to be useful. To compare algorithms fairly, computer scientists
+don’t time them with a stopwatch, because speed depends on the computer.
+Instead, they ask: <strong>as the input size <em>n</em> grows, how does
+the number of steps grow?</strong> This is called the algorithm’s
+<strong>efficiency</strong>.</p>
+<p>You’ve already seen examples:</p>
+<ul>
+<li><strong>Linear search</strong> on a list of <em>n</em> items checks
+up to <em>n</em> items. Double the list, and the worst case roughly
+doubles.</li>
+<li><strong>Binary search</strong> on a sorted list cuts the remaining
+list in half each step, so it needs only about log₂ <em>n</em> steps. A
+sorted list of 1,000,000 items needs only about 20 checks.</li>
+<li>A simple sorting algorithm that compares every pair of items takes
+roughly <em>n</em>² steps.</li>
+</ul>
+<h3 id="polynomial-vs.-exponential-growth">Polynomial vs. exponential
+growth</h3>
+<p>Algorithms whose number of steps grows like <em>n</em>, <em>n</em>²,
+<em>n</em>³, or log <em>n</em> are said to run in <strong>polynomial
+time</strong> (or less). The AP CSP framework calls these algorithms
+<strong>reasonable time</strong>.</p>
+<p>Algorithms whose number of steps grows like 2ⁿ (exponential) or
+<em>n</em>! (factorial) run in <strong>unreasonable time</strong>. For
+small inputs they may finish quickly, but their step counts explode as
+<em>n</em> increases.</p>
+<p>Let’s see the difference in a table. Suppose a computer can do one
+billion (10⁹) steps per second.</p>
+<table>
+<thead>
+<tr class="header">
+<th><em>n</em></th>
+<th><em>n</em>² steps</th>
+<th>2ⁿ steps</th>
+<th>Time for 2ⁿ at 10⁹ steps/sec</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>100</td>
+<td>1,024</td>
+<td>about 1 microsecond</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>400</td>
+<td>about 1 million</td>
+<td>about 1 millisecond</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>1,600</td>
+<td>about 1.1 trillion</td>
+<td>about 18 minutes</td>
+</tr>
+<tr class="even">
+<td>60</td>
+<td>3,600</td>
+<td>about 1.15 × 10¹⁸</td>
+<td>about 36 years</td>
+</tr>
+<tr class="odd">
+<td>100</td>
+<td>10,000</td>
+<td>about 1.27 × 10³⁰</td>
+<td>about 4 × 10¹³ years</td>
+</tr>
+</tbody>
+</table>
+<p>The <em>n</em>² column barely moves; even at <em>n</em> = 100, that’s
+10,000 steps, done in a blink. The 2ⁿ column goes from instant to
+“longer than the age of the universe” (which is about 1.4 × 10¹⁰ years)
+just by increasing <em>n</em> from 10 to 100.</p>
+<p>You can feel this growth with a quick Python experiment:</p>
+<pre class="python"><code>for n in [10, 20, 30, 40, 50]:
+    print(f&quot;n = {n:&gt;2}   n^2 = {n**2:&gt;5}   2^n = {2**n:,}&quot;)</code></pre>
+<pre class="text"><code>n = 10   n^2 =   100   2^n = 1,024
+n = 20   n^2 =   400   2^n = 1,048,576
+n = 30   n^2 =   900   2^n = 1,073,741,824
+n = 40   n^2 =  1600   2^n = 1,099,511,627,776
+n = 50   n^2 =  2500   2^n = 1,125,899,906,842,624</code></pre>
+<p>Every time <em>n</em> increases by just 1, 2ⁿ
+<strong>doubles</strong>. Every time <em>n</em> doubles, <em>n</em>²
+only <strong>quadruples</strong>.</p>
+<h3 id="why-faster-computers-dont-fix-exponential-algorithms">Why faster
+computers don’t fix exponential algorithms</h3>
+<p>Suppose you buy a computer that’s 1,000 times faster. For an
+<em>n</em>² algorithm, you can now handle inputs about 31 times bigger
+in the same time (since 31² ≈ 1,000). For a 2ⁿ algorithm, a
+1,000-times-faster computer lets you handle inputs only about 10 items
+bigger (since 2¹⁰ ≈ 1,000). Hardware improvements help polynomial
+algorithms a lot and exponential algorithms barely at all.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Algorithms with polynomial (or
+slower-growing) efficiency run in reasonable time. Algorithms with
+exponential or factorial efficiency run in unreasonable time: they
+quickly become impractical as input size grows, no matter how fast the
+computer is.</p>
+</blockquote>
+<h3 id="worked-example-counting-subsets">Worked example: counting
+subsets</h3>
+<p>Here’s a natural example of exponential growth. A club has <em>n</em>
+members, and you want to check every possible group (subset) of members
+to find the best committee. Each member is either in or out of the
+group, which gives 2 choices per member, so there are 2ⁿ possible groups
+(including the empty one). With 10 members, that’s 1,024 groups, which
+is fine. With 50 members, it’s over a quadrillion, which is not. Any
+algorithm that checks <em>every</em> subset runs in unreasonable
+time.</p>
+<h2 id="the-traveling-salesperson-problem-and-heuristics">12.4 The
+Traveling Salesperson Problem and Heuristics</h2>
+<h3 id="the-problem">The problem</h3>
+<p>The <strong>traveling salesperson problem (TSP)</strong> is a famous
+optimization problem:</p>
+<blockquote>
+<p>Given a list of cities and the distance between every pair, find the
+shortest route that visits each city exactly once and returns to the
+starting city.</p>
+</blockquote>
+<p>TSP isn’t just about salespeople. Delivery trucks, school bus routes,
+drones inspecting power lines, and machines drilling holes in circuit
+boards all face versions of it.</p>
+<h3 id="the-brute-force-approach">The brute-force approach</h3>
+<p>The most direct algorithm is <strong>brute force</strong>: list every
+possible route, measure each one, and keep the shortest. This always
+finds the best answer. The trouble is how many routes there are.</p>
+<p>If you start at a fixed home city and visit the other <em>n</em> − 1
+cities, there are (<em>n</em> − 1)! possible orderings. Since driving a
+loop forward or backward gives the same distance, there are (<em>n</em>
+− 1)! ÷ 2 distinct round trips.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cities (<em>n</em>)</th>
+<th>Distinct round trips, (<em>n</em> − 1)! ÷ 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>2,520</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>181,440</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>about 43.6 billion</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>about 6.1 × 10¹⁶</td>
+</tr>
+</tbody>
+</table>
+<p>At a billion routes per second, 20 cities would take about two years.
+Thirty cities would take far longer than the age of the universe.
+Factorial growth is even faster than exponential growth. So brute force
+is an unreasonable-time algorithm for TSP. Despite decades of research,
+no one has found an algorithm that is guaranteed to solve every TSP
+instance exactly in polynomial time, and most computer scientists
+believe none exists (though this has never been proven).</p>
+<p>Here’s a small brute-force solver. It works fine for a handful of
+cities, but try adding more and watch it slow to a crawl.</p>
+<pre class="python"><code>from itertools import permutations
+
+# Distances between 5 towns (symmetric)
+dist = {
+    (&quot;A&quot;, &quot;B&quot;): 12, (&quot;A&quot;, &quot;C&quot;): 10, (&quot;A&quot;, &quot;D&quot;): 19, (&quot;A&quot;, &quot;E&quot;): 8,
+    (&quot;B&quot;, &quot;C&quot;): 3,  (&quot;B&quot;, &quot;D&quot;): 7,  (&quot;B&quot;, &quot;E&quot;): 2,
+    (&quot;C&quot;, &quot;D&quot;): 6,  (&quot;C&quot;, &quot;E&quot;): 20,
+    (&quot;D&quot;, &quot;E&quot;): 4,
+}
+
+def d(x, y):
+    return dist.get((x, y)) or dist.get((y, x))
+
+def route_length(route):
+    total = 0
+    for i in range(len(route) - 1):
+        total += d(route[i], route[i + 1])
+    return total
+
+def brute_force_tsp(start, others):
+    best_route, best_len = None, None
+    for order in permutations(others):
+        route = [start] + list(order) + [start]
+        length = route_length(route)
+        if best_len is None or length &lt; best_len:
+            best_route, best_len = route, length
+    return best_route, best_len
+
+print(brute_force_tsp(&quot;A&quot;, [&quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;]))
+# ([&#39;A&#39;, &#39;C&#39;, &#39;B&#39;, &#39;D&#39;, &#39;E&#39;, &#39;A&#39;], 32)</code></pre>
+<h3 id="heuristics-good-enough-fast-enough">Heuristics: good enough,
+fast enough</h3>
+<p>When finding the perfect answer would take unreasonable time, we can
+use a <strong>heuristic</strong>: an approach that produces a solution
+that is not guaranteed to be optimal but is usually good, and that runs
+in reasonable time. Heuristics are used when exact techniques are
+impractical.</p>
+<p>A simple heuristic for TSP is <strong>nearest neighbor</strong>: from
+the current city, always go to the closest city you haven’t visited yet,
+then return home at the end.</p>
+<pre class="text"><code>PROCEDURE nearestNeighborTour(start, cities)
+{
+    route ← [start]
+    current ← start
+    REPEAT UNTIL(LENGTH(route) = LENGTH(cities))
+    {
+        next ← the unvisited city closest to current
+        APPEND(route, next)
+        current ← next
+    }
+    APPEND(route, start)
+    RETURN(route)
+}</code></pre>
+<p>(The line “the unvisited city closest to current” would itself be a
+small find-the-minimum traversal, as in Chapter 8.) With <em>n</em>
+cities, each step looks through at most <em>n</em> cities, and there are
+<em>n</em> steps, so the work grows roughly like <em>n</em>², which is
+reasonable time even for thousands of cities.</p>
+<h3 id="worked-example-when-the-heuristic-isnt-perfect">Worked example:
+when the heuristic isn’t perfect</h3>
+<p>Run nearest neighbor on the five towns above, starting at A:</p>
+<ol type="1">
+<li>From <strong>A</strong>, the closest unvisited town is E (8). Route:
+A → E.</li>
+<li>From <strong>E</strong>, the closest unvisited is B (2). Route: A →
+E → B.</li>
+<li>From <strong>B</strong>, the closest unvisited is C (3). Route: A →
+E → B → C.</li>
+<li>From <strong>C</strong>, the only unvisited town is D (6). Route: A
+→ E → B → C → D.</li>
+<li>Return from <strong>D</strong> to A (19).</li>
+</ol>
+<p>Total: 8 + 2 + 3 + 6 + 19 = <strong>38</strong>. The brute-force
+answer was <strong>32</strong>. The heuristic found a decent route very
+quickly, but greedily grabbing the closest town early forced a long trip
+home at the end. That trade-off, speed in exchange for a possibly
+imperfect answer, is the essence of heuristics. In practice, real
+routing software combines heuristics with clever improvements and gets
+very close to optimal for huge numbers of stops.</p>
+<p>You use heuristics in everyday life, too. When you pick the shortest
+checkout line at a store, you’re using a heuristic: it’s usually the
+fastest, but not always (the shopper in front might have a coupon
+problem).</p>
+<blockquote>
+<p><strong>Key idea:</strong> When an exact solution would take
+unreasonable time, a heuristic can find a good, though not necessarily
+optimal, solution in reasonable time.</p>
+</blockquote>
+<h3 id="putting-it-all-together">Putting it all together</h3>
+<p>The theory of computation sorts problems into a rough picture:</p>
+<ol type="1">
+<li><strong>Solvable in reasonable time:</strong> searching, sorting,
+finding the shortest path between two specific places on a map. We have
+efficient algorithms.</li>
+<li><strong>Solvable, but only known to be solvable exactly in
+unreasonable time:</strong> the traveling salesperson problem, finding
+the best subset among many choices. We often use heuristics.</li>
+<li><strong>Undecidable:</strong> the halting problem. No algorithm can
+solve every instance, ever.</li>
+</ol>
+<p>Knowing which category a problem falls into helps programmers decide
+what to aim for: an exact answer, a good-enough answer, or a tool that
+handles the common cases and admits it can’t handle them all.</p>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Theory of computation</td>
+<td>The study of what problems can be solved by computers and how
+efficiently.</td>
+</tr>
+<tr class="even">
+<td>Problem</td>
+<td>A general task with many possible inputs, such as sorting a
+list.</td>
+</tr>
+<tr class="odd">
+<td>Instance</td>
+<td>A specific input to a problem.</td>
+</tr>
+<tr class="even">
+<td>Decision problem</td>
+<td>A problem with a yes-or-no answer.</td>
+</tr>
+<tr class="odd">
+<td>Optimization problem</td>
+<td>A problem that asks for the best solution among many possible
+solutions.</td>
+</tr>
+<tr class="even">
+<td>Undecidable problem</td>
+<td>A problem for which no algorithm can be written that always gives a
+correct yes/no answer for all inputs.</td>
+</tr>
+<tr class="odd">
+<td>Halting problem</td>
+<td>The undecidable problem of determining whether any given program
+will eventually stop on a given input.</td>
+</tr>
+<tr class="even">
+<td>Efficiency</td>
+<td>A measure of how the number of steps (or other resources) an
+algorithm uses grows as the input size grows.</td>
+</tr>
+<tr class="odd">
+<td>Polynomial time</td>
+<td>Efficiency in which steps grow like n, n², n³, etc.; considered
+reasonable time.</td>
+</tr>
+<tr class="even">
+<td>Exponential time</td>
+<td>Efficiency in which steps grow like 2ⁿ, doubling with each added
+input item; considered unreasonable time.</td>
+</tr>
+<tr class="odd">
+<td>Reasonable time</td>
+<td>Describes algorithms with polynomial or slower growth.</td>
+</tr>
+<tr class="even">
+<td>Unreasonable time</td>
+<td>Describes algorithms with exponential or factorial growth.</td>
+</tr>
+<tr class="odd">
+<td>Brute force</td>
+<td>Solving a problem by trying every possible solution.</td>
+</tr>
+<tr class="even">
+<td>Traveling salesperson problem</td>
+<td>Finding the shortest route that visits every city once and returns
+to the start.</td>
+</tr>
+<tr class="odd">
+<td>Heuristic</td>
+<td>An approach that finds a good-enough solution in reasonable time
+when finding the optimal solution is impractical.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which of the following best describes an
+undecidable problem?</p>
+<ul>
+<li>A. A problem that takes more than one hour to solve on a typical
+computer</li>
+<li>B. A problem for which no algorithm can be constructed that always
+produces a correct yes/no answer for every input</li>
+<li>C. A problem that has more than one correct answer</li>
+<li>D. A problem that has never been attempted by a programmer</li>
+</ul>
+<p><strong>2.</strong> Which of the following is a decision problem
+rather than an optimization problem?</p>
+<ul>
+<li>A. Finding the shortest route between two cities</li>
+<li>B. Finding the cheapest set of items that meets a budget</li>
+<li>C. Determining whether a given number is prime</li>
+<li>D. Finding the schedule that minimizes total waiting time</li>
+</ul>
+<p><strong>3.</strong> Algorithm X takes about n² steps and Algorithm Y
+takes about 2ⁿ steps to process n items. Which statement is true?</p>
+<ul>
+<li>A. Both algorithms run in unreasonable time.</li>
+<li>B. Algorithm X runs in reasonable time, and Algorithm Y runs in
+unreasonable time.</li>
+<li>C. Algorithm Y runs in reasonable time, and Algorithm X runs in
+unreasonable time.</li>
+<li>D. Both algorithms run in reasonable time for all input sizes.</li>
+</ul>
+<p><strong>4.</strong> An algorithm takes about n² steps. If the input
+size is doubled, about how many times as many steps will it take?</p>
+<ul>
+<li>A. Same number of steps</li>
+<li>B. 2 times as many</li>
+<li>C. 4 times as many</li>
+<li>D. n times as many</li>
+</ul>
+<p><strong>5.</strong> A delivery company needs routes for 500 stops
+each day. Finding the guaranteed shortest route would take far too long,
+so the company uses an approach that quickly finds a route that is
+usually close to the shortest. This approach is best described as:</p>
+<ul>
+<li>A. An undecidable algorithm</li>
+<li>B. A heuristic</li>
+<li>C. A brute-force algorithm</li>
+<li>D. A decision problem</li>
+</ul>
+<p><strong>6.</strong> Which of the following is a consequence of the
+halting problem being undecidable?</p>
+<ul>
+<li>A. No program ever halts.</li>
+<li>B. Every program with a loop runs forever.</li>
+<li>C. No algorithm can correctly determine, for every possible program
+and input, whether the program will halt.</li>
+<li>D. It is impossible to tell whether any program halts, even a
+program with no loops.</li>
+</ul>
+<p><strong>7.</strong> The table shows the number of steps four
+algorithms take for different input sizes. Which algorithm most likely
+runs in unreasonable time?</p>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>Algorithm P</th>
+<th>Algorithm Q</th>
+<th>Algorithm R</th>
+<th>Algorithm S</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>10</td>
+<td>100</td>
+<td>1,024</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>20</td>
+<td>400</td>
+<td>1,048,576</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>30</td>
+<td>30</td>
+<td>900</td>
+<td>1,073,741,824</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A. Algorithm P</li>
+<li>B. Algorithm Q</li>
+<li>C. Algorithm R</li>
+<li>D. Algorithm S</li>
+</ul>
+<p><strong>8.</strong> A brute-force algorithm for the traveling
+salesperson problem checks every possible route. Why is this approach
+impractical for large numbers of cities?</p>
+<ul>
+<li>A. It sometimes returns a route that is not the shortest.</li>
+<li>B. The number of possible routes grows factorially, so the algorithm
+takes unreasonable time.</li>
+<li>C. It cannot be written in Python.</li>
+<li>D. It only works for decision problems.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Decision or optimization?</strong> Classify each problem
+and explain: (a) Is there a seat available on Friday’s 6 p.m. flight?
+(b) Which seat assignment lets the most friends sit together? (c) Does
+this list contain any duplicate names? (d) What is the fewest number of
+coins that make 67 cents?</p></li>
+<li><p><strong>Growth table.</strong> Copy and complete a table showing
+log₂ n, n, n², and 2ⁿ for n = 8, 16, 32, and 64. Circle the column(s)
+that represent unreasonable time, and explain in one or two sentences
+why.</p></li>
+<li><p><strong>Halting puzzle.</strong> For each Python loop, state
+whether it halts and explain: (a) <code>x = 10</code> then
+<code>while x &gt; 0: x = x - 3</code>; (b) <code>x = 10</code> then
+<code>while x != 0: x = x - 3</code>; (c) the <code>collatz</code>
+function called with <code>n = 7</code> (trace it until it reaches 1 and
+count the steps).</p></li>
+<li><p><strong>Run the heuristic.</strong> Using the five-town distance
+table from Section 12.4, run the nearest-neighbor heuristic starting
+from town D instead of A. Give the route and its total length, and
+compare it with the optimal length of 32.</p></li>
+<li><p><strong>Code the heuristic.</strong> Write a Python function
+<code>nearest_neighbor_tour(start, cities, d)</code> that implements the
+nearest-neighbor heuristic, where <code>d(x, y)</code> returns the
+distance between two cities. Test it with the five-town data and confirm
+you get a total of 38 starting from A.</p></li>
+<li><p><strong>Explain it.</strong> In a short paragraph, explain to a
+friend who doesn’t take computer science why buying a faster computer
+won’t let you solve the traveling salesperson problem exactly for 1,000
+cities.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Undecidable means no algorithm can give a
+correct yes/no answer for every input, regardless of time or
+effort.</li>
+<li><strong>C</strong> — “Is this number prime?” has a yes/no answer;
+the others ask for a best solution.</li>
+<li><strong>B</strong> — n² is polynomial (reasonable time), while 2ⁿ is
+exponential (unreasonable time).</li>
+<li><strong>C</strong> — (2n)² = 4n², so doubling the input roughly
+quadruples the steps.</li>
+<li><strong>B</strong> — A fast approach that gives a good but not
+guaranteed-optimal answer is a heuristic.</li>
+<li><strong>C</strong> — The halting problem shows no single algorithm
+can decide halting for all programs and inputs, though some specific
+cases can be answered.</li>
+<li><strong>C</strong> — Algorithm R’s steps double each time n grows by
+1 (2ⁿ), which is exponential growth.</li>
+<li><strong>B</strong> — The number of routes grows factorially with the
+number of cities, making brute force take unreasonable time.</li>
+</ol>
+<div class="pager"><a href="book-ch11.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><span></span></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

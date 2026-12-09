@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 0: Introduction to Computing | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><span></span><a href="textbook.html">Contents</a><a href="book-ch01.html">Next chapter &rarr;</a></div><h1 id="chapter-0-introduction-to-computing">Chapter 0: Introduction to
+Computing</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; DAT —
+Data; AAP — Algorithms and Programming; CSN — Computer Systems and
+Networks; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Explain what computer science studies and why it is about much more
+than “using computers.”</li>
+<li>Describe major milestones in the history of computing, from counting
+tools to smartphones, and explain how each one built on earlier
+ideas.</li>
+<li>Define <strong>abstraction</strong> and give examples of how layers
+of abstraction let people build and use complex systems.</li>
+<li>Identify the five AP Computer Science Principles Big Ideas and
+connect each one to topics in this book.</li>
+<li>Describe several beneficial and harmful effects of computing on
+individuals and society.</li>
+</ul>
+<h2 id="what-is-computer-science">What Is Computer Science?</h2>
+<h3 id="more-than-machines">More than machines</h3>
+<p>Ask ten people what computer science is and you will probably hear
+answers like “fixing laptops,” “making video games,” or “coding.” Each
+of those answers touches part of the truth, but none of them captures
+the whole thing. A famous saying, often credited to the Dutch computer
+scientist Edsger Dijkstra, puts it this way: computer science is no more
+about computers than astronomy is about telescopes. The telescope is the
+astronomer’s tool. The computer is our tool. What we actually study is
+something deeper.</p>
+<p>Computer science is the study of <strong>algorithms</strong> —
+step-by-step procedures for solving problems — and of the data those
+procedures work with. Computer scientists ask questions like these:</p>
+<ul>
+<li>Which problems can be solved by following a precise set of
+steps?</li>
+<li>How can we describe those steps so that a machine can carry them
+out?</li>
+<li>How fast can a problem be solved, and how much memory does the
+solution need?</li>
+<li>How should information be stored so it can be found, shared, and
+protected?</li>
+<li>How do computing systems affect the people who use them?</li>
+</ul>
+<p>Notice that only some of these questions involve writing code.
+Programming is to computer science roughly what writing sentences is to
+literature: an essential skill, but not the entire subject.</p>
+<h3 id="algorithms-are-everywhere">Algorithms are everywhere</h3>
+<p>You followed an algorithm long before you ever touched a keyboard. A
+recipe for pancakes is an algorithm: measure ingredients, mix, heat the
+pan, pour, flip when bubbles appear, and stop when the batter runs out.
+The method you learned in elementary school for adding two multi-digit
+numbers — line up the columns, add from right to left, carry the 1 — is
+an algorithm too.</p>
+<p>What makes an algorithm useful to a computer is that each step must
+be <strong>unambiguous</strong> and <strong>executable</strong>, and the
+whole process must eventually <strong>stop</strong>. “Cook until it
+looks right” is fine for a human chef, but a machine needs something
+measurable, like “cook for 90 seconds” or “cook until the temperature
+reaches 74 °C.”</p>
+<p>Here is a tiny algorithm that finds the largest number in a list,
+written first in Python:</p>
+<pre class="python"><code>scores = [72, 95, 88, 64, 91]
+
+largest = scores[0]          # start by assuming the first score is largest
+for score in scores:
+    if score &gt; largest:
+        largest = score      # found a bigger one, so remember it
+
+print(largest)               # prints 95</code></pre>
+<p>And here is the same algorithm in the pseudocode used on the AP CSP
+exam reference sheet. Remember that AP pseudocode lists start counting
+at index <strong>1</strong>, not 0:</p>
+<pre class="text"><code>scores ← [72, 95, 88, 64, 91]
+largest ← scores[1]
+FOR EACH score IN scores
+{
+   IF (score &gt; largest)
+   {
+      largest ← score
+   }
+}
+DISPLAY (largest)</code></pre>
+<p>The two versions look different on the surface, but the <em>idea</em>
+— keep track of the biggest value seen so far — is identical. That idea
+is the algorithm. The Python and the pseudocode are just two ways of
+writing it down.</p>
+<blockquote>
+<p><strong>Key idea:</strong> An algorithm is a finite sequence of
+clear, executable steps that solves a problem. A program is an algorithm
+expressed in a language a computer can run.</p>
+</blockquote>
+<h3 id="the-parts-of-the-field">The parts of the field</h3>
+<p>Computer science is broad. Some computer scientists design faster
+chips. Others build networks, invent new programming languages, protect
+systems from attackers, train machine-learning models, or study which
+problems can never be solved by any computer at all. Still others work
+at the boundary between computing and other fields: biology, medicine,
+art, music, economics, and journalism. In this course you will get a
+taste of many of these areas, and you will see that a few big ideas
+connect them all.</p>
+<h2 id="a-short-history-of-computing">A Short History of Computing</h2>
+<h3 id="counting-tools-and-mechanical-calculators">Counting tools and
+mechanical calculators</h3>
+<p>People needed help with arithmetic long before electricity existed.
+The <strong>abacus</strong>, a frame of beads sliding on rods, was used
+in various forms thousands of years ago across places such as
+Mesopotamia, China, Greece, and Rome. Each rod stands for a place value,
+so the abacus is really a physical way of storing a number. The person
+moving the beads supplies the algorithm.</p>
+<p>In 1642 the French mathematician Blaise Pascal built a mechanical
+adding machine, later called the Pascaline, to help his father with tax
+calculations. Its gears turned like a car’s odometer: when one wheel
+rolled past 9, it nudged the next wheel forward by one — a mechanical
+“carry.” A few decades later, Gottfried Wilhelm Leibniz designed a
+machine that could also multiply. Leibniz was also a champion of the
+binary number system, which uses only the digits 0 and 1 and which turns
+out to be the language of every modern computer (Chapter 1).</p>
+<h3 id="machines-that-follow-instructions">Machines that follow
+instructions</h3>
+<p>A calculator does whatever arithmetic you ask, one operation at a
+time. A big leap came when people built machines that could follow a
+<em>stored list</em> of instructions.</p>
+<p>In 1804 Joseph Marie Jacquard introduced a weaving loom controlled by
+a chain of punched cards. Holes in each card determined which threads
+were lifted, so changing the cards changed the fabric’s pattern without
+rebuilding the loom. This was an early example of separating a machine
+from its <em>program</em>.</p>
+<p>Charles Babbage, an English mathematician, took the idea much
+further. In the 1820s he worked on a Difference Engine for computing
+mathematical tables, and in the 1830s he designed the <strong>Analytical
+Engine</strong>, a general-purpose mechanical computer. It had a “mill”
+for doing arithmetic and a “store” for holding numbers — ideas that
+match today’s processor and memory surprisingly well. It was never
+completed in his lifetime. Ada Lovelace, studying Babbage’s design,
+published notes in 1843 that included a method for the engine to
+calculate a sequence called the Bernoulli numbers. Her notes are often
+described as the first published computer program, and she also
+predicted that such machines might one day manipulate symbols such as
+musical notes, not just numbers.</p>
+<p>For the 1890 United States census, Herman Hollerith used punched
+cards and electrical tabulating machines to count the population far
+faster than the previous census, which had been tallied mostly by hand.
+Hollerith’s company later became part of IBM.</p>
+<h3 id="electronic-computers">Electronic computers</h3>
+<p>In 1936 the British mathematician Alan Turing published a paper
+describing an imaginary device, now called a <strong>Turing
+machine</strong>, that reads and writes symbols on a tape according to
+simple rules. He used it to reason about what any mechanical procedure
+could or could not compute. Turing’s work laid the theoretical
+foundation of the field, and during World War II he helped break German
+codes at Bletchley Park.</p>
+<p>The war pushed engineers to build electronic machines using vacuum
+tubes, which could switch on and off thousands of times faster than
+gears. Notable examples include the Atanasoff–Berry Computer in the
+United States, the Colossus code-breaking machines in Britain, and
+<strong>ENIAC</strong>, which was unveiled to the public in 1946. ENIAC
+filled a large room, used roughly 18,000 vacuum tubes, and was
+“programmed” by rewiring cables and setting switches — a slow and
+error-prone job.</p>
+<p>Around the same time, the mathematician John von Neumann and others
+described the <strong>stored-program concept</strong>: keep the
+program’s instructions in the same memory as the data. Then changing the
+program means changing memory contents rather than rewiring the machine.
+Nearly every computer today, including your phone, follows this design.
+You will look at it closely in Chapter 2.</p>
+<h3 id="smaller-faster-cheaper">Smaller, faster, cheaper</h3>
+<p>In 1947 researchers at Bell Labs invented the
+<strong>transistor</strong>, a tiny solid-state switch that replaced the
+bulky, hot, failure-prone vacuum tube. In 1958 and 1959, Jack Kilby and
+Robert Noyce independently developed the <strong>integrated
+circuit</strong>, which places many transistors on a single chip of
+material. In 1965 Gordon Moore observed that the number of transistors
+that could fit on a chip was doubling at a steady pace; his prediction,
+called <strong>Moore’s Law</strong>, held roughly true for decades,
+though the pace has slowed in recent years.</p>
+<p>By 1971 Intel released the 4004, an entire processor on one chip — a
+<strong>microprocessor</strong>. That made personal computers possible.
+Machines like the Apple II (1977) and the IBM PC (1981) brought
+computing into homes, schools, and small businesses.</p>
+<p>Meanwhile, software was becoming easier to write. Grace Hopper, a
+U.S. Navy officer and computer pioneer, built one of the first compilers
+in the early 1950s — a program that translates human-friendly
+instructions into machine code — and her work influenced the business
+language COBOL. High-level languages such as FORTRAN, COBOL, C, and
+later Python let people describe <em>what</em> they wanted without
+managing every electrical detail.</p>
+<h3 id="networks-the-web-and-phones-in-every-pocket">Networks, the Web,
+and phones in every pocket</h3>
+<p>In 1969 ARPANET, a research network funded by the U.S. Department of
+Defense, sent its first messages between universities. Its ideas grew
+into the Internet. In 1989 Tim Berners-Lee, working at the physics
+laboratory CERN, proposed the <strong>World Wide Web</strong>, a system
+of linked pages viewed in a browser; it became publicly available in the
+early 1990s. Search engines, online shopping, social media, and
+streaming soon followed.</p>
+<p>In 2007 Apple introduced the iPhone, and touchscreen smartphones
+quickly spread worldwide. A modern phone contains billions of
+transistors, connects to the Internet wirelessly, and is far more
+powerful than room-sized machines from the 1940s. It also carries
+sensors — GPS, cameras, accelerometers, microphones — that collect data
+constantly. That combination of power, connectivity, and data is why
+today’s questions about computing are as much about society as about
+technology.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Each generation of computing built on the
+one before it: counting tools led to calculators, calculators to
+programmable machines, vacuum tubes to transistors to chips, and
+isolated computers to a global network.</p>
+</blockquote>
+<h2 id="abstraction-the-central-idea">Abstraction: The Central Idea</h2>
+<h3 id="hiding-details-on-purpose">Hiding details on purpose</h3>
+<p>Your phone contains billions of transistors, yet you can send a
+message without thinking about a single one. That is possible because of
+<strong>abstraction</strong>: reducing complexity by hiding details that
+do not matter for the task at hand and focusing on the ones that do.</p>
+<p>You use abstractions constantly outside computing. A subway map shows
+stations and the order of stops but leaves out the exact curves of the
+tunnels. A car’s steering wheel and pedals let you drive without
+understanding fuel injection. A light switch has two states, on and off,
+even though the wiring behind it is complicated. In each case, a simple
+<em>interface</em> stands in front of a complicated
+<em>implementation</em>.</p>
+<h3 id="layers-of-abstraction-in-a-computer">Layers of abstraction in a
+computer</h3>
+<p>Computing systems are built as a stack of abstractions, each layer
+relying on the one below it:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What you think about at this level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apps and websites</td>
+<td>Buttons, messages, photos, videos</td>
+</tr>
+<tr class="even">
+<td>Programming languages</td>
+<td>Variables, loops, procedures, lists</td>
+</tr>
+<tr class="odd">
+<td>Operating system</td>
+<td>Files, folders, running programs</td>
+</tr>
+<tr class="even">
+<td>Machine language</td>
+<td>Instructions like “load,” “add,” “store”</td>
+</tr>
+<tr class="odd">
+<td>Logic gates</td>
+<td>AND, OR, NOT operations on bits</td>
+</tr>
+<tr class="even">
+<td>Transistors and electricity</td>
+<td>Voltages switching on and off</td>
+</tr>
+</tbody>
+</table>
+<p>A web designer works near the top and almost never thinks about
+voltages. A chip engineer works near the bottom. Because each layer
+offers a dependable interface to the layer above, people can specialize
+— and the whole system can be enormously complex without any one person
+needing to understand every detail.</p>
+<h3 id="abstraction-in-programming">Abstraction in programming</h3>
+<p>When you write a program, you create abstractions of your own. A
+<strong>variable</strong> is an abstraction: the name <code>score</code>
+stands for some value stored in memory without you needing to know the
+memory address. A <strong>procedure</strong> (also called a function) is
+an even more powerful abstraction. Once you write it, you can use it by
+name and forget how it works inside.</p>
+<pre class="python"><code>def average(numbers):
+    &quot;&quot;&quot;Return the mean of a list of numbers.&quot;&quot;&quot;
+    total = 0
+    for n in numbers:
+        total = total + n
+    return total / len(numbers)
+
+quiz_scores = [8, 10, 7, 9]
+print(average(quiz_scores))   # 8.5</code></pre>
+<p>In AP pseudocode:</p>
+<pre class="text"><code>PROCEDURE average (numbers)
+{
+   total ← 0
+   FOR EACH n IN numbers
+   {
+      total ← total + n
+   }
+   RETURN (total / LENGTH (numbers))
+}
+
+quizScores ← [8, 10, 7, 9]
+DISPLAY (average (quizScores))</code></pre>
+<p>Anyone who calls <code>average</code> needs to know only three
+things: its name, what input it expects, and what it gives back. The
+loop inside is hidden. If you later find a faster way to compute the
+average, you can change the inside without breaking any code that uses
+it. That is the practical payoff of abstraction: it manages complexity
+and makes programs easier to change.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Abstraction lets us manage complexity by
+hiding details we don’t need right now. Computing systems are built as
+layers of abstraction, and good programs are built from well-named
+procedures and data structures.</p>
+</blockquote>
+<h3 id="data-abstraction">Data abstraction</h3>
+<p>Abstraction applies to data too. A list called
+<code>quiz_scores</code> lets you treat many values as one thing. You
+can pass the whole list to a procedure, loop over it, or add to it,
+without creating separate variables named <code>score1</code>,
+<code>score2</code>, <code>score3</code>, and so on. If the class grows
+from four quizzes to forty, the list handles it with no extra variables.
+You will see in Chapter 1 that even a single number or letter is itself
+an abstraction built from bits.</p>
+<h2 id="how-this-book-maps-to-ap-csp">How This Book Maps to AP CSP</h2>
+<h3 id="the-five-big-ideas">The five Big Ideas</h3>
+<p>The AP Computer Science Principles course is organized around five
+<strong>Big Ideas</strong>. Each has a three-letter code that you will
+see at the top of every chapter in this book. The approximate exam
+weightings below come from the College Board’s course framework.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Big Idea</th>
+<th>What it covers</th>
+<th>Approx. exam weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CRD</td>
+<td>Creative Development</td>
+<td>Collaboration, designing programs, finding and fixing errors</td>
+<td>10–13%</td>
+</tr>
+<tr class="even">
+<td>DAT</td>
+<td>Data</td>
+<td>Binary, data compression, extracting information from data</td>
+<td>17–22%</td>
+</tr>
+<tr class="odd">
+<td>AAP</td>
+<td>Algorithms and Programming</td>
+<td>Variables, conditionals, loops, lists, procedures, efficiency</td>
+<td>30–35%</td>
+</tr>
+<tr class="even">
+<td>CSN</td>
+<td>Computer Systems and Networks</td>
+<td>The Internet, fault tolerance, parallel and distributed
+computing</td>
+<td>11–15%</td>
+</tr>
+<tr class="odd">
+<td>IOC</td>
+<td>Impact of Computing</td>
+<td>Benefits and harms, the digital divide, bias, safe computing, legal
+and ethical issues</td>
+<td>21–26%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-road-ahead">The road ahead</h3>
+<p>This book follows a “bottom-up” path, starting with how a machine
+represents information and building toward programs, networks, and their
+effects on people.</p>
+<ul>
+<li><strong>Chapter 1, Data Storage (DAT):</strong> how bits represent
+numbers, text, images, and sound, and how data is compressed.</li>
+<li><strong>Chapter 2, Data Manipulation (CSN, AAP):</strong> how the
+processor executes instructions, how logic gates work, and how
+high-level code becomes machine code.</li>
+<li><strong>Chapter 3, Operating Systems and Parallel Computing
+(CSN):</strong> how an operating system manages programs and files, and
+how sharing work across processors speeds things up.</li>
+<li><strong>Later chapters</strong> turn to networking and the Internet
+(CSN), algorithms and their efficiency (AAP), programming and software
+development (AAP, CRD), working with data at scale (DAT), and the
+social, legal, and ethical impact of computing (IOC).</li>
+</ul>
+<p>The Create performance task, in which you design and build your own
+program, draws on CRD and AAP most directly. Throughout the book, look
+for the Big Idea codes so you can connect what you’re reading to what
+will be assessed.</p>
+<h2 id="computing-and-society">Computing and Society</h2>
+<h3 id="benefits">Benefits</h3>
+<p>Computing has changed nearly every part of daily life. Doctors use
+software to analyze medical scans. Farmers use sensors and satellite
+data to decide when to water crops. Students can take free online
+courses from universities around the world. Translation apps let people
+who share no language have a conversation. During emergencies, maps and
+messaging help coordinate rescues. Many of these benefits come from
+combining data, algorithms, and networks — the topics of this
+course.</p>
+<h3 id="harms-and-trade-offs">Harms and trade-offs</h3>
+<p>The same innovations can also cause harm, sometimes in ways their
+creators never intended. A social-media feed designed to keep people
+engaged can spread misinformation quickly. A location-tracking feature
+that helps you find a lost phone can also reveal where you live.
+Automation can make work faster while also eliminating some jobs. An
+algorithm trained on historical data can repeat the
+<strong>bias</strong> in that data — for example, a hiring tool that
+learns to favor applicants who resemble people hired in the past.</p>
+<p>Notice that “beneficial” and “harmful” are not fixed labels. The
+effect of a computing innovation often depends on who is using it, for
+what purpose, and who is left out.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A single computing innovation can have
+both beneficial and harmful effects, and those effects can reach people
+who never chose to use it.</p>
+</blockquote>
+<h3 id="the-digital-divide">The digital divide</h3>
+<p>Not everyone has equal access to computing. The <strong>digital
+divide</strong> is the gap between people who have reliable access to
+devices and high-speed Internet and those who do not. It can fall along
+lines of income, geography (rural versus urban), age, disability, and
+country. When schoolwork, job applications, and government services move
+online, people on the wrong side of the divide can fall further behind.
+Closing the gap involves infrastructure, affordability, and
+digital-literacy education.</p>
+<h3 id="your-role">Your role</h3>
+<p>As someone learning computer science, you are not just a user of
+these systems — you can become a builder of them. That brings
+responsibility. Good developers ask early on: Who will use this? Who
+might be harmed? What data are we collecting, and do we really need it?
+How might someone misuse this feature? Thinking about these questions
+from the start is part of doing computer science well, not an
+afterthought.</p>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computer science</td>
+<td>The study of algorithms, the data they process, and the systems and
+impacts of computing.</td>
+</tr>
+<tr class="even">
+<td>Algorithm</td>
+<td>A finite set of clear, executable instructions that solves a problem
+or accomplishes a task.</td>
+</tr>
+<tr class="odd">
+<td>Program</td>
+<td>An algorithm written in a language that a computer can execute.</td>
+</tr>
+<tr class="even">
+<td>Abstraction</td>
+<td>Reducing complexity by hiding unnecessary details and focusing on
+the essential features.</td>
+</tr>
+<tr class="odd">
+<td>Procedure</td>
+<td>A named group of instructions that may take inputs (parameters) and
+may return a value.</td>
+</tr>
+<tr class="even">
+<td>Interface</td>
+<td>The part of a system that users or other code interact with,
+separate from how it works inside.</td>
+</tr>
+<tr class="odd">
+<td>Stored-program concept</td>
+<td>Keeping a program’s instructions in the same memory as its data so
+the program can be changed easily.</td>
+</tr>
+<tr class="even">
+<td>Transistor</td>
+<td>A tiny electronic switch that is the basic building block of modern
+chips.</td>
+</tr>
+<tr class="odd">
+<td>Integrated circuit</td>
+<td>A single chip containing many connected transistors and other
+components.</td>
+</tr>
+<tr class="even">
+<td>Microprocessor</td>
+<td>A complete central processing unit built on one integrated
+circuit.</td>
+</tr>
+<tr class="odd">
+<td>Moore’s Law</td>
+<td>Gordon Moore’s 1965 observation that the number of transistors on a
+chip doubled at a regular pace.</td>
+</tr>
+<tr class="even">
+<td>Compiler</td>
+<td>A program that translates high-level source code into machine
+code.</td>
+</tr>
+<tr class="odd">
+<td>Big Idea</td>
+<td>One of the five organizing themes of AP CSP: CRD, DAT, AAP, CSN, and
+IOC.</td>
+</tr>
+<tr class="even">
+<td>Digital divide</td>
+<td>Differences in access to computing devices and the Internet among
+groups of people.</td>
+</tr>
+<tr class="odd">
+<td>Bias</td>
+<td>Systematic unfairness in data or algorithms that can favor or
+disadvantage certain groups.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which statement best describes computer
+science?</p>
+<ul>
+<li>A. The study of how to repair computer hardware</li>
+<li>B. The study of algorithms, data, and computing systems and their
+effects</li>
+<li>C. The study of how to use office software efficiently</li>
+<li>D. The study of the history of electronic machines</li>
+</ul>
+<p><strong>2.</strong> Which of the following is the best example of an
+algorithm?</p>
+<ul>
+<li>A. A photograph of a sunset</li>
+<li>B. A list of your favorite songs</li>
+<li>C. Step-by-step directions for assembling a bookshelf</li>
+<li>D. A dictionary definition of the word “chair”</li>
+</ul>
+<p><strong>3.</strong> Which innovation most directly allowed a
+computer’s program to be changed without rewiring the machine?</p>
+<ul>
+<li>A. The abacus</li>
+<li>B. The stored-program concept</li>
+<li>C. The vacuum tube</li>
+<li>D. The World Wide Web</li>
+</ul>
+<p><strong>4.</strong> A programmer writes a procedure
+<code>calculateTax(price)</code> and other team members call it without
+reading its code. This is an example of:</p>
+<ul>
+<li>A. Bias</li>
+<li>B. Overflow</li>
+<li>C. Abstraction</li>
+<li>D. The digital divide</li>
+</ul>
+<p><strong>5.</strong> Which sequence lists these developments in the
+correct chronological order?</p>
+<ul>
+<li>A. Transistor, ENIAC, microprocessor, smartphone</li>
+<li>B. ENIAC, transistor, microprocessor, smartphone</li>
+<li>C. ENIAC, microprocessor, transistor, smartphone</li>
+<li>D. Transistor, microprocessor, ENIAC, smartphone</li>
+</ul>
+<p><strong>6.</strong> Which AP CSP Big Idea is most concerned with the
+benefits and harms of computing innovations?</p>
+<ul>
+<li>A. CRD — Creative Development</li>
+<li>B. DAT — Data</li>
+<li>C. CSN — Computer Systems and Networks</li>
+<li>D. IOC — Impact of Computing</li>
+</ul>
+<p><strong>7.</strong> A city moves its job-application system entirely
+online. Which group is most likely to be negatively affected?</p>
+<ul>
+<li>A. Residents with home broadband and laptops</li>
+<li>B. Residents without reliable Internet access</li>
+<li>C. City employees who maintain the website</li>
+<li>D. Companies that sell computers</li>
+</ul>
+<p><strong>8.</strong> Consider the AP pseudocode below. What is
+displayed?</p>
+<pre class="text"><code>nums ← [4, 9, 2]
+largest ← nums[1]
+FOR EACH n IN nums
+{
+   IF (n &gt; largest)
+   {
+      largest ← n
+   }
+}
+DISPLAY (largest)</code></pre>
+<ul>
+<li>A. 2</li>
+<li>B. 4</li>
+<li>C. 9</li>
+<li>D. 15</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Everyday algorithm.</strong> Write an algorithm, as
+numbered steps, for making a peanut-butter sandwich. Then circle any
+step that a robot could misunderstand and rewrite it so it is
+unambiguous.</p></li>
+<li><p><strong>Layers of abstraction.</strong> Choose one app you use
+daily. Describe what you see at the app layer, then name at least two
+lower layers it depends on and one detail each layer hides from
+you.</p></li>
+<li><p><strong>Timeline.</strong> Put these events in order and write
+one sentence on how each enabled the next: integrated circuit,
+Analytical Engine design, World Wide Web, ENIAC, transistor.</p></li>
+<li><p><strong>Programming.</strong> Write a Python procedure
+<code>smallest(numbers)</code> that returns the smallest value in a list
+without using Python’s built-in <code>min</code>. Then write the same
+procedure in AP pseudocode. Test it on
+<code>[12, 5, 30, 5, 18]</code>.</p></li>
+<li><p><strong>Impact analysis.</strong> Pick a computing innovation
+(for example, facial recognition, ride-sharing apps, or online learning
+platforms). Describe one beneficial effect and one harmful effect, and
+identify a group of people affected by each.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Computer science studies algorithms, data, and
+computing systems, not just hardware or software use.</li>
+<li><strong>C</strong> — Assembly directions are a finite sequence of
+clear steps that accomplish a task.</li>
+<li><strong>B</strong> — Storing instructions in memory means a new
+program is loaded, not wired in.</li>
+<li><strong>C</strong> — Teammates use the procedure through its name
+and inputs while its details stay hidden.</li>
+<li><strong>B</strong> — ENIAC (unveiled 1946), transistor (1947),
+microprocessor (1971), smartphone (2007 for the iPhone).</li>
+<li><strong>D</strong> — Impact of Computing addresses beneficial and
+harmful effects on society.</li>
+<li><strong>B</strong> — People without reliable Internet access are on
+the disadvantaged side of the digital divide.</li>
+<li><strong>C</strong> — The loop keeps the largest value seen; 9 is
+greater than 4 and 2.</li>
+</ol>
+<div class="pager"><span></span><a href="textbook.html">Contents</a><a href="book-ch01.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

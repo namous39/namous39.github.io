@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Artificial Intelligence | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch09.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch11.html">Next chapter &rarr;</a></div><h1 id="chapter-10-artificial-intelligence">Chapter 10: Artificial
+Intelligence</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> IOC — Impact of Computing; DAT —
+Data; AAP — Algorithms and Programming</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Explain what artificial intelligence is and describe tasks that AI
+systems can and cannot do well.</li>
+<li>Compare rule-based systems with machine learning systems, and
+explain the role of training data.</li>
+<li>Walk through a simple classification example, including training,
+testing, and measuring accuracy.</li>
+<li>Describe, at an intuitive level, how a neural network learns by
+adjusting weights.</li>
+<li>Explain how generative AI and large language models produce text,
+and why they can make confident mistakes.</li>
+<li>Identify sources of bias in AI systems and apply guidelines for
+using AI tools responsibly as a student.</li>
+</ul>
+<h2 id="what-is-artificial-intelligence">10.1 What Is Artificial
+Intelligence?</h2>
+<h3 id="a-working-definition">A working definition</h3>
+<p><strong>Artificial intelligence (AI)</strong> is the branch of
+computer science focused on building systems that perform tasks we
+normally associate with human intelligence: recognizing images and
+speech, understanding and producing language, making predictions,
+playing games, and making decisions. The term was coined in the
+mid-1950s, when a group of researchers proposed a summer workshop at
+Dartmouth College to study whether “every aspect of learning or any
+other feature of intelligence” could be described precisely enough for a
+machine to simulate it.</p>
+<p>That definition is broad on purpose. A program that recommends your
+next video, a phone that unlocks when it sees your face, a spam filter,
+a chess engine, and a chatbot that drafts an essay are all called AI,
+even though they work very differently.</p>
+<h3 id="ai-is-already-everywhere">AI is already everywhere</h3>
+<p>You probably used AI several times today without noticing:</p>
+<ul>
+<li><strong>Recommendations:</strong> streaming services and online
+stores predict what you’ll want next.</li>
+<li><strong>Speech recognition:</strong> voice assistants and automatic
+captions turn sound into text.</li>
+<li><strong>Navigation:</strong> map apps predict traffic and choose
+faster routes.</li>
+<li><strong>Filtering:</strong> email services sort out most spam before
+you ever see it.</li>
+<li><strong>Photos:</strong> your phone can group pictures by the faces
+in them and improve images in low light.</li>
+</ul>
+<h3 id="narrow-ai-vs.-general-intelligence">Narrow AI vs. general
+intelligence</h3>
+<p>Every AI system that exists today is a form of <strong>narrow
+AI</strong>: it is built or trained for a particular kind of task. A
+chess program that can beat any human cannot tie a shoe or explain a
+joke. Even the most capable chatbots, which can handle a surprisingly
+wide range of language tasks, have no body, no lived experience, and no
+guaranteed understanding of the world. The idea of a machine with
+flexible, human-level intelligence across <em>all</em> tasks is often
+called artificial general intelligence. People debate whether and when
+it might be built, but it is not what you’re using when you open an app
+today.</p>
+<blockquote>
+<p><strong>Key idea:</strong> “AI” describes many different techniques
+for getting computers to do tasks that seem to require intelligence.
+Today’s AI systems are powerful at specific tasks but are not people and
+do not think the way people do.</p>
+</blockquote>
+<h2 id="two-approaches-rules-vs.-learning">10.2 Two Approaches: Rules
+vs. Learning</h2>
+<h3 id="rule-based-systems">Rule-based systems</h3>
+<p>The oldest approach to AI is to have human experts write down rules,
+and then have the computer follow them. This is called a
+<strong>rule-based system</strong> (or expert system). For example, a
+simple spam filter might use rules like these:</p>
+<pre class="python"><code>def is_spam(subject, sender):
+    subject = subject.lower()
+    if &quot;you won&quot; in subject:
+        return True
+    if &quot;free money&quot; in subject:
+        return True
+    if sender.endswith(&quot;@prize-claims.example&quot;):
+        return True
+    return False
+
+print(is_spam(&quot;YOU WON a new phone!!!&quot;, &quot;promo@shop.example&quot;))   # True
+print(is_spam(&quot;Robotics meeting moved&quot;, &quot;coach@school.example&quot;))  # False</code></pre>
+<p>Rule-based systems have real strengths. They are predictable, and you
+can explain exactly why they made a decision (“the subject contained
+‘you won’”). They work well when the rules are clear and stable, such as
+calculating tax or checking whether a password meets length
+requirements.</p>
+<p>But they struggle with messy, real-world problems. Spammers quickly
+learn to write “Y0U W0N” instead. And some tasks are nearly impossible
+to describe with rules. Try writing rules that recognize a cat in a
+photograph: “pointy ears” (some cats’ ears fold), “whiskers” (so do
+dogs), “four legs” (so do tables). The list never ends.</p>
+<h3 id="machine-learning">Machine learning</h3>
+<p><strong>Machine learning (ML)</strong> flips the approach. Instead of
+writing the rules yourself, you give the computer many examples and an
+algorithm that finds patterns in them. The program that results from
+this process is called a <strong>model</strong>. In other words:</p>
+<ul>
+<li><strong>Rule-based:</strong> humans provide rules → computer applies
+rules to data → answers.</li>
+<li><strong>Machine learning:</strong> humans provide data (often with
+answers) → computer finds patterns → a model that can produce answers
+for new data.</li>
+</ul>
+<p>To build an ML spam filter, you’d collect thousands of emails that
+people have already marked “spam” or “not spam.” The learning algorithm
+notices patterns, perhaps that certain words, odd capitalization, many
+links, or unknown senders appear more often in spam, and it builds a
+model that weighs these clues. When a new email arrives, the model
+estimates how likely it is to be spam.</p>
+<h3 id="training-data">Training data</h3>
+<p>The examples used to build a model are called <strong>training
+data</strong>. In <strong>supervised learning</strong>, each training
+example comes with the correct answer, called a <strong>label</strong>
+(for example, a photo labeled “cat” or an email labeled “spam”). In
+<strong>unsupervised learning</strong>, the data has no labels, and the
+algorithm looks for structure on its own, such as grouping shoppers with
+similar buying habits.</p>
+<p>Training data is the most important ingredient in machine learning. A
+model can only learn patterns that exist in the data it was shown. If
+the data is too small, mislabeled, or unrepresentative, the model will
+be unreliable, no matter how clever the algorithm is. People sometimes
+sum this up as “garbage in, garbage out.”</p>
+<blockquote>
+<p><strong>Key idea:</strong> In a rule-based system, people write the
+rules. In machine learning, the computer infers patterns from training
+data, so the quality of the data largely determines the quality of the
+model.</p>
+</blockquote>
+<h2 id="a-classification-example-step-by-step">10.3 A Classification
+Example, Step by Step</h2>
+<h3 id="the-task">The task</h3>
+<p><strong>Classification</strong> means sorting items into categories.
+Let’s build a tiny classifier that predicts whether a piece of fruit is
+an <strong>apple</strong> or an <strong>orange</strong> using two
+measured features: weight in grams and a “bumpiness” score from 1
+(smooth) to 10 (very bumpy). Real classifiers use far more data and
+features, but the steps are the same.</p>
+<h3 id="step-1-collect-and-label-training-data">Step 1: Collect and
+label training data</h3>
+<pre class="python"><code>training_data = [
+    # (weight_grams, bumpiness, label)
+    (150, 2, &quot;apple&quot;),
+    (170, 3, &quot;apple&quot;),
+    (140, 1, &quot;apple&quot;),
+    (130, 2, &quot;apple&quot;),
+    (180, 8, &quot;orange&quot;),
+    (200, 9, &quot;orange&quot;),
+    (160, 7, &quot;orange&quot;),
+    (210, 8, &quot;orange&quot;),
+]</code></pre>
+<h3 id="step-2-choose-a-learning-method">Step 2: Choose a learning
+method</h3>
+<p>We’ll use one of the simplest methods, called <strong>nearest
+neighbor</strong>: to classify a new fruit, find the training example
+that is most similar and copy its label. “Similar” means the distance
+between the two points if you plotted weight and bumpiness on a graph.
+Because weights are in the hundreds while bumpiness is 1 to 10, we’ll
+scale weight down so that one feature doesn’t overpower the other.</p>
+<pre class="python"><code>import math
+
+def distance(a, b):
+    # Scale weight so both features matter similarly
+    weight_diff = (a[0] - b[0]) / 10
+    bump_diff = a[1] - b[1]
+    return math.sqrt(weight_diff ** 2 + bump_diff ** 2)
+
+def classify(fruit, training_data):
+    best_label = None
+    best_dist = None
+    for example in training_data:
+        d = distance(fruit, example)
+        if best_dist is None or d &lt; best_dist:
+            best_dist = d
+            best_label = example[2]
+    return best_label
+
+print(classify((155, 2), training_data))   # apple
+print(classify((190, 9), training_data))   # orange</code></pre>
+<p>Notice that nobody wrote a rule like “if bumpiness &gt; 5 then
+orange.” The program decided based on similarity to labeled examples.
+Notice also that <code>classify</code> is just a traversal that finds a
+minimum, the same pattern you learned in Chapter 8.</p>
+<h3 id="step-3-test-on-data-the-model-hasnt-seen">Step 3: Test on data
+the model hasn’t seen</h3>
+<p>How do we know whether the model is any good? We
+<strong>test</strong> it on new, labeled examples that were <em>not</em>
+used for training, and compare its predictions to the true labels.
+Testing on the training data would be like grading a student using the
+exact practice questions they memorized.</p>
+<pre class="python"><code>test_data = [(145, 3, &quot;apple&quot;), (195, 8, &quot;orange&quot;), (165, 6, &quot;orange&quot;), (175, 2, &quot;apple&quot;)]
+
+correct = 0
+for fruit in test_data:
+    if classify(fruit, training_data) == fruit[2]:
+        correct = correct + 1
+
+print(&quot;Accuracy:&quot;, correct / len(test_data))   # Accuracy: 1.0</code></pre>
+<p>Our model gets all four right, so its <strong>accuracy</strong> on
+this test is 100%. With real data, accuracy is never perfect, and four
+test examples would be far too few to trust. Data scientists test on
+thousands of examples and look closely at <em>which</em> examples the
+model gets wrong.</p>
+<h3 id="what-could-go-wrong">What could go wrong?</h3>
+<p>Suppose every apple in our training data was red, and in the real
+world we feed the model a large green apple that weighs 205 grams. It
+might call it an orange, because it has never seen a heavy apple. The
+model isn’t “wrong” by its own logic; it is faithfully reflecting the
+limits of its training data. A model that memorizes its training
+examples so closely that it does poorly on new data is said to be
+<strong>overfitting</strong>.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Train on one set of labeled examples, test
+on a different set, and measure accuracy. A model is only as trustworthy
+as the range of examples it learned from.</p>
+</blockquote>
+<h2 id="neural-networks-and-generative-ai">10.4 Neural Networks and
+Generative AI</h2>
+<h3 id="neural-networks-intuitively">Neural networks, intuitively</h3>
+<p>Many of today’s most impressive AI systems use <strong>neural
+networks</strong>, a type of model loosely inspired by how neurons in
+the brain connect. “Loosely” is important: a neural network is math
+running on a computer, not a digital brain.</p>
+<p>Picture a neural network as layers of simple units (often called
+nodes or neurons):</p>
+<ol type="1">
+<li>An <strong>input layer</strong> receives the data, such as the
+brightness values of every pixel in an image.</li>
+<li>One or more <strong>hidden layers</strong> combine those inputs in
+many ways.</li>
+<li>An <strong>output layer</strong> produces the answer, such as a
+score for “cat” and a score for “dog.”</li>
+</ol>
+<p>Each connection between units has a number called a
+<strong>weight</strong> that controls how strongly one unit influences
+the next. A unit adds up its weighted inputs and passes along a signal
+based on the total. With the right weights, early layers might respond
+to simple features like edges, middle layers to shapes like ears or
+eyes, and later layers to whole objects.</p>
+<h3 id="how-a-network-learns">How a network learns</h3>
+<p>At the start, the weights are random, so the network’s guesses are
+random. Training works like this:</p>
+<ol type="1">
+<li>Show the network a training example (a photo labeled “cat”).</li>
+<li>Let it make a guess.</li>
+<li>Measure how wrong the guess was.</li>
+<li>Nudge every weight a tiny bit in the direction that would have made
+the guess less wrong.</li>
+<li>Repeat with millions of examples.</li>
+</ol>
+<p>Think of tuning a huge soundboard with millions of knobs, adjusting
+each one slightly after every song to get closer to the sound you want.
+No single knob “knows” what a cat is, but together the settings come to
+recognize cats. Modern networks can have billions of weights and need
+enormous amounts of data and computing power to train.</p>
+<p>One drawback: because the “knowledge” is spread across so many
+weights, it’s often hard to explain <em>why</em> a network made a
+specific decision. This is a big contrast with rule-based systems, and
+it matters when AI is used for serious decisions about people.</p>
+<h3 id="generative-ai">Generative AI</h3>
+<p>Most of the AI above makes predictions or classifications.
+<strong>Generative AI</strong> creates new content: text, images, music,
+audio, video, or code. You give it a <strong>prompt</strong> (an
+instruction or description), and it produces something that matches the
+patterns it learned from its training data.</p>
+<h3 id="large-language-models">Large language models</h3>
+<p>A <strong>large language model (LLM)</strong> is a generative AI
+model trained on a huge collection of text. Chatbots are built on LLMs.
+Here’s the core idea, simplified:</p>
+<ul>
+<li>Text is broken into small pieces called <strong>tokens</strong>
+(often a word or part of a word).</li>
+<li>During training, the model sees enormous amounts of text and
+repeatedly practices one task: <strong>predicting the next
+token</strong> given the tokens before it. Each time it guesses wrong,
+its weights are adjusted.</li>
+<li>After training, the model generates a response one token at a time,
+each time choosing a likely next token based on everything so far.</li>
+<li>Developers then usually fine-tune the model with additional examples
+and human feedback so its answers are more helpful and follow safety
+guidelines.</li>
+</ul>
+<p>Because the model has absorbed patterns from so much writing, its
+output can be fluent, well organized, and genuinely useful for
+explaining ideas, brainstorming, summarizing, and writing code. Most
+modern LLMs use a neural network design called the transformer,
+introduced by researchers in 2017.</p>
+<h3 id="why-llms-make-confident-mistakes">Why LLMs make confident
+mistakes</h3>
+<p>An LLM is built to produce <em>likely-sounding</em> text, not to look
+up verified facts. So it can state something false in a perfectly
+confident tone, invent a quotation, or cite a book or article that
+doesn’t exist. These errors are often called
+<strong>hallucinations</strong>. An LLM may also have a training cutoff,
+meaning it doesn’t know about events after its training data was
+collected unless it’s connected to a search tool.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A large language model generates text by
+repeatedly predicting a likely next piece of text. That makes it fluent
+and versatile, but fluent is not the same as correct, so its output must
+be checked.</p>
+</blockquote>
+<h2 id="limits-bias-and-responsible-use">10.5 Limits, Bias, and
+Responsible Use</h2>
+<h3 id="where-bias-comes-from">Where bias comes from</h3>
+<p><strong>Bias in AI</strong> means a system produces results that are
+systematically unfair to certain people or groups. AI systems are not
+neutral just because they are run by a computer. Bias can enter in
+several ways:</p>
+<ul>
+<li><strong>Unrepresentative training data.</strong> If a face
+recognition system is trained mostly on photos of lighter-skinned faces,
+it may make more errors on darker-skinned faces. Independent researchers
+have documented exactly this kind of gap in commercial face analysis
+systems.</li>
+<li><strong>Historical bias.</strong> If a hiring model learns from a
+company’s past hiring decisions, and those decisions favored one group,
+the model can learn to repeat the favoritism. A widely reported case
+involved a large tech company that stopped using an experimental
+resume-screening tool after finding it downgraded resumes associated
+with women.</li>
+<li><strong>Choices by designers.</strong> Which features to include,
+which outcome to predict, and how to measure success are all human
+decisions that can introduce bias.</li>
+</ul>
+<p>Bias isn’t always intentional. That’s exactly why it is dangerous: a
+system can appear objective while quietly treating people differently.
+Reducing bias requires diverse and representative data, testing results
+separately for different groups, and including a range of people on the
+teams that design and review AI systems.</p>
+<h3 id="other-limits-to-keep-in-mind">Other limits to keep in mind</h3>
+<ul>
+<li><strong>AI doesn’t understand like people do.</strong> A model can
+match patterns without grasping meaning or consequences.</li>
+<li><strong>AI depends on its data.</strong> It can be outdated,
+incomplete, or skewed.</li>
+<li><strong>AI can be hard to explain.</strong> Complex models often
+can’t give a clear reason for a decision.</li>
+<li><strong>AI has real costs.</strong> Training and running large
+models uses significant electricity, water for cooling data centers, and
+expensive hardware.</li>
+<li><strong>AI can be misused.</strong> Generative tools can produce
+realistic fake images, audio, and video (“deepfakes”) used to spread
+misinformation or impersonate people.</li>
+</ul>
+<h3 id="using-ai-responsibly-as-a-student">Using AI responsibly as a
+student</h3>
+<p>AI tools can be excellent study partners when used well, and a
+shortcut that hurts your learning when used badly. Here are guidelines
+to follow:</p>
+<ol type="1">
+<li><strong>Know the rules first.</strong> Every class and teacher may
+have a different AI policy. On the AP CSP Create performance task, the
+College Board allows generative AI as a supporting tool, but you must be
+able to explain your code and you are responsible for your submission;
+check the current College Board guidelines and your teacher’s rules
+before you use it.</li>
+<li><strong>Use AI to learn, not to skip learning.</strong> Asking
+“Explain why my loop runs one time too many” builds understanding.
+Pasting in an assignment and turning in the output does not, and it is
+usually academic dishonesty.</li>
+<li><strong>Verify everything.</strong> Check facts against reliable
+sources, run and test any code it writes, and never trust a citation you
+haven’t found yourself.</li>
+<li><strong>Be open about it.</strong> If you used AI in your work, say
+how, following your teacher’s citation instructions.</li>
+<li><strong>Protect privacy.</strong> Don’t paste personal information
+about yourself or others (addresses, grades, health details, passwords)
+into an AI tool. Many tools store what you type.</li>
+<li><strong>Watch for bias.</strong> If an output stereotypes a group or
+leaves people out, notice it, question it, and don’t repeat it.</li>
+</ol>
+<p>Here’s an example of the difference. A weak prompt: “Write my program
+that finds the average of a list.” A strong learning prompt: “Here’s my
+Python function to average a list. It crashes when the list is empty.
+Can you explain why, without writing the fix, so I can try it
+myself?”</p>
+<blockquote>
+<p><strong>Key idea:</strong> AI is a tool that reflects the data and
+choices behind it. Use it to support your thinking, verify what it tells
+you, follow your school’s rules, and stay alert for bias.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Artificial intelligence (AI)</td>
+<td>The field of building computer systems that perform tasks normally
+associated with human intelligence.</td>
+</tr>
+<tr class="even">
+<td>Narrow AI</td>
+<td>An AI system designed or trained for a specific kind of task.</td>
+</tr>
+<tr class="odd">
+<td>Rule-based system</td>
+<td>An AI approach in which humans write explicit rules that the
+computer follows.</td>
+</tr>
+<tr class="even">
+<td>Machine learning</td>
+<td>An approach in which a computer finds patterns in data to build a
+model, instead of following hand-written rules.</td>
+</tr>
+<tr class="odd">
+<td>Model</td>
+<td>The program produced by machine learning that makes predictions or
+decisions on new data.</td>
+</tr>
+<tr class="even">
+<td>Training data</td>
+<td>The examples used to build a machine learning model.</td>
+</tr>
+<tr class="odd">
+<td>Label</td>
+<td>The correct answer attached to a training example in supervised
+learning.</td>
+</tr>
+<tr class="even">
+<td>Supervised learning</td>
+<td>Machine learning using training examples that include correct
+labels.</td>
+</tr>
+<tr class="odd">
+<td>Classification</td>
+<td>Sorting items into categories, such as “spam” or “not spam.”</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>The fraction of test examples a model gets correct.</td>
+</tr>
+<tr class="odd">
+<td>Overfitting</td>
+<td>When a model fits its training data so closely that it performs
+poorly on new data.</td>
+</tr>
+<tr class="even">
+<td>Neural network</td>
+<td>A model made of layers of connected units whose connection weights
+are adjusted during training.</td>
+</tr>
+<tr class="odd">
+<td>Generative AI</td>
+<td>AI that creates new content such as text, images, audio, or code
+from a prompt.</td>
+</tr>
+<tr class="even">
+<td>Large language model (LLM)</td>
+<td>A generative AI model trained on large amounts of text to predict
+the next token, used to produce text.</td>
+</tr>
+<tr class="odd">
+<td>Bias (in AI)</td>
+<td>A pattern of results that is systematically unfair to certain people
+or groups.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> Which of the following best describes the
+difference between a rule-based system and a machine learning
+system?</p>
+<ul>
+<li>A. Rule-based systems run on computers; machine learning systems do
+not.</li>
+<li>B. In a rule-based system, people write the decision rules; in
+machine learning, the system infers patterns from example data.</li>
+<li>C. Machine learning systems never make mistakes, while rule-based
+systems often do.</li>
+<li>D. Rule-based systems require training data, while machine learning
+systems do not.</li>
+</ul>
+<p><strong>2.</strong> A company trains a voice assistant using
+recordings mostly from adult speakers from one region. The assistant
+later performs poorly for children and people with other accents. What
+is the most likely cause?</p>
+<ul>
+<li>A. The assistant’s microphone is broken.</li>
+<li>B. The training data did not represent the full range of people who
+use the assistant.</li>
+<li>C. Voice assistants cannot use machine learning.</li>
+<li>D. The assistant has too much training data.</li>
+</ul>
+<p><strong>3.</strong> In supervised learning for an email spam filter,
+what is a label?</p>
+<ul>
+<li>A. The subject line of an email</li>
+<li>B. The name of the person who wrote the program</li>
+<li>C. The correct category (“spam” or “not spam”) attached to each
+training email</li>
+<li>D. The number of emails in the inbox</li>
+</ul>
+<p><strong>4.</strong> Why should a machine learning model be tested on
+data that was NOT used during training?</p>
+<ul>
+<li>A. To check how well the model performs on new examples it hasn’t
+memorized</li>
+<li>B. To make the model run faster</li>
+<li>C. To delete incorrect training examples</li>
+<li>D. Because testing on training data is not allowed by law</li>
+</ul>
+<p><strong>5.</strong> During the training of a neural network, which of
+the following is adjusted to improve the network’s predictions?</p>
+<ul>
+<li>A. The number of pixels in each image</li>
+<li>B. The weights on the connections between units</li>
+<li>C. The labels on the training examples</li>
+<li>D. The programming language the network is written in</li>
+</ul>
+<p><strong>6.</strong> A student asks a chatbot built on a large
+language model for sources on a history topic. The chatbot lists three
+books with authors and titles. What should the student do?</p>
+<ul>
+<li>A. Copy the citations directly into the paper, since chatbots only
+produce real sources.</li>
+<li>B. Verify that each book exists and contains the claimed information
+before using it.</li>
+<li>C. Assume the books are fake and never use a chatbot again.</li>
+<li>D. Ask the chatbot to promise the books are real.</li>
+</ul>
+<p><strong>7.</strong> Which of the following is an example of
+generative AI?</p>
+<ul>
+<li>A. A calculator adding two numbers</li>
+<li>B. A program that produces an original image from the prompt “a
+lighthouse in a snowstorm”</li>
+<li>C. A spreadsheet sorting names alphabetically</li>
+<li>D. A thermostat turning on the heat when the temperature drops below
+68°F</li>
+</ul>
+<p><strong>8.</strong> A hiring tool is trained on ten years of a
+company’s past hiring decisions, during which the company mostly hired
+people from one group. Which is the greatest risk?</p>
+<ul>
+<li>A. The tool will run too slowly.</li>
+<li>B. The tool may learn to repeat the past pattern and unfairly favor
+that group.</li>
+<li>C. The tool will refuse to make any recommendations.</li>
+<li>D. The tool will hire every applicant.</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Rules or learning?</strong> For each task, explain
+whether a rule-based approach or machine learning is a better fit, and
+why: (a) checking that a username has 3–15 characters; (b) recognizing
+handwritten digits on envelopes; (c) recommending songs to a new
+listener; (d) calculating sales tax.</p></li>
+<li><p><strong>Extend the classifier.</strong> Modify the Python fruit
+classifier to use <em>k</em>-nearest neighbors with k = 3: find the
+three closest training examples and return the label that appears most
+often among them. Explain why using three neighbors might be more
+reliable than using one.</p></li>
+<li><p><strong>Accuracy math.</strong> A model classifies 500 test
+images and gets 460 correct. What is its accuracy? If 90 of the 500 test
+images show dogs and the model gets 60 of those correct, what is its
+accuracy on dog images? What does the comparison suggest?</p></li>
+<li><p><strong>Spot the bias.</strong> Describe a realistic AI system
+used in schools (for example, an essay grader, a cheating detector, or a
+cafeteria-line face scanner). Identify one way it could be biased and
+one step its designers could take to reduce that bias.</p></li>
+<li><p><strong>Prompt makeover.</strong> Rewrite each prompt so it helps
+you learn instead of doing the work for you: (a) “Write a Python program
+that counts vowels.” (b) “Answer these five AP CSP practice questions.”
+(c) “Summarize Chapter 9 so I don’t have to read it.”</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Rule-based systems follow rules written by
+people, while machine learning infers patterns from data.</li>
+<li><strong>B</strong> — The model only learned from a narrow group of
+voices, so its training data was unrepresentative.</li>
+<li><strong>C</strong> — A label is the correct answer attached to each
+training example.</li>
+<li><strong>A</strong> — Testing on unseen data shows whether the model
+generalizes rather than just memorizing.</li>
+<li><strong>B</strong> — Training a neural network means gradually
+adjusting the connection weights to reduce errors.</li>
+<li><strong>B</strong> — LLMs can invent convincing but nonexistent
+sources, so every citation must be verified.</li>
+<li><strong>B</strong> — Creating a new image from a text prompt is
+generative AI; the other options follow fixed calculations or
+rules.</li>
+<li><strong>B</strong> — A model trained on biased historical decisions
+can learn and repeat that bias.</li>
+</ol>
+<div class="pager"><a href="book-ch09.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch11.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

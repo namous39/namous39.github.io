@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Data Storage | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#2a9d8f">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose"><div class="pager"><a href="book-ch00.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch02.html">Next chapter &rarr;</a></div><h1 id="chapter-1-data-storage">Chapter 1: Data Storage</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> DAT — Data; AAP — Algorithms and
+Programming; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you should be able to:</p>
+<ul>
+<li>Explain how bits and bytes represent information, and calculate how
+many values a given number of bits can represent.</li>
+<li>Convert numbers among binary, decimal, and hexadecimal.</li>
+<li>Explain overflow and roundoff errors and predict when each might
+occur.</li>
+<li>Describe how text, images, and sound are represented using
+bits.</li>
+<li>Compare lossless and lossy compression and apply run-length encoding
+to a sample of data.</li>
+<li>Use storage units (bytes, kilobytes, megabytes, and so on) to
+estimate file sizes.</li>
+</ul>
+<h2 id="bits-and-bytes">Bits and Bytes</h2>
+<h3 id="why-two-symbols">Why two symbols?</h3>
+<p>Every photo, song, text message, and video game on your phone is
+stored as a long sequence of just two symbols, which we write as
+<strong>0</strong> and <strong>1</strong>. Each of these binary digits
+is called a <strong>bit</strong>. Why only two? Because two states are
+easy and reliable to build in hardware. A transistor is either
+conducting electricity or not. A spot on a hard drive is magnetized one
+way or the other. A tiny pit on a disc either reflects a laser or
+doesn’t. A voltage is either “high” or “low.” Engineers could try to
+distinguish ten voltage levels, but small amounts of electrical noise
+would cause constant mistakes. Two levels leave a wide margin for
+error.</p>
+<p>A bit by itself can only answer a yes-or-no question: on or off, true
+or false, heads or tails. The power comes from combining them.</p>
+<h3 id="how-many-values-can-n-bits-represent">How many values can n bits
+represent?</h3>
+<p>With one bit you have 2 possible patterns: <code>0</code> and
+<code>1</code>. With two bits you have 4: <code>00</code>,
+<code>01</code>, <code>10</code>, <code>11</code>. Each additional bit
+doubles the number of patterns, because every old pattern can now be
+followed by either a 0 or a 1. In general:</p>
+<p><strong>n bits can represent 2ⁿ different values.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Bits</th>
+<th>Patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>256</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>65,536</td>
+</tr>
+<tr class="odd">
+<td>32</td>
+<td>about 4.3 billion</td>
+</tr>
+</tbody>
+</table>
+<p>A group of <strong>8 bits</strong> is called a <strong>byte</strong>.
+One byte can hold 256 different patterns, which is enough to store a
+whole number from 0 to 255 or a single English letter.</p>
+<p><strong>Worked example.</strong> A school wants to give every one of
+its 1,200 students a unique ID stored in binary. What is the fewest bits
+needed? Try powers of two: 2¹⁰ = 1,024 is too small, but 2¹¹ = 2,048 is
+enough. So <strong>11 bits</strong> is the minimum.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Bits are grouped to represent everything.
+n bits give 2ⁿ distinct patterns, and adding one bit doubles the number
+of values you can represent.</p>
+</blockquote>
+<h3 id="bits-are-an-abstraction">Bits are an abstraction</h3>
+<p>The bit pattern <code>01000001</code> has no meaning by itself.
+Interpreted as a whole number, it is 65. Interpreted as text, it is the
+letter “A.” Interpreted as part of a color, it is a medium-dark amount
+of red, green, or blue. The meaning comes from how a program chooses to
+read the bits. This is abstraction at work: the same low-level pattern
+can stand for many different higher-level things.</p>
+<h2 id="number-systems">Number Systems</h2>
+<h3 id="place-value-in-decimal">Place value in decimal</h3>
+<p>You already know a positional number system: decimal, or base 10. In
+the number 352, the 3 means three hundreds, the 5 means five tens, and
+the 2 means two ones. Each place is worth ten times the place to its
+right: 1, 10, 100, 1,000, and so on — the powers of 10.</p>
+<h3 id="binary-base-2">Binary (base 2)</h3>
+<p>Binary works the same way, except there are only two digits and each
+place is worth <strong>twice</strong> the place to its right: 1, 2, 4,
+8, 16, 32, 64, 128, and so on — the powers of 2.</p>
+<p><strong>Binary to decimal.</strong> To convert, write the place
+values above the bits and add the places that contain a 1.</p>
+<p>Convert <code>10110</code> to decimal:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Place value</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>16 + 4 + 2 = <strong>22</strong>.</p>
+<p><strong>Decimal to binary (subtraction method).</strong> Find the
+largest power of 2 that fits, subtract it, and repeat.</p>
+<p>Convert 45 to binary. The largest power of 2 not exceeding 45 is 32;
+45 − 32 = 13. Then 8 fits; 13 − 8 = 5. Then 4 fits; 5 − 4 = 1. Then 1
+fits; 1 − 1 = 0. We used 32, 8, 4, and 1:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Place value</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>So 45 = <code>101101</code>.</p>
+<p><strong>Decimal to binary (division method).</strong> Repeatedly
+divide by 2 and record the remainders; then read them from bottom to
+top.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Division</th>
+<th>Quotient</th>
+<th>Remainder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>45 ÷ 2</td>
+<td>22</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>22 ÷ 2</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>11 ÷ 2</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>5 ÷ 2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2 ÷ 2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1 ÷ 2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Reading upward gives <code>101101</code>, matching the first
+method.</p>
+<p>The division method translates neatly into code. Here it is in
+Python, using <code>//</code> for whole-number division and
+<code>%</code> for remainder:</p>
+<pre class="python"><code>def to_binary(n):
+    &quot;&quot;&quot;Convert a non-negative whole number to a binary string.&quot;&quot;&quot;
+    if n == 0:
+        return &quot;0&quot;
+    bits = &quot;&quot;
+    while n &gt; 0:
+        remainder = n % 2
+        bits = str(remainder) + bits   # put new bit on the left
+        n = n // 2
+    return bits
+
+print(to_binary(45))    # 101101
+print(int(&quot;101101&quot;, 2)) # 45  (Python&#39;s built-in conversion back)</code></pre>
+<p>And in AP pseudocode, where <code>MOD</code> gives the remainder:</p>
+<pre class="text"><code>PROCEDURE toBinary (n)
+{
+   bits ← &quot;&quot;
+   REPEAT UNTIL (n = 0)
+   {
+      bits ← CONCAT (n MOD 2, bits)
+      n ← (n - (n MOD 2)) / 2
+   }
+   RETURN (bits)
+}</code></pre>
+<p>(The AP reference sheet does not include a string-joining procedure,
+so <code>CONCAT</code> here is a procedure we assume has been defined
+elsewhere to join two values into one string.)</p>
+<h3 id="hexadecimal-base-16">Hexadecimal (base 16)</h3>
+<p>Long strings of bits are hard for people to read.
+<strong>Hexadecimal</strong>, or hex, is a shorthand. It uses sixteen
+digits: 0–9 and then A, B, C, D, E, F for the values 10 through 15.
+Since 16 = 2⁴, <strong>each hex digit stands for exactly four
+bits.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Hex</th>
+<th>Binary</th>
+<th>Decimal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0000</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0101</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>1001</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>1010</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>1100</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>1111</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>To convert binary to hex, split the bits into groups of four starting
+from the right, then replace each group with its hex digit.</p>
+<p><code>1011 1110</code> → <code>B</code> <code>E</code> →
+<strong>BE</strong> (hex).</p>
+<p>To convert hex to decimal, use place values of 16: the hex number
+<code>2F</code> means 2 × 16 + 15 × 1 = 32 + 15 = <strong>47</strong>.
+The largest two-digit hex value, <code>FF</code>, is 15 × 16 + 15 = 255
+— the same as the largest value a byte can hold, which is why one byte
+is often written as two hex digits. You will see hex in web colors such
+as <code>#FF8800</code>, in error codes, and in memory addresses.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Binary, decimal, and hexadecimal are just
+different ways of writing the same quantities. Hex is popular because
+each digit maps exactly to four bits.</p>
+</blockquote>
+<h2 id="limits-of-representation">Limits of Representation</h2>
+<h3 id="overflow">Overflow</h3>
+<p>Computers often store numbers in a <strong>fixed</strong> number of
+bits. That creates a ceiling. In 8 bits, the largest whole number (with
+no negative values) is <code>11111111</code>, which is 255. What happens
+if you add 1?</p>
+<pre class="text"><code>  11111111   (255)
++ 00000001   (  1)
+----------
+ 100000000   (256 needs 9 bits)</code></pre>
+<p>The result needs a ninth bit, but there is room for only eight. The
+extra bit is lost, leaving <code>00000000</code> — zero. This is an
+<strong>overflow error</strong>: the result of a calculation is outside
+the range the fixed number of bits can represent. Overflow is like a car
+odometer rolling from 999999 back to 000000.</p>
+<p>Overflow has caused real problems. Some older video games had
+counters that wrapped around at 255 and produced bizarre behavior. In
+2038, systems that still store time as a signed 32-bit count of seconds
+since January 1, 1970 will overflow — a problem programmers are working
+to fix ahead of time.</p>
+<p>A note about Python: Python’s whole numbers (type <code>int</code>)
+automatically grow to use as many bits as they need, so
+<code>2 ** 100</code> works fine. But many languages, databases, and
+hardware devices use fixed sizes, and the AP exam expects you to
+understand overflow. You can simulate an 8-bit counter in Python like
+this:</p>
+<pre class="python"><code>counter = 250
+for i in range(10):
+    counter = (counter + 1) % 256   # keep only 8 bits&#39; worth
+    print(counter, end=&quot; &quot;)
+# 251 252 253 254 255 0 1 2 3 4</code></pre>
+<h3 id="roundoff">Roundoff</h3>
+<p>Fractions cause a different problem. Just as 1/3 cannot be written
+exactly in decimal (0.3333…), many simple decimal fractions cannot be
+written exactly in binary. The value 0.1, for instance, becomes an
+endlessly repeating pattern in binary, so the computer stores a close
+approximation. Real numbers stored this way are called
+<strong>floating-point</strong> numbers.</p>
+<pre class="python"><code>print(0.1 + 0.2)          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)   # False</code></pre>
+<p>That tiny difference is a <strong>roundoff error</strong>: the stored
+value differs from the exact mathematical value because of limited
+precision. Usually it is too small to matter, but it can add up over
+millions of calculations or cause equality checks to fail. Programs that
+handle money often store amounts as whole numbers of cents to avoid the
+issue, and scientific programs compare floating-point values with a
+small tolerance instead of using <code>==</code>.</p>
+<blockquote>
+<p><strong>Key idea:</strong> A fixed number of bits limits both the
+size of numbers (overflow) and the precision of fractions (roundoff).
+These errors come from representation, not from bugs in arithmetic.</p>
+</blockquote>
+<h2 id="representing-text-images-and-sound">Representing Text, Images,
+and Sound</h2>
+<h3 id="text-ascii-and-unicode">Text: ASCII and Unicode</h3>
+<p>To store text, we agree on a code that assigns a number to each
+character. <strong>ASCII</strong> (American Standard Code for
+Information Interchange), developed in the 1960s, uses 7 bits to give
+128 codes. These cover English upper- and lowercase letters, digits,
+punctuation, and some control codes such as “new line.” Some
+examples:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Character</th>
+<th>Decimal code</th>
+<th>Binary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>65</td>
+<td>1000001</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>66</td>
+<td>1000010</td>
+</tr>
+<tr class="odd">
+<td>a</td>
+<td>97</td>
+<td>1100001</td>
+</tr>
+<tr class="even">
+<td>0 (the digit)</td>
+<td>48</td>
+<td>0110000</td>
+</tr>
+<tr class="odd">
+<td>space</td>
+<td>32</td>
+<td>0100000</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that the digit “0” is code 48, not 0. The <em>character</em> 7
+and the <em>number</em> 7 are stored differently.</p>
+<p>ASCII worked for English but had no room for é, ñ, Arabic, Chinese,
+Hindi, or emoji. <strong>Unicode</strong> solves this by assigning a
+unique number, called a code point, to well over a hundred thousand
+characters from writing systems all over the world. Unicode’s first 128
+code points match ASCII exactly. The most common way to store Unicode on
+the web is <strong>UTF-8</strong>, which uses 1 byte for ASCII
+characters and 2, 3, or 4 bytes for others.</p>
+<p>Python lets you see these codes directly:</p>
+<pre class="python"><code>print(ord(&quot;A&quot;))        # 65
+print(chr(97))         # a
+print(ord(&quot;é&quot;))        # 233
+print(len(&quot;héllo&quot;.encode(&quot;utf-8&quot;)))  # 6 bytes: é takes 2</code></pre>
+<h3 id="images-pixels-and-rgb">Images: pixels and RGB</h3>
+<p>A digital image is a grid of tiny colored squares called
+<strong>pixels</strong>. A 1920 × 1080 screen image has 1920 × 1080 =
+2,073,600 pixels. Each pixel’s color is stored as numbers.</p>
+<p>The most common scheme is <strong>RGB</strong>: each color is a mix
+of red, green, and blue light, with each component typically stored in
+one byte (0–255). So each pixel uses 3 bytes, or 24 bits.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Color</th>
+<th>R</th>
+<th>G</th>
+<th>B</th>
+<th>Hex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Black</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>#000000</td>
+</tr>
+<tr class="even">
+<td>White</td>
+<td>255</td>
+<td>255</td>
+<td>255</td>
+<td>#FFFFFF</td>
+</tr>
+<tr class="odd">
+<td>Pure red</td>
+<td>255</td>
+<td>0</td>
+<td>0</td>
+<td>#FF0000</td>
+</tr>
+<tr class="even">
+<td>Orange</td>
+<td>255</td>
+<td>136</td>
+<td>0</td>
+<td>#FF8800</td>
+</tr>
+</tbody>
+</table>
+<p>With 256 levels for each of three components, 24-bit color can show
+256 × 256 × 256 = 2²⁴ = 16,777,216 colors.</p>
+<p><strong>Worked example.</strong> How much space does an uncompressed
+1920 × 1080 image with 24-bit color need? 2,073,600 pixels × 3 bytes =
+6,220,800 bytes, about 6.2 megabytes. A video at 30 frames per second
+would need about 187 megabytes <em>every second</em> uncompressed —
+which is why compression (below) is essential.</p>
+<p>Images also carry <strong>metadata</strong>: data about the data,
+such as the date the photo was taken, the camera model, the image
+dimensions, and sometimes the GPS location. Metadata is useful for
+organizing files but can reveal private information if you share a photo
+without realizing it is there.</p>
+<h3 id="sound-sampling">Sound: sampling</h3>
+<p>Sound in the real world is a smooth, continuous wave of air pressure
+— <strong>analog</strong> data. To store it digitally, a microphone and
+converter measure the wave’s height at regular intervals; each
+measurement is a <strong>sample</strong>, stored as a number. This
+process is called <strong>sampling</strong>.</p>
+<p>Two settings control quality:</p>
+<ul>
+<li><strong>Sample rate</strong>: how many samples per second. Audio CDs
+use 44,100 samples per second (44.1 kHz).</li>
+<li><strong>Bit depth</strong>: how many bits per sample. CDs use 16
+bits, giving 65,536 possible levels.</li>
+</ul>
+<p>More samples and more bits make a closer approximation of the
+original wave, but always an approximation — a digital recording can
+never capture every detail of a continuous signal. One minute of
+CD-quality stereo sound takes 44,100 samples × 2 bytes × 2 channels × 60
+seconds = 10,584,000 bytes, about 10.6 MB.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Analog data (sound, light, motion) is
+continuous; computers approximate it by taking samples and storing each
+as a fixed number of bits. More samples and more bits mean higher
+fidelity and larger files.</p>
+</blockquote>
+<h2 id="compression-and-storage-units">Compression and Storage
+Units</h2>
+<h3 id="why-compress">Why compress?</h3>
+<p>Compression reduces the number of bits needed to store or send data.
+Smaller files load faster, use less bandwidth, and take up less space.
+There are two families of compression, and the choice between them is a
+classic trade-off.</p>
+<h3 id="lossless-compression-and-run-length-encoding">Lossless
+compression and run-length encoding</h3>
+<p><strong>Lossless compression</strong> shrinks data in a way that lets
+the original be rebuilt <em>exactly</em>, bit for bit. It is essential
+when every detail matters: text documents, program files, spreadsheets,
+and medical images. ZIP files and PNG images use lossless
+techniques.</p>
+<p>One simple lossless method is <strong>run-length encoding
+(RLE)</strong>. It replaces a run of repeated symbols with a count and
+the symbol.</p>
+<p><strong>Worked example.</strong> One row of a black-and-white image
+(W = white, B = black):</p>
+<pre class="text"><code>WWWWWWWWBBBWWWWWWWWWWWWBBBBB</code></pre>
+<p>That’s 28 characters. RLE writes it as:</p>
+<pre class="text"><code>8W3B12W5B</code></pre>
+<p>Only 9 characters, and anyone with the rule can rebuild the original
+perfectly. But RLE only helps when there are long runs. The string
+<code>ABCDEF</code> becomes <code>1A1B1C1D1E1F</code> — <em>twice</em>
+as long. No lossless method can shrink every possible input; some data
+simply has no repetition to exploit.</p>
+<p>Here is RLE in Python:</p>
+<pre class="python"><code>def rle_encode(text):
+    if text == &quot;&quot;:
+        return &quot;&quot;
+    result = &quot;&quot;
+    count = 1
+    for i in range(1, len(text)):
+        if text[i] == text[i - 1]:
+            count += 1
+        else:
+            result += str(count) + text[i - 1]
+            count = 1
+    result += str(count) + text[-1]   # finish the last run
+    return result
+
+print(rle_encode(&quot;WWWWWWWWBBBWWWWWWWWWWWWBBBBB&quot;))  # 8W3B12W5B</code></pre>
+<h3 id="lossy-compression">Lossy compression</h3>
+<p><strong>Lossy compression</strong> throws away some information —
+ideally details people are unlikely to notice — to achieve much smaller
+files. The original cannot be perfectly reconstructed. JPEG photos
+discard fine color detail the eye barely sees, and MP3 and AAC audio
+discard sounds masked by louder ones. Streaming video relies heavily on
+lossy compression.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Lossless</th>
+<th>Lossy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can rebuild original exactly?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Typical size reduction</td>
+<td>Moderate</td>
+<td>Often much greater</td>
+</tr>
+<tr class="odd">
+<td>Good for</td>
+<td>Text, code, financial records, medical scans</td>
+<td>Photos, music, streaming video</td>
+</tr>
+<tr class="even">
+<td>Examples</td>
+<td>ZIP, PNG, RLE</td>
+<td>JPEG, MP3, most video formats</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Key idea:</strong> Choose lossless when you need the exact
+original; choose lossy when smaller size or faster transfer matters more
+than perfect quality.</p>
+</blockquote>
+<h3 id="storage-units">Storage units</h3>
+<p>Because files are large, we use prefixes. In everyday and AP usage,
+these follow powers of 1,000:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Approximate size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Byte (B)</td>
+<td>8 bits</td>
+</tr>
+<tr class="even">
+<td>Kilobyte (KB)</td>
+<td>1,000 bytes</td>
+</tr>
+<tr class="odd">
+<td>Megabyte (MB)</td>
+<td>1,000 KB (one million bytes)</td>
+</tr>
+<tr class="even">
+<td>Gigabyte (GB)</td>
+<td>1,000 MB (one billion bytes)</td>
+</tr>
+<tr class="odd">
+<td>Terabyte (TB)</td>
+<td>1,000 GB (one trillion bytes)</td>
+</tr>
+<tr class="even">
+<td>Petabyte (PB)</td>
+<td>1,000 TB</td>
+</tr>
+</tbody>
+</table>
+<p>You may also see binary units based on 1,024: a kibibyte (KiB) is
+1,024 bytes, a mebibyte (MiB) is 1,024 KiB, and so on. This is why a
+drive sold as “1 TB” (10¹² bytes) may show as about 931 “GB” in some
+operating systems, which count in powers of 1,024. Also watch for
+lowercase <strong>b</strong>: internet speeds are usually given in
+megabits per second (Mbps), and a byte has 8 bits, so a 100 Mbps
+connection moves at most about 12.5 megabytes per second.</p>
+<p><strong>Worked example.</strong> A 64 GB phone has about 10 GB used
+by its system. Roughly how many 4 MB photos fit in the rest? 54 GB =
+54,000 MB, and 54,000 ÷ 4 = <strong>13,500</strong> photos
+(approximately).</p>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bit</td>
+<td>A binary digit, 0 or 1; the smallest unit of data in a
+computer.</td>
+</tr>
+<tr class="even">
+<td>Byte</td>
+<td>A group of 8 bits, able to represent 256 different values.</td>
+</tr>
+<tr class="odd">
+<td>Binary</td>
+<td>The base-2 number system, which uses only the digits 0 and 1.</td>
+</tr>
+<tr class="even">
+<td>Hexadecimal</td>
+<td>The base-16 number system, using digits 0–9 and A–F; each digit
+represents 4 bits.</td>
+</tr>
+<tr class="odd">
+<td>Overflow error</td>
+<td>An error that occurs when a value is too large for the number of
+bits available to store it.</td>
+</tr>
+<tr class="even">
+<td>Roundoff error</td>
+<td>An error caused by storing an approximation of a real number because
+of limited precision.</td>
+</tr>
+<tr class="odd">
+<td>Floating-point</td>
+<td>A way of representing real numbers (with fractional parts) using a
+fixed number of bits.</td>
+</tr>
+<tr class="even">
+<td>ASCII</td>
+<td>A 7-bit character code that assigns numbers to 128 English letters,
+digits, and symbols.</td>
+</tr>
+<tr class="odd">
+<td>Unicode</td>
+<td>A character standard that assigns a unique code point to characters
+from writing systems worldwide.</td>
+</tr>
+<tr class="even">
+<td>Pixel</td>
+<td>The smallest element of a digital image, with a color stored as
+numbers.</td>
+</tr>
+<tr class="odd">
+<td>RGB</td>
+<td>A color model that represents a color by the amounts of red, green,
+and blue light.</td>
+</tr>
+<tr class="even">
+<td>Sampling</td>
+<td>Measuring an analog signal at regular intervals to create a digital
+approximation.</td>
+</tr>
+<tr class="odd">
+<td>Metadata</td>
+<td>Data that describes other data, such as a photo’s date, size, or
+location.</td>
+</tr>
+<tr class="even">
+<td>Lossless compression</td>
+<td>Compression that allows the original data to be restored
+exactly.</td>
+</tr>
+<tr class="odd">
+<td>Lossy compression</td>
+<td>Compression that permanently removes some data to achieve smaller
+sizes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<p><strong>1.</strong> What is the decimal value of the binary number
+<code>110101</code>?</p>
+<ul>
+<li>A. 43</li>
+<li>B. 53</li>
+<li>C. 54</li>
+<li>D. 106</li>
+</ul>
+<p><strong>2.</strong> A system uses 6 bits to assign unique codes to
+items. What is the maximum number of distinct items it can
+represent?</p>
+<ul>
+<li>A. 6</li>
+<li>B. 12</li>
+<li>C. 36</li>
+<li>D. 64</li>
+</ul>
+<p><strong>3.</strong> Which of the following is the hexadecimal
+representation of the binary number <code>1010 0111</code>?</p>
+<ul>
+<li>A. A7</li>
+<li>B. 7A</li>
+<li>C. 107</li>
+<li>D. AF</li>
+</ul>
+<p><strong>4.</strong> A program stores a counter in 4 bits with no
+negative values. The counter holds 15 and the program adds 1. Which best
+describes the result?</p>
+<ul>
+<li>A. The counter correctly becomes 16.</li>
+<li>B. A roundoff error occurs.</li>
+<li>C. An overflow error occurs.</li>
+<li>D. The counter becomes a decimal fraction.</li>
+</ul>
+<p><strong>5.</strong> A program calculates <code>0.1 + 0.2</code> and
+the result prints as <code>0.30000000000000004</code>. What is the best
+explanation?</p>
+<ul>
+<li>A. The computer’s adder circuit is broken.</li>
+<li>B. Some decimal fractions cannot be stored exactly in binary,
+causing roundoff error.</li>
+<li>C. The result overflowed the available bits.</li>
+<li>D. Python rounds all numbers to two decimal places.</li>
+</ul>
+<p><strong>6.</strong> Which situation is most appropriate for lossy
+compression?</p>
+<ul>
+<li>A. Archiving a novel’s manuscript</li>
+<li>B. Storing a program’s source code</li>
+<li>C. Streaming a music video to a phone</li>
+<li>D. Saving a bank’s transaction records</li>
+</ul>
+<p><strong>7.</strong> Using run-length encoding of the form
+count-then-symbol, how is <code>AAAABBCCCCCC</code> encoded?</p>
+<ul>
+<li>A. A4B2C6</li>
+<li>B. 4A2B6C</li>
+<li>C. 4A2B5C</li>
+<li>D. ABC426</li>
+</ul>
+<p><strong>8.</strong> An uncompressed image is 100 pixels wide and 50
+pixels tall, using 24-bit RGB color. How many bytes does the pixel data
+take?</p>
+<ul>
+<li>A. 5,000</li>
+<li>B. 15,000</li>
+<li>C. 120,000</li>
+<li>D. 1,200,000</li>
+</ul>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Conversions.</strong> Convert each value: (a) binary
+<code>1001110</code> to decimal; (b) decimal 200 to binary; (c) hex
+<code>3C</code> to decimal; (d) decimal 255 to hex. Show your
+work.</p></li>
+<li><p><strong>Bits needed.</strong> A game assigns a unique binary code
+to each of 500 in-game items. What is the fewest number of bits needed?
+If the developers expect up to 3,000 items in the future, how many bits
+would they need then?</p></li>
+<li><p><strong>Programming.</strong> Write a Python procedure
+<code>rle_decode(encoded)</code> that reverses run-length encoding, so
+<code>rle_decode("3A2B1C")</code> returns <code>"AAABBC"</code>. Assume
+each count is a single digit from 1 to 9. As a challenge, support
+multi-digit counts like <code>"12W"</code>.</p></li>
+<li><p><strong>Overflow simulation.</strong> Write a Python program that
+stores a value in a simulated 8-bit unsigned variable (use
+<code>% 256</code> after each operation), starts at 200, and adds 30
+three times, printing the value each time. Explain each result.</p></li>
+<li><p><strong>Sound file size.</strong> A voice memo app records mono
+(one channel) sound at 8,000 samples per second with 8 bits per sample.
+How many bytes does a 3-minute memo take, uncompressed? Express your
+answer in kilobytes and megabytes.</p></li>
+<li><p><strong>Compression choice.</strong> For each item, choose
+lossless or lossy and justify it in one sentence: a hospital X-ray, a
+social-media selfie, a spreadsheet of grades, a podcast
+episode.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — 32 + 16 + 4 + 1 = 53.</li>
+<li><strong>D</strong> — 6 bits give 2⁶ = 64 patterns.</li>
+<li><strong>A</strong> — <code>1010</code> is A and <code>0111</code> is
+7, giving A7.</li>
+<li><strong>C</strong> — 4 bits hold at most 15, so 16 cannot be
+represented and the value overflows (wrapping to 0).</li>
+<li><strong>B</strong> — 0.1 and 0.2 are stored as binary
+approximations, producing a small roundoff error.</li>
+<li><strong>C</strong> — Small quality losses are acceptable in streamed
+media in exchange for much smaller data.</li>
+<li><strong>B</strong> — Four A’s, two B’s, and six C’s give
+4A2B6C.</li>
+<li><strong>B</strong> — 100 × 50 = 5,000 pixels × 3 bytes = 15,000
+bytes.</li>
+</ol>
+<div class="pager"><a href="book-ch00.html">&larr; Previous chapter</a><a href="textbook.html">Contents</a><a href="book-ch02.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
