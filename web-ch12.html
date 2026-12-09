@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: Styling Text | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch11.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch13.html">Next chapter &rarr;</a></div><h1 id="chapter-12-styling-text">Chapter 12: Styling Text</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; CSN —
+Computer Systems and Networks; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Choose fonts with <code>font-family</code> and write a fallback
+stack that ends in a generic family.</li>
+<li>Load web fonts using Google Fonts and <code>@font-face</code>, and
+explain the performance cost of each extra font file.</li>
+<li>Size text with <code>px</code>, <code>em</code>, <code>rem</code>,
+and <code>%</code>, and explain why <code>rem</code> is a strong
+default.</li>
+<li>Control weight, style, spacing, alignment, decoration,
+capitalization, and shadows on text.</li>
+<li>Style links and buttons for different states using
+<code>:hover</code>, <code>:focus</code>, <code>:visited</code>, and
+<code>:active</code>.</li>
+<li>Apply readability guidelines for line length, line height, and size
+so text is comfortable for every reader.</li>
+</ul>
+<h2 id="choosing-fonts">12.1 Choosing Fonts</h2>
+<p>Most of what people do on the web is read. Good typography (the art
+of arranging text) is often the biggest single difference between a site
+that feels amateur and one that feels polished.</p>
+<h3 id="a-little-font-vocabulary">A little font vocabulary</h3>
+<ul>
+<li><strong>Typeface</strong> — a family of related designs, like
+Georgia or Roboto.</li>
+<li><strong>Font</strong> — one specific version of a typeface, like
+Roboto Bold Italic. On the web, people use the two words loosely.</li>
+<li><strong>Serif</strong> — small strokes (“feet”) at the ends of
+letters, like Georgia and Times New Roman. Often feels traditional or
+bookish.</li>
+<li><strong>Sans-serif</strong> — no feet (“sans” is French for
+“without”), like Arial, Verdana, and Helvetica. Often feels clean and
+modern.</li>
+<li><strong>Monospace</strong> — every character is the same width, like
+Courier New and Consolas. Great for code.</li>
+</ul>
+<pre class="text"><code>Serif:       H  with little feet on its strokes
+Sans-serif:  H  with plain, straight ends
+Monospace:   iiii and WWWW take up the same width</code></pre>
+<h3 id="font-family-and-fallback-stacks">font-family and fallback
+stacks</h3>
+<p>The <code>font-family</code> property tells the browser which
+typeface to use. Here is the catch: the browser can only use fonts that
+are <strong>installed on the visitor’s device</strong> or
+<strong>downloaded as web fonts</strong>. If you pick a font a visitor
+does not have, the browser moves on to the next one in your list.</p>
+<p>That list is called a <strong>font stack</strong>. Always end it with
+a <strong>generic family</strong> — <code>serif</code>,
+<code>sans-serif</code>, <code>monospace</code>, <code>cursive</code>,
+or <code>system-ui</code> — so the browser has a guaranteed
+fallback.</p>
+<pre class="css"><code>body {
+  font-family: &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+}
+
+code {
+  font-family: Consolas, &quot;Courier New&quot;, monospace;
+}
+
+blockquote {
+  font-family: Georgia, &quot;Times New Roman&quot;, serif;
+}</code></pre>
+<p>Put quotation marks around any font name that contains spaces, like
+<code>"Segoe UI"</code>. Generic family names never get quotes.</p>
+<p>A popular shortcut is the <strong>system font stack</strong>, which
+uses whatever font the visitor’s operating system already uses for its
+menus. It looks native on every device and costs zero download time:</p>
+<pre class="css"><code>body {
+  font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;
+}</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> A font stack is a ranked wish list. The
+browser uses the first font it has, so always end with a generic family
+like <code>sans-serif</code>.</p>
+</blockquote>
+<h2 id="web-fonts">12.2 Web Fonts</h2>
+<p>What if you want a font that most people do not have installed? You
+can make the browser download it. These are called <strong>web
+fonts</strong>.</p>
+<h3 id="google-fonts-the-easy-way">Google Fonts (the easy way)</h3>
+<p>Google Fonts (fonts.google.com) offers hundreds of free,
+open-licensed fonts. Pick a font, choose the weights you need, and
+Google gives you a <code>&lt;link&gt;</code> to paste into your
+<code>&lt;head&gt;</code>:</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Trail Running Club&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+  &lt;link rel=&quot;stylesheet&quot;
+        href=&quot;https://fonts.googleapis.com/css2?family=Merriweather:wght@700&amp;family=Inter:wght@400;600&amp;display=swap&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;trail.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Trail Running Club&lt;/h1&gt;
+  &lt;p&gt;Mud is just the trail giving you a high five.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="css"><code>/* trail.css */
+body {
+  font-family: &quot;Inter&quot;, Arial, sans-serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-family: &quot;Merriweather&quot;, Georgia, serif;
+  font-weight: 700;
+}</code></pre>
+<p>A few details to notice:</p>
+<ul>
+<li>The <code>preconnect</code> lines tell the browser to start
+connecting to Google’s servers early, which speeds things up.</li>
+<li><code>wght@400;600</code> asks for only two weights. Every weight is
+another file to download, so request only what you use.</li>
+<li><code>display=swap</code> means “show the text in a fallback font
+right away, then swap in the web font when it arrives.” Without it, some
+browsers hide text for a few seconds while the font loads.</li>
+<li>Your own stylesheet still lists fallbacks, just in case the download
+fails.</li>
+</ul>
+<h3 id="font-face-hosting-your-own-font"><span class="citation"
+data-cites="font-face">@font-face</span> (hosting your own font)</h3>
+<p>Sometimes you want to host the font file yourself — maybe your school
+network blocks Google, or you want the site to work offline. The
+<code>@font-face</code> rule tells the browser about a font file and
+gives it a name you can use.</p>
+<pre class="text"><code>project/
+├── index.html
+├── css/
+│   └── style.css
+└── fonts/
+    ├── atkinson-regular.woff2
+    └── atkinson-bold.woff2</code></pre>
+<pre class="css"><code>/* css/style.css */
+@font-face {
+  font-family: &quot;Atkinson&quot;;
+  src: url(&quot;../fonts/atkinson-regular.woff2&quot;) format(&quot;woff2&quot;);
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: &quot;Atkinson&quot;;
+  src: url(&quot;../fonts/atkinson-bold.woff2&quot;) format(&quot;woff2&quot;);
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: &quot;Atkinson&quot;, Verdana, sans-serif;
+}
+
+strong,
+h1,
+h2 {
+  font-weight: 700;   /* the browser picks the bold file automatically */
+}</code></pre>
+<p>Notes:</p>
+<ul>
+<li><strong>WOFF2</strong> is the modern, compressed web font format.
+Every current browser supports it.</li>
+<li>The path in <code>url()</code> is relative to the <strong>CSS
+file</strong>, not the HTML file. That is why it starts with
+<code>../</code>.</li>
+<li>Two <code>@font-face</code> rules share one family name but have
+different weights. The browser chooses the right file based on the
+<code>font-weight</code> you ask for.</li>
+<li><strong>Licensing matters.</strong> Only use fonts whose license
+allows web use. Fonts from Google Fonts are open-licensed. Copying a
+font file off your computer and uploading it may break its license.</li>
+</ul>
+<h3 id="the-cost-of-fonts">The cost of fonts</h3>
+<p>Each font file is data that travels over the network, often 20–50 KB
+per weight. Four weights of two typefaces could add 200+ KB before your
+page looks right. On a slow phone connection, that is noticeable. A good
+rule for a school project: <strong>at most two typefaces, and only the
+weights you actually use.</strong></p>
+<blockquote>
+<p><strong>Key idea:</strong> Web fonts let you use any properly
+licensed typeface, but every weight is a download. Load only what you
+need, use <code>font-display: swap</code>, and always include
+fallbacks.</p>
+</blockquote>
+<h2 id="size-weight-style-and-line-height">12.3 Size, Weight, Style, and
+Line Height</h2>
+<h3 id="font-size-and-units">font-size and units</h3>
+<p>There are several units for <code>font-size</code>. Here are the four
+you need:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Relative to</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>px</code></td>
+<td>Nothing; fixed</td>
+<td><code>16px</code></td>
+<td>Predictable, but ignores the user’s preferred font size setting in
+some cases</td>
+</tr>
+<tr class="even">
+<td><code>%</code></td>
+<td>Parent’s font size</td>
+<td><code>125%</code></td>
+<td>125% of the parent</td>
+</tr>
+<tr class="odd">
+<td><code>em</code></td>
+<td>Parent’s font size</td>
+<td><code>1.25em</code></td>
+<td>Same as %, written as a multiplier</td>
+</tr>
+<tr class="even">
+<td><code>rem</code></td>
+<td>The root (<code>&lt;html&gt;</code>) font size</td>
+<td><code>1.25rem</code></td>
+<td>“Root em”; does not compound</td>
+</tr>
+</tbody>
+</table>
+<p>Browsers default to a root size of <strong>16px</strong>. So
+<code>1rem</code> = 16px, <code>1.5rem</code> = 24px, and
+<code>0.875rem</code> = 14px.</p>
+<h3 id="the-em-compounding-trap">The em compounding trap</h3>
+<p>Because <code>em</code> is relative to the <em>parent</em>, it
+multiplies when elements are nested:</p>
+<pre class="html"><code>&lt;ul class=&quot;menu&quot;&gt;
+  &lt;li&gt;Level one
+    &lt;ul class=&quot;menu&quot;&gt;
+      &lt;li&gt;Level two
+        &lt;ul class=&quot;menu&quot;&gt;
+          &lt;li&gt;Level three&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<pre class="css"><code>.menu {
+  font-size: 0.8em;
+}</code></pre>
+<pre class="text"><code>body           16px
+level one      16 × 0.8  = 12.8px
+level two      12.8 × 0.8 = 10.24px
+level three    10.24 × 0.8 = about 8.2px   (too small to read!)</code></pre>
+<p>Change <code>0.8em</code> to <code>0.8rem</code> and every level is
+12.8px, because <code>rem</code> always measures from the root.</p>
+<h3 id="why-rem-is-a-strong-default">Why rem is a strong default</h3>
+<p>Some readers set a larger default font size in their browser settings
+because of low vision. Sizing with <code>rem</code> respects that
+choice: if they set 20px, your <code>1rem</code> becomes 20px and
+everything scales together. A good pattern:</p>
+<pre class="css"><code>html {
+  font-size: 100%;   /* respect the user&#39;s setting (usually 16px) */
+}
+
+body {
+  font-size: 1rem;
+}
+
+h1 { font-size: 2.5rem; }    /* 40px at default */
+h2 { font-size: 1.75rem; }   /* 28px */
+h3 { font-size: 1.25rem; }   /* 20px */
+small { font-size: 0.875rem; } /* 14px */</code></pre>
+<p><code>em</code> is still useful for things that <em>should</em> scale
+with their own text, like padding inside a button:
+<code>padding: 0.5em 1em;</code>.</p>
+<h3 id="font-weight-and-font-style">font-weight and font-style</h3>
+<p><code>font-weight</code> controls thickness. You can use keywords
+(<code>normal</code>, <code>bold</code>) or numbers from 100 to 900 in
+steps of 100. <code>400</code> equals <code>normal</code> and
+<code>700</code> equals <code>bold</code>. If the font does not have the
+weight you ask for, the browser picks the closest one (or fakes it,
+which can look smudgy).</p>
+<p><code>font-style</code> is usually <code>normal</code> or
+<code>italic</code>.</p>
+<pre class="css"><code>.label   { font-weight: 600; }
+.caption { font-style: italic; }</code></pre>
+<h3 id="line-height">line-height</h3>
+<p><code>line-height</code> sets the height of each line of text, which
+controls the space between lines. Use a <strong>unitless
+number</strong>, which means “this many times the font size”:</p>
+<pre class="css"><code>p {
+  font-size: 1rem;
+  line-height: 1.6;   /* 16px × 1.6 = 25.6px per line */
+}</code></pre>
+<p>Unitless values are better than <code>px</code> or <code>em</code>
+here because children recalculate them using their own font size. Body
+text usually reads best between 1.4 and 1.7. Big headings look better
+tighter, around 1.1 to 1.25.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Use <code>rem</code> for font sizes so
+text respects the reader’s settings and does not compound, and use a
+unitless <code>line-height</code> around 1.5 for body text.</p>
+</blockquote>
+<h2 id="spacing-alignment-decoration-and-effects">12.4 Spacing,
+Alignment, Decoration, and Effects</h2>
+<h3 id="letter-spacing-and-word-spacing">letter-spacing and
+word-spacing</h3>
+<p>These add (or remove) space between characters or words. Use small
+amounts, often in <code>em</code> so the spacing scales with the
+text:</p>
+<pre class="css"><code>.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;   /* all-caps text reads better with a little extra space */
+  font-size: 0.8rem;
+}
+
+.tight-title {
+  letter-spacing: -0.02em;  /* large headings can look better slightly tighter */
+}</code></pre>
+<p><code>word-spacing</code> works the same way but between words. You
+will need it less often.</p>
+<h3 id="text-align">text-align</h3>
+<p><code>text-align</code> lines up text within its box:
+<code>left</code>, <code>right</code>, <code>center</code>,
+<code>justify</code>, or the language-aware <code>start</code> and
+<code>end</code>.</p>
+<ul>
+<li><strong>Left</strong> (or <code>start</code>) is the easiest to read
+for long passages in English.</li>
+<li><strong>Center</strong> is fine for short headings and buttons, but
+hard to read for paragraphs because each line starts at a different
+spot.</li>
+<li><strong>Justify</strong> stretches lines to touch both edges.
+Without good hyphenation, it creates uneven “rivers” of white space that
+are hard for readers with dyslexia.</li>
+</ul>
+<h3 id="text-decoration">text-decoration</h3>
+<p><code>text-decoration</code> adds lines. Most often you will use it
+to remove or restyle link underlines.</p>
+<pre class="css"><code>a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;   /* move the line down a bit, clear of letters */
+}
+
+.old-price {
+  text-decoration: line-through;
+}</code></pre>
+<p>Be careful with <code>text-decoration: none</code> on links inside
+paragraphs. The underline is how many people know something is
+clickable.</p>
+<h3 id="text-transform">text-transform</h3>
+<p><code>text-transform</code> changes capitalization <em>visually</em>,
+without changing your HTML:</p>
+<pre class="css"><code>.shout    { text-transform: uppercase; }   /* HELLO THERE */
+.whisper  { text-transform: lowercase; }   /* hello there */
+.title    { text-transform: capitalize; }  /* Hello There */</code></pre>
+<p>Why not just type capitals in the HTML? Screen readers sometimes read
+all-caps text letter by letter (“N-E-W-S” instead of “news”), and if you
+change your mind about the style later, you only edit CSS.</p>
+<h3 id="text-shadow">text-shadow</h3>
+<p><code>text-shadow</code> takes an x-offset, a y-offset, a blur
+radius, and a color:</p>
+<pre class="css"><code>.hero-title {
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgb(0 0 0 / 0.6);
+}</code></pre>
+<p>A subtle shadow can help white text stand out on a busy photo. A
+heavy glow on body text just makes it blurry. Use it sparingly, and
+remember that a shadow does not fix a failing contrast ratio.</p>
+<h3 id="worked-example-a-band-poster-heading">Worked example: a band
+poster heading</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;The Static Lines&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;poster.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;poster&quot;&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;Live in the commons&lt;/p&gt;
+    &lt;h1&gt;The Static Lines&lt;/h1&gt;
+    &lt;p class=&quot;details&quot;&gt;Friday, 7 PM. Free with student ID.&lt;/p&gt;
+  &lt;/header&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="css"><code>/* poster.css */
+body {
+  margin: 0;
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+}
+
+.poster {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: #1e3a8a;   /* white on this navy = 10.36:1 */
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.poster h1 {
+  margin: 0.5rem 0;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 rgb(0 0 0 / 0.35);
+}
+
+.details {
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+}</code></pre>
+<p>Center alignment works here because every line is short.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Spacing, alignment, case, and shadows are
+seasoning. A little adds personality; too much hurts readability.</p>
+</blockquote>
+<h2 id="pseudo-classes-styling-interaction">12.5 Pseudo-classes: Styling
+Interaction</h2>
+<p>A <strong>pseudo-class</strong> selects an element based on its
+<em>state</em>, not just its tag or class. It is written with a single
+colon. Recall from Chapter 10 that each pseudo-class adds to the
+<strong>B</strong> column of specificity, just like a class.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pseudo-class</th>
+<th>Matches when…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>:link</code></td>
+<td>a link has not been visited yet</td>
+</tr>
+<tr class="even">
+<td><code>:visited</code></td>
+<td>a link points to a page the user has already visited</td>
+</tr>
+<tr class="odd">
+<td><code>:hover</code></td>
+<td>the mouse pointer is over the element</td>
+</tr>
+<tr class="even">
+<td><code>:focus</code></td>
+<td>the element has keyboard focus (e.g., reached with Tab, or clicked
+into)</td>
+</tr>
+<tr class="odd">
+<td><code>:focus-visible</code></td>
+<td>the element has focus <em>and</em> the browser thinks a visible ring
+is helpful (usually keyboard use)</td>
+</tr>
+<tr class="even">
+<td><code>:active</code></td>
+<td>the element is being pressed (mouse button down, or tapped)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-lvha-order">The LVHA order</h3>
+<p>Several of these can be true at once. Because they all have the same
+specificity, the <strong>last one wins</strong>, so order matters. Write
+link states in this order: <strong>L</strong>ink,
+<strong>V</strong>isited, <strong>H</strong>over,
+<strong>A</strong>ctive. (One memory trick:
+“<strong>L</strong>o<strong>V</strong>e <strong>HA</strong>te.”)</p>
+<pre class="css"><code>a:link {
+  color: #1d4ed8;          /* blue: 6.70:1 on white */
+}
+
+a:visited {
+  color: #6d28d9;          /* purple */
+}
+
+a:hover {
+  color: #0b3d91;          /* darker blue */
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid #c2410c;
+  outline-offset: 2px;
+}
+
+a:active {
+  color: #c2410c;
+}</code></pre>
+<p>For privacy reasons, browsers only let <code>:visited</code> change a
+few properties, mostly colors. That stops websites from secretly
+measuring which other sites you have visited.</p>
+<h3 id="focus-is-not-optional">Focus is not optional</h3>
+<p>Many people navigate with a keyboard instead of a mouse: people with
+motor disabilities, screen-reader users, and power users who just like
+it. They press <strong>Tab</strong> to jump from link to link. The
+<strong>focus outline</strong> is their cursor. If you remove it, they
+are lost.</p>
+<pre class="css"><code>/* NEVER do this without replacing it */
+a:focus {
+  outline: none;
+}</code></pre>
+<p>If you do not like the browser’s default ring, replace it with
+something that fits your design and is clearly visible, as shown in the
+<code>:focus-visible</code> rule above. A good focus style needs at
+least <strong>3:1 contrast</strong> against the background around
+it.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Pseudo-classes style states like hover,
+focus, and visited. Order link states LVHA, and always give keyboard
+users a clearly visible focus style.</p>
+</blockquote>
+<blockquote>
+<p><strong>Accessibility check:</strong> Unplug your mouse (or just
+don’t touch it) and Tab through your whole page. Can you always see
+where you are? Can you reach every link and button?</p>
+</blockquote>
+<h2 id="designing-for-readability">12.6 Designing for Readability</h2>
+<p>Everything in this chapter comes together in one goal: text people
+can actually read. Here are guidelines backed by readability research
+and accessibility standards:</p>
+<ul>
+<li><strong>Body size:</strong> at least <code>1rem</code> (16px at
+default). Smaller text strains eyes, especially on phones.</li>
+<li><strong>Line length:</strong> about <strong>45–80
+characters</strong> per line. Very long lines make eyes lose their place
+when jumping back to the start. The <code>ch</code> unit (roughly the
+width of the “0” character) makes this easy:
+<code>max-width: 65ch;</code>.</li>
+<li><strong>Line height:</strong> 1.4 to 1.7 for paragraphs.</li>
+<li><strong>Contrast:</strong> at least 4.5:1 (see Chapter 11).</li>
+<li><strong>Alignment:</strong> left-aligned (<code>start</code>) for
+paragraphs.</li>
+<li><strong>Hierarchy:</strong> make headings clearly different from
+body text through size and weight, so readers can skim.</li>
+<li><strong>Limit fonts:</strong> one or two typefaces is plenty.</li>
+<li><strong>Avoid long all-caps, long italics, and very thin
+weights</strong> (100–300) for body text.</li>
+</ul>
+<h3 id="worked-example-a-readable-article">Worked example: a readable
+article</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Why Sleep Matters&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;article.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;article&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;Health Class Blog&lt;/p&gt;
+    &lt;h1&gt;Why Sleep Matters More Than You Think&lt;/h1&gt;
+    &lt;p&gt;Teenagers need about eight to ten hours of sleep a night, but most
+       get far less. Sleep is when your brain files away what you learned
+       during the day, so skipping it before a test can backfire.&lt;/p&gt;
+    &lt;p&gt;Try putting your phone across the room thirty minutes before bed.
+       Read more on the &lt;a href=&quot;https://www.sleepfoundation.org&quot;&gt;Sleep
+       Foundation website&lt;/a&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="css"><code>/* article.css */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: Georgia, &quot;Times New Roman&quot;, serif;
+  font-size: 1.125rem;          /* 18px */
+  line-height: 1.6;
+  color: #1f2937;
+  background-color: #f9fafb;    /* 14.05:1 */
+}
+
+article {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.eyebrow {
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #595959;               /* 6.70:1 on #f9fafb: passes AA */
+}
+
+a {
+  color: #1d4ed8;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid #c2410c;
+  outline-offset: 2px;
+}</code></pre>
+<p>Resize the browser window. The text never stretches wider than about
+65 characters, and it stays centered on wide screens.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Readable text is big enough, high enough
+in contrast, not too wide, and generously spaced. Style serves reading,
+not the other way around.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Typography</td>
+<td>The art and practice of arranging text so it is readable and
+appealing.</td>
+</tr>
+<tr class="even">
+<td>Serif</td>
+<td>A typeface style with small strokes at the ends of letters.</td>
+</tr>
+<tr class="odd">
+<td>Sans-serif</td>
+<td>A typeface style without those end strokes.</td>
+</tr>
+<tr class="even">
+<td>Monospace</td>
+<td>A typeface in which every character has the same width.</td>
+</tr>
+<tr class="odd">
+<td>Font stack</td>
+<td>A list of fonts in <code>font-family</code>, tried in order, ending
+in a generic family.</td>
+</tr>
+<tr class="even">
+<td>Generic family</td>
+<td>A fallback category the browser always has, like <code>serif</code>
+or <code>sans-serif</code>.</td>
+</tr>
+<tr class="odd">
+<td>Web font</td>
+<td>A font file the browser downloads to display text.</td>
+</tr>
+<tr class="even">
+<td><code>@font-face</code></td>
+<td>A CSS rule that names and loads a custom font file.</td>
+</tr>
+<tr class="odd">
+<td>WOFF2</td>
+<td>The modern, compressed file format for web fonts.</td>
+</tr>
+<tr class="even">
+<td><code>em</code></td>
+<td>A unit equal to the parent element’s font size.</td>
+</tr>
+<tr class="odd">
+<td><code>rem</code></td>
+<td>A unit equal to the root (<code>&lt;html&gt;</code>) element’s font
+size.</td>
+</tr>
+<tr class="even">
+<td>Line height</td>
+<td>The height of each line of text, controlling space between
+lines.</td>
+</tr>
+<tr class="odd">
+<td>Pseudo-class</td>
+<td>A selector keyword, starting with <code>:</code>, that matches an
+element in a certain state.</td>
+</tr>
+<tr class="even">
+<td>Focus</td>
+<td>The state of the element currently receiving keyboard input.</td>
+</tr>
+<tr class="odd">
+<td>Line length</td>
+<td>The number of characters per line; about 45–80 is most
+readable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>Which <code>font-family</code> value is written correctly?
+<ul>
+<li>A. <code>font-family: Segoe UI, Arial;</code></li>
+<li>B. <code>font-family: "Segoe UI", Arial, sans-serif;</code></li>
+<li>C. <code>font-family: "sans-serif", Arial, "Segoe UI";</code></li>
+<li>D. <code>font-family: Arial or sans-serif;</code></li>
+</ul></li>
+<li>The root font size is 16px. What size is <code>1.5rem</code>?
+<ul>
+<li>A. 15px</li>
+<li>B. 16px</li>
+<li>C. 24px</li>
+<li>D. 32px</li>
+</ul></li>
+<li>A <code>&lt;span&gt;</code> with <code>font-size: 2em</code> sits
+inside a <code>&lt;p&gt;</code> with <code>font-size: 10px</code>. How
+big is the span’s text?
+<ul>
+<li>A. 10px</li>
+<li>B. 20px</li>
+<li>C. 32px</li>
+<li>D. 2px</li>
+</ul></li>
+<li>Why is <code>font-display: swap</code> useful?
+<ul>
+<li>A. It swaps serif fonts for sans-serif on phones.</li>
+<li>B. It shows fallback text immediately and swaps in the web font when
+it loads.</li>
+<li>C. It loads all font weights at once.</li>
+<li>D. It lets users choose their own font.</li>
+</ul></li>
+<li>Which <code>line-height</code> is generally best for body
+paragraphs?
+<ul>
+<li>A. <code>line-height: 1;</code></li>
+<li>B. <code>line-height: 1.6;</code></li>
+<li>C. <code>line-height: 3;</code></li>
+<li>D. <code>line-height: 10px;</code></li>
+</ul></li>
+<li>What is the correct order for writing link pseudo-class rules?
+<ul>
+<li>A. <code>:hover</code>, <code>:active</code>, <code>:link</code>,
+<code>:visited</code></li>
+<li>B. <code>:active</code>, <code>:hover</code>, <code>:visited</code>,
+<code>:link</code></li>
+<li>C. <code>:link</code>, <code>:visited</code>, <code>:hover</code>,
+<code>:active</code></li>
+<li>D. Order does not matter.</li>
+</ul></li>
+<li>What is the specificity of <code>nav a:hover</code>?
+<ul>
+<li>A. (0, 0, 2)</li>
+<li>B. (0, 1, 2)</li>
+<li>C. (1, 0, 2)</li>
+<li>D. (0, 2, 1)</li>
+</ul></li>
+<li>A designer writes <code>button:focus { outline: none; }</code> and
+adds nothing else. What is the main problem?
+<ul>
+<li>A. Buttons will stop working.</li>
+<li>B. Keyboard users can no longer see which button is focused.</li>
+<li>C. The button text becomes invisible.</li>
+<li>D. It breaks the hover effect.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Font stack face-off.</strong> Build a page with the same
+paragraph styled five times: a serif stack, a sans-serif stack, a
+monospace stack, the system font stack, and a stack that starts with a
+font you do not have installed. Use dev tools (Computed tab → “Rendered
+Fonts” in Chrome, or the Fonts panel in Firefox) to record which font
+each one actually used.</p></li>
+<li><p><strong>Google Fonts pairing.</strong> Choose one heading font
+and one body font from Google Fonts. Load only the weights you use.
+Build a recipe card with a title, an ingredient list, and steps. Include
+fallbacks in every <code>font-family</code>. In a comment, explain why
+you think your two fonts pair well.</p></li>
+<li><p><strong>Unit experiment.</strong> Recreate the nested list from
+12.3 with four levels. Style it once with <code>em</code> and once with
+<code>rem</code>, and record the computed size at each level in a table.
+Then change your browser’s default font size in settings to “Large” and
+note which version responds.</p></li>
+<li><p><strong>Link states.</strong> Style the links in a navigation
+menu with distinct <code>:link</code>, <code>:visited</code>,
+<code>:hover</code>, <code>:focus-visible</code>, and
+<code>:active</code> styles. Every color must pass 4.5:1 against the
+background, and the focus style must be clearly visible. Test it using
+only your keyboard.</p></li>
+<li><p><strong>Readability rescue.</strong> Your teacher will give you
+(or you can write) a “bad” article page: 12px text,
+<code>line-height: 1</code>, justified text, gray <code>#999999</code>
+on white, and lines 150 characters wide. Fix it using the guidelines in
+12.6. Write a short list of every change and the reason for it.</p></li>
+<li><p><strong>Event flyer.</strong> Design a text-only web flyer for a
+school event using at least eight of these properties:
+<code>font-family</code>, <code>font-size</code>,
+<code>font-weight</code>, <code>font-style</code>,
+<code>line-height</code>, <code>letter-spacing</code>,
+<code>text-align</code>, <code>text-decoration</code>,
+<code>text-transform</code>, <code>text-shadow</code>. All sizes must
+use <code>rem</code> (or <code>em</code> for spacing).</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Names with spaces need quotes, items are
+separated by commas, and the stack ends with an unquoted generic
+family.</li>
+<li><strong>C</strong> — 1.5 × 16px = 24px.</li>
+<li><strong>B</strong> — <code>em</code> is relative to the parent: 2 ×
+10px = 20px.</li>
+<li><strong>B</strong> — <code>swap</code> avoids invisible text by
+showing a fallback first, then swapping in the web font.</li>
+<li><strong>B</strong> — Around 1.4–1.7 is most readable for paragraphs;
+a unitless value scales with the text.</li>
+<li><strong>C</strong> — LVHA: <code>:link</code>,
+<code>:visited</code>, <code>:hover</code>, <code>:active</code>. They
+share specificity, so later rules win.</li>
+<li><strong>B</strong> — One pseudo-class (<code>:hover</code>) adds to
+B; two type selectors (<code>nav</code>, <code>a</code>) give C = 2: (0,
+1, 2).</li>
+<li><strong>B</strong> — Removing the outline with no replacement hides
+the focus indicator keyboard users depend on.</li>
+</ol>
+<div class="pager"><a href="web-ch11.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch13.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

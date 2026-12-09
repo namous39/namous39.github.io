@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18: Process and Design | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch17.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch19.html">Next chapter &rarr;</a></div><h1 id="chapter-18-process-and-design">Chapter 18: Process and
+Design</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD (Creative Development), DAT
+(Data), IOC (Impact of Computing)</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Define a website’s audience and goals, and summarize users with
+research-based personas.</li>
+<li>Plan a site’s structure with a sitemap and plan individual pages
+with low-fidelity wireframes.</li>
+<li>Apply visual hierarchy and the four design principles (contrast,
+alignment, repetition, proximity) to page layouts.</li>
+<li>Choose readable typography and design clear, predictable
+navigation.</li>
+<li>Treat accessibility as a design requirement from the start, not a
+fix at the end.</li>
+<li>Run a simple usability test and use feedback to improve a design
+through iteration.</li>
+</ul>
+<h2 id="start-with-people-audience-and-goals">18.1 Start With People:
+Audience and Goals</h2>
+<p>Professional sites don’t start in a code editor. They start with
+questions about people. Code is the <em>last</em> step of design, not
+the first.</p>
+<h3 id="two-kinds-of-goals">Two kinds of goals</h3>
+<p>Every site has to satisfy two groups at once:</p>
+<ul>
+<li><strong>The site owner’s goals.</strong> What does the person or
+organization running the site want? More volunteers? Ticket sales? Fewer
+phone calls asking the same question?</li>
+<li><strong>The visitors’ goals.</strong> What did people come to do?
+Find a date, check a price, sign up, learn something?</li>
+</ul>
+<p>The best designs find where those overlap. Say the school theater
+department wants to sell more tickets (owner goal), and parents want to
+know when the show is and how to get seats (visitor goal). A big,
+obvious “Get Tickets” button with the dates right beside it serves
+both.</p>
+<h3 id="questions-to-ask-before-you-design">Questions to ask before you
+design</h3>
+<ol type="1">
+<li>Who will visit? (Age, background, how comfortable they are with
+technology.)</li>
+<li>Why will they visit? What task are they trying to finish?</li>
+<li>What device will they likely use, and where? (A parent in a parking
+lot on a phone is different from a student on a Chromebook in
+class.)</li>
+<li>What do they already know about this topic? What words do
+<em>they</em> use for things?</li>
+<li>What should they do or feel when they leave?</li>
+</ol>
+<h3 id="gathering-real-information">Gathering real information</h3>
+<p>You can’t read minds, so collect <strong>data</strong>: short
+surveys, quick interviews, or the questions people already ask (like the
+emails a club advisor keeps receiving). Even five short conversations
+will surprise you.</p>
+<h3 id="personas">Personas</h3>
+<p>A <strong>persona</strong> is a short, fictional profile that
+represents a group of real users, based on what you learned in research.
+It keeps the team designing for actual people instead of for
+themselves.</p>
+<pre class="text"><code>PERSONA: &quot;Dana, the busy parent&quot;
+------------------------------------------------------
+Age: 44              Device: phone, usually on the go
+Tech comfort: medium Visits: 2-3 times a semester
+
+Goals:
+  - Find concert and game dates fast
+  - Buy tickets without creating an account
+
+Frustrations:
+  - Dates buried in PDFs
+  - Tiny text she has to zoom into
+
+Quote: &quot;Just tell me when and where.&quot;</code></pre>
+<p>Two or three personas are usually enough. When a design question
+comes up, ask, “What would Dana need?”</p>
+<blockquote>
+<p><strong>Key idea:</strong> Design begins with people. Define both the
+owner’s goals and the visitors’ goals, gather real information, and
+capture what you learn in personas.</p>
+</blockquote>
+<h2 id="planning-structure-sitemaps-and-wireframes">18.2 Planning
+Structure: Sitemaps and Wireframes</h2>
+<h3 id="sitemaps">Sitemaps</h3>
+<p>A <strong>sitemap</strong> (in design) is a diagram of every page on
+the site and how they connect. It’s like a family tree for pages.
+Sorting content into groups is called <strong>information
+architecture</strong>.</p>
+<pre class="text"><code>                     Home
+                       |
+     +---------+-------+--------+-----------+
+     |         |                |           |
+  Events    Teams/Clubs      News        About
+     |         |                |           |
+  Calendar  Robotics       Archive      Contact
+  Tickets   Debate                      Staff
+            Outdoors</code></pre>
+<p>Tips for a good sitemap:</p>
+<ul>
+<li>Group content the way <strong>visitors</strong> think, not the way
+the organization is run internally. Parents look for “Tickets,” not
+“Activities Office Revenue.”</li>
+<li>Keep it fairly <strong>shallow</strong>: aim for most pages to be
+reachable in about three clicks or taps. That’s a guideline, not a law;
+clear labels matter more than click counts.</li>
+<li>Use short, plain <strong>labels</strong> that will become your
+navigation links.</li>
+</ul>
+<p>A useful exercise is <strong>card sorting</strong>: ask a few people
+to sort sticky notes of every topic into groups that make sense to
+them.</p>
+<h3 id="wireframes">Wireframes</h3>
+<p>A <strong>wireframe</strong> is a simple sketch of a single page’s
+layout showing <em>what goes where</em>, without colors, fonts, or real
+images. It’s a blueprint. Because a wireframe takes minutes to draw, you
+can throw it away and try again without regret. That’s the point.</p>
+<pre class="text"><code>+--------------------------------------------------+
+| LOGO                    Events  Clubs  News  About|
++--------------------------------------------------+
+|                                                  |
+|   [  HERO IMAGE: big photo of current event   ]  |
+|   Spring Musical - Apr 16-18     [Get Tickets]   |
+|                                                  |
++----------------+----------------+----------------+
+| [img]          | [img]          | [img]          |
+| News story 1   | News story 2   | News story 3   |
++----------------+----------------+----------------+
+| Upcoming:  Jan 11 Tryouts | Jan 15 Ski Night     |
++--------------------------------------------------+
+| Footer: address  |  contact  |  social links     |
++--------------------------------------------------+</code></pre>
+<p>Wireframes come in levels of <strong>fidelity</strong> (how detailed
+and realistic they are): a low-fidelity pencil sketch is best for
+exploring ideas quickly, while a high-fidelity mockup with real colors
+and fonts is for final approval.</p>
+<h3 id="sketch-mobile-first">Sketch mobile first</h3>
+<p>Remember mobile-first from Chapter 15? It applies to design too.
+Wireframe the phone version first. With so little space, you’re forced
+to rank content: what’s at the top, what’s second, what can wait? Then
+expand to the wider layout.</p>
+<pre class="text"><code>PHONE (360px)
++----------------+
+| LOGO     [Menu]|
++----------------+
+| [hero image]   |
+| Spring Musical |
+| Apr 16-18      |
+| [Get Tickets]  |
++----------------+
+| News story 1   |
+| News story 2   |
+| News story 3   |
++----------------+
+| Upcoming...    |
++----------------+
+| Footer         |
++----------------+</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> A sitemap plans the whole site; a
+wireframe plans one page. Both are fast, cheap, and disposable, so you
+can fix big problems before writing any code.</p>
+</blockquote>
+<h2 id="visual-design-principles">18.3 Visual Design Principles</h2>
+<p>Once you know what goes on a page, the next question is how to make
+it clear at a glance. Visitors don’t read web pages word by word; they
+<strong>scan</strong>. Good visual design guides their eyes.</p>
+<h3 id="visual-hierarchy">Visual hierarchy</h3>
+<p><strong>Visual hierarchy</strong> is the order in which the eye
+notices things. You create it with:</p>
+<ul>
+<li><strong>Size:</strong> bigger draws attention first.</li>
+<li><strong>Color and contrast:</strong> a bright button on a calm
+background pops.</li>
+<li><strong>Weight:</strong> bold text stands out from regular
+text.</li>
+<li><strong>Position:</strong> the top of the page and the left side (in
+left-to-right languages) are seen first.</li>
+<li><strong>White space:</strong> empty space around something isolates
+and emphasizes it.</li>
+</ul>
+<p>Try the <strong>squint test</strong>: step back from your screen and
+squint until the text is blurry. What still stands out? That should be
+the most important thing on the page. If everything is equally loud,
+nothing stands out.</p>
+<h3 id="the-four-principles-c.r.a.p.">The four principles: C.R.A.P.</h3>
+<p>Designers remember four basic principles with an unfortunate but
+memorable acronym.</p>
+<p><strong>Contrast.</strong> If two things are different, make them
+<em>clearly</em> different. A heading that’s only slightly bigger than
+body text looks like a mistake. Make it obviously bigger, or bolder, or
+a different color.</p>
+<p><strong>Alignment.</strong> Nothing should be placed randomly. Every
+element should line up with something else on the page. Strong,
+consistent edges make a page look organized. Mixing centered,
+left-aligned, and right-aligned text on one page usually looks messy;
+pick one main alignment (left alignment is easiest to read for
+paragraphs).</p>
+<p><strong>Repetition.</strong> Reuse the same styles for the same kinds
+of things: every card looks the same, every heading level uses the same
+font and color, every button shares a shape. Repetition creates
+consistency, and visitors learn your “visual language” quickly. In CSS,
+repetition is easy: it’s what classes and custom properties are for.</p>
+<p><strong>Proximity.</strong> Put related things close together and
+unrelated things farther apart. A caption should sit right next to its
+photo; a form label should hug its input. Space is information.</p>
+<h3 id="worked-example-applying-the-principles-in-css">Worked example:
+applying the principles in CSS</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Event Cards&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --brand: #1d3557;      /* repetition: one brand color reused */
+      --accent: #e63946;
+      --space: 1rem;
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space);
+      color: #222;
+    }
+    h1 { font-size: 2.5rem; color: var(--brand); margin-bottom: 0.25rem; } /* contrast */
+    .intro { font-size: 1.1rem; color: #555; margin-top: 0; }               /* proximity */
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: calc(var(--space) * 2);                                         /* proximity */
+    }
+    .event {
+      border-top: 6px solid var(--brand);                                  /* repetition */
+      padding: var(--space);
+      background: #f6f8fb;
+    }
+    .event h2   { margin: 0 0 0.25rem; font-size: 1.25rem; }
+    .event time { display: block; font-weight: bold; color: var(--brand); }
+    .event p    { margin: 0.5rem 0 1rem; }
+    .button {
+      display: inline-block;
+      background: var(--accent);                                           /* contrast */
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;This Month at OHS&lt;/h1&gt;
+  &lt;p class=&quot;intro&quot;&gt;Games, shows, and club nights you won&#39;t want to miss.&lt;/p&gt;
+  &lt;div class=&quot;events&quot;&gt;
+    &lt;article class=&quot;event&quot;&gt;
+      &lt;h2&gt;Winter Band Concert&lt;/h2&gt;
+      &lt;time datetime=&quot;2026-12-17T19:00&quot;&gt;Thu, Dec 17 &amp;middot; 7 p.m.&lt;/time&gt;
+      &lt;p&gt;Concert and jazz bands in the auditorium.&lt;/p&gt;
+      &lt;a class=&quot;button&quot; href=&quot;/tickets/band&quot;&gt;Get Tickets&lt;/a&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;event&quot;&gt;
+      &lt;h2&gt;Robotics Scrimmage&lt;/h2&gt;
+      &lt;time datetime=&quot;2026-12-19T10:00&quot;&gt;Sat, Dec 19 &amp;middot; 10 a.m.&lt;/time&gt;
+      &lt;p&gt;Free and open to the public in the main gym.&lt;/p&gt;
+      &lt;a class=&quot;button&quot; href=&quot;/events/robotics&quot;&gt;Learn More&lt;/a&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>All four principles show up: a large contrasting heading, cards
+sharing edges and structure, a repeated color and button style, and
+tight grouping inside each card with bigger gaps between cards.</p>
+<h3 id="grids">Grids</h3>
+<p>A <strong>design grid</strong> is an invisible set of columns that
+everything on a page lines up to. Many sites use a 12-column grid
+because 12 divides evenly into halves, thirds, quarters, and sixths. You
+don’t have to use 12; the point is consistent alignment. CSS Grid
+(Chapter 15) makes design grids real in code.</p>
+<p><strong>Accessibility check:</strong> Color can add emphasis but must
+never be the <em>only</em> signal. Red error text should also say
+“Error:” or show an icon. About 1 in 12 men and 1 in 200 women have some
+form of color vision deficiency.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Guide the eye with visual hierarchy, and
+organize every page with contrast, alignment, repetition, and proximity.
+If you squint and the right thing stands out, you’re on track.</p>
+</blockquote>
+<h2 id="typography-and-navigation-design">18.4 Typography and Navigation
+Design</h2>
+<h3 id="choosing-type">Choosing type</h3>
+<p>Most of the web is text, so typography is a huge part of design. Some
+practical rules:</p>
+<ul>
+<li><strong>Limit fonts.</strong> One or two font families is plenty:
+maybe one for headings and one for body text. More looks chaotic.</li>
+<li><strong>Body size:</strong> at least 16px (1rem) for paragraphs. Use
+<code>rem</code> so text respects users’ browser settings.</li>
+<li><strong>Line length:</strong> about 50 to 75 characters per line is
+comfortable. In CSS, <code>max-width: 65ch</code> is a handy shortcut
+(<code>ch</code> is roughly the width of one character).</li>
+<li><strong>Line height:</strong> around 1.4 to 1.6 for body text gives
+lines room to breathe.</li>
+<li><strong>Readability over style:</strong> decorative and script fonts
+are fine for a short logo or title, never for paragraphs.</li>
+<li><strong>Performance:</strong> web fonts are downloads. A system font
+stack loads instantly:</li>
+</ul>
+<pre class="css"><code>body {
+  font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+article p { max-width: 65ch; }
+h1, h2, h3 { line-height: 1.2; }</code></pre>
+<p>Use a type scale (each heading level a consistent step larger than
+the next), and you’ll get hierarchy almost automatically.</p>
+<h3 id="designing-navigation">Designing navigation</h3>
+<p>Navigation is how people answer three questions: <em>Where am I?
+Where can I go? How do I get back?</em></p>
+<ul>
+<li><strong>Keep it short.</strong> Around five to seven top-level links
+is a good target. If you have 15, your sitemap needs regrouping.</li>
+<li><strong>Use plain labels.</strong> “Tickets” beats “Experiences.”
+Visitors shouldn’t have to guess.</li>
+<li><strong>Be consistent.</strong> The menu should appear in the same
+place, in the same order, on every page.</li>
+<li><strong>Show the current location.</strong> Highlight the active
+page (with <code>aria-current="page"</code> from Chapter 17).</li>
+<li><strong>Make the logo a link home.</strong> Visitors expect it.</li>
+<li><strong>Make targets big enough.</strong> On touchscreens, links and
+buttons should be comfortably tappable, ideally around 44 by 44 CSS
+pixels, with space between them.</li>
+<li><strong>On phones,</strong> a short menu can stay visible; a long
+one may collapse behind a clearly labeled “Menu” button.</li>
+</ul>
+<blockquote>
+<p><strong>Key idea:</strong> Readable type (one or two fonts, 16px+,
+about 65 characters per line) and predictable navigation (short, plain,
+consistent, current page marked) do more for users than any flashy
+effect.</p>
+</blockquote>
+<h2 id="accessibility-as-design">18.5 Accessibility as Design</h2>
+<p>Accessibility is often treated as a final checklist, but the most
+accessible sites are <em>designed</em> that way from the first sketch.
+When accessibility is part of the plan, it costs little; when it’s added
+at the end, it often means rebuilding.</p>
+<h3 id="design-decisions-that-are-accessibility-decisions">Design
+decisions that are accessibility decisions</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design choice</th>
+<th>Accessible approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Color palette</td>
+<td>Text contrast of at least 4.5:1 for normal text and 3:1 for large
+text (WCAG AA)</td>
+</tr>
+<tr class="even">
+<td>Links</td>
+<td>Distinguishable by more than color, such as underlines</td>
+</tr>
+<tr class="odd">
+<td>Focus</td>
+<td>A clearly visible focus outline; never <code>outline: none</code>
+without a replacement</td>
+</tr>
+<tr class="even">
+<td>Layout</td>
+<td>Works at 200% zoom and on narrow screens without sideways
+scrolling</td>
+</tr>
+<tr class="odd">
+<td>Motion</td>
+<td>Avoid flashing; respect users who request reduced motion</td>
+</tr>
+<tr class="even">
+<td>Content</td>
+<td>Plain language, clear headings, descriptive link text (“Get band
+tickets,” not “Click here”)</td>
+</tr>
+<tr class="odd">
+<td>Media</td>
+<td>Alt text for images, captions for videos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="respecting-user-settings">Respecting user settings</h3>
+<p>Users can tell their device they prefer less motion. CSS can
+listen:</p>
+<pre class="css"><code>.card { transition: transform 0.3s; }
+.card:hover { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}
+
+:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}</code></pre>
+<h3 id="universal-design">Universal design</h3>
+<p>Designing for people with disabilities usually helps everyone.
+Captions help someone in a noisy cafeteria; high contrast helps someone
+reading a phone in bright sun. This idea, sometimes called the
+<strong>curb-cut effect</strong>, is part of why accessibility connects
+to the <strong>Impact of Computing</strong> big idea: design choices
+decide who gets included.</p>
+<p><strong>Accessibility check:</strong> Check your color pairs with a
+contrast checker (for example, the one built into browser developer
+tools, or WebAIM’s free contrast checker) while you’re still choosing
+colors, not after the site is built.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Accessibility is a design requirement,
+like “works on phones.” Build it into your colors, type, layout, and
+wording from the first wireframe.</p>
+</blockquote>
+<h2 id="testing-feedback-and-iteration">18.6 Testing, Feedback, and
+Iteration</h2>
+<p>You are the worst person to test your own website, because you
+already know how it works. You need fresh eyes.</p>
+<h3 id="usability-testing-on-a-budget">Usability testing on a
+budget</h3>
+<p>A <strong>usability test</strong> means watching a real person try to
+complete real tasks on your site. You don’t need a lab. Research by
+usability experts suggests that testing with about five people catches
+most of the biggest problems in a design, so small, repeated tests are
+very effective.</p>
+<p>How to run one:</p>
+<ol type="1">
+<li><strong>Write 3 to 5 tasks</strong> based on your personas’ goals:
+“Find out when the band concert is and how much tickets cost.”</li>
+<li><strong>Recruit testers</strong> who resemble your audience (a
+classmate, a parent, a younger student).</li>
+<li><strong>Ask them to think aloud:</strong> “Tell me what you’re
+looking at and what you’re thinking.”</li>
+<li><strong>Don’t help.</strong> This is the hardest part. If they’re
+stuck, write it down. Say, “What would you do if I weren’t here?”</li>
+<li><strong>Record observations:</strong> did they finish? How long did
+it take? Where did they hesitate?</li>
+</ol>
+<pre class="text"><code>USABILITY TEST NOTES
+Tester: Sam (grade 9)       Device: phone
+Task 1: Find band concert date      Done   0:12   no problems
+Task 2: Buy a ticket                Done   1:40   looked in &quot;News&quot; first,
+                                                   didn&#39;t see button below image
+Task 3: Find robotics contact       Failed        expected it under &quot;Clubs&quot;
+Top fixes: move Get Tickets above image on phone; add contacts to club pages</code></pre>
+<h3 id="giving-and-receiving-feedback">Giving and receiving
+feedback</h3>
+<p>In class critiques, use a structure such as <strong>“I like / I
+wonder / What if”</strong>:</p>
+<ul>
+<li><em>I like</em> how the dates are bold on every card.</li>
+<li><em>I wonder</em> if parents will know what “OHS Live” means.</li>
+<li><em>What if</em> the ticket button were the same color on every
+page?</li>
+</ul>
+<p>When receiving feedback, listen first and don’t defend. Write it all
+down, then decide what to act on.</p>
+<h3 id="iteration">Iteration</h3>
+<p><strong>Iteration</strong> means repeating a cycle and improving each
+time. This is the heart of the AP CSP <strong>Creative
+Development</strong> big idea, where development is described as an
+iterative process of investigating, designing, prototyping, and
+testing.</p>
+<pre class="text"><code>   +--------------+      +-----------+
+   |  Research    | ---&gt; |  Design   |
+   | (audience)   |      | (wireframe)|
+   +--------------+      +-----------+
+          ^                    |
+          |                    v
+   +--------------+      +-----------+
+   |   Test &amp;     | &lt;--- |   Build   |
+   |   Feedback   |      | (prototype)|
+   +--------------+      +-----------+</code></pre>
+<p>Each loop can be small; testing a paper wireframe with two classmates
+counts.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Watch real people use your site, collect
+feedback kindly and openly, and improve in small loops. A design is
+never truly finished; it’s just on its latest iteration.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Target audience</td>
+<td>The specific group of people a website is designed to serve.</td>
+</tr>
+<tr class="even">
+<td>Persona</td>
+<td>A fictional, research-based profile representing a group of real
+users.</td>
+</tr>
+<tr class="odd">
+<td>Information architecture</td>
+<td>The organization and labeling of a site’s content so people can find
+things.</td>
+</tr>
+<tr class="even">
+<td>Sitemap</td>
+<td>A diagram showing all of a site’s pages and how they are grouped and
+connected.</td>
+</tr>
+<tr class="odd">
+<td>Card sorting</td>
+<td>A research method where people group topics on cards into categories
+that make sense to them.</td>
+</tr>
+<tr class="even">
+<td>Wireframe</td>
+<td>A simple layout sketch of one page showing what content goes where,
+without visual styling.</td>
+</tr>
+<tr class="odd">
+<td>Fidelity</td>
+<td>How detailed and realistic a design sketch or prototype is.</td>
+</tr>
+<tr class="even">
+<td>Visual hierarchy</td>
+<td>The order in which a viewer’s eye notices elements, created by size,
+color, position, and space.</td>
+</tr>
+<tr class="odd">
+<td>Contrast</td>
+<td>Making different elements clearly different so important things
+stand out.</td>
+</tr>
+<tr class="even">
+<td>Alignment</td>
+<td>Lining up elements along shared edges or centers so the page looks
+organized.</td>
+</tr>
+<tr class="odd">
+<td>Repetition</td>
+<td>Reusing consistent styles for similar elements across a site.</td>
+</tr>
+<tr class="even">
+<td>Proximity</td>
+<td>Placing related items close together and unrelated items apart.</td>
+</tr>
+<tr class="odd">
+<td>Design grid</td>
+<td>An invisible column structure that page elements align to.</td>
+</tr>
+<tr class="even">
+<td>Usability test</td>
+<td>Observing real people attempting real tasks on a design to find
+problems.</td>
+</tr>
+<tr class="odd">
+<td>Iteration</td>
+<td>Repeating a design, build, and test cycle to improve a product step
+by step.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>What should usually come FIRST when designing a new website?
+<ul>
+<li>A. Choosing fonts and colors</li>
+<li>B. Writing the CSS</li>
+<li>C. Defining the audience and their goals</li>
+<li>D. Picking a domain name</li>
+</ul></li>
+<li>What is a persona?
+<ul>
+<li>A. The site owner’s personal profile page</li>
+<li>B. A fictional, research-based profile representing a group of
+users</li>
+<li>C. A login account for testing</li>
+<li>D. A list of every page on the site</li>
+</ul></li>
+<li>Which tool shows the structure of ALL the pages in a site?
+<ul>
+<li>A. A wireframe</li>
+<li>B. A sitemap</li>
+<li>C. A mockup</li>
+<li>D. A style guide</li>
+</ul></li>
+<li>A designer places each photo caption directly under its photo and
+leaves bigger gaps between photo groups. Which principle is this?
+<ul>
+<li>A. Proximity</li>
+<li>B. Contrast</li>
+<li>C. Repetition</li>
+<li>D. Typography</li>
+</ul></li>
+<li>Every button on a site has the same color, shape, and font. Which
+principle is this?
+<ul>
+<li>A. Alignment</li>
+<li>B. Proximity</li>
+<li>C. Repetition</li>
+<li>D. Hierarchy</li>
+</ul></li>
+<li>Which is the most readable choice for paragraph text on a website?
+<ul>
+<li>A. A decorative script font at 12px</li>
+<li>B. All capital letters at 14px</li>
+<li>C. A clear font at 16px+ with lines about 65 characters long</li>
+<li>D. Three different fonts to keep it interesting</li>
+</ul></li>
+<li>During a usability test, a tester gets stuck. What should you
+usually do?
+<ul>
+<li>A. Take the mouse and show them</li>
+<li>B. Note where they got stuck and ask what they would do on their
+own</li>
+<li>C. End the test</li>
+<li>D. Tell them the answer to save time</li>
+</ul></li>
+<li>Why is it best to consider accessibility starting with the first
+wireframe?
+<ul>
+<li>A. It’s only required by law for government sites</li>
+<li>B. Building it in early is easier and cheaper than retrofitting, and
+it shapes core design choices</li>
+<li>C. Screen readers can’t read wireframes</li>
+<li>D. It makes the site load faster</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Persona pair.</strong> Choose a real school organization
+(a club, team, or the library). Interview at least two people who would
+use its website. Create two personas in the format from Section 18.1,
+each with goals, frustrations, device, and a quote.</p></li>
+<li><p><strong>Sitemap and card sort.</strong> Write 15 to 20 page
+topics for that organization’s site on index cards or sticky notes. Have
+two classmates sort them independently. Compare their groupings, then
+draw a final sitemap with no more than six top-level sections.</p></li>
+<li><p><strong>Wireframe two ways.</strong> Draw low-fidelity wireframes
+of the home page for both a phone (draw it first) and a laptop. Label
+every box. Write two sentences explaining what you decided was most
+important and why it’s at the top.</p></li>
+<li><p><strong>C.R.A.P. makeover.</strong> Take a deliberately messy
+page (your teacher will provide one, or make one with random sizes,
+mixed alignment, and inconsistent buttons). Redesign it in CSS using all
+four principles. Add a CSS comment above each change naming the
+principle it applies.</p></li>
+<li><p><strong>Type and contrast lab.</strong> Build one page of sample
+text and create three versions of its typography: one using the rules in
+Section 18.4, and two that break them. Check every color pair with a
+contrast checker and record the ratios. Ask three people which version
+is easiest to read.</p></li>
+<li><p><strong>Five-person test.</strong> Write three tasks for your
+site project. Test with five people using the think-aloud method, record
+results in a table like the one in Section 18.6, list your top three
+fixes, make them, and write a short reflection on how your design
+changed.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>C</strong> — Knowing who the site is for and what they need
+drives every later decision.</li>
+<li><strong>B</strong> — A persona is a fictional profile grounded in
+real research about users.</li>
+<li><strong>B</strong> — A sitemap shows every page and how pages are
+grouped; a wireframe covers one page.</li>
+<li><strong>A</strong> — Proximity groups related items close together
+and separates unrelated ones.</li>
+<li><strong>C</strong> — Repetition reuses consistent styles so users
+learn the site’s visual language.</li>
+<li><strong>C</strong> — Size of at least 16px, a clear font, and
+comfortable line length make text readable.</li>
+<li><strong>B</strong> — Helping hides the problem; noting it and
+prompting them to continue reveals real usability issues.</li>
+<li><strong>B</strong> — Accessibility affects colors, layout, and
+content structure, which are hard and costly to change later.</li>
+</ol>
+<div class="pager"><a href="web-ch17.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch19.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

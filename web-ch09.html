@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Video and Audio | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch08.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch10.html">Next chapter &rarr;</a></div><h1 id="chapter-9-video-and-audio">Chapter 9: Video and Audio</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CSN (Computer Systems and
+Networks), DAT (Data), CRD (Creative Development), IOC (Impact of
+Computing)</p>
+</blockquote>
+<p>A short clip of the marching band’s halftime show, a podcast episode
+from the journalism class, a two-minute how-to video for a science lab:
+sound and motion can explain and excite in ways text and images can’t.
+Not long ago, putting video on a web page meant installing a browser
+plug-in. Today, HTML handles it directly with two elements,
+<code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code>. In this
+chapter you’ll learn how to use them, how to make media that everyone
+can enjoy (including people who are deaf, hard of hearing, or on a slow
+connection), and how to embed videos from services like YouTube.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>Add video and audio to a page with <code>&lt;video&gt;</code>,
+<code>&lt;audio&gt;</code>, and the <code>controls</code>
+attribute.</li>
+<li>Use <code>autoplay</code>, <code>muted</code>, <code>loop</code>,
+<code>poster</code>, and <code>preload</code> responsibly.</li>
+<li>Offer multiple file formats with <code>&lt;source&gt;</code> and
+explain codecs and containers at a basic level.</li>
+<li>Add captions and subtitles using <code>&lt;track&gt;</code> and a
+WebVTT file.</li>
+<li>Embed a YouTube video with an accessible
+<code>&lt;iframe&gt;</code>, and explain why Flash was retired.</li>
+<li>Make design decisions that respect accessibility, bandwidth, and
+data costs.</li>
+</ul>
+<h2 id="a-short-history-why-flash-ended">9.1 A Short History: Why Flash
+Ended</h2>
+<p>From the late 1990s until the early 2010s, most video, animation, and
+games on the web ran inside <strong>Adobe Flash Player</strong>, a
+plug-in: a separate program that browsers loaded to handle content they
+couldn’t display themselves. Flash made a lot of creative work possible,
+from early YouTube to thousands of browser games. But it had serious
+problems:</p>
+<ul>
+<li><strong>Security.</strong> Flash had a long history of
+vulnerabilities that attackers used to take over computers. Keeping it
+patched was a constant chore.</li>
+<li><strong>Battery and performance.</strong> Flash content often used
+lots of processing power, draining laptop and phone batteries.</li>
+<li><strong>Phones.</strong> When smartphones arrived, Flash ran poorly
+on touch screens and small devices. The iPhone never supported it, and
+Android eventually dropped it.</li>
+<li><strong>Closed technology.</strong> Flash was owned and controlled
+by one company, rather than being an open standard any browser could
+build in.</li>
+<li><strong>Accessibility and search.</strong> Content inside Flash was
+often invisible to screen readers and search engines.</li>
+</ul>
+<p>HTML5 introduced <code>&lt;video&gt;</code> and
+<code>&lt;audio&gt;</code>, which browsers support directly. Pages
+became faster, safer, and mobile-friendly. Adobe ended support for Flash
+at the end of 2020, and browsers removed it. Old Flash games survive
+mainly through preservation projects that emulate it.</p>
+<p>The lesson goes beyond video: <strong>open standards</strong> that
+every browser implements tend to last longer and reach more people than
+technology controlled by a single company.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Flash was a plug-in that was insecure,
+power-hungry, and didn’t work well on phones; built-in HTML5 media
+elements replaced it.</p>
+</blockquote>
+<h2 id="the-video-element">9.2 The <code>&lt;video&gt;</code>
+Element</h2>
+<p>The basic version is short:</p>
+<pre class="html"><code>&lt;video src=&quot;media/halftime-show.mp4&quot; controls width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;/video&gt;</code></pre>
+<ul>
+<li><strong><code>src</code></strong>: the path to the video file.</li>
+<li><strong><code>controls</code></strong>: shows the browser’s
+play/pause button, timeline, volume, and full-screen controls. Without
+it, the user has no way to start or stop the video (unless you write
+JavaScript), so include it almost always.</li>
+<li><strong><code>width</code></strong> and
+<strong><code>height</code></strong>: reserve space, just like with
+images.</li>
+</ul>
+<p><code>controls</code> is a <strong>Boolean attribute</strong>: its
+presence means “on.” You write <code>controls</code>, not
+<code>controls="yes"</code>.</p>
+<h3 id="fallback-content">Fallback content</h3>
+<p>Anything between <code>&lt;video&gt;</code> and
+<code>&lt;/video&gt;</code> that isn’t a <code>&lt;source&gt;</code> or
+<code>&lt;track&gt;</code> element is shown only by browsers that can’t
+play the video. Today that’s rare, but a download link is a kind
+backup:</p>
+<pre class="html"><code>&lt;video src=&quot;media/halftime-show.mp4&quot; controls width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;p&gt;Your browser can&#39;t play this video.
+     &lt;a href=&quot;media/halftime-show.mp4&quot;&gt;Download the halftime show (MP4)&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+<h3 id="the-poster-image">The poster image</h3>
+<p>Before the video plays, the browser shows its first frame, which is
+often black or blurry. The <strong><code>poster</code></strong>
+attribute lets you choose a better preview image:</p>
+<pre class="html"><code>&lt;video src=&quot;media/lab-demo.mp4&quot; controls width=&quot;640&quot; height=&quot;360&quot;
+       poster=&quot;images/lab-demo-poster.jpg&quot;&gt;&lt;/video&gt;</code></pre>
+<p>Pick a frame that shows what the video is about, like a thumbnail on
+a video site.</p>
+<h3 id="playback-attributes-autoplay-muted-loop-preload">Playback
+attributes: <code>autoplay</code>, <code>muted</code>,
+<code>loop</code>, <code>preload</code></h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>What it does</th>
+<th>Use it when…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>autoplay</code></td>
+<td>Starts playing as soon as possible</td>
+<td>Rarely; see the warning below</td>
+</tr>
+<tr class="even">
+<td><code>muted</code></td>
+<td>Starts with sound off</td>
+<td>A silent background clip, or required with autoplay</td>
+</tr>
+<tr class="odd">
+<td><code>loop</code></td>
+<td>Restarts when it reaches the end</td>
+<td>Short decorative clips or animations</td>
+</tr>
+<tr class="even">
+<td><code>preload</code></td>
+<td>Hints how much to download ahead: <code>none</code>,
+<code>metadata</code>, or <code>auto</code></td>
+<td><code>none</code> or <code>metadata</code> saves data for visitors
+who may never press play</td>
+</tr>
+<tr class="odd">
+<td><code>playsinline</code></td>
+<td>Plays inside the page on phones instead of jumping to full
+screen</td>
+<td>Short clips in a layout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="autoplay-carefully">Autoplay, carefully</h3>
+<p>Imagine opening a page in a quiet library and a video blasts sound at
+you. Everyone hates that, so browsers block <strong>autoplay with
+sound</strong>. Most browsers allow autoplay only when the video is
+<code>muted</code>. Even then, ask yourself whether autoplay helps.
+Moving content can be distracting or even harmful for people with
+attention difficulties, motion sensitivity, or certain seizure
+disorders, and it uses data the visitor didn’t choose to spend.</p>
+<p>If you do autoplay a silent background clip, keep it short, keep
+<code>controls</code> (or another way to pause it), and make sure the
+page works without it.</p>
+<pre class="html"><code>&lt;video src=&quot;media/snow-falling.mp4&quot; autoplay muted loop playsinline controls
+       width=&quot;640&quot; height=&quot;360&quot; poster=&quot;images/snow-poster.jpg&quot;&gt;&lt;/video&gt;</code></pre>
+<blockquote>
+<p><strong>Accessibility check:</strong> Any moving content that plays
+automatically for more than five seconds should have a way to pause or
+stop it. With <code>controls</code>, the user can. Never let video
+content flash more than three times per second, which can trigger
+seizures.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Use <code>&lt;video controls&gt;</code>
+with a <code>poster</code> and sensible <code>preload</code>; avoid
+autoplay, and if you must use it, it has to be <code>muted</code> and
+pausable.</p>
+</blockquote>
+<h2 id="formats-codecs-and-source">9.3 Formats, Codecs, and
+<code>&lt;source&gt;</code></h2>
+<h3 id="containers-and-codecs">Containers and codecs</h3>
+<p>A video file is like a lunchbox. The <strong>container</strong> is
+the box (the file type you see, like <code>.mp4</code> or
+<code>.webm</code>). Inside are the actual video and audio data, each
+compressed with a <strong>codec</strong> (short for
+<em>coder-decoder</em>), a method for shrinking and unshrinking the
+data.</p>
+<pre class="text"><code>halftime-show.mp4
+┌──────────────── container: MP4 ────────────────┐
+│  video track  →  codec: H.264                  │
+│  audio track  →  codec: AAC                    │
+│  (optional) metadata: length, size, title      │
+└────────────────────────────────────────────────┘</code></pre>
+<p>Raw, uncompressed video is enormous: one minute of 1080p video can be
+several gigabytes. Codecs use lossy compression (Chapter 5) to bring it
+down to tens of megabytes by storing mainly the <em>changes</em> between
+frames instead of every full frame.</p>
+<h3 id="formats-youll-meet">Formats you’ll meet</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Typical codecs</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MP4</strong> (.mp4)</td>
+<td>H.264 video + AAC audio</td>
+<td>Plays in every modern browser; the safest choice</td>
+</tr>
+<tr class="even">
+<td><strong>WebM</strong> (.webm)</td>
+<td>VP9 or AV1 video + Opus audio</td>
+<td>Open, royalty-free; often smaller files</td>
+</tr>
+<tr class="odd">
+<td><strong>MP3</strong> (.mp3)</td>
+<td>MP3 audio</td>
+<td>Universal for audio</td>
+</tr>
+<tr class="even">
+<td><strong>AAC / M4A</strong> (.m4a)</td>
+<td>AAC audio</td>
+<td>Common for music and podcasts</td>
+</tr>
+<tr class="odd">
+<td><strong>Ogg</strong> (.ogg / .oga)</td>
+<td>Vorbis or Opus audio</td>
+<td>Open format; not supported everywhere</td>
+</tr>
+<tr class="even">
+<td><strong>WAV</strong> (.wav)</td>
+<td>Uncompressed audio</td>
+<td>Huge files; good for editing, not for the web</td>
+</tr>
+</tbody>
+</table>
+<h3 id="offering-more-than-one-format">Offering more than one
+format</h3>
+<p>Instead of a single <code>src</code>, you can list several
+<strong><code>&lt;source&gt;</code></strong> elements. The browser goes
+down the list and plays the first one it supports. The <code>type</code>
+attribute tells it the format so it can skip ones it can’t play without
+downloading them.</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Robotics Competition Highlights&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Robotics Competition Highlights&lt;/h1&gt;
+  &lt;video controls width=&quot;640&quot; height=&quot;360&quot; preload=&quot;metadata&quot;
+         poster=&quot;images/robot-poster.jpg&quot;&gt;
+    &lt;source src=&quot;media/robot-highlights.webm&quot; type=&quot;video/webm&quot;&gt;
+    &lt;source src=&quot;media/robot-highlights.mp4&quot; type=&quot;video/mp4&quot;&gt;
+    &lt;p&gt;Your browser can&#39;t play this video.
+       &lt;a href=&quot;media/robot-highlights.mp4&quot;&gt;Download it as an MP4&lt;/a&gt;.&lt;/p&gt;
+  &lt;/video&gt;
+  &lt;p&gt;Our robot scored 112 points in the final match.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Put the smaller or more efficient format first, and finish with MP4
+as the fallback everybody can play. When you use
+<code>&lt;source&gt;</code>, don’t also put <code>src</code> on the
+<code>&lt;video&gt;</code> itself.</p>
+<h3 id="preparing-your-own-video">Preparing your own video</h3>
+<p>Phone videos are often huge. Before publishing:</p>
+<ol type="1">
+<li><strong>Trim</strong> to the part that matters. Shorter is
+better.</li>
+<li><strong>Export at a reasonable size.</strong> 720p (1280 × 720) is
+plenty for most class projects.</li>
+<li><strong>Compress</strong> with a free tool such as HandBrake, or
+your video editor’s “web” export preset.</li>
+<li><strong>Check the file size.</strong> Aim for a few megabytes per
+minute, not hundreds.</li>
+</ol>
+<blockquote>
+<p><strong>Key idea:</strong> A container (MP4, WebM) holds tracks
+compressed by codecs; list <code>&lt;source&gt;</code> options from most
+efficient to most compatible, and let the browser pick.</p>
+</blockquote>
+<h2 id="audio-and-captions">9.4 Audio and Captions</h2>
+<h3 id="the-audio-element">The <code>&lt;audio&gt;</code> element</h3>
+<p><code>&lt;audio&gt;</code> works just like
+<code>&lt;video&gt;</code>, without width, height, or poster.</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;The Husky Hour Podcast&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;The Husky Hour, Episode 4&lt;/h1&gt;
+  &lt;p&gt;This week: interviews with the cast of the winter musical.&lt;/p&gt;
+  &lt;audio controls preload=&quot;none&quot;&gt;
+    &lt;source src=&quot;media/husky-hour-ep4.opus&quot; type=&quot;audio/ogg; codecs=opus&quot;&gt;
+    &lt;source src=&quot;media/husky-hour-ep4.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+    &lt;p&gt;&lt;a href=&quot;media/husky-hour-ep4.mp3&quot;&gt;Download episode 4 (MP3)&lt;/a&gt;&lt;/p&gt;
+  &lt;/audio&gt;
+  &lt;p&gt;&lt;a href=&quot;husky-hour-ep4-transcript.html&quot;&gt;Read the full transcript&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Background music that starts automatically is almost always a bad
+idea. It interrupts screen readers (whose voices compete with the music)
+and annoys everyone else. Let people choose to press play.</p>
+<h3 id="captions-and-subtitles-with-track">Captions and subtitles with
+<code>&lt;track&gt;</code></h3>
+<p>Captions turn the spoken words and important sounds of a video into
+text on screen. They’re essential for people who are deaf or hard of
+hearing, and they help many others too: people watching without sound,
+people learning English, and anyone in a noisy room.</p>
+<p>HTML adds text tracks with the
+<strong><code>&lt;track&gt;</code></strong> element, placed inside
+<code>&lt;video&gt;</code> after the <code>&lt;source&gt;</code>
+elements.</p>
+<pre class="html"><code>&lt;video controls width=&quot;640&quot; height=&quot;360&quot; poster=&quot;images/knot-poster.jpg&quot;&gt;
+  &lt;source src=&quot;media/bowline-knot.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track src=&quot;captions/bowline-en.vtt&quot; kind=&quot;captions&quot; srclang=&quot;en&quot; label=&quot;English&quot; default&gt;
+  &lt;track src=&quot;captions/bowline-es.vtt&quot; kind=&quot;subtitles&quot; srclang=&quot;es&quot; label=&quot;Español&quot;&gt;
+&lt;/video&gt;</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src</code></td>
+<td>The path to the caption file</td>
+</tr>
+<tr class="even">
+<td><code>kind</code></td>
+<td><code>captions</code> (speech plus sounds, for deaf viewers),
+<code>subtitles</code> (translation of speech),
+<code>descriptions</code>, or <code>chapters</code></td>
+</tr>
+<tr class="odd">
+<td><code>srclang</code></td>
+<td>Language code, like <code>en</code> or <code>es</code></td>
+</tr>
+<tr class="even">
+<td><code>label</code></td>
+<td>The name shown in the player’s caption menu</td>
+</tr>
+<tr class="odd">
+<td><code>default</code></td>
+<td>Turn this track on automatically</td>
+</tr>
+</tbody>
+</table>
+<h3 id="writing-a-webvtt-file">Writing a WebVTT file</h3>
+<p>Caption files use <strong>WebVTT</strong> (Web Video Text Tracks), a
+plain-text format with the extension <code>.vtt</code>. You can write
+one in the same editor you use for HTML.</p>
+<pre class="text"><code>WEBVTT
+
+00:00:00.000 --&gt; 00:00:03.500
+Today we&#39;re tying a bowline,
+the &quot;king of knots.&quot;
+
+00:00:03.500 --&gt; 00:00:07.000
+First, make a small loop
+in the standing part of the rope.
+
+00:00:07.000 --&gt; 00:00:09.000
+[rope creaks]
+
+00:00:09.000 --&gt; 00:00:13.000
+The rabbit comes up out of the hole,
+around the tree, and back down.</code></pre>
+<p>The rules:</p>
+<ul>
+<li>The file must start with the word <code>WEBVTT</code>.</li>
+<li>Each <strong>cue</strong> has a timing line
+(<code>hours:minutes:seconds.milliseconds --&gt; end time</code>)
+followed by one or two lines of text.</li>
+<li>Leave a blank line between cues.</li>
+<li>In captions, include meaningful sounds in brackets, like
+<code>[applause]</code> or <code>[phone buzzing]</code>.</li>
+</ul>
+<p>Caption files usually need to be served from the same website as the
+page. If you open your page directly from your computer’s files (a
+<code>file://</code> address), some browsers won’t load the track; test
+on a local server or your published site.</p>
+<h3 id="transcripts">Transcripts</h3>
+<p>A <strong>transcript</strong> is the full text of an audio or video,
+on the page or linked from it. Podcasts especially need one, since
+there’s no screen to put captions on. Transcripts also help people who
+prefer reading, help search engines understand your media, and let users
+search for a specific part.</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Every video with speech needs
+captions, and every audio-only file needs a transcript. Auto-generated
+captions are a starting point, but read through them and fix the
+mistakes, especially names and technical words.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> <code>&lt;audio&gt;</code> works like
+<code>&lt;video&gt;</code>; add captions with <code>&lt;track&gt;</code>
+and a WebVTT file, and provide transcripts so no one is left out.</p>
+</blockquote>
+<h2 id="embedding-youtube-and-respecting-bandwidth">9.5 Embedding
+YouTube and Respecting Bandwidth</h2>
+<h3 id="hosting-versus-embedding">Hosting versus embedding</h3>
+<p>Video files are big. Every time someone watches a video hosted on
+your site, your server sends the whole file. Free school hosting
+accounts often have limited storage and bandwidth. That’s why many sites
+upload video to a service like YouTube or Vimeo and
+<strong>embed</strong> it. The service handles storage, compression into
+multiple sizes, and streaming that adjusts to each viewer’s
+connection.</p>
+<h3 id="the-youtube-embed-code">The YouTube embed code</h3>
+<p>On a YouTube video, choose <strong>Share → Embed</strong> and copy
+the code. It’s an <code>&lt;iframe&gt;</code> (Chapter 8). Cleaned up,
+it looks like this:</p>
+<pre class="html"><code>&lt;iframe width=&quot;560&quot; height=&quot;315&quot;
+        src=&quot;https://www.youtube-nocookie.com/embed/VIDEO_ID&quot;
+        title=&quot;How to tie a bowline knot (YouTube video)&quot;
+        allow=&quot;accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot;
+        allowfullscreen
+        loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre>
+<p>Replace <code>VIDEO_ID</code> with the code from the video’s URL (the
+part after <code>v=</code> in <code>youtube.com/watch?v=...</code>). A
+few improvements over the default code:</p>
+<ul>
+<li><strong><code>title</code></strong>: YouTube’s default title is
+often just “YouTube video player.” Rewrite it to describe the actual
+video.</li>
+<li><strong><code>youtube-nocookie.com</code></strong>: YouTube’s
+“privacy-enhanced mode,” which delays some tracking until the visitor
+plays the video.</li>
+<li><strong><code>loading="lazy"</code></strong>: the frame loads only
+when the visitor scrolls near it, which matters because each YouTube
+embed downloads a lot of code.</li>
+</ul>
+<p>Remember that embedding someone else’s video still means using their
+work. Embed videos the owner has published publicly with embedding
+allowed, and credit them in your text. Don’t download someone else’s
+video and re-upload it to your site.</p>
+<h3 id="bandwidth-is-an-equity-issue">Bandwidth is an equity issue</h3>
+<p><strong>Bandwidth</strong> is how much data a connection can carry
+per second. Not everyone has fast, unlimited internet. Some students in
+rural areas rely on slow connections or a phone hotspot with a monthly
+data cap. For them, a page that autoplays a large video can be slow,
+expensive, or simply unusable.</p>
+<p>Rough data use for one minute of video:</p>
+<pre class="text"><code>Resolution      Approx. data per minute
+360p            ~5 MB
+720p            ~20 MB
+1080p           ~40 MB
+4K              ~150+ MB</code></pre>
+<p>(Exact numbers depend on the codec and how much motion is in the
+video.)</p>
+<p>Design choices that respect visitors’ bandwidth:</p>
+<ul>
+<li>Use <code>preload="none"</code> or <code>preload="metadata"</code>
+so nothing big downloads until someone presses play.</li>
+<li>Use a <code>poster</code> image so the page looks complete without
+loading video data.</li>
+<li>Don’t autoplay.</li>
+<li>Keep self-hosted videos short and compressed; use a streaming
+service for long ones.</li>
+<li>Always put the key information in text too, so a visitor who can’t
+play the video doesn’t miss out.</li>
+</ul>
+<p>This is the digital divide in action: the gap between people who have
+reliable, affordable internet access and people who don’t. Thoughtful
+web design can shrink that gap instead of widening it.</p>
+<h3 id="worked-example-a-complete-responsible-media-page">Worked
+example: a complete, responsible media page</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Watch and read about the Owatonna High School winter choir concert.&quot;&gt;
+  &lt;title&gt;Winter Choir Concert&lt;/title&gt;
+  &lt;style&gt;
+    video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Winter Choir Concert&lt;/h1&gt;
+  &lt;p&gt;The concert choir performed three pieces on December 3. The full program is listed below the video.&lt;/p&gt;
+
+  &lt;figure&gt;
+    &lt;video controls preload=&quot;metadata&quot; width=&quot;1280&quot; height=&quot;720&quot;
+           poster=&quot;images/choir-poster.jpg&quot;&gt;
+      &lt;source src=&quot;media/choir-opening.webm&quot; type=&quot;video/webm&quot;&gt;
+      &lt;source src=&quot;media/choir-opening.mp4&quot; type=&quot;video/mp4&quot;&gt;
+      &lt;track src=&quot;captions/choir-opening-en.vtt&quot; kind=&quot;captions&quot; srclang=&quot;en&quot; label=&quot;English&quot; default&gt;
+      &lt;p&gt;&lt;a href=&quot;media/choir-opening.mp4&quot;&gt;Download the opening song (MP4, 14 MB)&lt;/a&gt;&lt;/p&gt;
+    &lt;/video&gt;
+    &lt;figcaption&gt;Opening song, recorded by the AV club. Captions include the full lyrics.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;h2&gt;Program&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Opening song (video above)&lt;/li&gt;
+    &lt;li&gt;A traditional carol&lt;/li&gt;
+    &lt;li&gt;A student-composed piece&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The CSS keeps the video from overflowing small screens. (An iframe
+with <code>height: auto</code> won’t keep its shape on its own; later
+chapters cover a better technique called <code>aspect-ratio</code>.) The
+file size in the download link lets visitors decide before spending
+their data.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Embed long videos from a streaming service
+with a descriptive <code>title</code>, and design every media page so
+it’s usable on a slow, limited connection.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;video&gt;</code></td>
+<td>Element that plays video directly in the browser</td>
+</tr>
+<tr class="even">
+<td><code>&lt;audio&gt;</code></td>
+<td>Element that plays sound directly in the browser</td>
+</tr>
+<tr class="odd">
+<td><code>controls</code></td>
+<td>Boolean attribute that shows the browser’s play, pause, and volume
+controls</td>
+</tr>
+<tr class="even">
+<td>Boolean attribute</td>
+<td>An attribute that is “on” just by being present, like
+<code>controls</code> or <code>muted</code></td>
+</tr>
+<tr class="odd">
+<td><code>poster</code></td>
+<td>Attribute giving an image to show before a video plays</td>
+</tr>
+<tr class="even">
+<td><code>autoplay</code></td>
+<td>Attribute that starts media automatically; browsers usually require
+<code>muted</code></td>
+</tr>
+<tr class="odd">
+<td><code>&lt;source&gt;</code></td>
+<td>Element listing one file option inside <code>&lt;video&gt;</code> or
+<code>&lt;audio&gt;</code></td>
+</tr>
+<tr class="even">
+<td>Container</td>
+<td>The file format that holds media tracks, such as MP4 or WebM</td>
+</tr>
+<tr class="odd">
+<td>Codec</td>
+<td>A method for compressing and decompressing audio or video data</td>
+</tr>
+<tr class="even">
+<td><code>&lt;track&gt;</code></td>
+<td>Element that adds captions, subtitles, or other timed text to
+media</td>
+</tr>
+<tr class="odd">
+<td>WebVTT</td>
+<td>Plain-text caption format with timed cues, saved as
+<code>.vtt</code></td>
+</tr>
+<tr class="even">
+<td>Captions</td>
+<td>On-screen text of speech and important sounds, mainly for deaf and
+hard-of-hearing viewers</td>
+</tr>
+<tr class="odd">
+<td>Transcript</td>
+<td>The complete text of an audio or video recording</td>
+</tr>
+<tr class="even">
+<td>Plug-in</td>
+<td>Separate software a browser once needed for content like Flash</td>
+</tr>
+<tr class="odd">
+<td>Bandwidth</td>
+<td>The amount of data a connection can carry per second</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>Which attribute shows the play and pause buttons on a video?
+<ul>
+<li>A. <code>play</code></li>
+<li>B. <code>controls</code></li>
+<li>C. <code>buttons</code></li>
+<li>D. <code>autoplay</code></li>
+</ul></li>
+<li>Why do browsers usually block <code>autoplay</code> unless the video
+is also <code>muted</code>?
+<ul>
+<li>A. Muted videos load faster.</li>
+<li>B. Unexpected sound is disruptive, so browsers protect users from
+it.</li>
+<li>C. Autoplay only works with audio files.</li>
+<li>D. Muted is required by the MP4 format.</li>
+</ul></li>
+<li>What does the <code>poster</code> attribute do?
+<ul>
+<li>A. Adds captions</li>
+<li>B. Shows an image before the video starts playing</li>
+<li>C. Shares the video on social media</li>
+<li>D. Loops the video</li>
+</ul></li>
+<li>A <code>&lt;video&gt;</code> contains a WebM
+<code>&lt;source&gt;</code> followed by an MP4
+<code>&lt;source&gt;</code>. A browser supports both. Which does it
+play?
+<ul>
+<li>A. The MP4, because it’s more common</li>
+<li>B. Both at once</li>
+<li>C. The WebM, because it’s the first one it supports</li>
+<li>D. Neither, because only one <code>&lt;source&gt;</code> is
+allowed</li>
+</ul></li>
+<li>In a WebVTT file, what must the first line be?
+<ul>
+<li>A. <code>&lt;track&gt;</code></li>
+<li>B. <code>CAPTIONS</code></li>
+<li>C. <code>WEBVTT</code></li>
+<li>D. <code>00:00:00.000</code></li>
+</ul></li>
+<li>Which <code>kind</code> value is meant for deaf and hard-of-hearing
+viewers and includes sound effects?
+<ul>
+<li>A. <code>subtitles</code></li>
+<li>B. <code>chapters</code></li>
+<li>C. <code>captions</code></li>
+<li>D. <code>metadata</code></li>
+</ul></li>
+<li>Which was NOT a reason Flash was retired?
+<ul>
+<li>A. Frequent security vulnerabilities</li>
+<li>B. Poor support on smartphones</li>
+<li>C. It was an open standard built into every browser</li>
+<li>D. Heavy battery and processor use</li>
+</ul></li>
+<li>A student with a limited data plan visits your page. Which choice
+helps them most?
+<ul>
+<li>A. <code>autoplay</code> with <code>loop</code></li>
+<li>B. <code>preload="auto"</code> on a 4K video</li>
+<li>C. <code>preload="none"</code> with a <code>poster</code> and the
+key information in text</li>
+<li>D. Three autoplaying YouTube embeds</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>School video page.</strong> Record a 30–60 second video
+of something at school (with permission from anyone in it). Compress it
+to 720p and add it to a page with <code>controls</code>, a custom
+<code>poster</code>, <code>preload="metadata"</code>, and a download
+link fallback that lists the file size.</p></li>
+<li><p><strong>Caption it.</strong> Write a WebVTT caption file for your
+video from Problem 1 with at least six cues, including one sound
+description in brackets. Attach it with
+<code>&lt;track kind="captions" ... default&gt;</code> and test it on a
+local server or your published site.</p></li>
+<li><p><strong>Two formats.</strong> Export the same video as both WebM
+and MP4. Use two <code>&lt;source&gt;</code> elements in the right
+order. In a short table on the page, compare the two file
+sizes.</p></li>
+<li><p><strong>Mini podcast.</strong> Record a one- to two-minute audio
+clip (a book review, a game recap, a joke of the day). Put it on a page
+with <code>&lt;audio controls&gt;</code> and write a full transcript
+below it.</p></li>
+<li><p><strong>Better YouTube embed.</strong> Choose an educational
+YouTube video. Embed it using the privacy-enhanced domain, a descriptive
+<code>title</code>, and <code>loading="lazy"</code>. Below it, write a
+two-sentence summary and credit the creator with a link to their
+channel.</p></li>
+<li><p><strong>Bandwidth audit.</strong> Open a media-heavy website on
+your phone or in your browser’s developer tools (Network tab). Record
+how much data loads before you press play on anything. Write a paragraph
+with three specific suggestions to make it friendlier for visitors with
+slow or limited connections.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — <code>controls</code> displays the browser’s
+built-in play, pause, timeline, and volume controls.</li>
+<li><strong>B</strong> — Browsers block autoplay with sound because
+unexpected audio disrupts users; muted autoplay is usually allowed.</li>
+<li><strong>B</strong> — <code>poster</code> sets the preview image
+shown before playback.</li>
+<li><strong>C</strong> — The browser plays the first
+<code>&lt;source&gt;</code> in the list that it can support.</li>
+<li><strong>C</strong> — Every WebVTT file must begin with
+<code>WEBVTT</code>.</li>
+<li><strong>C</strong> — <code>captions</code> include speech and
+meaningful sounds; <code>subtitles</code> mainly translate speech.</li>
+<li><strong>C</strong> — Flash was a closed plug-in controlled by one
+company, not an open built-in standard.</li>
+<li><strong>C</strong> — Not preloading, using a poster, and putting
+information in text saves data and keeps the page useful.</li>
+</ol>
+<div class="pager"><a href="web-ch08.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch10.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

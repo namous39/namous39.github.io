@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Text | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch01.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch03.html">Next chapter &rarr;</a></div><h1 id="chapter-2-text">Chapter 2: Text</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; DAT —
+Data; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Use headings <code>h1</code> through <code>h6</code> to build a
+clear outline for a page.</li>
+<li>Write paragraphs and explain how browsers collapse extra spaces and
+line breaks.</li>
+<li>Choose between <code>strong</code> and <code>b</code>, and between
+<code>em</code> and <code>i</code>, based on meaning.</li>
+<li>Use <code>sup</code>, <code>sub</code>, <code>br</code>, and
+<code>hr</code> correctly.</li>
+<li>Mark up quotations, abbreviations, citations, definitions, contact
+information, and edits with semantic elements.</li>
+<li>Explain how semantic text markup helps screen readers and search
+engines.</li>
+</ul>
+<h2 id="headings-and-paragraphs">2.1 Headings and Paragraphs</h2>
+<p>Most of what you’ll put on web pages is text. Text is easier to read,
+faster to load, and better for search engines and screen readers than
+almost anything else. This chapter is about marking up text so its
+meaning is clear.</p>
+<h3 id="six-levels-of-headings">Six levels of headings</h3>
+<p>HTML has six heading elements, from <code>h1</code> (most important)
+to <code>h6</code> (least important).</p>
+<pre class="html"><code>&lt;h1&gt;Owatonna Winter Guide&lt;/h1&gt;
+&lt;h2&gt;Outdoor Activities&lt;/h2&gt;
+&lt;h3&gt;Sledding Hills&lt;/h3&gt;
+&lt;h4&gt;Safety Rules&lt;/h4&gt;
+&lt;h5&gt;Helmet Sizes&lt;/h5&gt;
+&lt;h6&gt;Where to Buy Helmets&lt;/h6&gt;</code></pre>
+<p>Browsers show <code>h1</code> largest and <code>h6</code> smallest by
+default, but remember from Chapter 1: choose headings for
+<em>meaning</em>, not size. You’ll be able to make any heading any size
+with CSS.</p>
+<h3 id="headings-make-an-outline">Headings make an outline</h3>
+<p>Think of headings like the outline you’d write before an essay. The
+<code>h1</code> is the title of the whole page. Each <code>h2</code> is
+a main section. An <code>h3</code> is a subsection inside an
+<code>h2</code>, and so on.</p>
+<pre class="text"><code>h1  Owatonna Winter Guide
+ ├── h2  Outdoor Activities
+ │    ├── h3  Sledding Hills
+ │    └── h3  Ice Skating Rinks
+ └── h2  Indoor Activities
+      ├── h3  Library Events
+      └── h3  Open Gym Times</code></pre>
+<p>Follow these habits:</p>
+<ul>
+<li>Use <strong>one <code>h1</code> per page</strong> that describes the
+page as a whole.</li>
+<li><strong>Don’t skip levels</strong> going down. After an
+<code>h2</code>, the next level is <code>h3</code>, not <code>h5</code>.
+(Going back up, from <code>h4</code> to <code>h2</code>, is fine when a
+new section starts.)</li>
+<li>Never use a heading just to make text big, and never use a paragraph
+with bold styling to fake a heading.</li>
+</ul>
+<blockquote>
+<p><strong>Accessibility check:</strong> Screen reader users often skim
+a page by jumping from heading to heading, just like sighted readers
+scan bold titles. A clean heading outline makes your page easy to
+navigate. A messy one, or fake headings made of styled text, makes it
+confusing.</p>
+</blockquote>
+<h3 id="paragraphs">Paragraphs</h3>
+<p>The <code>p</code> element marks a paragraph: one or more sentences
+about one idea.</p>
+<pre class="html"><code>&lt;p&gt;The nature trail behind the city park is about two miles long. It&#39;s flat enough for beginners.&lt;/p&gt;
+&lt;p&gt;In winter the trail is groomed for cross-country skiing. Snowshoes work too.&lt;/p&gt;</code></pre>
+<p>Browsers put a bit of space between paragraphs automatically. Don’t
+try to make space by adding empty paragraphs like
+<code>&lt;p&gt;&lt;/p&gt;</code>; use CSS margins for spacing later.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Headings <code>h1</code>–<code>h6</code>
+create an outline of your page. Use one <code>h1</code>, don’t skip
+levels, and wrap each block of text in a <code>p</code>.</p>
+</blockquote>
+<h2 id="whitespace-line-breaks-and-horizontal-rules">2.2 Whitespace,
+Line Breaks, and Horizontal Rules</h2>
+<h3 id="browsers-collapse-whitespace">Browsers collapse whitespace</h3>
+<p>Here’s something that surprises nearly every beginner. Type this:</p>
+<pre class="html"><code>&lt;p&gt;Go       Huskies!
+
+
+   Beat    Mankato!&lt;/p&gt;</code></pre>
+<p>You’d expect gaps and line breaks. Instead, the browser shows:</p>
+<pre class="text"><code>Go Huskies! Beat Mankato!</code></pre>
+<p>This is called <strong>whitespace collapsing</strong>. Browsers treat
+any run of spaces, tabs, and line breaks as a <em>single</em> space.
+That’s actually a good thing. It means you can indent and spread out
+your code so it’s easy to read, and the page still looks normal.</p>
+<p>The lesson: <strong>you can’t create layout by hitting the spacebar
+or Enter key in HTML.</strong> Spacing and layout belong to CSS.</p>
+<h3 id="when-you-need-a-line-break-br">When you need a line break:
+<code>br</code></h3>
+<p>Sometimes a line break is part of the content itself, like the lines
+of a poem or a mailing address. For those cases, use the void element
+<code>br</code>.</p>
+<pre class="html"><code>&lt;p&gt;
+  Snow on the school bus,&lt;br&gt;
+  breath fogging every window,&lt;br&gt;
+  first hour waits for us.
+&lt;/p&gt;</code></pre>
+<p>Use <code>br</code> only when the line break <em>means</em>
+something. Don’t use a stack of
+<code>&lt;br&gt;&lt;br&gt;&lt;br&gt;</code> to push content down the
+page. That’s layout, and layout is CSS’s job.</p>
+<h3 id="a-change-of-topic-hr">A change of topic: <code>hr</code></h3>
+<p>The <code>hr</code> element represents a <strong>thematic
+break</strong>: a shift in topic within a section, like a scene change
+in a story. Browsers draw it as a horizontal line by default, but its
+real meaning is the break, not the line.</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Club Newsletter&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Art Club Newsletter: December&lt;/h1&gt;
+  &lt;p&gt;Our mural for the cafeteria is finally finished. Thank you to everyone who stayed late to paint.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Next month we start our printmaking unit. Wear clothes you don&#39;t mind getting ink on.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<blockquote>
+<p><strong>Key idea:</strong> Browsers collapse extra spaces and line
+breaks into one space. Use <code>br</code> only for line breaks that are
+part of the content, and <code>hr</code> for a change of topic.</p>
+</blockquote>
+<h2 id="emphasis-and-importance">2.3 Emphasis and Importance</h2>
+<p>Sometimes a word or phrase needs to stand out. HTML gives you two
+pairs of elements that look similar by default but mean different
+things.</p>
+<h3 id="strong-and-b"><code>strong</code> and <code>b</code></h3>
+<ul>
+<li><code>strong</code> means <strong>strong importance, seriousness, or
+urgency.</strong> Use it for warnings and the one thing a reader
+absolutely must not miss.</li>
+<li><code>b</code> means <strong>draw attention without extra
+importance</strong>, such as keywords in a summary or product names in a
+review. It’s a stylistic offset, not a warning.</li>
+</ul>
+<p>Both appear bold by default.</p>
+<pre class="html"><code>&lt;p&gt;&lt;strong&gt;Do not leave the bus until it comes to a complete stop.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This week&#39;s featured sandwich is the &lt;b&gt;Turkey Cranberry Melt&lt;/b&gt;.&lt;/p&gt;</code></pre>
+<h3 id="em-and-i"><code>em</code> and <code>i</code></h3>
+<ul>
+<li><code>em</code> means <strong>stress emphasis</strong>: the word
+you’d say differently if you read the sentence out loud. Moving the
+emphasis changes the meaning.</li>
+<li><code>i</code> means <strong>text in an alternate voice or
+mood</strong>: a thought, a term from another language, a technical
+term, a ship’s name, or a scientific name.</li>
+</ul>
+<p>Both appear italic by default.</p>
+<p>Look how <code>em</code> changes meaning:</p>
+<pre class="html"><code>&lt;p&gt;I &lt;em&gt;didn&#39;t&lt;/em&gt; say you could borrow my calculator.&lt;/p&gt;
+&lt;p&gt;I didn&#39;t say &lt;em&gt;you&lt;/em&gt; could borrow my calculator.&lt;/p&gt;
+&lt;p&gt;I didn&#39;t say you could borrow &lt;em&gt;my&lt;/em&gt; calculator.&lt;/p&gt;</code></pre>
+<p>Read each one aloud. Same words, three different messages.</p>
+<p>And here are some good uses of <code>i</code>:</p>
+<pre class="html"><code>&lt;p&gt;The class pet is a goldfish, &lt;i lang=&quot;la&quot;&gt;Carassius auratus&lt;/i&gt;, named Bubbles.&lt;/p&gt;
+&lt;p&gt;My grandmother always says &lt;i lang=&quot;es&quot;&gt;poco a poco&lt;/i&gt; when I get frustrated.&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Why did I sign up for the 6 a.m. practice?&lt;/i&gt; I thought as my alarm went off.&lt;/p&gt;</code></pre>
+<p>Notice the <code>lang</code> attribute on foreign-language phrases.
+It tells screen readers to switch pronunciation for those words.</p>
+<h3 id="how-to-choose">How to choose</h3>
+<p>Ask yourself:</p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>If yes, use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Would I say this word louder or with stress if reading aloud?</td>
+<td><code>em</code></td>
+</tr>
+<tr class="even">
+<td>Is this a warning, or something really important?</td>
+<td><code>strong</code></td>
+</tr>
+<tr class="odd">
+<td>Is this a different voice, a foreign word, or a technical/scientific
+name?</td>
+<td><code>i</code></td>
+</tr>
+<tr class="even">
+<td>Should it stand out a bit, but it isn’t more important?</td>
+<td><code>b</code></td>
+</tr>
+<tr class="odd">
+<td>Do I just want it to <em>look</em> bold or italic for design?</td>
+<td>Neither. Use CSS.</td>
+</tr>
+</tbody>
+</table>
+<p>Screen readers and search engines can treat <code>strong</code> and
+<code>em</code> as meaningful, so pick the right one. And don’t overdo
+it: if everything on the page is <code>strong</code>, nothing is.</p>
+<blockquote>
+<p><strong>Key idea:</strong> <code>strong</code> means important and
+<code>em</code> means stressed; <code>b</code> and <code>i</code> mark
+text that’s different without being more important. If you only want a
+visual look, use CSS instead.</p>
+</blockquote>
+<h2 id="small-but-useful-superscript-subscript-and-edits">2.4 Small but
+Useful: Superscript, Subscript, and Edits</h2>
+<h3 id="sup-and-sub"><code>sup</code> and <code>sub</code></h3>
+<p><strong>Superscript</strong> (<code>sup</code>) raises text above the
+line; <strong>subscript</strong> (<code>sub</code>) lowers it below.</p>
+<p>Use <code>sup</code> for exponents, ordinal endings, and footnote
+markers:</p>
+<pre class="html"><code>&lt;p&gt;The area of a square with side length 4 is 4&lt;sup&gt;2&lt;/sup&gt; = 16.&lt;/p&gt;
+&lt;p&gt;The game is on December 19&lt;sup&gt;th&lt;/sup&gt;.&lt;/p&gt;</code></pre>
+<p>Use <code>sub</code> for chemical formulas and math notation with
+subscripts:</p>
+<pre class="html"><code>&lt;p&gt;Plants take in CO&lt;sub&gt;2&lt;/sub&gt; and release O&lt;sub&gt;2&lt;/sub&gt;.&lt;/p&gt;
+&lt;p&gt;The first term of the sequence is a&lt;sub&gt;1&lt;/sub&gt; = 3.&lt;/p&gt;</code></pre>
+<h3 id="showing-edits-ins-del-and-s">Showing edits: <code>ins</code>,
+<code>del</code>, and <code>s</code></h3>
+<p>Sometimes you want to show that content changed. HTML has three
+elements for that.</p>
+<ul>
+<li><code>del</code> marks text that has been <strong>deleted</strong>
+from a document. It usually appears with a line through it.</li>
+<li><code>ins</code> marks text that has been <strong>inserted</strong>.
+It usually appears underlined.</li>
+<li><code>s</code> marks text that is <strong>no longer accurate or
+relevant</strong>, but wasn’t technically removed as an edit. Think of
+an old price.</li>
+</ul>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Student Store Sale&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Store&lt;/h1&gt;
+  &lt;p&gt;Huskies hoodie: &lt;s&gt;$40&lt;/s&gt; $32 this week only!&lt;/p&gt;
+  &lt;h2&gt;Schedule Update&lt;/h2&gt;
+  &lt;p&gt;The winter concert is on &lt;del&gt;Tuesday&lt;/del&gt; &lt;ins&gt;Thursday&lt;/ins&gt; at 7 pm.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The difference between <code>del</code> and <code>s</code> is subtle.
+Use <code>del</code> when you’re tracking edits to a document (like
+corrections in a schedule or a group essay). Use <code>s</code> when the
+information is just outdated, like the original price beside a sale
+price.</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Many screen readers don’t
+announce strikethrough or underline by default. Make sure the meaning
+still comes through in words. In the sale example, “$40 $32 this week
+only” might be read flatly. Writing “was $40, now $32” in the text keeps
+everyone on the same page.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> <code>sup</code> and <code>sub</code>
+raise and lower text for math, chemistry, and dates. <code>del</code>
+and <code>ins</code> show edits, while <code>s</code> marks information
+that is no longer accurate.</p>
+</blockquote>
+<h2 id="semantic-text-quotes-abbreviations-citations-and-more">2.5
+Semantic Text: Quotes, Abbreviations, Citations, and More</h2>
+<p><strong>Semantic</strong> means “related to meaning.” Semantic
+elements tell the browser exactly what kind of text something is.
+Readers might not see a big difference, but browsers, search engines,
+translation tools, and screen readers do.</p>
+<h3 id="quotations-blockquote-and-q">Quotations: <code>blockquote</code>
+and <code>q</code></h3>
+<p>Use <code>blockquote</code> for a longer quote that stands as its own
+block, usually a paragraph or more. Browsers indent it by default. You
+can add a <code>cite</code> attribute with the URL of the source.</p>
+<p>Use <code>q</code> for a short quote inside a sentence. Browsers add
+quotation marks automatically, so don’t type your own.</p>
+<pre class="html"><code>&lt;blockquote cite=&quot;https://example.org/speeches/graduation&quot;&gt;
+  &lt;p&gt;Don&#39;t wait until you feel ready. Nobody feels ready. Start anyway, and get ready along the way.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Our principal ended the assembly with &lt;q&gt;Be the reason someone&#39;s day gets better.&lt;/q&gt;&lt;/p&gt;</code></pre>
+<p>(The graduation quote is invented for this example. When you quote
+real people, quote them exactly and give credit.)</p>
+<h3 id="abbreviations-abbr">Abbreviations: <code>abbr</code></h3>
+<p>The <code>abbr</code> element marks an abbreviation or acronym. Add a
+<code>title</code> attribute with the full version. Many browsers show
+it as a tooltip when you hover.</p>
+<pre class="html"><code>&lt;p&gt;Our robot qualified for the &lt;abbr title=&quot;Minnesota State High School League&quot;&gt;MSHSL&lt;/abbr&gt; tournament.&lt;/p&gt;</code></pre>
+<p>Even better, spell out the full term in the text the first time it
+appears, since tooltips don’t work on touchscreens and aren’t always
+read by screen readers:</p>
+<pre class="html"><code>&lt;p&gt;The Minnesota State High School League (&lt;abbr title=&quot;Minnesota State High School League&quot;&gt;MSHSL&lt;/abbr&gt;) runs the tournament.&lt;/p&gt;</code></pre>
+<h3 id="citing-a-work-cite">Citing a work: <code>cite</code></h3>
+<p>The <code>cite</code> element marks the <strong>title of a creative
+work</strong>: a book, song, movie, game, painting, or article. Browsers
+usually show it in italics.</p>
+<pre class="html"><code>&lt;p&gt;For English class we&#39;re reading &lt;cite&gt;The Hate U Give&lt;/cite&gt; by Angie Thomas.&lt;/p&gt;
+&lt;p&gt;My favorite track on the album is &lt;cite&gt;Golden Hour&lt;/cite&gt;.&lt;/p&gt;</code></pre>
+<p>Careful: there’s a <code>cite</code> <em>element</em> (for titles of
+works) and a <code>cite</code> <em>attribute</em> (on
+<code>blockquote</code>, <code>q</code>, <code>del</code>, and
+<code>ins</code>, holding a source URL). They share a name but do
+different jobs.</p>
+<h3 id="defining-a-term-dfn">Defining a term: <code>dfn</code></h3>
+<p>The <code>dfn</code> element marks a term at the place where it’s
+being <strong>defined</strong>. Use it once, where you explain the term,
+not every time the word appears.</p>
+<pre class="html"><code>&lt;p&gt;A &lt;dfn&gt;pixel&lt;/dfn&gt; is the smallest dot of color a screen can display.&lt;/p&gt;</code></pre>
+<h3 id="contact-information-address">Contact information:
+<code>address</code></h3>
+<p>The <code>address</code> element holds <strong>contact
+information</strong> for the person or group responsible for a page or
+article: email, phone, mailing address, or social links. Despite its
+name, it’s not for any random address, like the location of a store in a
+list of stores.</p>
+<pre class="html"><code>&lt;address&gt;
+  Owatonna High School Web Design&lt;br&gt;
+  Questions about this site? Email
+  &lt;a href=&quot;mailto:webdesign@example.org&quot;&gt;webdesign@example.org&lt;/a&gt;.
+&lt;/address&gt;</code></pre>
+<h3 id="worked-example-putting-it-all-together">Worked example: putting
+it all together</h3>
+<p>Here’s a complete page that uses many of the elements from this
+chapter. Read the code first and predict what each part will look like,
+then try it.</p>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Book Review: The Hate U Give | Lit Club&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lit Club Review: &lt;cite&gt;The Hate U Give&lt;/cite&gt;&lt;/h1&gt;
+  &lt;p&gt;Reviewed by the Owatonna High School Lit Club, December meeting.&lt;/p&gt;
+
+  &lt;h2&gt;What It&#39;s About&lt;/h2&gt;
+  &lt;p&gt;The novel follows Starr, a teenager who moves between two very different worlds: her neighborhood and her private school. After she witnesses a tragedy, she has to decide whether to speak up.&lt;/p&gt;
+
+  &lt;h2&gt;Why We Recommend It&lt;/h2&gt;
+  &lt;p&gt;The writing is &lt;em&gt;honest&lt;/em&gt;, funny in places, and hard to put down. Several members finished it in a weekend.&lt;/p&gt;
+  &lt;blockquote&gt;
+    &lt;p&gt;I didn&#39;t expect a book to make me think about my own friend group this much.&lt;/p&gt;
+  &lt;/blockquote&gt;
+  &lt;p&gt;That comment from one member sums up our discussion. Another member called it &lt;q&gt;the best assigned book I&#39;ve ever read.&lt;/q&gt;&lt;/p&gt;
+
+  &lt;h2&gt;Discussion Words&lt;/h2&gt;
+  &lt;p&gt;We talked about &lt;dfn&gt;code-switching&lt;/dfn&gt;: changing the way you speak or act depending on who you&#39;re with.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Content note:&lt;/strong&gt; the book includes violence and strong language.&lt;/p&gt;
+
+  &lt;hr&gt;
+  &lt;p&gt;Next month&#39;s pick has moved from &lt;del&gt;January 8&lt;/del&gt; &lt;ins&gt;January 15&lt;/ins&gt;.&lt;/p&gt;
+
+  &lt;address&gt;
+    Lit Club, Room 118.
+    Contact the club at &lt;a href=&quot;mailto:litclub@example.org&quot;&gt;litclub@example.org&lt;/a&gt;.
+  &lt;/address&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Notice that most of the page is just <code>h1</code>,
+<code>h2</code>, and <code>p</code>. Semantic elements are like spices:
+a little in the right place goes a long way.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Semantic elements such as
+<code>blockquote</code>, <code>q</code>, <code>abbr</code>,
+<code>cite</code>, <code>dfn</code>, and <code>address</code> describe
+what kind of text something is, which helps browsers, search engines,
+and assistive technology understand your page.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Heading</td>
+<td>An element (<code>h1</code>–<code>h6</code>) that titles a page or
+section; together they form an outline.</td>
+</tr>
+<tr class="even">
+<td>Paragraph</td>
+<td>A <code>p</code> element containing a block of related
+sentences.</td>
+</tr>
+<tr class="odd">
+<td>Whitespace collapsing</td>
+<td>The browser’s rule of treating any run of spaces, tabs, and line
+breaks as one space.</td>
+</tr>
+<tr class="even">
+<td>Line break</td>
+<td>The <code>br</code> element, used when a line break is part of the
+content, like in a poem or address.</td>
+</tr>
+<tr class="odd">
+<td>Thematic break</td>
+<td>The <code>hr</code> element, marking a change of topic within a
+section.</td>
+</tr>
+<tr class="even">
+<td>Semantic markup</td>
+<td>HTML chosen to describe what content means, not how it looks.</td>
+</tr>
+<tr class="odd">
+<td>strong</td>
+<td>Marks text of strong importance, seriousness, or urgency.</td>
+</tr>
+<tr class="even">
+<td>em</td>
+<td>Marks stress emphasis that changes the meaning of a sentence.</td>
+</tr>
+<tr class="odd">
+<td>Superscript</td>
+<td>Text raised above the line with <code>sup</code>, as in exponents or
+“19th”.</td>
+</tr>
+<tr class="even">
+<td>Subscript</td>
+<td>Text lowered below the line with <code>sub</code>, as in CO₂.</td>
+</tr>
+<tr class="odd">
+<td>blockquote</td>
+<td>A longer, block-level quotation from another source.</td>
+</tr>
+<tr class="even">
+<td>q</td>
+<td>A short quotation inside a sentence; the browser adds quotation
+marks.</td>
+</tr>
+<tr class="odd">
+<td>abbr</td>
+<td>Marks an abbreviation or acronym; its <code>title</code> attribute
+gives the full form.</td>
+</tr>
+<tr class="even">
+<td>cite</td>
+<td>Marks the title of a creative work, such as a book, song, or
+film.</td>
+</tr>
+<tr class="odd">
+<td>dfn</td>
+<td>Marks a term at the place where it is defined.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>You type <code>&lt;p&gt;Hello      world&lt;/p&gt;</code> with many
+spaces between the words. What does the browser display?
+<ul>
+<li>A. Hello world (with all the spaces)</li>
+<li>B. Hello world (one space)</li>
+<li>C. Helloworld (no space)</li>
+<li>D. An error message</li>
+</ul></li>
+<li>Which heading structure follows good practice?
+<ul>
+<li>A. <code>h1</code>, <code>h1</code>, <code>h1</code></li>
+<li>B. <code>h1</code>, <code>h4</code>, <code>h6</code></li>
+<li>C. <code>h1</code>, <code>h2</code>, <code>h3</code>,
+<code>h2</code></li>
+<li>D. <code>h3</code>, <code>h1</code>, <code>h2</code></li>
+</ul></li>
+<li>Which element best marks a safety warning in a lab instruction page?
+<ul>
+<li>A. <code>b</code></li>
+<li>B. <code>i</code></li>
+<li>C. <code>strong</code></li>
+<li>D. <code>cite</code></li>
+</ul></li>
+<li>In the sentence “I said meet at <em>seven</em>, not eight,” which
+element fits the stressed word?
+<ul>
+<li>A. <code>em</code></li>
+<li>B. <code>i</code></li>
+<li>C. <code>dfn</code></li>
+<li>D. <code>sub</code></li>
+</ul></li>
+<li>How should you write the formula for water, H₂O?
+<ul>
+<li>A. <code>H&lt;sup&gt;2&lt;/sup&gt;O</code></li>
+<li>B. <code>H&lt;sub&gt;2&lt;/sub&gt;O</code></li>
+<li>C. <code>H&lt;small&gt;2&lt;/small&gt;O</code></li>
+<li>D. <code>H&lt;br&gt;2O</code></li>
+</ul></li>
+<li>A store page shows an old price next to a new sale price. Which
+element suits the old price?
+<ul>
+<li>A. <code>del</code></li>
+<li>B. <code>ins</code></li>
+<li>C. <code>s</code></li>
+<li>D. <code>q</code></li>
+</ul></li>
+<li>Which element is meant for the title of a movie?
+<ul>
+<li>A. <code>cite</code></li>
+<li>B. <code>q</code></li>
+<li>C. <code>abbr</code></li>
+<li>D. <code>address</code></li>
+</ul></li>
+<li>What is the main reason to use <code>abbr</code> with a
+<code>title</code> attribute?
+<ul>
+<li>A. To make the text bold</li>
+<li>B. To provide the full form of an abbreviation</li>
+<li>C. To add quotation marks</li>
+<li>D. To create a link</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Outline first.</strong> Choose a topic you know well (a
+video game, a sport, a recipe, a place in town). Write only the headings
+for a page about it, using <code>h1</code>, <code>h2</code>, and
+<code>h3</code>, with at least two <code>h2</code> sections and two
+<code>h3</code> subsections. Then fill each section with at least one
+paragraph.</p></li>
+<li><p><strong>Poem page.</strong> Write or choose a short poem in the
+public domain (or write your own haiku) and display it so each line
+breaks where it should. Use <code>br</code> correctly, give the poem a
+heading, and add a <code>cite</code> for the poem’s title if you mention
+it in a sentence.</p></li>
+<li><p><strong>Emphasis remix.</strong> Write one sentence and copy it
+four times. Use <code>em</code> on a different word each time, so each
+version means something different. Under each, write a short paragraph
+explaining the new meaning.</p></li>
+<li><p><strong>Science and math notes.</strong> Build a “Quick
+Reference” page with at least three chemical formulas using
+<code>sub</code>, three expressions with exponents using
+<code>sup</code>, and one term defined with <code>dfn</code>.</p></li>
+<li><p><strong>Changelog.</strong> Make a page for a fictional school
+event whose details changed twice. Use <code>del</code> and
+<code>ins</code> to show the changes to the date and location, and use
+<code>s</code> for an outdated ticket price. Make sure the meaning is
+clear in words, not only through strikethrough.</p></li>
+<li><p><strong>Semantic review page.</strong> Write a short review of a
+book, song, show, or game you like. Include a <code>blockquote</code>, a
+<code>q</code>, a <code>cite</code>, at least one <code>abbr</code> with
+a <code>title</code>, a <code>strong</code> for something important, and
+an <code>address</code> with contact info for the page author (use a
+made-up email ending in <code>@example.org</code>).</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — Browsers collapse runs of whitespace into a
+single space.</li>
+<li><strong>C</strong> — It has one <code>h1</code>, doesn’t skip levels
+going down, and returns to <code>h2</code> for a new section.</li>
+<li><strong>C</strong> — A safety warning has strong importance, which
+is exactly what <code>strong</code> means.</li>
+<li><strong>A</strong> — <code>em</code> marks stress emphasis, the word
+you’d say differently aloud.</li>
+<li><strong>B</strong> — The 2 in H₂O sits below the line, so it’s
+subscript.</li>
+<li><strong>C</strong> — <code>s</code> marks information that’s no
+longer accurate, like a replaced price.</li>
+<li><strong>A</strong> — <code>cite</code> marks the title of a creative
+work such as a movie.</li>
+<li><strong>B</strong> — The <code>title</code> attribute on
+<code>abbr</code> gives the full, spelled-out form.</li>
+</ol>
+<div class="pager"><a href="web-ch01.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch03.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

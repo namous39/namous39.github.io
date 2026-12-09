@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Styling Lists, Tables, and Forms | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e34f26">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e34f26"><div class="pager"><a href="web-ch13.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch15.html">Next chapter &rarr;</a></div><h1 id="chapter-14-styling-lists-tables-and-forms">Chapter 14: Styling
+Lists, Tables, and Forms</h1>
+<blockquote>
+<p><strong>AP CSP Big Ideas:</strong> CRD — Creative Development; DAT —
+Data; IOC — Impact of Computing</p>
+</blockquote>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Change and remove list markers with <code>list-style-type</code>,
+<code>list-style-position</code>, and the <code>::marker</code>
+pseudo-element.</li>
+<li>Turn an unordered list of links into an accessible horizontal
+navigation bar.</li>
+<li>Style data tables with borders, <code>border-collapse</code>,
+padding, alignment, and zebra stripes using
+<code>:nth-child()</code>.</li>
+<li>Style text inputs, select menus, and buttons so they look consistent
+across browsers.</li>
+<li>Design clear hover, focus, invalid, and disabled states, and choose
+the right <code>cursor</code>.</li>
+<li>Apply accessibility rules for forms: visible labels, strong focus
+indicators, large targets, and errors that do not rely on color
+alone.</li>
+</ul>
+<h2 id="styling-lists">14.1 Styling Lists</h2>
+<p>Lists show up everywhere on the web: steps in a recipe, items in a
+shopping cart, links in a menu, comments under a post. Browsers give
+lists a default style (bullets or numbers, plus left padding), and CSS
+lets you change all of it.</p>
+<h3 id="list-style-type">list-style-type</h3>
+<p><code>list-style-type</code> changes the marker. Some common
+values:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Looks like</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>disc</code></td>
+<td>●</td>
+<td>default for <code>&lt;ul&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>circle</code></td>
+<td>○</td>
+<td>nested lists</td>
+</tr>
+<tr class="odd">
+<td><code>square</code></td>
+<td>■</td>
+<td>variety</td>
+</tr>
+<tr class="even">
+<td><code>decimal</code></td>
+<td>1. 2. 3.</td>
+<td>default for <code>&lt;ol&gt;</code></td>
+</tr>
+<tr class="odd">
+<td><code>decimal-leading-zero</code></td>
+<td>01. 02. 03.</td>
+<td>stylish step lists</td>
+</tr>
+<tr class="even">
+<td><code>lower-alpha</code></td>
+<td>a. b. c.</td>
+<td>outlines, sub-steps</td>
+</tr>
+<tr class="odd">
+<td><code>upper-roman</code></td>
+<td>I. II. III.</td>
+<td>formal outlines</td>
+</tr>
+<tr class="even">
+<td><code>none</code></td>
+<td>(nothing)</td>
+<td>menus and custom lists</td>
+</tr>
+</tbody>
+</table>
+<p>You can even use any text in quotes as a marker:</p>
+<pre class="css"><code>.checklist {
+  list-style-type: &quot;✔ &quot;;
+}</code></pre>
+<h3 id="list-style-position">list-style-position</h3>
+<p>By default, markers sit <strong>outside</strong> the text block,
+hanging in the left padding. With <code>inside</code>, the marker
+becomes part of the first line, and wrapped lines slide under it.</p>
+<pre class="text"><code>outside (default):          inside:
+•  Bring water, sunscreen,  • Bring water, sunscreen,
+   and a hat.                 and a hat.  &lt;- wraps under
+                            the marker&#39;s left edge</code></pre>
+<pre class="css"><code>.notes {
+  list-style-position: inside;
+}</code></pre>
+<h3 id="styling-the-marker-with-marker">Styling the marker with
+::marker</h3>
+<p>The <code>::marker</code> pseudo-element lets you style just the
+bullet or number, without touching the text:</p>
+<pre class="css"><code>.steps li::marker {
+  color: #c2410c;
+  font-weight: 700;
+}</code></pre>
+<p>Only a few properties work on <code>::marker</code>, mainly color,
+font properties, and <code>content</code>, but that is enough for most
+designs.</p>
+<h3 id="the-list-style-shorthand-and-resetting-lists">The list-style
+shorthand and resetting lists</h3>
+<p><code>list-style</code> combines type and position:
+<code>list-style: square inside;</code>. You will often see this reset,
+used whenever a list is not meant to look like a list:</p>
+<pre class="css"><code>.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+<p>The <code>padding: 0</code> matters. Browsers add left padding to
+lists (usually 40px) to make room for markers. Without markers, that
+space looks like a mysterious indent.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Use <code>list-style-type</code> and
+<code>::marker</code> to restyle bullets and numbers, and
+<code>list-style: none</code> plus zero margin and padding when a list
+should not look like a list.</p>
+</blockquote>
+<h2 id="building-a-navigation-bar-from-a-list">14.2 Building a
+Navigation Bar from a List</h2>
+<p>Why build a menu out of a list? Because a menu <em>is</em> a list: a
+list of places you can go. Screen readers announce “list, 4 items,”
+which tells users how many choices there are before they start. Wrapping
+it in <code>&lt;nav&gt;</code> adds a landmark so they can jump straight
+to it.</p>
+<h3 id="step-1-the-html">Step 1: The HTML</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;OHS Theater Department&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;nav.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;site-header&quot;&gt;
+    &lt;p class=&quot;logo&quot;&gt;OHS Theater&lt;/p&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;ul class=&quot;nav-list&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;index.html&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;shows.html&quot;&gt;Shows&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;auditions.html&quot;&gt;Auditions&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;tickets.html&quot;&gt;Tickets&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The <code>aria-current="page"</code> attribute tells assistive
+technology which link is the current page. We will also use it as a
+styling hook.</p>
+<h3 id="step-2-the-css">Step 2: The CSS</h3>
+<pre class="css"><code>/* nav.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+}
+
+.site-header {
+  padding: 1rem;
+  background-color: #1e3a8a;        /* navy: white on it = 10.36:1 */
+}
+
+.logo {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 1. Remove the list look */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Put the items side by side */
+.nav-list li {
+  display: inline-block;
+}
+
+/* 3. Make each link a comfortable, clickable block */
+.nav-list a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+/* 4. Interaction states */
+.nav-list a:hover {
+  background-color: rgb(255 255 255 / 0.15);
+  text-decoration: underline;
+}
+
+.nav-list a:focus-visible {
+  outline: 3px solid #fef3c7;
+  outline-offset: 2px;
+}
+
+/* 5. Show where you are */
+.nav-list a[aria-current=&quot;page&quot;] {
+  background-color: #ffffff;
+  color: #1e3a8a;                   /* 10.36:1 */
+}</code></pre>
+<h3 id="why-each-step-matters">Why each step matters</h3>
+<ol type="1">
+<li><strong>Reset</strong> removes bullets and the default indent.</li>
+<li><strong><code>inline-block</code></strong> on each
+<code>&lt;li&gt;</code> lines the items up in a row (you saw this in
+Chapter 13). In a later chapter, you will learn Flexbox, which is the
+more common modern way to do this, but the idea is the same.</li>
+<li><strong><code>display: block</code> and padding on the
+<code>&lt;a&gt;</code></strong> make the <em>whole</em> padded area
+clickable, not just the letters. Bigger targets are easier to hit with a
+finger or a shaky mouse.</li>
+<li><strong>Hover and focus</strong> give feedback. Notice that the
+hover adds an underline too, not just a color change.</li>
+<li><strong>Current page</strong> uses an attribute selector,
+<code>[aria-current="page"]</code>, so the HTML that helps screen
+readers also drives the visual style. Its specificity is (0, 2, 1): one
+class, one attribute, one type. That beats the plain
+<code>.nav-list a</code> at (0, 1, 1), so the current link’s colors
+win.</li>
+</ol>
+<blockquote>
+<p><strong>Key idea:</strong> A navigation bar is a list of links in a
+<code>&lt;nav&gt;</code>. Reset the list, line up the items, make each
+link a big padded target, and style hover, focus, and current-page
+states.</p>
+</blockquote>
+<blockquote>
+<p><strong>Accessibility check:</strong> Tab through the menu. Each link
+should show a clear outline, and the current page should be marked with
+both <code>aria-current</code> and a visual difference.</p>
+</blockquote>
+<h2 id="styling-tables">14.3 Styling Tables</h2>
+<p>Tables are for <strong>data</strong>: things that make sense in rows
+and columns, like a game schedule, a grade breakdown, or club election
+results. (They are not for page layout. That was a 1990s trick, and it
+confuses screen readers.)</p>
+<h3 id="the-starting-table">The starting table</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Girls&#39; Soccer Schedule&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;table.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;table class=&quot;schedule&quot;&gt;
+    &lt;caption&gt;Fall Varsity Soccer Schedule&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Date&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Opponent&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Location&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Score&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Sep 2&lt;/td&gt;&lt;td&gt;Mankato East&lt;/td&gt;&lt;td&gt;Home&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;3–1&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Sep 9&lt;/td&gt;&lt;td&gt;Faribault&lt;/td&gt;&lt;td&gt;Away&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;2–2&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Sep 16&lt;/td&gt;&lt;td&gt;Northfield&lt;/td&gt;&lt;td&gt;Home&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;1–0&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Sep 23&lt;/td&gt;&lt;td&gt;Rochester Mayo&lt;/td&gt;&lt;td&gt;Away&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;0–2&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Sep 30&lt;/td&gt;&lt;td&gt;Albert Lea&lt;/td&gt;&lt;td&gt;Home&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;4–0&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>(The opponents and scores are made up for practice.) Note the
+<code>&lt;caption&gt;</code>, which titles the table for everyone, and
+<code>scope="col"</code>, which tells screen readers each header labels
+a column.</p>
+<h3 id="borders-and-border-collapse">Borders and border-collapse</h3>
+<p>If you add <code>border: 1px solid</code> to table cells, you get a
+“double border” look, because every cell draws its own border with a
+small gap between them. The fix is
+<code>border-collapse: collapse</code> on the table, which merges
+neighboring borders into single lines.</p>
+<pre class="text"><code>border-collapse: separate (default)   border-collapse: collapse
++------++------+                       +------+------+
+| Date || Opp. |                       | Date | Opp. |
++------++------+                       +------+------+
++------++------+                       | Sep2 | Mank |
+| Sep2 || Mank |                       +------+------+
++------++------+</code></pre>
+<h3 id="zebra-stripes-with-nth-child">Zebra stripes with
+:nth-child()</h3>
+<p>Long rows are easy to lose track of. Shading every other row (called
+<strong>zebra striping</strong>) helps the eye follow a row across. The
+<code>:nth-child()</code> pseudo-class does this without adding any
+classes to your HTML:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Selector</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>:nth-child(odd)</code></td>
+<td>1st, 3rd, 5th…</td>
+</tr>
+<tr class="even">
+<td><code>:nth-child(even)</code></td>
+<td>2nd, 4th, 6th…</td>
+</tr>
+<tr class="odd">
+<td><code>:nth-child(3)</code></td>
+<td>only the 3rd</td>
+</tr>
+<tr class="even">
+<td><code>:nth-child(3n)</code></td>
+<td>every 3rd: 3, 6, 9…</td>
+</tr>
+<tr class="odd">
+<td><code>:first-child</code> / <code>:last-child</code></td>
+<td>the first / last</td>
+</tr>
+</tbody>
+</table>
+<p>The formula form <code>an + b</code> works like an algorithm: the
+browser tries n = 0, 1, 2, 3… and matches each resulting position. For
+<code>2n + 1</code>, that gives 1, 3, 5, 7…, which is the same as
+<code>odd</code>.</p>
+<h3 id="the-css">The CSS</h3>
+<pre class="css"><code>/* table.css */
+body {
+  padding: 2rem 1rem;
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+  color: #1f2937;
+}
+
+.schedule {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+}
+
+.schedule caption {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.schedule th,
+.schedule td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid #d1d5db;
+  text-align: left;
+}
+
+.schedule thead th {
+  color: #ffffff;
+  background-color: #0f766e;        /* white on teal = 5.47:1 */
+  border-bottom: 3px solid #1f2937;
+}
+
+.schedule tbody tr:nth-child(even) {
+  background-color: #f3f4f6;        /* light gray stripe */
+}
+
+.schedule tbody tr:hover {
+  background-color: #fef3c7;        /* highlight the row under the pointer */
+}
+
+.schedule .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;  /* digits line up in columns */
+}</code></pre>
+<p>Design tips for tables:</p>
+<ul>
+<li><strong>Align numbers to the right</strong> so place values line up.
+Align text to the left.</li>
+<li><strong>Use padding generously.</strong> Cramped cells are hard to
+scan.</li>
+<li><strong>Keep borders light.</strong> Horizontal lines between rows
+are usually enough; you rarely need every vertical line.</li>
+<li><strong>Stripes should be subtle.</strong> The dark text must still
+meet 4.5:1 on the striped color. (<code>#1f2937</code> on
+<code>#f3f4f6</code> is about 13.3:1, so it is fine.)</li>
+<li>On small screens, wide tables can be wrapped in a
+<code>&lt;div&gt;</code> with <code>overflow-x: auto</code> so the table
+scrolls sideways instead of breaking the page.</li>
+</ul>
+<blockquote>
+<p><strong>Key idea:</strong> Use
+<code>border-collapse: collapse</code>, generous padding, right-aligned
+numbers, and <code>:nth-child(even)</code> stripes to make data tables
+easy to read.</p>
+</blockquote>
+<h2 id="styling-form-controls">14.4 Styling Form Controls</h2>
+<p>Forms are where visitors <em>do</em> things: sign up, search, send a
+message, pay. Each browser and operating system draws form controls a
+little differently, so a bit of CSS goes a long way toward making them
+consistent and friendly.</p>
+<h3 id="font-inheritance-quirk">Font inheritance quirk</h3>
+<p>Here is a surprise: form controls do <strong>not</strong> inherit the
+page’s font by default. Your page might use a nice font, while your
+inputs and buttons use a tiny system font. Fix it once at the top of
+your stylesheet:</p>
+<pre class="css"><code>input,
+select,
+textarea,
+button {
+  font: inherit;
+}</code></pre>
+<h3 id="a-complete-styled-form">A complete, styled form</h3>
+<pre class="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Join the Robotics Team&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;form.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class=&quot;signup&quot; action=&quot;#&quot; method=&quot;post&quot;&gt;
+    &lt;h1&gt;Join the Robotics Team&lt;/h1&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;name&quot;&gt;Full name&lt;/label&gt;
+      &lt;input id=&quot;name&quot; name=&quot;name&quot; type=&quot;text&quot; autocomplete=&quot;name&quot; required&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;email&quot;&gt;School email&lt;/label&gt;
+      &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;
+             required aria-describedby=&quot;email-hint&quot;&gt;
+      &lt;p class=&quot;hint&quot; id=&quot;email-hint&quot;&gt;Use your @isd761.org address.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;grade&quot;&gt;Grade&lt;/label&gt;
+      &lt;select id=&quot;grade&quot; name=&quot;grade&quot;&gt;
+        &lt;option&gt;9&lt;/option&gt;
+        &lt;option&gt;10&lt;/option&gt;
+        &lt;option&gt;11&lt;/option&gt;
+        &lt;option&gt;12&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;why&quot;&gt;Why do you want to join?&lt;/label&gt;
+      &lt;textarea id=&quot;why&quot; name=&quot;why&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;field checkbox&quot;&gt;
+      &lt;input id=&quot;updates&quot; name=&quot;updates&quot; type=&quot;checkbox&quot;&gt;
+      &lt;label for=&quot;updates&quot;&gt;Text me meeting reminders&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Send application&lt;/button&gt;
+    &lt;button type=&quot;button&quot; disabled&gt;Save draft (coming soon)&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>(The email domain in the hint is a placeholder; use your own
+school’s.)</p>
+<pre class="css"><code>/* form.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif;
+  color: #1f2937;
+  background-color: #f9fafb;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.signup {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+/* Labels sit ABOVE their inputs */
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+/* Text-like inputs share one look */
+input[type=&quot;text&quot;],
+input[type=&quot;email&quot;],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #767676;        /* 4.54:1 on white: clearly visible edge */
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+textarea {
+  resize: vertical;                 /* let users make it taller, not wider */
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: #595959;                   /* 7.00:1 on white */
+}
+
+/* Checkbox row: box and label side by side */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+
+.checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #0f766e;           /* recolors the checkmark box */
+}</code></pre>
+<p>(The <code>.checkbox</code> row uses <code>display: flex</code>,
+which you will study properly in the layout chapters. For now, read it
+as “put these side by side, vertically centered, with a gap.”)</p>
+<p>Notice the <strong>border color</strong>. Many designers use a pale
+gray like <code>#d1d5db</code> for input borders, but that is only about
+1.5:1 against white, and some users cannot find the box at all. WCAG
+asks for at least <strong>3:1</strong> for the edges of controls.
+<code>#767676</code> comfortably clears it.</p>
+<h3 id="never-replace-labels-with-placeholders">Never replace labels
+with placeholders</h3>
+<p>It is tempting to skip labels and write
+<code>placeholder="Email"</code> inside the box instead. Do not.
+Placeholder text disappears as soon as someone types, so they forget
+what the field was for. It is usually low-contrast, and some screen
+readers skip it. Use a real <code>&lt;label&gt;</code>; use
+placeholders, if at all, only for example formats like
+<code>name@example.com</code>.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Give form controls
+<code>font: inherit</code>, full-width sizing, comfortable padding,
+clearly visible borders, and a real visible <code>&lt;label&gt;</code>
+above each one.</p>
+</blockquote>
+<h2 id="buttons-states-and-cursors">14.5 Buttons, States, and
+Cursors</h2>
+<p>Form controls change state constantly: hovered, focused, filled in
+wrong, disabled. Each state needs a visual signal.</p>
+<h3 id="styling-buttons">Styling buttons</h3>
+<pre class="css"><code>button {
+  padding: 0.7rem 1.4rem;
+  margin-right: 0.5rem;
+  min-height: 44px;                 /* large enough to tap comfortably */
+  color: #ffffff;
+  background-color: #0f766e;        /* 5.47:1 */
+  border: 2px solid #0f766e;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #115e59;        /* darker teal */
+  border-color: #115e59;
+}
+
+button:active {
+  transform: translateY(1px);       /* tiny &quot;pressed&quot; nudge */
+}
+
+button:disabled {
+  color: #595959;
+  background-color: #e5e7eb;
+  border-color: #d1d5db;
+  cursor: not-allowed;
+}</code></pre>
+<p><code>transform: translateY(1px)</code> moves the button down one
+pixel while it is pressed. You will learn more about transforms later;
+here it simply makes the click feel physical.</p>
+<p>Disabled controls are exempt from WCAG contrast rules, but keeping
+their text readable is still kind. <code>#595959</code> on
+<code>#e5e7eb</code> stays around 5.6:1.</p>
+<h3 id="focus-states-for-every-control">Focus states for every
+control</h3>
+<p>Every input, select, textarea, and button needs a visible focus
+style. Many designers add a thick outline in an accent color:</p>
+<pre class="css"><code>input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #c2410c;       /* burnt orange: 5.18:1 on white */
+  outline-offset: 2px;
+}
+
+/* Text inputs: show focus on click too, not just keyboard */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #1d4ed8;
+}</code></pre>
+<p>Why use <code>outline</code> instead of <code>border</code> for the
+focus ring? Outlines do not take up space in the box model (Chapter 13),
+so the form does not jump around when focus moves.</p>
+<h3 id="validation-states">Validation states</h3>
+<p>When an input has <code>required</code> or <code>type="email"</code>,
+the browser knows whether it is valid. You can style that with
+<code>:invalid</code> and <code>:valid</code>. One problem: a required
+field is “invalid” as soon as the page loads, before the user has typed
+anything, and greeting people with a wall of red is unfriendly. The
+newer <code>:user-invalid</code> pseudo-class only matches
+<em>after</em> the user has interacted with the field.</p>
+<pre class="css"><code>input:user-invalid {
+  border-color: #b91c1c;            /* dark red */
+  border-width: 3px;
+}
+
+input:user-invalid + .hint::before {
+  content: &quot;Check this field: &quot;;
+  font-weight: 700;
+}</code></pre>
+<p>That second rule uses the <code>+</code> combinator, which selects
+the element <em>immediately after</em> another. Here it targets the hint
+right after an invalid email input and adds words in front of it. The
+error now shows through color, a thicker border, <strong>and</strong>
+text, so it does not depend on color alone.</p>
+<h3 id="the-cursor-property">The cursor property</h3>
+<p><code>cursor</code> changes the mouse pointer when it is over an
+element. It is a small but important clue about what will happen:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Pointer</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>auto</code></td>
+<td>browser decides</td>
+<td>most things</td>
+</tr>
+<tr class="even">
+<td><code>pointer</code></td>
+<td>hand</td>
+<td>clickable things that are not links (buttons, custom toggles)</td>
+</tr>
+<tr class="odd">
+<td><code>text</code></td>
+<td>I-beam</td>
+<td>text you can select or type in</td>
+</tr>
+<tr class="even">
+<td><code>not-allowed</code></td>
+<td>circle with a slash</td>
+<td>disabled controls</td>
+</tr>
+<tr class="odd">
+<td><code>wait</code></td>
+<td>spinner</td>
+<td>something is loading</td>
+</tr>
+<tr class="even">
+<td><code>help</code></td>
+<td>arrow with ?</td>
+<td>elements with extra info</td>
+</tr>
+</tbody>
+</table>
+<p>Links already get <code>pointer</code> automatically. Never give
+<code>cursor: pointer</code> to something that does nothing when
+clicked; that is a broken promise.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Every control needs distinct hover, focus,
+active, invalid, and disabled states. Use <code>outline</code> for
+focus, words plus color for errors, and a <code>cursor</code> that tells
+the truth.</p>
+</blockquote>
+<h2 id="an-accessible-form-checklist">14.6 An Accessible Form
+Checklist</h2>
+<p>Before you call any form finished, check it against this list:</p>
+<ol type="1">
+<li><strong>Every input has a visible
+<code>&lt;label&gt;</code></strong> connected with matching
+<code>for</code> and <code>id</code>. Clicking the label should focus
+the input.</li>
+<li><strong>Focus is always visible</strong> on every control, with at
+least 3:1 contrast against its surroundings.</li>
+<li><strong>Control borders</strong> have at least 3:1 contrast against
+the background.</li>
+<li><strong>Text</strong> (labels, hints, button text) has at least
+4.5:1 contrast.</li>
+<li><strong>Targets are large enough.</strong> WCAG 2.2 sets a minimum
+of 24 × 24 CSS pixels; about 44 × 44 is a friendlier goal on touch
+screens.</li>
+<li><strong>Errors use words</strong>, not just a red border, and
+explain how to fix the problem.</li>
+<li><strong>Hints are connected</strong> with
+<code>aria-describedby</code> so screen readers read them.</li>
+<li><strong>The whole form works with only a keyboard</strong>: Tab to
+move, Space to check boxes, Enter to submit.</li>
+<li><strong>Text can be zoomed</strong> to 200% without fields
+overlapping or being cut off. Using <code>rem</code> and
+<code>max-width</code> (Chapters 12 and 13) makes this easy.</li>
+</ol>
+<blockquote>
+<p><strong>Key idea:</strong> A good-looking form that some people
+cannot use is a broken form. Test with your keyboard, check your
+contrast, and label everything.</p>
+</blockquote>
+<blockquote>
+<p><strong>Accessibility check:</strong> Turn on your device’s screen
+reader (VoiceOver on Mac/iPhone, Narrator on Windows, ChromeVox on
+Chromebook, TalkBack on Android) and fill out your own form with your
+eyes closed for one minute. You will find problems no checklist
+catches.</p>
+</blockquote>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>list-style-type</code></td>
+<td>Sets the marker for list items, such as <code>disc</code>,
+<code>decimal</code>, or <code>none</code>.</td>
+</tr>
+<tr class="even">
+<td><code>list-style-position</code></td>
+<td>Places list markers <code>outside</code> (default) or
+<code>inside</code> the text block.</td>
+</tr>
+<tr class="odd">
+<td><code>::marker</code></td>
+<td>A pseudo-element that selects a list item’s bullet or number for
+styling.</td>
+</tr>
+<tr class="even">
+<td>Navigation bar</td>
+<td>A group of main site links, usually a list inside
+<code>&lt;nav&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>aria-current</code></td>
+<td>An attribute that tells assistive technology which link represents
+the current page.</td>
+</tr>
+<tr class="even">
+<td><code>border-collapse</code></td>
+<td>A table property; <code>collapse</code> merges adjacent cell borders
+into single lines.</td>
+</tr>
+<tr class="odd">
+<td>Zebra striping</td>
+<td>Shading alternate table rows to make rows easier to follow.</td>
+</tr>
+<tr class="even">
+<td><code>:nth-child()</code></td>
+<td>A pseudo-class that selects elements by their position among
+siblings.</td>
+</tr>
+<tr class="odd">
+<td><code>font: inherit</code></td>
+<td>Makes form controls use the same font as the surrounding page.</td>
+</tr>
+<tr class="even">
+<td>Placeholder</td>
+<td>Hint text inside an empty input that disappears when typing starts;
+not a label.</td>
+</tr>
+<tr class="odd">
+<td><code>:user-invalid</code></td>
+<td>A pseudo-class matching an invalid field only after the user has
+interacted with it.</td>
+</tr>
+<tr class="even">
+<td><code>:disabled</code></td>
+<td>A pseudo-class matching form controls that cannot be used.</td>
+</tr>
+<tr class="odd">
+<td><code>cursor</code></td>
+<td>A property that sets the mouse pointer’s appearance over an
+element.</td>
+</tr>
+<tr class="even">
+<td>Outline</td>
+<td>A line drawn outside an element’s border that does not take up
+layout space; ideal for focus rings.</td>
+</tr>
+<tr class="odd">
+<td>Target size</td>
+<td>The clickable or tappable area of a control.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>Which rule removes bullets <em>and</em> the default left indent from
+a list?
+<ul>
+<li>A. <code>ul { list-style: none; }</code></li>
+<li>B. <code>ul { list-style: none; margin: 0; padding: 0; }</code></li>
+<li>C. <code>ul { display: none; }</code></li>
+<li>D. <code>ul { list-style-position: inside; }</code></li>
+</ul></li>
+<li>Why is a navigation menu usually built from a
+<code>&lt;ul&gt;</code> inside a <code>&lt;nav&gt;</code>?
+<ul>
+<li>A. Lists load faster than links.</li>
+<li>B. Browsers require it for links to work.</li>
+<li>C. It describes the menu as a set of choices, which helps
+screen-reader users and keeps HTML meaningful.</li>
+<li>D. It is the only way to make links horizontal.</li>
+</ul></li>
+<li>In a nav bar, why set the <code>&lt;a&gt;</code> elements to
+<code>display: block</code> with padding?
+<ul>
+<li>A. To make the whole padded area clickable, creating a bigger
+target.</li>
+<li>B. To hide the underline.</li>
+<li>C. To make the text bold.</li>
+<li>D. To stack the links vertically on every screen.</li>
+</ul></li>
+<li>Which property merges doubled table cell borders into single lines?
+<ul>
+<li>A. <code>border-spacing: 0</code></li>
+<li>B. <code>border-style: single</code></li>
+<li>C. <code>border-collapse: collapse</code></li>
+<li>D. <code>table-layout: fixed</code></li>
+</ul></li>
+<li>Which selector shades the 2nd, 4th, and 6th rows of a table body?
+<ul>
+<li>A. <code>tbody tr:nth-child(odd)</code></li>
+<li>B. <code>tbody tr:nth-child(2n)</code></li>
+<li>C. <code>tbody tr:nth-child(2)</code></li>
+<li>D. <code>tbody tr:first-child</code></li>
+</ul></li>
+<li>What is the specificity of
+<code>.nav-list a[aria-current="page"]</code>?
+<ul>
+<li>A. (0, 1, 1)</li>
+<li>B. (1, 1, 1)</li>
+<li>C. (0, 2, 1)</li>
+<li>D. (0, 1, 2)</li>
+</ul></li>
+<li>Why is it a bad idea to use only a placeholder instead of a
+<code>&lt;label&gt;</code>?
+<ul>
+<li>A. Placeholders cannot contain text.</li>
+<li>B. The placeholder disappears when the user types, is often
+low-contrast, and may not be announced reliably.</li>
+<li>C. Placeholders make the form submit twice.</li>
+<li>D. Labels are required for CSS to apply.</li>
+</ul></li>
+<li>Which <code>cursor</code> value best fits a disabled button?
+<ul>
+<li>A. <code>pointer</code></li>
+<li>B. <code>text</code></li>
+<li>C. <code>wait</code></li>
+<li>D. <code>not-allowed</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p><strong>Custom lists.</strong> Build a page with three lists: a
+recipe’s steps with <code>decimal-leading-zero</code> numbers colored by
+<code>::marker</code>, a packing list with a custom string marker like
+<code>"☐ "</code>, and an outline using <code>upper-roman</code>, then
+nested <code>lower-alpha</code>. Use
+<code>list-style-position: inside</code> on one of them and describe the
+difference.</p></li>
+<li><p><strong>Your site’s nav bar.</strong> Build a navigation bar for
+a five-page personal or club site. It must use <code>&lt;nav&gt;</code>
+and <code>&lt;ul&gt;</code>, show a current-page style using
+<code>aria-current="page"</code>, have clear hover and
+<code>:focus-visible</code> states, and give each link at least 44px of
+height. Test it using only the keyboard.</p></li>
+<li><p><strong>Vertical sidebar menu.</strong> Restyle your nav bar from
+Problem 2 as a vertical sidebar by changing only the CSS. Add a thin
+border between items, but not after the last one (hint:
+<code>:last-child</code>).</p></li>
+<li><p><strong>Data table.</strong> Pick real data you care about (your
+class schedule, a sports team’s stats, prices of three phones). Build a
+table with a <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>,
+<code>scope</code> attributes, <code>border-collapse</code>, zebra
+stripes, a hover highlight, and right-aligned numbers. Wrap it so it
+scrolls sideways on narrow screens.</p></li>
+<li><p><strong>Form makeover.</strong> Start with an unstyled contact
+form (name, email, topic dropdown, message, a checkbox, and a submit
+button). Style it using everything from 14.4 and 14.5. Include
+<code>:user-invalid</code> styling that adds words, not just color.
+Record the contrast ratio of your input borders, label text, and focus
+outline in comments.</p></li>
+<li><p><strong>Accessibility audit.</strong> Trade forms with a partner.
+Use the checklist in 14.6 to audit their form, plus a screen reader test
+of at least one minute. Write three specific, kind, actionable
+suggestions, then fix the issues your partner finds in yours.</p></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<ol type="1">
+<li><strong>B</strong> — <code>list-style: none</code> removes markers,
+but browsers also add margin and left padding to lists, so those must be
+zeroed too.</li>
+<li><strong>C</strong> — A list conveys “a set of related choices” and
+its item count to assistive technology; <code>&lt;nav&gt;</code> adds a
+landmark.</li>
+<li><strong>A</strong> — Block display plus padding expands the
+clickable area to the full padded box.</li>
+<li><strong>C</strong> — <code>border-collapse: collapse</code> merges
+adjoining cell borders into one.</li>
+<li><strong>B</strong> — <code>2n</code> matches positions 2, 4, 6…, the
+same as <code>even</code>.</li>
+<li><strong>C</strong> — One class (<code>.nav-list</code>) plus one
+attribute selector gives B = 2; one type selector (<code>a</code>) gives
+C = 1: (0, 2, 1).</li>
+<li><strong>B</strong> — Placeholders vanish while typing, are usually
+faint, and are not a reliable substitute for a visible, connected
+label.</li>
+<li><strong>D</strong> — <code>not-allowed</code> signals that the
+control cannot be used right now.</li>
+</ol>
+<div class="pager"><a href="web-ch13.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch15.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
