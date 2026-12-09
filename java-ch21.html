@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 21: Stacks and Queues | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch20.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch22.html">Next chapter &rarr;</a></div><h1 id="chapter-21-stacks-and-queues">Chapter 21: Stacks and Queues</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>Walk into the Owatonna High School cafeteria at lunch and you will
+see two data structures before you pick up a fork. The trays sit in a
+spring-loaded stack: the last tray set down is the first one taken. The
+students waiting for food stand in a queue: first in line, first served.
+Neither structure lets you reach into the middle, and that restriction
+is exactly what makes them fast and easy to reason about. In this
+chapter you will build both, use the library versions, and apply them to
+bracket checking, undo buttons, and a checkout line simulation.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Describe the stack (LIFO) and queue (FIFO) abstract data types and
+their core operations.</li>
+<li>Implement a generic stack using an <code>ArrayList</code> and a
+queue using a circular array.</li>
+<li>Use <code>ArrayDeque</code>, <code>LinkedList</code>, and the
+<code>Deque</code> and <code>Queue</code> interfaces.</li>
+<li>Apply stacks to bracket checking, postfix evaluation, and
+undo/redo.</li>
+<li>Apply a queue to simulate a waiting line.</li>
+</ul>
+<h2 id="abstract-data-types">21.1 Abstract Data Types</h2>
+<p>An <strong>abstract data type (ADT)</strong> describes <em>what</em>
+a collection can do without saying <em>how</em> it stores its data. A
+“list” is an ADT; <code>ArrayList</code> and the linked list from
+Chapter 20 are two implementations of it. Users need only the
+operations; the implementer chooses storage that makes them fast.</p>
+<p>Stacks and queues <em>limit</em> access on purpose.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ADT</th>
+<th>Order</th>
+<th>Add</th>
+<th>Remove</th>
+<th>Look without removing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stack</td>
+<td>Last in, first out (LIFO)</td>
+<td><code>push</code></td>
+<td><code>pop</code></td>
+<td><code>peek</code></td>
+</tr>
+<tr class="even">
+<td>Queue</td>
+<td>First in, first out (FIFO)</td>
+<td><code>enqueue</code> (Java:
+<code>offer</code>/<code>add</code>)</td>
+<td><code>dequeue</code> (Java:
+<code>poll</code>/<code>remove</code>)</td>
+<td><code>peek</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both also provide <code>isEmpty</code>, and usually
+<code>size</code>.</p>
+<h2 id="stacks">21.2 Stacks</h2>
+<h3 id="the-operations">The operations</h3>
+<p>A <strong>stack</strong> keeps items in a pile. <code>push(x)</code>
+puts <code>x</code> on the <strong>top</strong>. <code>pop()</code>
+removes and returns the top item. <code>peek()</code> returns the top
+item but leaves it in place. You cannot see anything below the top
+without popping first.</p>
+<p>Suppose we push 4, then 7, then 2, then pop once. The stack, written
+bottom to top, changes like this:</p>
+<pre><code>push 4   -&gt;  [4]
+push 7   -&gt;  [4, 7]
+push 2   -&gt;  [4, 7, 2]
+pop      -&gt;  [4, 7]      (returns 2)</code></pre>
+<h3 id="building-a-stack-with-an-arraylist">Building a stack with an
+ArrayList</h3>
+<p>Where should the top go? At index 0, every push and pop would shift
+all other elements: O(n). At the <em>end</em>, <code>add</code> and
+<code>remove(size() - 1)</code> touch only the last slot: O(1). So the
+end of the list is the top.</p>
+<pre class="java"><code>import java.util.ArrayList;
+import java.util.NoSuchElementException;
+
+/** A last-in, first-out stack backed by an ArrayList. */
+public class ArrayStack&lt;E&gt; {
+    private ArrayList&lt;E&gt; items = new ArrayList&lt;E&gt;();
+
+    /** Places item on top of the stack. */
+    public void push(E item) {
+        items.add(item);                     // top = end of the list
+    }
+
+    /** Removes and returns the top item. */
+    public E pop() {
+        if (isEmpty()) {
+            throw new NoSuchElementException(&quot;pop on empty stack&quot;);
+        }
+        return items.remove(items.size() - 1);
+    }
+
+    /** Returns the top item without removing it. */
+    public E peek() {
+        if (isEmpty()) {
+            throw new NoSuchElementException(&quot;peek on empty stack&quot;);
+        }
+        return items.get(items.size() - 1);
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+    public int size() {
+        return items.size();
+    }
+}</code></pre>
+<p>The class is <strong>generic</strong>: <code>E</code> is whatever
+element type the user chooses. Popping an empty stack is a caller’s bug,
+so we throw <code>NoSuchElementException</code>.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Calling <code>pop()</code> twice per
+loop pass, once in the condition and once in the body. Each call removes
+an item, so you skip every other one. Test with <code>isEmpty()</code>
+and pop once.</p>
+</blockquote>
+<h3 id="the-library-versions">The library versions</h3>
+<p>Java’s old <code>java.util.Stack</code> class lets you reach into the
+middle (it extends <code>Vector</code>), which defeats the point. Modern
+Java code uses the <strong><code>Deque</code></strong> interface
+(“double-ended queue,” pronounced “deck”) with the
+<code>ArrayDeque</code> class:</p>
+<pre class="java"><code>Deque&lt;Integer&gt; s = new ArrayDeque&lt;Integer&gt;();
+s.push(4);
+s.push(7);
+int top = s.peek();   // 7
+int x = s.pop();      // 7, and the stack now holds just 4</code></pre>
+<p><code>ArrayDeque</code> is a circular array (you will build one in
+Section 21.4), so <code>push</code>, <code>pop</code>, and
+<code>peek</code> are all O(1).</p>
+<h2 id="stack-applications">21.3 Stack Applications</h2>
+<p>Stacks show up whenever the <em>most recent</em> unfinished thing
+must be finished first.</p>
+<h3 id="balanced-brackets">Balanced brackets</h3>
+<p>How does your IDE spot a missing <code>}</code>? It scans the code
+with a stack. Each opening bracket is pushed. Each closing bracket must
+match the opener on top, which is popped. At the end the stack must be
+empty. This version uses our <code>ArrayStack</code>; a
+<code>Deque</code> would work identically.</p>
+<pre class="java"><code>public class BracketChecker {
+    /** Returns true if every (, [, { in code is closed in the right order. */
+    public static boolean isBalanced(String code) {
+        ArrayStack&lt;Character&gt; open = new ArrayStack&lt;Character&gt;();
+        for (int i = 0; i &lt; code.length(); i++) {
+            char c = code.charAt(i);
+            if (c == &#39;(&#39; || c == &#39;[&#39; || c == &#39;{&#39;) {
+                open.push(c);
+            } else if (c == &#39;)&#39; || c == &#39;]&#39; || c == &#39;}&#39;) {
+                if (open.isEmpty()) {
+                    return false;            // closer with no opener
+                }
+                char top = open.pop();
+                if (!matches(top, c)) {
+                    return false;            // wrong kind of closer
+                }
+            }
+        }
+        return open.isEmpty();               // leftovers mean unclosed
+    }
+
+    private static boolean matches(char open, char close) {
+        return (open == &#39;(&#39; &amp;&amp; close == &#39;)&#39;)
+            || (open == &#39;[&#39; &amp;&amp; close == &#39;]&#39;)
+            || (open == &#39;{&#39; &amp;&amp; close == &#39;}&#39;);
+    }
+
+    public static void main(String[] args) {
+        String[] tests = {
+            &quot;if (a[i] &gt; 0) { x++; }&quot;,
+            &quot;int[] b = {1, 2, 3);&quot;,
+            &quot;foo(bar(baz[2])&quot;
+        };
+        for (String t : tests) {
+            System.out.println(isBalanced(t) + &quot;  &quot; + t);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>true  if (a[i] &gt; 0) { x++; }
+false  int[] b = {1, 2, 3);
+false  foo(bar(baz[2])</code></pre>
+<p>The second test fails because <code>{</code> is closed by
+<code>)</code>. The third fails because one <code>(</code> is still on
+the stack at the end. A line like <code>x)</code> would fail a third
+way: its <code>)</code> finds the stack empty.</p>
+<h3 id="postfix-expressions">Postfix expressions</h3>
+<p>In <strong>infix</strong> form, <code>3 + 4 * 2</code>, we need
+precedence rules and parentheses. In <strong>postfix</strong> form each
+operator follows its two operands, <code>3 4 2 * +</code>, and no
+parentheses are ever needed. A stack evaluates postfix in one pass: push
+each number; for an operator, pop two values (the first pop is the
+<em>right</em> operand), apply it, and push the result. The last value
+left is the answer.</p>
+<p>Trace of <code>5 1 2 + 4 * + 3 -</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Token</th>
+<th>Action</th>
+<th>Stack (bottom to top)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>push</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>push</td>
+<td>5 1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>push</td>
+<td>5 1 2</td>
+</tr>
+<tr class="even">
+<td>+</td>
+<td>pop 2, pop 1, push 3</td>
+<td>5 3</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>push</td>
+<td>5 3 4</td>
+</tr>
+<tr class="even">
+<td>*</td>
+<td>pop 4, pop 3, push 12</td>
+<td>5 12</td>
+</tr>
+<tr class="odd">
+<td>+</td>
+<td>pop 12, pop 5, push 17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>push</td>
+<td>17 3</td>
+</tr>
+<tr class="odd">
+<td>-</td>
+<td>pop 3, pop 17, push 14</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>The answer is 14, the same as the infix
+<code>5 + (1 + 2) * 4 - 3</code>. The Java Virtual Machine works this
+way too: the bytecode instruction <code>iadd</code> pops two values off
+an operand stack and pushes their sum.</p>
+<h3 id="the-call-stack">The call stack</h3>
+<p>Every program you run uses a stack. Each method call pushes a
+<strong>frame</strong> holding its parameters and local variables; each
+return pops it, and control goes back to the caller. Chapter 22 uses
+this idea to trace recursion.</p>
+<h2 id="queues">21.4 Queues</h2>
+<h3 id="the-operations-1">The operations</h3>
+<p>A <strong>queue</strong> has two ends. Items join at the
+<strong>rear</strong> (enqueue) and leave from the
+<strong>front</strong> (dequeue). Print jobs, requests to a web server,
+and the line at the Steele County Fair cheese curd stand are all
+queues.</p>
+<p>In Java, <code>Queue&lt;E&gt;</code> is an interface. Its methods
+come in pairs:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Throws an exception on failure</th>
+<th>Returns a special value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Add at rear</td>
+<td><code>add(x)</code></td>
+<td><code>offer(x)</code> returns <code>false</code></td>
+</tr>
+<tr class="even">
+<td>Remove front</td>
+<td><code>remove()</code></td>
+<td><code>poll()</code> returns <code>null</code></td>
+</tr>
+<tr class="odd">
+<td>Look at front</td>
+<td><code>element()</code></td>
+<td><code>peek()</code> returns <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both <code>LinkedList</code> and <code>ArrayDeque</code> implement
+<code>Queue</code>.</p>
+<h3 id="why-not-just-use-an-arraylist">Why not just use an
+ArrayList?</h3>
+<p>You could dequeue with <code>remove(0)</code>, but that shifts every
+remaining element left, so each dequeue is O(n). A linked list with
+front and rear references fixes this, and so does a <strong>circular
+array</strong> (a <strong>ring buffer</strong>).</p>
+<h3 id="a-circular-array-queue">A circular array queue</h3>
+<p>The trick: instead of shifting data, let the front index <em>move
+forward</em>, and wrap any index that runs off the end back to 0 with
+<code>%</code>. We store the front index and a count; the rear slot is
+computed from them.</p>
+<pre class="java"><code>import java.util.NoSuchElementException;
+
+/** A fixed-capacity first-in, first-out queue stored in a circular array. */
+public class RingQueue {
+    private int[] data;
+    private int front;   // index of the oldest item
+    private int count;   // number of items stored
+
+    public RingQueue(int capacity) {
+        data = new int[capacity];
+        front = 0;
+        count = 0;
+    }
+
+    /** Adds value at the rear. Returns false if the queue is full. */
+    public boolean enqueue(int value) {
+        if (count == data.length) {
+            return false;
+        }
+        int rear = (front + count) % data.length;   // wraps around
+        data[rear] = value;
+        count++;
+        return true;
+    }
+
+    /** Removes and returns the value at the front. */
+    public int dequeue() {
+        if (count == 0) {
+            throw new NoSuchElementException(&quot;queue is empty&quot;);
+        }
+        int value = data[front];
+        front = (front + 1) % data.length;          // wraps around
+        count--;
+        return value;
+    }
+
+    public boolean isEmpty() {
+        return count == 0;
+    }
+
+    public String toString() {
+        String s = &quot;[&quot;;
+        for (int k = 0; k &lt; count; k++) {
+            if (k &gt; 0) {
+                s += &quot;, &quot;;
+            }
+            s += data[(front + k) % data.length];
+        }
+        return s + &quot;] front=&quot; + front;
+    }
+}</code></pre>
+<pre class="java"><code>public class RingQueueDemo {
+    public static void main(String[] args) {
+        RingQueue q = new RingQueue(4);
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+        System.out.println(q);
+        System.out.println(&quot;Served &quot; + q.dequeue());
+        System.out.println(&quot;Served &quot; + q.dequeue());
+        q.enqueue(40);
+        q.enqueue(50);
+        q.enqueue(60);
+        System.out.println(q);
+        System.out.println(&quot;Room for 70? &quot; + q.enqueue(70));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>[10, 20, 30] front=0
+Served 10
+Served 20
+[30, 40, 50, 60] front=2
+Room for 70? false</code></pre>
+<p>After two dequeues, <code>front</code> is 2. Adding 40 fills index 3,
+and adding 50 <em>wraps</em> to index 0, then 60 goes to index 1. The
+array physically holds <code>{50, 60, 30, 40}</code>, but reading from
+<code>front</code> around the ring gives the logical order 30, 40, 50,
+60. With four items in a capacity-4 array, the queue refuses 70.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing <code>rear = rear + 1</code>
+without <code>% data.length</code>. The program works fine in short
+tests and then throws <code>ArrayIndexOutOfBoundsException</code> the
+first time the queue wraps. Always test a ring buffer with enough adds
+and removes to go around at least once.</p>
+</blockquote>
+<h2 id="simulating-a-waiting-line">21.5 Simulating a Waiting Line</h2>
+<p>Queues let us <em>simulate</em> systems before building them. Suppose
+the student council wants to know whether one register at the school
+store is enough during a passing period. We step through time one minute
+at a time. Each minute, new arrivals join the queue. If the cashier is
+free, the student at the front is served, which takes two minutes. We
+store each student’s arrival minute in the queue so we can compute how
+long they waited.</p>
+<pre class="java"><code>import java.util.LinkedList;
+import java.util.Queue;
+
+/** Simulates one register at the school store, one minute per step. */
+public class StoreLine {
+    public static void main(String[] args) {
+        int[] arrivals = {3, 1, 0, 2, 0, 0, 1, 0};
+        int serviceTime = 2;                 // minutes per customer
+        Queue&lt;Integer&gt; line = new LinkedList&lt;Integer&gt;();
+        int busyUntil = 0;
+        int served = 0;
+        int totalWait = 0;
+
+        for (int minute = 0; minute &lt; arrivals.length; minute++) {
+            for (int k = 0; k &lt; arrivals[minute]; k++) {
+                line.offer(minute);
+            }
+            if (minute &gt;= busyUntil &amp;&amp; !line.isEmpty()) {
+                int arrived = line.poll();
+                totalWait += minute - arrived;
+                served++;
+                busyUntil = minute + serviceTime;
+            }
+            System.out.println(&quot;minute &quot; + minute + &quot;: line length &quot; + line.size());
+        }
+        System.out.println(&quot;Served &quot; + served + &quot;, average wait &quot;
+            + (double) totalWait / served + &quot; min&quot;);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>minute 0: line length 2
+minute 1: line length 3
+minute 2: line length 2
+minute 3: line length 4
+minute 4: line length 3
+minute 5: line length 3
+minute 6: line length 3
+minute 7: line length 3
+Served 4, average wait 2.75 min</code></pre>
+<p>After minute 3 the line never drops below three: the register serves
+one student every two minutes, but students arrive faster than that. A
+real simulation would use random arrivals (a <code>Random</code> with a
+fixed seed, so runs are repeatable) and many trials, but the core loop
+is the same. Engineers use this kind of model to decide how many lanes a
+store or how many servers a website needs.</p>
+<p>Notice that every stack and queue operation in this chapter is O(1):
+restricting access means nothing is ever searched or shifted.</p>
+<h2 id="lab-undo-and-redo">Lab: Undo and Redo</h2>
+<p>Every editor has Undo and Redo. In this lab you will build both with
+two stacks.</p>
+<p><strong>Idea.</strong> Before each edit, push the current text onto
+the <em>undo</em> stack. Undo pops the undo stack to restore the old
+text, but first pushes the current text onto the <em>redo</em> stack so
+the change can be redone. Redo does the reverse. Any brand-new edit
+clears the redo stack, because the “future” you undid no longer makes
+sense.</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li>Create <code>UndoEditor.java</code> with this starter code:</li>
+</ol>
+<pre class="java"><code>import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class UndoEditor {
+    private String text = &quot;&quot;;
+    private Deque&lt;String&gt; undoStack = new ArrayDeque&lt;String&gt;();
+    private Deque&lt;String&gt; redoStack = new ArrayDeque&lt;String&gt;();
+
+    /** Appends s to the text. Any new edit clears the redo history. */
+    public void type(String s) {
+        undoStack.push(text);
+        redoStack.clear();
+        text = text + s;
+    }
+}</code></pre>
+<ol start="2" type="1">
+<li>Add a <code>getText()</code> accessor. Then write
+<code>backspace(int n)</code>, which deletes the last <code>n</code>
+characters (or all of them if there are fewer than <code>n</code>). It
+is an edit, so it must save history the same way <code>type</code> does.
+Hint: <code>Math.max(0, text.length() - n)</code>.</li>
+<li>Write <code>undo()</code>. If the undo stack is empty, do
+nothing.</li>
+<li>Write <code>redo()</code>. If the redo stack is empty, do
+nothing.</li>
+<li>Add this <code>main</code> method and run it:</li>
+</ol>
+<pre class="java"><code>public static void main(String[] args) {
+    UndoEditor ed = new UndoEditor();
+    ed.type(&quot;Go &quot;);
+    ed.type(&quot;Huskies&quot;);
+    ed.type(&quot;!!!&quot;);
+    System.out.println(&quot;1: &quot; + ed.getText());
+    ed.backspace(2);
+    System.out.println(&quot;2: &quot; + ed.getText());
+    ed.undo();
+    ed.undo();
+    System.out.println(&quot;3: &quot; + ed.getText());
+    ed.redo();
+    System.out.println(&quot;4: &quot; + ed.getText());
+    ed.type(&quot; Hockey&quot;);
+    ed.redo();
+    System.out.println(&quot;5: &quot; + ed.getText());
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre><code>1: Go Huskies!!!
+2: Go Huskies!
+3: Go Huskies
+4: Go Huskies!!!
+5: Go Huskies!!! Hockey</code></pre>
+<p>Line 5 shows the rule from the Idea paragraph: typing ” Hockey”
+cleared the redo stack, so the final <code>redo()</code> did
+nothing.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>An ADT specifies operations, not storage. Stacks and queues restrict
+access so every operation is O(1).</li>
+<li>A stack is LIFO: <code>push</code>, <code>pop</code>, and
+<code>peek</code> work at the top. Keep the top at the <em>end</em> of
+an <code>ArrayList</code>.</li>
+<li>In modern Java, use
+<code>Deque&lt;E&gt;</code>/<code>ArrayDeque&lt;E&gt;</code> as a stack,
+not the legacy <code>Stack</code> class.</li>
+<li>Stacks check brackets, evaluate postfix, implement undo/redo, and
+manage method calls.</li>
+<li>A queue is FIFO. <code>Queue&lt;E&gt;</code> has
+<code>offer</code>/<code>poll</code>/<code>peek</code> (special values)
+and <code>add</code>/<code>remove</code>/<code>element</code>
+(exceptions).</li>
+<li>A circular array queue wraps its indexes with <code>%</code>,
+avoiding the O(n) shift of <code>remove(0)</code>.</li>
+<li>Queue simulations help decide how many registers, lanes, or servers
+a system needs.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Abstract data type (ADT)</td>
+<td>A description of a collection’s operations, independent of how the
+data is stored.</td>
+</tr>
+<tr class="even">
+<td>Stack</td>
+<td>A collection where the last item added is the first removed
+(LIFO).</td>
+</tr>
+<tr class="odd">
+<td>Push</td>
+<td>Add an item to the top of a stack.</td>
+</tr>
+<tr class="even">
+<td>Pop</td>
+<td>Remove and return the top item of a stack.</td>
+</tr>
+<tr class="odd">
+<td>Peek</td>
+<td>Return the next item to be removed without removing it.</td>
+</tr>
+<tr class="even">
+<td>Queue</td>
+<td>A collection where the first item added is the first removed
+(FIFO).</td>
+</tr>
+<tr class="odd">
+<td>Enqueue</td>
+<td>Add an item at the rear of a queue.</td>
+</tr>
+<tr class="even">
+<td>Dequeue</td>
+<td>Remove and return the item at the front of a queue.</td>
+</tr>
+<tr class="odd">
+<td>Deque</td>
+<td>A double-ended queue that allows adding and removing at both ends;
+usable as a stack or a queue.</td>
+</tr>
+<tr class="even">
+<td>Circular array (ring buffer)</td>
+<td>An array whose indexes wrap from the last slot back to 0, used to
+store a queue without shifting.</td>
+</tr>
+<tr class="odd">
+<td>Postfix notation</td>
+<td>A way of writing expressions with each operator after its operands,
+such as <code>3 4 +</code>.</td>
+</tr>
+<tr class="even">
+<td>Call stack</td>
+<td>The stack of frames, one per active method call, that the JVM uses
+to run a program.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Starting with an empty stack, what is the top after
+<code>push(3)</code>, <code>push(8)</code>, <code>pop()</code>,
+<code>push(5)</code>, <code>push(1)</code>, <code>pop()</code>?</p>
+<ul>
+<li>A. 5</li>
+<li>B. 8</li>
+<li>C. 3</li>
+<li>D. 1</li>
+</ul></li>
+<li><p>Starting with an empty queue, the values 3, 8, 5, 1 are enqueued
+in that order and then two values are dequeued. What is at the
+front?</p>
+<ul>
+<li>A. 3</li>
+<li>B. 8</li>
+<li>C. 5</li>
+<li>D. 1</li>
+</ul></li>
+<li><p>Why does <code>ArrayStack</code> keep the top of the stack at the
+end of its <code>ArrayList</code>?</p>
+<ul>
+<li>A. So that <code>peek</code> can use an enhanced <code>for</code>
+loop</li>
+<li>B. So that push and pop do not shift other elements</li>
+<li>C. Because <code>ArrayList</code> cannot add at index 0</li>
+<li>D. Because generic classes require it</li>
+</ul></li>
+<li><p>Consider this code.</p>
+<pre class="java"><code>Deque&lt;Integer&gt; s = new ArrayDeque&lt;Integer&gt;();
+for (int i = 1; i &lt;= 4; i++) {
+    s.push(i * 10);
+}
+s.pop();
+System.out.println(s.pop() + s.peek());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. 30</li>
+<li>B. 3020</li>
+<li>C. 70</li>
+<li>D. 50</li>
+</ul></li>
+<li><p>What value does the postfix expression <code>6 2 / 3 4 * +</code>
+produce?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 9</li>
+<li>C. 15</li>
+<li>D. 24</li>
+</ul></li>
+<li><p>A <code>RingQueue</code> with capacity 5 has <code>front</code>
+equal to 3 and <code>count</code> equal to 4. At which index will the
+next enqueued value be stored?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 2</li>
+<li>C. 4</li>
+<li>D. 7</li>
+</ul></li>
+<li><p>The bracket checker reads <code>"( [ ) ]"</code>. What
+happens?</p>
+<ul>
+<li>A. It returns <code>false</code> when <code>)</code> is compared
+with <code>[</code> on top of the stack</li>
+<li>B. It returns <code>true</code> because there are two openers and
+two closers</li>
+<li>C. It returns <code>false</code> at the end because the stack is not
+empty</li>
+<li>D. It throws an exception when popping an empty stack</li>
+</ul></li>
+<li><p>Using an <code>ArrayList</code> as a queue with <code>add</code>
+at the end and <code>remove(0)</code> at the front, what is the time for
+one dequeue on a queue of n items?</p>
+<ul>
+<li>A. O(1)</li>
+<li>B. O(log n)</li>
+<li>C. O(n^2)</li>
+<li>D. O(n)</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a static method <code>String reverse(String s)</code> that
+uses a <code>Deque&lt;Character&gt;</code> as a stack to return
+<code>s</code> reversed.</li>
+<li>Make a stack trace table, like the one in Section 21.3, for the
+postfix expression <code>8 2 3 * - 4 2 / +</code>. What is its value,
+and what is the equivalent infix expression?</li>
+<li>In <code>StoreLine</code>, change <code>serviceTime</code> to 1. How
+many students are served, and what is the line length at minute 7?</li>
+<li>Write a method
+<code>void rotate(Queue&lt;Integer&gt; q, int k)</code> that moves the
+front element to the rear <code>k</code> times. For example, a queue
+holding 1, 2, 3, 4 (front first) becomes 3, 4, 1, 2 after
+<code>rotate(q, 2)</code>.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>A.</strong> The stack goes [3], [3, 8], [3], [3, 5], [3, 5,
+1], [3, 5]; the top is 5.</li>
+<li><strong>C.</strong> 3 and 8 leave first, so 5 is at the front.</li>
+<li><strong>B.</strong> Adding and removing at the end touches one slot;
+at index 0 every element would shift.</li>
+<li><strong>D.</strong> The stack holds 40, 30, 20, 10 (top first). The
+first pop removes 40; then <code>pop()</code> returns 30 and
+<code>peek()</code> returns 20, and 30 + 20 = 50 (integer addition,
+since <code>Integer</code> values unbox).</li>
+<li><strong>C.</strong> 6 / 2 = 3, then 3 * 4 = 12, then 3 + 12 =
+15.</li>
+<li><strong>B.</strong> The rear index is (3 + 4) % 5 = 2.</li>
+<li><strong>A.</strong> After pushing <code>(</code> and <code>[</code>,
+the <code>)</code> pops <code>[</code>, which does not match, so the
+method returns <code>false</code>.</li>
+<li><strong>D.</strong> <code>remove(0)</code> shifts the remaining n -
+1 elements.</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li></li>
+</ol>
+<pre class="java"><code>public static String reverse(String s) {
+    Deque&lt;Character&gt; stack = new ArrayDeque&lt;Character&gt;();
+    for (int i = 0; i &lt; s.length(); i++) {
+        stack.push(s.charAt(i));
+    }
+    String result = &quot;&quot;;
+    while (!stack.isEmpty()) {
+        result += stack.pop();
+    }
+    return result;
+}</code></pre>
+<ol start="2" type="1">
+<li><p>Stack after each token: 8 / 8 2 / 8 2 3 / 8 6 / 2 / 2 4 / 2 4 2 /
+2 2 / 4. The value is 4, and the infix form is
+<code>8 - 2 * 3 + 4 / 2</code>.</p></li>
+<li><p>All seven students are served (one per minute whenever the line
+is non-empty), and the line is empty at minute 7. Line lengths by
+minute: 2, 2, 1, 2, 1, 0, 0, 0.</p></li>
+<li></li>
+</ol>
+<pre class="java"><code>public static void rotate(Queue&lt;Integer&gt; q, int k) {
+    for (int i = 0; i &lt; k; i++) {
+        q.offer(q.poll());
+    }
+}</code></pre>
+<div class="pager"><a href="java-ch20.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch22.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

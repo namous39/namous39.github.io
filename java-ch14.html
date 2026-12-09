@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Files and Data Sets | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch13.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch15.html">Next chapter &rarr;</a></div><h1 id="chapter-14-files-and-data-sets">Chapter 14: Files and Data
+Sets</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 4 (Data Collections), topics 4.1, 4.2,
+and 4.6</p>
+</blockquote>
+<p>Every program so far has started from nothing: the data lived inside
+the code and vanished when <code>main</code> ended. Real programs work
+with data that outlives them. The Steele County Fair’s food stands keep
+sales records, the National Weather Service publishes decades of
+temperatures, and your school keeps attendance. In this chapter you will
+learn to read data from a <strong>text file</strong> into your program,
+turn each line into objects, and answer questions with the loops and
+collections from Chapter 12. Just as important, you will learn to ask
+hard questions about the data itself: Who collected it? What is missing?
+Whose privacy is at stake? Could the conclusions be unfair to
+someone?</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain privacy risks, algorithmic bias, and the limits of
+incomplete or mismatched data.</li>
+<li>Describe a data set and plan an algorithm to answer a question about
+it.</li>
+<li>Open a text file with <code>File</code> and <code>Scanner</code> and
+declare <code>throws IOException</code>.</li>
+<li>Read a file token by token with <code>hasNext</code>,
+<code>nextInt</code>, <code>nextDouble</code>, and <code>next</code>, or
+line by line with <code>nextLine</code>.</li>
+<li>Use <code>String.split</code> and <code>Integer.parseInt</code> /
+<code>Double.parseDouble</code> to turn a line of text into data.</li>
+<li>Load records from a file into an <code>ArrayList</code> of objects
+and analyze them.</li>
+</ul>
+<h2 id="data-and-responsibility">14.1 Data and Responsibility</h2>
+<p>Data is about the world, and very often it is about
+<strong>people</strong>. Before writing code that collects or analyzes
+data, a programmer has responsibilities that no compiler will check.</p>
+<h3 id="privacy">Privacy</h3>
+<p>Whenever a program collects personal information, that person’s
+privacy is at risk. A food stand’s sales log needs the item, the
+quantity, and the price. It does not need the customer’s name or card
+number, and if it never stores them, they can never leak. Collect the
+minimum, protect what you keep, and delete what you no longer need.</p>
+<h3 id="bias-in-how-data-is-collected">Bias in how data is
+collected</h3>
+<p><strong>Algorithmic bias</strong> describes systematic, repeated
+errors in a program that create unfair outcomes for a particular group.
+It often starts with the data. Suppose the fair board surveys visitors
+about which new attraction to add, but the survey is only handed out at
+the grandstand during the evening concert. Families with small children,
+who mostly leave before dark, are barely represented. A program that
+“picks the winner” from that survey will faithfully repeat the survey’s
+blind spot. Before using a data set to draw conclusions, find out
+<strong>how</strong> it was collected and who might be missing.</p>
+<h3 id="incomplete-inaccurate-and-mismatched-data">Incomplete,
+inaccurate, and mismatched data</h3>
+<p>Some data sets have missing or wrong values: a smudged tally sheet, a
+sensor that froze, a blank field. Results computed from such data can be
+misleading unless the program notices the problem and the person reading
+the results knows about it. And data collected for one question may not
+answer a different question. Three days of food sales at the fair tell
+you what fairgoers bought in August; they do not tell you what the same
+stand would sell at a January hockey game.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Ethics questions on the exam are
+usually multiple choice and ask you to identify a privacy risk, a source
+of bias, or a reason a data set cannot support a conclusion. Read every
+answer choice; the best one names a specific cause.</p>
+</blockquote>
+<h2 id="working-with-a-data-set">14.2 Working with a Data Set</h2>
+<p>A <strong>data set</strong> is a collection of related pieces of
+information. Programs analyze a data set by accessing its values one at
+a time and processing each according to the goal: adding it to a total,
+comparing it with the best so far, counting it if it matches.</p>
+<p>Here is the sample data set for this chapter, a fictional three-day
+sales log from a fair food stand, stored in a text file named
+<code>sales.txt</code>. Each line is one <strong>record</strong>. The
+first line is a <strong>header</strong> naming the four
+<strong>fields</strong>, which are separated by commas:</p>
+<pre class="text"><code>day,item,quantity,price
+Wed,cheese curds,42,6.50
+Wed,lemonade,55,4.00
+Wed,mini donuts,30,5.00
+Thu,cheese curds,61,6.50
+Thu,lemonade,48,4.00
+Thu,mini donuts,44,5.00
+Fri,cheese curds,75,6.50
+Fri,lemonade,70,4.00
+Fri,mini donuts,,5.00</code></pre>
+<p>Look at the last line: the quantity is <strong>missing</strong>.
+Perhaps the tally sheet got wet. Any honest analysis has to decide what
+to do about it.</p>
+<p>Planning comes before code. A table like the one above is a good
+planning tool: point to the column you need, then describe the loop in
+plain words. “For each record, multiply quantity by price and add it to
+the total for that record’s item. Skip and count records with a missing
+quantity.”</p>
+<h2 id="opening-and-reading-a-file">14.3 Opening and Reading a File</h2>
+<p>A <strong>file</strong> stores data that persists when no program is
+running. Java connects a program to a file with two classes:</p>
+<ul>
+<li><code>File</code>, from <code>java.io</code>. The constructor
+<code>new File("sales.txt")</code> represents the file with that name. A
+plain name like this is looked for in the folder where the program
+runs.</li>
+<li><code>Scanner</code>, from <code>java.util</code>. The constructor
+<code>new Scanner(file)</code> reads from the file.</li>
+</ul>
+<p>Opening a file can fail: the name might be misspelled or the file
+might not exist. Java requires your code to say what should happen in
+that case. The approach used on the AP exam is to add
+<code>throws IOException</code> to the header of the method that opens
+the file. If the file cannot be opened, the program stops with an error
+message. <code>IOException</code> is also in <code>java.io</code>, so a
+file program needs three imports.</p>
+<h3 id="reading-tokens">Reading tokens</h3>
+<p>A <strong>token</strong> is a piece of text separated from others by
+whitespace (spaces, tabs, or line breaks). These <code>Scanner</code>
+methods read tokens:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int nextInt()</code></td>
+<td>the next token as an <code>int</code></td>
+</tr>
+<tr class="even">
+<td><code>double nextDouble()</code></td>
+<td>the next token as a <code>double</code></td>
+</tr>
+<tr class="odd">
+<td><code>boolean nextBoolean()</code></td>
+<td>the next token as a <code>boolean</code></td>
+</tr>
+<tr class="even">
+<td><code>String next()</code></td>
+<td>the next token as a <code>String</code></td>
+</tr>
+<tr class="odd">
+<td><code>boolean hasNext()</code></td>
+<td><code>true</code> if there is another token to read</td>
+</tr>
+</tbody>
+</table>
+<p>If the next token is not the requested type (for example,
+<code>nextInt()</code> finds the word <code>lemonade</code>), the
+program throws an <code>InputMismatchException</code>. When you are
+finished with the file, call <code>close()</code>.</p>
+<p>Here is a second small sample file, <code>scores.txt</code>, holding
+judges’ scores. Notice the numbers are not evenly arranged; token
+reading does not care about line breaks.</p>
+<pre class="text"><code>88 92 75
+100 64
+81</code></pre>
+<pre class="java"><code>import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class ScoreReader
+{
+    public static void main(String[] args) throws IOException
+    {
+        Scanner input = new Scanner(new File(&quot;scores.txt&quot;));
+        int count = 0;
+        int sum = 0;
+        int max = Integer.MIN_VALUE;
+        while (input.hasNext())
+        {
+            int score = input.nextInt();
+            count++;
+            sum += score;
+            if (score &gt; max)
+            {
+                max = score;
+            }
+        }
+        input.close();
+        System.out.println(&quot;Scores read: &quot; + count);
+        System.out.println(&quot;Average: &quot; + (double) sum / count);
+        System.out.println(&quot;Highest: &quot; + max);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Scores read: 6
+Average: 83.33333333333333
+Highest: 100</code></pre>
+<p>The <code>while (input.hasNext())</code> loop is the standard
+pattern: keep reading as long as something is left. We do not need to
+know in advance how many values the file holds.</p>
+<h3 id="reading-lines">Reading lines</h3>
+<p><code>nextLine()</code> returns the rest of the current line as a
+<code>String</code>, including any spaces. It is the right tool when a
+record can contain spaces, like <code>cheese curds</code>. Each line can
+then be broken into fields.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Mixing <code>nextLine()</code> with the
+token methods on the same file causes tricky whitespace problems, and
+the AP exam does not ask you to analyze code that does it. Pick one
+style per file: all tokens, or all lines.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common Mistake:</strong> Forgetting
+<code>throws IOException</code>. The code will not compile, and the
+error mentions an “unreported exception.” Add it to the header of
+<code>main</code> (and any other method that opens a file).</p>
+</blockquote>
+<h2 id="splitting-lines-into-fields">14.4 Splitting Lines into
+Fields</h2>
+<p>The <code>String</code> method <code>split(delimiter)</code> returns
+an array of the pieces of a string separated by the delimiter:</p>
+<pre class="java"><code>String line = &quot;Thu,lemonade,48,4.00&quot;;
+String[] parts = line.split(&quot;,&quot;);
+// parts[0] is &quot;Thu&quot;, parts[1] is &quot;lemonade&quot;, parts[2] is &quot;48&quot;, parts[3] is &quot;4.00&quot;
+int qty = Integer.parseInt(parts[2]);
+double price = Double.parseDouble(parts[3]);</code></pre>
+<p>Every piece is a <code>String</code>, so numeric fields must be
+converted with <code>Integer.parseInt</code> or
+<code>Double.parseDouble</code> (Chapter 12). For the incomplete record
+<code>"Fri,mini donuts,,5.00"</code>, <code>split(",")</code> produces
+an <strong>empty string</strong> <code>""</code> in position 2, and
+calling <code>Integer.parseInt("")</code> would crash with a
+<code>NumberFormatException</code>. So we check for it first.</p>
+<p>Use a simple delimiter such as <code>","</code> or <code>" "</code>.
+The parameter of <code>split</code> is technically a pattern (a regular
+expression), and characters such as <code>.</code> and <code>|</code>
+have special meanings that are beyond this course.</p>
+<h2 id="from-file-to-objects">14.5 From File to Objects</h2>
+<p>A clean design creates one object per record. That turns a line of
+text into something with meaningful methods, and the rest of the program
+never has to think about commas again.</p>
+<pre class="java"><code>public class Sale
+{
+    private String day;
+    private String item;
+    private int quantity;
+    private double price;
+
+    public Sale(String day, String item, int quantity, double price)
+    {
+        this.day = day;
+        this.item = item;
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    public String getDay()
+    {
+        return day;
+    }
+
+    public String getItem()
+    {
+        return item;
+    }
+
+    public double revenue()
+    {
+        return quantity * price;
+    }
+}</code></pre>
+<p>The report program reads <code>sales.txt</code>, skips the header,
+builds an <code>ArrayList&lt;Sale&gt;</code>, counts incomplete records,
+and then analyzes the list:</p>
+<pre class="java"><code>import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class SalesReport
+{
+    public static ArrayList&lt;Sale&gt; loadSales(String fileName) throws IOException
+    {
+        ArrayList&lt;Sale&gt; sales = new ArrayList&lt;Sale&gt;();
+        int skipped = 0;
+        Scanner input = new Scanner(new File(fileName));
+        input.nextLine();                         // skip the header line
+        while (input.hasNext())
+        {
+            String line = input.nextLine();
+            String[] parts = line.split(&quot;,&quot;);
+            if (parts[2].equals(&quot;&quot;))
+            {
+                skipped++;                        // missing quantity
+            }
+            else
+            {
+                int qty = Integer.parseInt(parts[2]);
+                double price = Double.parseDouble(parts[3]);
+                sales.add(new Sale(parts[0], parts[1], qty, price));
+            }
+        }
+        input.close();
+        System.out.println(&quot;Loaded &quot; + sales.size() + &quot; records, skipped &quot; + skipped);
+        return sales;
+    }
+
+    /** Returns the total revenue for one item. */
+    public static double itemRevenue(ArrayList&lt;Sale&gt; sales, String item)
+    {
+        double total = 0;
+        for (Sale s : sales)
+        {
+            if (s.getItem().equals(item))
+            {
+                total += s.revenue();
+            }
+        }
+        return total;
+    }
+
+    public static void main(String[] args) throws IOException
+    {
+        ArrayList&lt;Sale&gt; sales = loadSales(&quot;sales.txt&quot;);
+
+        double grand = 0;
+        for (Sale s : sales)
+        {
+            grand += s.revenue();
+        }
+        System.out.println(&quot;Total revenue: $&quot; + grand);
+
+        String[] items = {&quot;cheese curds&quot;, &quot;lemonade&quot;, &quot;mini donuts&quot;};
+        String best = items[0];
+        for (String item : items)
+        {
+            double r = itemRevenue(sales, item);
+            System.out.println(&quot;  &quot; + item + &quot;: $&quot; + r);
+            if (r &gt; itemRevenue(sales, best))
+            {
+                best = item;
+            }
+        }
+        System.out.println(&quot;Top earner: &quot; + best);
+        System.out.println(&quot;Note: one record had no quantity; totals undercount it.&quot;);
+    }
+}</code></pre>
+<p>Output (run in a folder containing <code>sales.txt</code> exactly as
+shown in Section 14.2):</p>
+<pre class="text"><code>Loaded 8 records, skipped 1
+Total revenue: $2219.0
+  cheese curds: $1157.0
+  lemonade: $692.0
+  mini donuts: $370.0
+Top earner: cheese curds
+Note: one record had no quantity; totals undercount it.</code></pre>
+<p>Notice the last line of output. The program does not hide the missing
+record. Friday’s mini donut sales are unknown, so the donut total is
+certainly too low, and anyone reading the report deserves to know that.
+This is the ethics of Section 14.1 turned into code.</p>
+<p>The <code>nextLine()</code> before the loop is not “mixing” styles;
+every read from this file is a whole line. Its only job is to consume
+the header so that the loop sees records only.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Forgetting to skip the header. The
+first “record” becomes <code>day,item,quantity,price</code>, and
+<code>Integer.parseInt("quantity")</code> throws a
+<code>NumberFormatException</code>.</p>
+</blockquote>
+<h2 id="beyond-the-exam-writing-files-and-catching-exceptions">14.6
+Beyond the Exam: Writing Files and Catching Exceptions</h2>
+<p>The AP exam covers only reading files. Writing one is just as useful,
+and Java makes it short with <code>PrintWriter</code>, which has the
+same <code>print</code> and <code>println</code> methods as
+<code>System.out</code>. Real programs also often <strong>catch</strong>
+the exception instead of declaring it, so they can recover gracefully.
+The <code>try</code>-with-resources form below closes the file
+automatically, even if something goes wrong.</p>
+<pre class="java"><code>import java.io.IOException;
+import java.io.PrintWriter;
+
+public class WriteSummary
+{
+    public static void main(String[] args)
+    {
+        try (PrintWriter out = new PrintWriter(&quot;summary.txt&quot;))
+        {
+            out.println(&quot;item,revenue&quot;);
+            out.println(&quot;cheese curds,1157.0&quot;);
+            System.out.println(&quot;Wrote summary.txt&quot;);
+        }
+        catch (IOException e)
+        {
+            System.out.println(&quot;Could not write the file: &quot; + e.getMessage());
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Wrote summary.txt</code></pre>
+<p>Be careful: creating a <code>PrintWriter</code> for an existing file
+<strong>erases</strong> it first. Neither
+<code>try</code>/<code>catch</code> nor file writing is part of the AP
+Java subset.</p>
+<h2 id="lab-which-day-was-busiest">Lab: Which Day Was Busiest?</h2>
+<p>Extend the sales report.</p>
+<p><strong>Steps</strong></p>
+<ol type="1">
+<li>Copy <code>sales.txt</code> from Section 14.2 into your project
+folder, exactly as shown, including the incomplete last line.</li>
+<li>Using <code>Sale</code> and <code>loadSales</code> from Section
+14.5, write
+<code>static double dayRevenue(ArrayList&lt;Sale&gt; sales, String day)</code>.</li>
+<li>Write
+<code>static int countItemsOver(ArrayList&lt;Sale&gt; sales, double amount)</code>
+that returns how many records earned more than <code>amount</code>.</li>
+<li>In <code>main</code>, print the revenue for <code>"Wed"</code>,
+<code>"Thu"</code>, and <code>"Fri"</code>, then the busiest day, then
+the number of records over $250.</li>
+<li>Write two or three sentences answering: Is it fair to say Friday was
+the busiest day? What would you need to know about the missing
+record?</li>
+</ol>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Loaded 8 records, skipped 1
+Wed: $643.0
+Thu: $808.5
+Fri: $767.5
+Busiest day: Thu
+Records over $250: 4</code></pre>
+<p>(Friday trails Thursday by only $41. If nine or more orders of mini
+donuts were sold on Friday, Friday was the busiest day; on Wednesday and
+Thursday the stand sold 30 and 44. The data cannot settle the
+question.)</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Programmers must protect privacy, watch for bias in how data is
+collected, and recognize incomplete or inaccurate data and data that
+does not fit the question.</li>
+<li>A data set is processed one value at a time; plan the algorithm with
+a table before coding.</li>
+<li><code>new Scanner(new File(name))</code> opens a file; the method
+needs <code>throws IOException</code>, and the program imports
+<code>File</code>, <code>IOException</code>, and
+<code>Scanner</code>.</li>
+<li><code>hasNext()</code> controls the reading loop.
+<code>nextInt</code>, <code>nextDouble</code>, <code>nextBoolean</code>,
+and <code>next</code> read tokens; <code>nextLine</code> reads a whole
+line. Do not mix the two styles on one file. Close the file with
+<code>close()</code>.</li>
+<li><code>split</code> breaks a line into a <code>String[]</code>;
+<code>Integer.parseInt</code> and <code>Double.parseDouble</code>
+convert fields to numbers.</li>
+<li>Turning each record into an object and storing the objects in an
+<code>ArrayList</code> makes analysis simple and readable.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data set</td>
+<td>A collection of related pieces of information.</td>
+</tr>
+<tr class="even">
+<td>Record</td>
+<td>One entry in a data set, often one line of a file.</td>
+</tr>
+<tr class="odd">
+<td>Field</td>
+<td>One piece of a record, such as the price.</td>
+</tr>
+<tr class="even">
+<td>Header</td>
+<td>A first line naming the fields of a data file.</td>
+</tr>
+<tr class="odd">
+<td>Privacy</td>
+<td>A person’s control over information about themselves.</td>
+</tr>
+<tr class="even">
+<td>Algorithmic bias</td>
+<td>Systematic, repeated errors in a program that create unfair outcomes
+for a group.</td>
+</tr>
+<tr class="odd">
+<td>Incomplete data</td>
+<td>A data set with missing values or records.</td>
+</tr>
+<tr class="even">
+<td>File</td>
+<td>Storage for data that persists when a program is not running.</td>
+</tr>
+<tr class="odd">
+<td>Scanner</td>
+<td>A class that reads tokens or lines from an input source such as a
+file.</td>
+</tr>
+<tr class="even">
+<td>Token</td>
+<td>A piece of input separated from others by whitespace.</td>
+</tr>
+<tr class="odd">
+<td>IOException</td>
+<td>The exception type that signals a problem with input or output, such
+as a missing file.</td>
+</tr>
+<tr class="even">
+<td>InputMismatchException</td>
+<td>The exception thrown when a token does not match the type
+requested.</td>
+</tr>
+<tr class="odd">
+<td>Delimiter</td>
+<td>A character or string that separates fields, such as a comma.</td>
+</tr>
+<tr class="even">
+<td>split</td>
+<td>A <code>String</code> method that returns an array of the pieces
+between delimiters.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>A fitness app records users’ running routes, including where each
+run starts and ends. Which is the most serious privacy concern?</p>
+<ul>
+<li>A. The data uses a lot of storage.</li>
+<li>B. Start and end points can reveal where a user lives.</li>
+<li>C. Routes may be longer than one mile.</li>
+<li>D. Users might run at different speeds.</li>
+</ul></li>
+<li><p>The fair board wants to know which new attraction visitors
+prefer, so it collects responses online from people who follow the
+fair’s social media page. Which is the most likely source of bias?</p>
+<ul>
+<li>A. Online surveys cannot store text.</li>
+<li>B. Visitors who do not follow the page, or do not use social media,
+are left out.</li>
+<li>C. Too many people might respond.</li>
+<li>D. Attractions have different ticket prices.</li>
+</ul></li>
+<li><p>Which import is NOT needed for a program that reads a file with
+<code>new Scanner(new File("data.txt"))</code> and declares
+<code>throws IOException</code>?</p>
+<ul>
+<li>A. <code>import java.io.File;</code></li>
+<li>B. <code>import java.io.IOException;</code></li>
+<li>C. <code>import java.util.Scanner;</code></li>
+<li>D. <code>import java.util.ArrayList;</code></li>
+</ul></li>
+<li><p>A file contains <code>4 7 1 9</code>. What is printed?</p>
+<pre class="java"><code>Scanner in = new Scanner(new File(&quot;nums.txt&quot;));
+int total = 0;
+while (in.hasNext())
+{
+    int a = in.nextInt();
+    if (in.hasNext())
+    {
+        total += a * in.nextInt();
+    }
+}
+System.out.println(total);</code></pre>
+<ul>
+<li>A. 21</li>
+<li>B. 37</li>
+<li>C. 28</li>
+<li>D. 252</li>
+</ul></li>
+<li><p>What is the value of
+<code>"Fri,mini donuts,,5.00".split(",").length</code>?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 4</li>
+<li>D. 5</li>
+</ul></li>
+<li><p>What happens when <code>Integer.parseInt(parts[2])</code> runs
+and <code>parts[2]</code> is <code>"42 "</code> (with a trailing
+space)?</p>
+<ul>
+<li>A. It returns 42.</li>
+<li>B. It returns 420.</li>
+<li>C. It throws a <code>NumberFormatException</code>.</li>
+<li>D. It returns 0.</li>
+</ul></li>
+<li><p>A file contains <code>12 apples 3</code>. Which call causes an
+<code>InputMismatchException</code> when it is the second read from a
+new <code>Scanner</code>, after one call to <code>nextInt()</code>?</p>
+<ul>
+<li>A. <code>next()</code></li>
+<li>B. <code>nextInt()</code></li>
+<li>C. <code>hasNext()</code></li>
+<li>D. <code>nextLine()</code></li>
+</ul></li>
+<li><p>A data set holds three years of high school cafeteria purchases.
+Which conclusion is it LEAST suited to support?</p>
+<ul>
+<li>A. Which entree sold best on Fridays</li>
+<li>B. Whether sales rose after a price change</li>
+<li>C. What adults in Owatonna eat for dinner</li>
+<li>D. Which month had the lowest sales</li>
+</ul></li>
+<li><p>Why does <code>SalesReport.loadSales</code> call
+<code>input.nextLine()</code> once before its loop?</p>
+<ul>
+<li>A. To skip the header line</li>
+<li>B. To check that the file is not empty</li>
+<li>C. To close the file</li>
+<li>D. It is required before any call to <code>hasNext()</code></li>
+</ul></li>
+<li><p>What is the purpose of <code>throws IOException</code> in a
+method header?</p>
+<ul>
+<li>A. It prevents the file from ever failing to open.</li>
+<li>B. It indicates the method may fail with an
+<code>IOException</code>, which ends the program if not handled.</li>
+<li>C. It writes error messages to the file.</li>
+<li>D. It is needed only for methods that write files.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write a segment that reads every token from a
+<code>Scanner</code> named <code>in</code> with <code>next()</code> and
+counts how many tokens are longer than 5 characters.</p></li>
+<li><p>A file <code>temps.txt</code> contains one <code>double</code>
+per line. Write a complete <code>main</code> that prints the lowest
+temperature. Include the imports and the <code>throws</code>
+clause.</p></li>
+<li><p>Given <code>String line = "Owatonna,Huskies,1854";</code>, write
+code that stores the year as an <code>int</code> and prints the team
+name.</p></li>
+<li><p>Describe one way the sales log in Section 14.2 could be collected
+that would introduce bias into a conclusion about “the most popular fair
+food,” and how you would fix it.</p></li>
+<li><p><strong>FRQ-style.</strong> A file <code>rides.txt</code> holds
+one record per line in the form <code>name,tickets,minHeight</code>, for
+example <code>Zipper,5,54</code>. There is no header.</p>
+<ol type="a">
+<li><p>Write
+<code>static ArrayList&lt;String&gt; ridesFor(String fileName, int height) throws IOException</code>
+that returns the names of all rides whose minimum height is at most
+<code>height</code>.</p></li>
+<li><p>Write
+<code>static int cheapest(String fileName) throws IOException</code>
+that returns the smallest ticket cost in the file. Precondition: the
+file has at least one line.</p></li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> Location data can reveal a home address, a
+specific personal risk.</li>
+<li><strong>B.</strong> The collection method excludes groups whose
+preferences may differ.</li>
+<li><strong>D.</strong> <code>ArrayList</code> is not used by this code;
+the other three are required.</li>
+<li><strong>B.</strong> The values are read in pairs: 4 times 7 plus 1
+times 9, or 28 + 9 = 37.</li>
+<li><strong>C.</strong> The pieces are <code>"Fri"</code>,
+<code>"mini donuts"</code>, <code>""</code>, and
+<code>"5.00"</code>.</li>
+<li><strong>C.</strong> <code>parseInt</code> does not accept the space,
+so it throws.</li>
+<li><strong>B.</strong> The second token is <code>apples</code>, which
+is not an <code>int</code>.</li>
+<li><strong>C.</strong> Data about students’ school lunches does not
+describe adults’ dinners.</li>
+<li><strong>A.</strong> The first line names the fields and is not a
+record.</li>
+<li><strong>B.</strong> It declares that the method may end with that
+exception rather than handling it.</li>
+</ol>
+<p><strong>Practice Problems</strong> (model answers)</p>
+<ol type="1">
+<li><p>Read with <code>next()</code> until no tokens remain:</p>
+<pre class="java"><code>int longOnes = 0;
+while (in.hasNext())
+{
+    if (in.next().length() &gt; 5)
+    {
+        longOnes++;
+    }
+}</code></pre></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class LowTemp
+{
+    public static void main(String[] args) throws IOException
+    {
+        Scanner in = new Scanner(new File(&quot;temps.txt&quot;));
+        double low = in.nextDouble();
+        while (in.hasNext())
+        {
+            double t = in.nextDouble();
+            if (t &lt; low)
+            {
+                low = t;
+            }
+        }
+        in.close();
+        System.out.println(&quot;Lowest: &quot; + low);
+    }
+}</code></pre></li>
+<li><p>Split on commas and convert the third field:</p>
+<pre class="java"><code>String[] p = line.split(&quot;,&quot;);
+int year = Integer.parseInt(p[2]);
+System.out.println(p[1]);</code></pre></li>
+<li><p>Example: recording only sales paid by card would miss cash
+customers, who may buy different items (for example, children spending
+their own cash on mini donuts). Fix it by recording every sale
+regardless of payment type, or by reporting the limitation with the
+results.</p></li>
+<li><p>One possible solution:</p>
+<pre class="java"><code>public static ArrayList&lt;String&gt; ridesFor(String fileName, int height) throws IOException
+{
+    ArrayList&lt;String&gt; result = new ArrayList&lt;String&gt;();
+    Scanner in = new Scanner(new File(fileName));
+    while (in.hasNext())
+    {
+        String[] p = in.nextLine().split(&quot;,&quot;);
+        if (Integer.parseInt(p[2]) &lt;= height)
+        {
+            result.add(p[0]);
+        }
+    }
+    in.close();
+    return result;
+}
+
+public static int cheapest(String fileName) throws IOException
+{
+    Scanner in = new Scanner(new File(fileName));
+    int min = Integer.MAX_VALUE;
+    while (in.hasNext())
+    {
+        String[] p = in.nextLine().split(&quot;,&quot;);
+        int t = Integer.parseInt(p[1]);
+        if (t &lt; min)
+        {
+            min = t;
+        }
+    }
+    in.close();
+    return min;
+}</code></pre></li>
+</ol>
+<div class="pager"><a href="java-ch13.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch15.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

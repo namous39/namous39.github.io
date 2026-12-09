@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Hardware, Software, and the Internet | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><span></span><a href="java-textbook.html">Contents</a><a href="java-ch02.html">Next chapter &rarr;</a></div><h1 id="chapter-1-hardware-software-and-the-internet">Chapter 1:
+Hardware, Software, and the Internet</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 1 (Using Objects and Methods), topic
+1.1 (background context)</p>
+</blockquote>
+<p>Ring up a Huskies hoodie at the school store and, in the half second
+before the receipt prints, a processor runs millions of instructions, a
+memory chip holds the price and the tax rate, and a network card sends a
+message to a payment server hundreds of miles away and waits for
+“approved.” None of that feels like computer science when you are buying
+a hoodie, but every piece was designed by people who understood how
+hardware, software, and networks fit together. This chapter gives you
+that big picture, so that when you start writing Java in Chapter 2 you
+know what your programs are running on.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Describe the main hardware components of a computer and what each
+one does.</li>
+<li>Explain why computers store everything as bits, and convert small
+numbers between decimal, binary, and hexadecimal.</li>
+<li>Explain how a fixed number of bits limits the range of values a
+computer can store.</li>
+<li>Distinguish system software from application software, and machine
+language from high-level languages.</li>
+<li>Describe how data travels across the Internet using packets, IP
+addresses, and protocols.</li>
+<li>Write a step-by-step algorithm in plain English for an everyday
+task.</li>
+</ul>
+<h2 id="what-is-a-computer">1.1 What Is a Computer?</h2>
+<p>A <strong>computer</strong> is a machine that takes in data, stores
+it, processes it by following a list of instructions, and produces
+results. That covers your laptop, your phone, the controller on a
+robotics club drive train, and a kitchen thermostat. They look
+different, but inside they share the same basic parts.</p>
+<h3 id="the-central-processing-unit">The Central Processing Unit</h3>
+<p>The <strong>CPU</strong> (central processing unit) carries out
+instructions. Each instruction is tiny: add two numbers, compare two
+values, copy a value, jump to a different instruction. A clock rate of
+3.2 GHz means the CPU’s internal clock ticks 3.2 billion times per
+second. Most CPUs have several <strong>cores</strong>, independent
+processing units on one chip, so they can work on several tasks at once.
+The CPU holds only a handful of values at a time; everything else lives
+in memory.</p>
+<h3 id="memory-and-storage">Memory and Storage</h3>
+<p><strong>Main memory</strong>, or <strong>RAM</strong> (random-access
+memory), holds the programs that are running and the data they are
+using. Think of it as the workbench next to the CPU. Memory is a long
+row of numbered cells. Each cell holds one <strong>byte</strong>, and
+each cell’s number is its <strong>address</strong>. In Chapter 3 you
+will see that a Java variable can hold a <em>reference</em> to an
+object, which is essentially the object’s location in memory.</p>
+<p>RAM is <strong>volatile</strong>: when the power goes out, its
+contents disappear. <strong>Secondary storage</strong>, such as a
+solid-state drive (SSD) or a USB flash drive, keeps data with the power
+off. Storage is larger and cheaper per byte than RAM, but slower. When
+you open an app, it is copied from storage into RAM, and the CPU runs it
+from there.</p>
+<p><strong>Input devices</strong> (keyboard, touchscreen, microphone, a
+robot’s sensors) bring data in. <strong>Output devices</strong> (screen,
+speakers, printer, motors) send results out.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Saying “my computer has 512 GB of
+memory” when you mean storage. RAM is the fast, temporary workspace,
+usually 8 to 32 GB on a laptop; storage is the permanent space for
+files.</p>
+</blockquote>
+<h3 id="the-fetch-execute-cycle">The Fetch-Execute Cycle</h3>
+<p>Every program, including the ones you are about to write, runs by the
+CPU repeating one loop:</p>
+<ol type="1">
+<li><strong>Fetch</strong> the next instruction from memory.</li>
+<li><strong>Decode</strong> it to figure out what it asks for.</li>
+<li><strong>Execute</strong> it.</li>
+<li>Move on to the next instruction and repeat.</li>
+</ol>
+<p>This loop is an <strong>algorithm</strong>: a step-by-step process
+for completing a task. The steps happen in a fixed order, one at a time.
+That property, <strong>sequencing</strong>, is the first building block
+of every algorithm you will write this year.</p>
+<h2 id="bits-bytes-and-binary">1.2 Bits, Bytes, and Binary</h2>
+<h3 id="why-two-symbols">Why Two Symbols?</h3>
+<p>Computers store information in tiny electronic switches that are
+either on or off. One on/off value is a <strong>bit</strong> (binary
+digit), written 1 or 0. Two states are easy to build reliably: a circuit
+only has to tell high voltage from low voltage. Eight bits make a
+<strong>byte</strong>. A kilobyte is about a thousand bytes, a megabyte
+about a million, a gigabyte about a billion, and a terabyte about a
+trillion.</p>
+<h3 id="counting-in-binary">Counting in Binary</h3>
+<p>In <strong>decimal</strong>, place values are powers of 10: 407 means
+4 hundreds, 0 tens, and 7 ones. <strong>Binary</strong> uses only 0 and
+1, and its place values are powers of 2:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Place value</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bits of 45</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>To read 00101101, add the place values wherever there is a 1: 32 + 8
++ 4 + 1 = 45.</p>
+<p>To convert decimal to binary, divide by 2 and write down the
+remainder. Divide the quotient by 2 and write down that remainder.
+Repeat until the quotient is 0. The remainders, read from last to first,
+are the binary digits.</p>
+<p><strong>Worked example:</strong> convert 13 to binary.</p>
+<ul>
+<li>13 / 2 = 6, remainder 1</li>
+<li>6 / 2 = 3, remainder 0</li>
+<li>3 / 2 = 1, remainder 1</li>
+<li>1 / 2 = 0, remainder 1</li>
+</ul>
+<p>Reading bottom to top gives 1101. Check: 8 + 4 + 0 + 1 = 13. You will
+run this exact algorithm in Java in the lab.</p>
+<h3 id="how-many-values-fit-in-n-bits">How Many Values Fit in n
+Bits?</h3>
+<p>One bit represents 2 values; two bits represent 4 (00, 01, 10, 11).
+Every extra bit doubles the count, so n bits represent 2^n values. A
+byte gives 2^8 = 256 values, which is why it can hold any whole number
+from 0 to 255.</p>
+<p>This matters in Java. An <code>int</code> is stored in 32 bits, with
+half the patterns used for negative numbers, so an <code>int</code>
+holds whole numbers from -2,147,483,648 to 2,147,483,647. Java names
+those limits <code>Integer.MIN_VALUE</code> and
+<code>Integer.MAX_VALUE</code>. If a calculation goes past the largest
+value, the result wraps around to a large negative number. This is
+<strong>integer overflow</strong>, and it is on the AP exam. Chapter 6
+covers it in detail; here is a preview:</p>
+<pre class="java"><code>public class OverflowPreview {
+    public static void main(String[] args) {
+        int biggest = Integer.MAX_VALUE;
+        System.out.println(&quot;Largest int: &quot; + biggest);
+        System.out.println(&quot;One more:    &quot; + (biggest + 1));
+    }
+}</code></pre>
+<pre class="text"><code>Largest int: 2147483647
+One more:    -2147483648</code></pre>
+<p>The true answer, 2,147,483,648, needs more than 32 bits, so the bits
+roll over like a car odometer and the result is the smallest possible
+<code>int</code>.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> You do not need to memorize the exact
+values of <code>Integer.MAX_VALUE</code> and
+<code>Integer.MIN_VALUE</code>, but you do need to know that an
+<code>int</code> has a limited range and that going past it causes
+overflow, not an error message.</p>
+</blockquote>
+<h3 id="hexadecimal">Hexadecimal</h3>
+<p>Long strings of bits are hard to read, so programmers use
+<strong>hexadecimal</strong> (base 16). Hex uses the digits 0 to 9 and
+then A to F for 10 to 15. Because 16 = 2^4, each hex digit stands for
+exactly 4 bits: 0000 is 0, 1001 is 9, 1010 is A, 1111 is F. So the byte
+1011 0110 is B6. Web designers write colors this way:
+<code>#1F3A93</code> is three bytes giving the amounts of red (1F),
+green (3A), and blue (93).</p>
+<h3 id="representing-text-images-and-sound">Representing Text, Images,
+and Sound</h3>
+<p>Bits are just patterns; what they mean depends on an agreed
+<strong>encoding</strong>.</p>
+<ul>
+<li><strong>Text:</strong> every character gets a number. In
+<strong>ASCII</strong>, capital A is 65 and lowercase a is 97.
+<strong>Unicode</strong> extends this to well over a hundred thousand
+characters from writing systems worldwide. Java strings use
+Unicode.</li>
+<li><strong>Images:</strong> grids of <strong>pixels</strong>, each
+pixel’s color stored as numbers, often one byte each for red, green, and
+blue.</li>
+<li><strong>Sound:</strong> the height of the sound wave measured
+thousands of times per second, each measurement saved as a number.</li>
+</ul>
+<p>The bits 01000001 could be the number 65, the letter A, or part of a
+color. The program decides. Java makes this explicit by giving every
+variable a <strong>data type</strong>, which says how to interpret its
+bits and which operations make sense.</p>
+<h2 id="software">1.3 Software</h2>
+<p><strong>Hardware</strong> is the physical equipment.
+<strong>Software</strong> is the programs, the instructions that tell
+the hardware what to do.</p>
+<h3 id="system-software-and-application-software">System Software and
+Application Software</h3>
+<p><strong>System software</strong> manages the computer itself. The key
+piece is the <strong>operating system</strong> (Windows, macOS, Linux,
+ChromeOS, iOS, Android). It starts the computer, loads programs into
+memory, decides which program uses the CPU when, manages files, handles
+devices, and keeps programs from interfering with each other.</p>
+<p><strong>Application software</strong> gets a job done for a user: a
+browser, a game, the school store’s register app, or the scoring app at
+the Steele County Fair livestock show. Applications ask the operating
+system for services rather than talking to hardware directly.</p>
+<h3 id="levels-of-programming-languages">Levels of Programming
+Languages</h3>
+<p>A CPU understands only <strong>machine language</strong>:
+instructions written as bit patterns such as
+<code>10110000 01100001</code>, different for each kind of CPU.
+<strong>Assembly language</strong> replaces the patterns with short
+words like <code>ADD</code>, but is still tied to one CPU.
+<strong>High-level languages</strong> such as Java, Python, and
+JavaScript look closer to English and math, like
+<code>total = price + tax;</code>. One line may become dozens of machine
+instructions.</p>
+<p>High-level code must be translated before a CPU can run it. Chapter 2
+shows how Java does this with a <strong>compiler</strong> and the
+<strong>Java Virtual Machine</strong>, and why the same Java program
+runs on Windows, Mac, Linux, and Chromebook computers without
+changes.</p>
+<h3 id="algorithms-come-first">Algorithms Come First</h3>
+<p>Before anyone writes code, someone has to work out the
+<strong>algorithm</strong>. Here is one for pricing an item at the
+school store, where robotics club members get 10% off:</p>
+<ol type="1">
+<li>Look up the item’s regular price.</li>
+<li>Ask whether the customer is in the robotics club.</li>
+<li>If yes, multiply the price by 0.9.</li>
+<li>Add sales tax.</li>
+<li>Display the total.</li>
+</ol>
+<p>Steps happen in order (<strong>sequencing</strong>). Step 3 happens
+only sometimes, depending on a yes/no question
+(<strong>selection</strong>). For a cart of several items, steps 1
+through 4 would repeat for each one (<strong>repetition</strong>).
+Sequencing, selection, and repetition are the building blocks of every
+algorithm; Chapters 4, 7, and 8 are devoted to them.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing steps that are too vague,
+like “figure out the total.” Every step must be specific enough that
+something with no common sense could follow it exactly.</p>
+</blockquote>
+<h2 id="the-internet">1.4 The Internet</h2>
+<h3 id="networks-and-packets">Networks and Packets</h3>
+<p>A <strong>network</strong> is a set of computers connected to share
+data. Your school’s <strong>local area network</strong> (LAN) links
+classrooms, the library, and the office. The <strong>Internet</strong>
+is a network of networks connected through routers, fiber-optic cables,
+cell towers, and satellites. The <strong>World Wide Web</strong> is one
+service that runs on the Internet: linked pages viewed in a browser.
+Email, video calls, and online games also use the Internet without being
+part of the Web.</p>
+<p>Every device on the Internet has an <strong>IP address</strong> that
+says where to deliver data. An IPv4 address looks like
+<code>192.0.2.44</code>; IPv6 addresses are much longer, so the world
+will not run out.</p>
+<p>Data is not sent in one piece. It is chopped into
+<strong>packets</strong>, each carrying part of the data plus the
+destination address and a sequence number. <strong>Routers</strong> pass
+each packet one step closer to its destination, and packets from the
+same photo may take different paths. This makes the Internet
+<strong>fault tolerant</strong>: if one route fails, packets go another
+way.</p>
+<h3 id="protocols">Protocols</h3>
+<p>A <strong>protocol</strong> is a set of rules both sides of a
+communication follow.</p>
+<ul>
+<li><strong>IP</strong> (Internet Protocol) addresses and routes
+packets.</li>
+<li><strong>TCP</strong> (Transmission Control Protocol) makes sure
+every packet arrives, puts them in order, and requests missing ones
+again.</li>
+<li><strong>DNS</strong> (Domain Name System) translates names like
+<code>www.example.org</code> into IP addresses.</li>
+<li><strong>HTTP</strong> and <strong>HTTPS</strong> are the rules
+browsers and web servers use to request and send pages. The S means the
+data is <strong>encrypted</strong>, scrambled so only the intended
+receiver can read it.</li>
+</ul>
+<p>When you type a web address, your computer asks DNS for the IP
+address, opens a TCP connection, sends an HTTPS request, and receives
+the page as packets, usually in under a second.</p>
+<p>Because data passes through many machines, it can be intercepted or
+misused. The apps you write may collect information about real people,
+and every bit you store about a person is something you are responsible
+for protecting. Chapter 14 returns to the ethics of collecting data.</p>
+<h2 id="lab-decimal-to-binary-by-hand-and-by-machine">Lab: Decimal to
+Binary by Hand and by Machine</h2>
+<p>You will convert numbers to binary yourself, then run a Java program
+that does the same job. You do not need to understand every line yet; by
+Chapter 8 you will.</p>
+<p><strong>Part 1: By hand.</strong> Use repeated division by 2 to
+convert 5, 13, 200, and 255 to binary. Show your remainders.</p>
+<p><strong>Part 2: Check with Java.</strong> Create a file named
+<code>BinaryConverter.java</code> (the file name must match the class
+name exactly, capitals included). Type the program carefully, then
+compile and run it as your teacher shows you or as Chapter 2
+explains.</p>
+<pre class="java"><code>/**
+ * Converts several whole numbers to binary using repeated division by 2.
+ */
+public class BinaryConverter {
+
+    /**
+     * Returns the binary digits of n as a String.
+     * Precondition: n &gt;= 0
+     */
+    public static String toBinary(int n) {
+        if (n == 0) {
+            return &quot;0&quot;;
+        }
+        String bits = &quot;&quot;;
+        while (n &gt; 0) {
+            int remainder = n % 2;     // 0 or 1
+            bits = remainder + bits;   // put the new digit on the left
+            n = n / 2;                 // whole-number division
+        }
+        return bits;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;5   -&gt; &quot; + toBinary(5));
+        System.out.println(&quot;13  -&gt; &quot; + toBinary(13));
+        System.out.println(&quot;200 -&gt; &quot; + toBinary(200));
+        System.out.println(&quot;255 -&gt; &quot; + toBinary(255));
+        System.out.println(&quot;0   -&gt; &quot; + toBinary(0));
+    }
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>5   -&gt; 101
+13  -&gt; 1101
+200 -&gt; 11001000
+255 -&gt; 11111111
+0   -&gt; 0</code></pre>
+<p><strong>Part 3: Explore.</strong></p>
+<ol type="1">
+<li>Compare the output with your Part 1 answers and fix any that
+disagree.</li>
+<li>Find <code>bits = remainder + bits;</code>. Why does the new digit
+go on the <em>left</em>? (Hint: in which order did you read the
+remainders?)</li>
+<li>Add a line to <code>main</code> that converts 1024. Predict the
+answer first.</li>
+<li>255 is all ones in 8 bits. Predict the result for 256, then
+check.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A computer takes in data, stores it, processes it by following
+instructions, and outputs results.</li>
+<li>The CPU runs the fetch-execute cycle. RAM is fast, volatile working
+memory; secondary storage keeps data without power.</li>
+<li>All data is stored as bits; a byte is 8 bits; n bits represent 2^n
+values.</li>
+<li>Binary place values are powers of 2; repeated division by 2 converts
+decimal to binary. Each hex digit stands for 4 bits.</li>
+<li>A Java <code>int</code> uses 32 bits, so its range runs from
+<code>Integer.MIN_VALUE</code> to <code>Integer.MAX_VALUE</code>;
+exceeding it causes integer overflow.</li>
+<li>What bits mean depends on their encoding or data type.</li>
+<li>The operating system manages the computer; applications do tasks for
+users.</li>
+<li>CPUs run machine language, so high-level languages like Java must be
+translated.</li>
+<li>Algorithms are built from sequencing, selection, and
+repetition.</li>
+<li>Internet data travels as packets: IP addresses and routes them, TCP
+delivers them reliably, DNS finds addresses by name, and HTTP/HTTPS
+carries web pages.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CPU</td>
+<td>The hardware that fetches, decodes, and executes instructions.</td>
+</tr>
+<tr class="even">
+<td>RAM</td>
+<td>Main memory; fast, volatile storage for running programs and their
+data.</td>
+</tr>
+<tr class="odd">
+<td>Secondary storage</td>
+<td>Non-volatile storage, such as an SSD, that keeps data without
+power.</td>
+</tr>
+<tr class="even">
+<td>Address</td>
+<td>A number identifying a location in memory or a device on a
+network.</td>
+</tr>
+<tr class="odd">
+<td>Bit</td>
+<td>A binary digit, 0 or 1; the smallest unit of data.</td>
+</tr>
+<tr class="even">
+<td>Byte</td>
+<td>A group of 8 bits.</td>
+</tr>
+<tr class="odd">
+<td>Binary</td>
+<td>The base-2 number system, using only 0 and 1.</td>
+</tr>
+<tr class="even">
+<td>Hexadecimal</td>
+<td>The base-16 number system (0-9, A-F); each digit stands for 4
+bits.</td>
+</tr>
+<tr class="odd">
+<td>Integer overflow</td>
+<td>An integer result outside its type’s range, which wraps around to a
+wrong value.</td>
+</tr>
+<tr class="even">
+<td>Encoding</td>
+<td>An agreed rule for what a bit pattern means, such as ASCII or
+Unicode.</td>
+</tr>
+<tr class="odd">
+<td>Operating system</td>
+<td>System software that manages hardware, files, and running
+programs.</td>
+</tr>
+<tr class="even">
+<td>High-level language</td>
+<td>A language, such as Java, that is close to human language and must
+be translated to run.</td>
+</tr>
+<tr class="odd">
+<td>Algorithm</td>
+<td>A step-by-step process for completing a task or solving a
+problem.</td>
+</tr>
+<tr class="even">
+<td>Packet</td>
+<td>A small piece of data sent across a network with addressing
+information attached.</td>
+</tr>
+<tr class="odd">
+<td>Protocol</td>
+<td>A set of communication rules, such as TCP, IP, DNS, or HTTP.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which component holds a running program and its data, and loses
+its contents when the power is turned off?</p>
+<ul>
+<li>A. The CPU’s clock</li>
+<li>B. RAM</li>
+<li>C. A solid-state drive</li>
+<li>D. A network adapter</li>
+</ul></li>
+<li><p>What is the decimal value of the binary number 101101?</p>
+<ul>
+<li>A. 37</li>
+<li>B. 43</li>
+<li>C. 45</li>
+<li>D. 54</li>
+</ul></li>
+<li><p>How many different values can be represented with 6 bits?</p>
+<ul>
+<li>A. 6</li>
+<li>B. 12</li>
+<li>C. 36</li>
+<li>D. 64</li>
+</ul></li>
+<li><p>Which describes the hexadecimal number 2F?</p>
+<ul>
+<li>A. Binary 0010 1111, decimal 47</li>
+<li>B. Binary 0010 1111, decimal 32</li>
+<li>C. Binary 0001 1111, decimal 31</li>
+<li>D. Binary 0010 0110, decimal 38</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int big = Integer.MAX_VALUE;
+int result = big + 1;
+System.out.println(result == Integer.MIN_VALUE);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>true</code></li>
+<li>B. <code>false</code></li>
+<li>C. Nothing; an error occurs when the code runs.</li>
+<li>D. Nothing; the code does not compile.</li>
+</ul></li>
+<li><p>Using the <code>toBinary</code> method from the lab, what does
+<code>toBinary(6)</code> return?</p>
+<ul>
+<li>A. <code>"011"</code></li>
+<li>B. <code>"101"</code></li>
+<li>C. <code>"110"</code></li>
+<li>D. <code>"111"</code></li>
+</ul></li>
+<li><p>Which statement about the Internet and the World Wide Web is
+true?</p>
+<ul>
+<li>A. They are two names for the same thing.</li>
+<li>B. The Web is a service that runs on the Internet.</li>
+<li>C. The Internet is a service that runs on the Web.</li>
+<li>D. Email is part of the World Wide Web.</li>
+</ul></li>
+<li><p>How does a photo travel across the Internet?</p>
+<ul>
+<li>A. As one block along a single fixed wire.</li>
+<li>B. As packets that may take different routes and are reassembled at
+the destination.</li>
+<li>C. One pixel at a time, split up by DNS.</li>
+<li>D. As packets that must all follow the same route or be lost.</li>
+</ul></li>
+<li><p>An algorithm says: “For each item in the cart, if the item is on
+sale, subtract the discount; then add the price to the total.” Which
+building blocks does it use?</p>
+<ul>
+<li>A. Sequencing only</li>
+<li>B. Sequencing and selection only</li>
+<li>C. Sequencing and repetition only</li>
+<li>D. Sequencing, selection, and repetition</li>
+</ul></li>
+<li><p>Why must a Java program be translated before a CPU can run
+it?</p>
+<ul>
+<li>A. The CPU only understands its own machine language.</li>
+<li>B. Java programs are too long to store in RAM.</li>
+<li>C. Translation encrypts the program for security.</li>
+<li>D. The operating system cannot store text files.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Convert each decimal number to 8-bit binary and to hexadecimal:
+(a) 10, (b) 100, (c) 170.</p></li>
+<li><p>A robot’s light sensor reports a non-negative whole number stored
+in exactly 10 bits. What is the largest value it can report?
+Explain.</p></li>
+<li><p>In your own words, explain the difference between RAM and
+secondary storage, and give one reason a computer needs both.</p></li>
+<li><p>Write a numbered, plain-English algorithm for checking in a 4-H
+animal at the Steele County Fair. Include at least one selection step
+and one part that repeats, and label where sequencing, selection, and
+repetition appear.</p></li>
+<li><p><strong>FRQ-style (written).</strong> The school store’s
+self-checkout kiosk sends each sale to a server in the district
+office.</p>
+<ol type="a">
+<li>Describe, in order, what happens from the moment the kiosk sends a
+sale until the server has the complete message. Use the terms
+<em>packet</em>, <em>IP address</em>, <em>router</em>, and
+<em>TCP</em>.</li>
+<li>The store wants to keep a record of every student’s purchases.
+Describe one benefit, one risk, and one step the programmers should take
+to protect the data.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> RAM is volatile working memory; an SSD keeps
+data without power.</li>
+<li><strong>C.</strong> 32 + 8 + 4 + 1 = 45.</li>
+<li><strong>D.</strong> n bits represent 2^n values; 2^6 = 64.</li>
+<li><strong>A.</strong> 2 is 0010 and F is 1111; 2 x 16 + 15 = 47.</li>
+<li><strong>A.</strong> <code>Integer.MAX_VALUE + 1</code> overflows to
+<code>Integer.MIN_VALUE</code>; Java reports no error.</li>
+<li><strong>C.</strong> The remainders are 0, 1, 1, each placed on the
+left, giving <code>"110"</code>.</li>
+<li><strong>B.</strong> The Web is one service on the Internet; email is
+a separate one.</li>
+<li><strong>B.</strong> Data is split into packets that can take
+different routes and are reassembled.</li>
+<li><strong>D.</strong> Order (sequencing), “if on sale” (selection),
+“for each item” (repetition).</li>
+<li><strong>A.</strong> Each CPU runs only its own machine
+language.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><ol type="a">
+<li>10 = 00001010 = 0A. (b) 100 = 01100100 = 64. (c) 170 = 10101010 =
+AA.</li>
+</ol></li>
+<li>10 bits give 2^10 = 1,024 values; starting at 0, the largest is
+1,023.</li>
+<li>RAM is fast but volatile and holds what is running now; storage is
+slower but permanent and holds files and programs. RAM gives speed while
+working; storage means nothing is lost at power-off.</li>
+<li>Sample: (1) Ask for the entry number. (2) Look it up in the fair’s
+list. (3) If not found, send the exhibitor to the fair office and stop.
+(4) For each animal on the entry, check its ear tag and mark it
+“arrived.” (5) Print the pen assignment. Steps in order show sequencing;
+step 3 is selection; step 4 repeats.</li>
+<li><ol type="a">
+<li>The message is split into packets, each labeled with the server’s IP
+address and a sequence number. Routers forward each packet toward the
+server, possibly along different paths. TCP at the server confirms every
+packet arrived, requests missing ones, and reassembles them in order.
+(b) Benefit: the store sees what sells and restocks sooner. Risk:
+purchase histories could reveal private information if leaked.
+Protection: send data over an encrypted connection, store as little
+personal information as possible (for example, no names), and limit who
+can read the records.</li>
+</ol></li>
+</ol>
+<div class="pager"><span></span><a href="java-textbook.html">Contents</a><a href="java-ch02.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

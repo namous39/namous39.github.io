@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25: Priority Queues and Heaps | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch24.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch26.html">Next chapter &rarr;</a></div><h1 id="chapter-25-priority-queues-and-heaps">Chapter 25: Priority
+Queues and Heaps</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>At the first-aid tent during the Steele County Fair, patients are not
+seen strictly in the order they arrive. A camper with an allergic
+reaction goes ahead of someone with a scraped knee who has been waiting
+longer. That is a <strong>priority queue</strong>: every item has a
+priority, and the item with the <em>highest</em> priority always comes
+out next. Priority queues schedule jobs in your operating system, pick
+the next event in a game or simulation, and find shortest routes in map
+apps. In this chapter you will learn the clever structure that makes
+them fast, the <strong>binary heap</strong>, and then use Java’s
+built-in <code>PriorityQueue</code>.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Describe the priority queue ADT and compare simple
+implementations.</li>
+<li>Explain the heap-order and complete-tree properties of a binary
+heap.</li>
+<li>Store a heap in an array and compute parent and child indexes.</li>
+<li>Trace <code>add</code> (sift up) and <code>removeMin</code> (sift
+down) and explain why each is O(log n).</li>
+<li>Use <code>java.util.PriorityQueue</code> with a
+<code>Comparator</code>, and sort with a heap.</li>
+</ul>
+<h2 id="the-priority-queue-adt">25.1 The Priority Queue ADT</h2>
+<p>A priority queue supports three main operations:</p>
+<ul>
+<li><code>add(x)</code>: insert an item.</li>
+<li><code>removeMin()</code>: remove and return the item with the
+highest priority.</li>
+<li><code>peek()</code>: return that item without removing it.</li>
+</ul>
+<p>By convention, a <em>smaller</em> value means <em>higher</em>
+priority (think “rank 1 goes first”), so this is a <strong>min-priority
+queue</strong>. A max-priority queue is the same idea with the
+comparison flipped.</p>
+<p>How could we build one with structures we already know?</p>
+<table>
+<thead>
+<tr class="header">
+<th>Implementation</th>
+<th><code>add</code></th>
+<th><code>removeMin</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unsorted <code>ArrayList</code> (add at end, search for min)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>Sorted <code>ArrayList</code> (insert in order, min at end)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr class="odd">
+<td>Balanced BST (Chapter 23)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr class="even">
+<td>Binary heap (this chapter)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+</tbody>
+</table>
+<p>A balanced BST works, but it does far more than we need: it keeps
+<em>everything</em> in order. A priority queue only ever needs the
+minimum. A heap keeps just enough order to find it, and it fits in a
+plain array.</p>
+<h2 id="what-is-a-heap">25.2 What Is a Heap?</h2>
+<p>A <strong>binary heap</strong> is a binary tree with two
+properties:</p>
+<ol type="1">
+<li><strong>Heap order:</strong> every node’s value is less than or
+equal to its children’s values. So the minimum is always at the
+root.</li>
+<li><strong>Complete tree:</strong> every level is full except possibly
+the last, which is filled from left to right with no gaps.</li>
+</ol>
+<p>Here is a min-heap of six values:</p>
+<pre><code>            5
+          /   \
+        10     40
+       /  \    /
+     30   20  50</code></pre>
+<p>Notice that heap order says nothing about left versus right: 40 sits
+to the right of 10 even though 30 and 20, below 10, are smaller than 40.
+A heap is <em>not</em> a binary search tree. It is only “sorted” along
+each path from root to leaf.</p>
+<h3 id="storing-a-heap-in-an-array">Storing a heap in an array</h3>
+<p>Because the tree is complete, we can number the nodes level by level,
+left to right, and store them in an array with no gaps:
+<code>[5, 10, 40, 30, 20, 50]</code>. Then, for the node at index
+<code>i</code>:</p>
+<ul>
+<li>its left child is at <code>2 * i + 1</code>,</li>
+<li>its right child is at <code>2 * i + 2</code>,</li>
+<li>its parent is at <code>(i - 1) / 2</code> (integer division).</li>
+</ul>
+<p>Check: 10 is at index 1; its children are at indexes 3 and 4 (30 and
+20), and its parent is at index (1 − 1) / 2 = 0. No references or node
+objects are needed, which makes heaps compact and fast.</p>
+<p>A complete tree with n nodes has height about log2(n), and that fact
+drives every running time in this chapter.</p>
+<h2 id="adding-sift-up">25.3 Adding: Sift Up</h2>
+<p>To add a value, put it in the only place that keeps the tree
+complete: the next open spot at the end of the array. That may break
+heap order, so <strong>sift up</strong>: while the new value is smaller
+than its parent, swap them.</p>
+<p>Adding 5 to the heap <code>[10, 20, 50, 30]</code>:</p>
+<pre><code>start:          [10, 20, 50, 30, 5]    5 is at index 4, parent index 1 holds 20
+swap with 20:   [10, 5, 50, 30, 20]    5 is at index 1, parent index 0 holds 10
+swap with 10:   [5, 10, 50, 30, 20]    5 is at the root: stop</code></pre>
+<p>Each swap moves up one level, so <code>add</code> makes at most about
+log2(n) swaps: O(log n).</p>
+<h2 id="removing-the-minimum-sift-down">25.4 Removing the Minimum: Sift
+Down</h2>
+<p>The minimum is at index 0. Removing it leaves a hole at the root. To
+keep the tree complete, move the <em>last</em> element into the root,
+then <strong>sift down</strong>: while that value is larger than its
+smaller child, swap it with that smaller child.</p>
+<p>Removing 5 from <code>[5, 10, 40, 30, 20, 50]</code>:</p>
+<pre><code>remove 5, move 50 to root:  [50, 10, 40, 30, 20]   children 10 and 40; smaller is 10
+swap with 10:               [10, 50, 40, 30, 20]   children 30 and 20; smaller is 20
+swap with 20:               [10, 20, 40, 30, 50]   no children: stop</code></pre>
+<p>Always swap with the <em>smaller</em> child. Swapping with the larger
+one would put a larger value above a smaller one and break heap order.
+Sift down also moves one level per swap, so <code>removeMin</code> is
+O(log n).</p>
+<p>Here is a complete min-heap of <code>int</code> values stored in an
+<code>ArrayList</code>:</p>
+<pre class="java"><code>import java.util.ArrayList;
+import java.util.NoSuchElementException;
+
+/** A priority queue of ints: removeMin always returns the smallest. */
+public class MinHeap {
+    private ArrayList&lt;Integer&gt; heap = new ArrayList&lt;Integer&gt;();
+
+    public void add(int value) {
+        heap.add(value);                         // new leaf at the end
+        int i = heap.size() - 1;
+        while (i &gt; 0) {                          // sift up
+            int parent = (i - 1) / 2;
+            if (heap.get(parent) &lt;= heap.get(i)) {
+                break;
+            }
+            swap(i, parent);
+            i = parent;
+        }
+    }
+
+    public int removeMin() {
+        if (heap.isEmpty()) {
+            throw new NoSuchElementException();
+        }
+        int min = heap.get(0);
+        int last = heap.remove(heap.size() - 1);
+        if (!heap.isEmpty()) {
+            heap.set(0, last);                   // last leaf to the root
+            int i = 0;
+            while (true) {                       // sift down
+                int left = 2 * i + 1;
+                int right = 2 * i + 2;
+                int smallest = i;
+                if (left &lt; heap.size() &amp;&amp; heap.get(left) &lt; heap.get(smallest)) {
+                    smallest = left;
+                }
+                if (right &lt; heap.size() &amp;&amp; heap.get(right) &lt; heap.get(smallest)) {
+                    smallest = right;
+                }
+                if (smallest == i) {
+                    break;
+                }
+                swap(i, smallest);
+                i = smallest;
+            }
+        }
+        return min;
+    }
+
+    public int peek() {
+        return heap.get(0);
+    }
+
+    public boolean isEmpty() {
+        return heap.isEmpty();
+    }
+
+    public String toString() {
+        return heap.toString();
+    }
+
+    private void swap(int i, int j) {
+        int temp = heap.get(i);
+        heap.set(i, heap.get(j));
+        heap.set(j, temp);
+    }
+}</code></pre>
+<pre class="java"><code>public class HeapDemo {
+    public static void main(String[] args) {
+        MinHeap h = new MinHeap();
+        int[] values = {30, 10, 50, 20, 5, 40};
+        for (int v : values) {
+            h.add(v);
+            System.out.println(&quot;add &quot; + v + &quot;: &quot; + h);
+        }
+        while (!h.isEmpty()) {
+            int m = h.removeMin();
+            System.out.println(&quot;removeMin &quot; + m + &quot;: &quot; + h);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>add 30: [30]
+add 10: [10, 30]
+add 50: [10, 30, 50]
+add 20: [10, 20, 50, 30]
+add 5: [5, 10, 50, 30, 20]
+add 40: [5, 10, 40, 30, 20, 50]
+removeMin 5: [10, 20, 40, 30, 50]
+removeMin 10: [20, 30, 40, 50]
+removeMin 20: [30, 50, 40]
+removeMin 30: [40, 50]
+removeMin 40: [50]
+removeMin 50: []</code></pre>
+<p>The values come out in sorted order, 5, 10, 20, 30, 40, 50, even
+though the array itself is never fully sorted.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> In sift down, checking
+<code>left &lt; heap.size()</code> but forgetting
+<code>right &lt; heap.size()</code>. A node near the bottom can have a
+left child but no right child, and reading the missing right child
+throws an <code>IndexOutOfBoundsException</code>.</p>
+</blockquote>
+<h2 id="heapsort">25.5 Heapsort</h2>
+<p>The output above suggests a sorting algorithm: add all n values to a
+heap, then remove the minimum n times. Each operation is O(log n), so
+the whole sort is O(n log n), the same as merge sort.</p>
+<p>The real <strong>heapsort</strong> algorithm is cleverer. It turns
+the array itself into a max-heap, then repeatedly swaps the root (the
+largest value) with the last unsorted element and sifts the new root
+down. The sorted part grows from the back of the array. Heapsort is O(n
+log n) even in the worst case and needs no extra array, though in
+practice merge sort and quicksort are usually a bit faster.</p>
+<h2 id="javas-priorityqueue">25.6 Java’s PriorityQueue</h2>
+<p><code>java.util.PriorityQueue&lt;E&gt;</code> is a binary min-heap.
+Its methods follow the <code>Queue</code> interface from Chapter 21:
+<code>add</code>/<code>offer</code>, <code>poll</code> (remove the head,
+or <code>null</code> if empty), and <code>peek</code>.</p>
+<pre class="java"><code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+for (int v : new int[] {30, 10, 50, 20, 5, 40}) {
+    pq.add(v);
+}
+System.out.println(pq);          // [5, 10, 40, 30, 20, 50]
+System.out.println(pq.poll());   // 5</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> Printing a
+<code>PriorityQueue</code>, or looping over it with an enhanced
+<code>for</code>, and expecting sorted order. You see the internal heap
+array instead. Only repeated <code>poll</code> calls give items in
+priority order.</p>
+</blockquote>
+<p>For objects, or for a different order, pass a
+<strong><code>Comparator</code></strong> to the constructor. Modern Java
+builds comparators with lambdas (Chapter 16):</p>
+<pre class="java"><code>PriorityQueue&lt;Integer&gt; maxFirst = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());</code></pre>
+<h2 id="lab-first-aid-triage">Lab: First-Aid Triage</h2>
+<p>The fair’s first-aid tent treats patients by severity (5 is critical,
+1 is minor). Ties go to whoever checked in first. You will build the
+tent’s waiting list with a <code>PriorityQueue</code> and a combined
+comparator.</p>
+<p>This lab uses two features beyond the AP Java subset: a
+<strong>record</strong> (Java 16+), which is a compact way to declare a
+class whose fields never change, and comparator methods that take
+lambdas.</p>
+<ol type="1">
+<li>Create <code>TriageLab.java</code>:</li>
+</ol>
+<pre class="java"><code>import java.util.Comparator;
+import java.util.PriorityQueue;
+
+/** Lab: the first-aid tent at the county fair treats the most urgent first. */
+public class TriageLab {
+    /** severity: 1 (minor) to 5 (critical); arrival: order of check-in. */
+    record Patient(String name, int severity, int arrival) { }
+
+    public static void main(String[] args) {
+        Comparator&lt;Patient&gt; urgentFirst =
+            Comparator.comparingInt((Patient p) -&gt; p.severity()).reversed()
+                      .thenComparingInt(p -&gt; p.arrival());
+        PriorityQueue&lt;Patient&gt; tent = new PriorityQueue&lt;&gt;(urgentFirst);
+
+        tent.add(new Patient(&quot;bee sting&quot;, 2, 1));
+        tent.add(new Patient(&quot;sprained ankle&quot;, 3, 2));
+        tent.add(new Patient(&quot;heat exhaustion&quot;, 4, 3));
+        tent.add(new Patient(&quot;scraped knee&quot;, 1, 4));
+        tent.add(new Patient(&quot;allergic reaction&quot;, 4, 5));
+
+        System.out.println(&quot;Next up: &quot; + tent.peek().name());
+        int order = 1;
+        while (!tent.isEmpty()) {
+            Patient p = tent.poll();
+            System.out.println(order + &quot;. &quot; + p.name()
+                + &quot; (severity &quot; + p.severity() + &quot;, arrived #&quot; + p.arrival() + &quot;)&quot;);
+            order++;
+        }
+    }
+}</code></pre>
+<ol start="2" type="1">
+<li>Read the comparator carefully.
+<code>comparingInt(...).reversed()</code> puts <em>higher</em> severity
+first. <code>thenComparingInt</code> breaks ties by arrival number,
+smallest first. The <code>(Patient p)</code> type in the first lambda
+tells Java the element type before <code>reversed()</code> is
+applied.</li>
+<li>Run it. <strong>Expected output:</strong></li>
+</ol>
+<pre><code>Next up: heat exhaustion
+1. heat exhaustion (severity 4, arrived #3)
+2. allergic reaction (severity 4, arrived #5)
+3. sprained ankle (severity 3, arrived #2)
+4. bee sting (severity 2, arrived #1)
+5. scraped knee (severity 1, arrived #4)</code></pre>
+<ol start="4" type="1">
+<li>“Heat exhaustion” and “allergic reaction” are both severity 4.
+Explain why heat exhaustion goes first.</li>
+<li>Add a patient <code>"dehydration"</code> with severity 3 and arrival
+6. Predict where it appears in the list, then run to check.</li>
+<li><strong>Extension.</strong> A real tent should not let a minor case
+wait forever. Describe a rule that raises a patient’s priority the
+longer they wait (this is called <strong>aging</strong>), and explain
+why changing a patient’s severity <em>while it is inside</em> the
+priority queue would break the heap.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A priority queue always removes the highest-priority item; in a
+min-priority queue that is the smallest value.</li>
+<li>A binary heap is a complete binary tree in heap order: every parent
+is less than or equal to its children, so the minimum is at the
+root.</li>
+<li>A heap is stored in an array with no gaps: children of
+<code>i</code> are at <code>2i + 1</code> and <code>2i + 2</code>, and
+the parent is at <code>(i - 1) / 2</code>.</li>
+<li><code>add</code> places the new value at the end and sifts it up;
+<code>removeMin</code> moves the last value to the root and sifts it
+down. Both are O(log n), and <code>peek</code> is O(1).</li>
+<li>Adding everything to a heap and removing it all sorts in O(n log n);
+heapsort does this in place.</li>
+<li><code>java.util.PriorityQueue</code> is a min-heap. Use a
+<code>Comparator</code> to change the order, and use <code>poll</code>,
+not printing or iteration, to get items in order.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Priority queue</td>
+<td>An ADT that always removes the item with the highest priority.</td>
+</tr>
+<tr class="even">
+<td>Min-priority queue</td>
+<td>A priority queue in which the smallest value has the highest
+priority.</td>
+</tr>
+<tr class="odd">
+<td>Binary heap</td>
+<td>A complete binary tree in heap order, usually stored in an
+array.</td>
+</tr>
+<tr class="even">
+<td>Heap order</td>
+<td>The property that each node is less than or equal to its children
+(for a min-heap).</td>
+</tr>
+<tr class="odd">
+<td>Min-heap</td>
+<td>A heap whose root holds the minimum value.</td>
+</tr>
+<tr class="even">
+<td>Max-heap</td>
+<td>A heap whose root holds the maximum value.</td>
+</tr>
+<tr class="odd">
+<td>Complete binary tree</td>
+<td>A tree with every level full except possibly the last, which is
+filled left to right.</td>
+</tr>
+<tr class="even">
+<td>Sift up</td>
+<td>Swapping a new value with its parent until heap order is
+restored.</td>
+</tr>
+<tr class="odd">
+<td>Sift down</td>
+<td>Swapping a value with its smaller child until heap order is
+restored.</td>
+</tr>
+<tr class="even">
+<td>Heapsort</td>
+<td>An O(n log n) in-place sort that uses a max-heap.</td>
+</tr>
+<tr class="odd">
+<td>Comparator</td>
+<td>An object that defines an ordering of two values with a
+<code>compare</code> method.</td>
+</tr>
+<tr class="even">
+<td>Aging</td>
+<td>Raising a waiting item’s priority over time so it is not delayed
+forever.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>In a min-heap stored in an array, where is the smallest
+value?</p>
+<ul>
+<li>A. At index 0</li>
+<li>B. At the last index</li>
+<li>C. At index <code>size() / 2</code></li>
+<li>D. It could be anywhere.</li>
+</ul></li>
+<li><p>For the node at index 4 of a heap array, what are the indexes of
+its parent and its left child?</p>
+<ul>
+<li>A. 2 and 8</li>
+<li>B. 1 and 9</li>
+<li>C. 1 and 8</li>
+<li>D. 2 and 9</li>
+</ul></li>
+<li><p>Which array is a valid min-heap?</p>
+<ul>
+<li>A. <code>[3, 8, 5, 9, 2]</code></li>
+<li>B. <code>[4, 2, 6, 8, 7]</code></li>
+<li>C. <code>[2, 6, 4, 5, 9, 1]</code></li>
+<li>D. <code>[1, 4, 2, 6, 5, 3]</code></li>
+</ul></li>
+<li><p>The value 1 is added to the min-heap
+<code>[2, 5, 3, 9, 6]</code>. What is the array afterward?</p>
+<ul>
+<li>A. <code>[1, 2, 3, 9, 6, 5]</code></li>
+<li>B. <code>[2, 5, 1, 9, 6, 3]</code></li>
+<li>C. <code>[1, 5, 2, 9, 6, 3]</code></li>
+<li>D. <code>[1, 5, 3, 9, 6, 2]</code></li>
+</ul></li>
+<li><p><code>removeMin</code> is called on the min-heap
+<code>[2, 5, 3, 9, 6]</code>. What is the array afterward?</p>
+<ul>
+<li>A. <code>[3, 5, 6, 9]</code></li>
+<li>B. <code>[5, 3, 9, 6]</code></li>
+<li>C. <code>[3, 6, 5, 9]</code></li>
+<li>D. <code>[3, 5, 9, 6]</code></li>
+</ul></li>
+<li><p>Why is <code>add</code> on a binary heap O(log n)?</p>
+<ul>
+<li>A. It uses binary search to find the insertion point.</li>
+<li>B. <code>ArrayList.add</code> is O(log n).</li>
+<li>C. Only half of the array is ever examined.</li>
+<li>D. The heap is complete, so its height is about log2(n), and sift up
+moves one level per swap.</li>
+</ul></li>
+<li><p>Consider this code.</p>
+<pre class="java"><code>PriorityQueue&lt;String&gt; pq = new PriorityQueue&lt;&gt;();
+pq.add(&quot;pie&quot;);
+pq.add(&quot;barn&quot;);
+pq.add(&quot;ribbon&quot;);
+pq.poll();
+System.out.println(pq.peek());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. barn</li>
+<li>B. pie</li>
+<li>C. ribbon</li>
+<li>D. null</li>
+</ul></li>
+<li><p>Which implementation gives O(1) <code>removeMin</code> but O(n)
+<code>add</code>?</p>
+<ul>
+<li>A. Unsorted <code>ArrayList</code></li>
+<li>B. Binary heap</li>
+<li>C. Sorted <code>ArrayList</code> with the minimum at the end</li>
+<li>D. Balanced BST</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Starting from an empty <code>MinHeap</code>, add 8, 3, 6, 1, 9, 2 in
+that order. Show the array after each <code>add</code>.</li>
+<li>Draw the tree for the heap <code>[1, 3, 2, 8, 9, 6]</code>, then
+call <code>removeMin</code> once and show the array.</li>
+<li>Write a method <code>public static boolean isMinHeap(int[] a)</code>
+that returns <code>true</code> if the array satisfies heap order.</li>
+<li>Write a static method
+<code>int kthSmallest(int[] values, int k)</code> that uses a
+<code>PriorityQueue&lt;Integer&gt;</code> to return the k-th smallest
+value (k = 1 is the minimum).</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>A.</strong> Heap order puts the minimum at the root, index
+0.</li>
+<li><strong>B.</strong> Parent (4 − 1) / 2 = 1; left child 2 × 4 + 1 =
+9.</li>
+<li><strong>D.</strong> Every parent is at most its children: 1 ≤ 4, 2;
+4 ≤ 6, 5; 2 ≤ 3.</li>
+<li><strong>C.</strong> 1 starts at index 5 under 3, swaps with 3, then
+swaps with 2 at the root.</li>
+<li><strong>A.</strong> 6 moves to the root, then swaps with its smaller
+child 3.</li>
+<li><strong>D.</strong> Height is logarithmic in a complete tree, and
+each swap climbs one level.</li>
+<li><strong>B.</strong> Strings come out alphabetically:
+<code>poll</code> removes “barn”, leaving “pie” at the head.</li>
+<li><strong>C.</strong> Inserting in order shifts elements (O(n)), but
+the minimum is always at the end (O(1)).</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li>[8]; [3, 8]; [3, 8, 6]; [1, 3, 6, 8]; [1, 3, 6, 8, 9]; [1, 3, 2, 8,
+9, 6].</li>
+<li>Root 1 with children 3 and 2; 3 has children 8 and 9; 2 has left
+child 6. After <code>removeMin</code>: 6 moves to the root and swaps
+with 2, giving [2, 3, 6, 8, 9].</li>
+<li></li>
+</ol>
+<pre class="java"><code>public static boolean isMinHeap(int[] a) {
+    for (int i = 1; i &lt; a.length; i++) {
+        if (a[(i - 1) / 2] &gt; a[i]) {
+            return false;
+        }
+    }
+    return true;
+}</code></pre>
+<ol start="4" type="1">
+<li></li>
+</ol>
+<pre class="java"><code>public static int kthSmallest(int[] values, int k) {
+    PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+    for (int v : values) {
+        pq.add(v);
+    }
+    for (int i = 1; i &lt; k; i++) {
+        pq.poll();
+    }
+    return pq.peek();
+}</code></pre>
+<p><strong>Lab notes.</strong> Heat exhaustion and the allergic reaction
+tie on severity, so the earlier arrival (#3) goes first. Dehydration
+(severity 3, #6) comes right after the sprained ankle (severity 3, #2).
+For aging, add a bonus to severity for each few minutes waited; but a
+heap only repairs order when items are added or removed, so changing a
+key inside the queue leaves it in the wrong place. Remove the patient,
+update it, and add it back instead.</p>
+<div class="pager"><a href="java-ch24.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch26.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18: Big-O Analysis of Algorithms | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch17.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch19.html">Next chapter &rarr;</a></div><h1 id="chapter-18-big-o-analysis-of-algorithms">Chapter 18: Big-O
+Analysis of Algorithms</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>The school store’s 50-item inventory makes any search feel instant.
+On five million library books, some algorithms barely notice; others go
+from instant to “come back tomorrow.” In Units 2 and 4 you counted how
+many times a statement runs and compared searches and sorts informally.
+This chapter names that counting <strong>Big-O</strong>, the notation
+programmers use for how an algorithm grows.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Count statement executions for single, nested, and halving
+loops.</li>
+<li>Express growth rates in Big-O notation, dropping constants and
+lower-order terms.</li>
+<li>Recognize the common classes O(1), O(log n), O(n), O(n log n),
+O(n^2), and O(2^n).</li>
+<li>Give the Big-O of the standard searching and sorting algorithms in
+their best and worst cases.</li>
+<li>Use a doubling experiment to check a Big-O prediction.</li>
+</ul>
+<h2 id="steps-not-seconds">18.1 Steps, Not Seconds</h2>
+<p>A stopwatch answer depends on the computer, what else it is running,
+and the language; a Chromebook and a gaming PC would disagree. What does
+<em>not</em> change is how the amount of work grows as the input grows.
+If the input doubles, does the work stay the same, double, or
+quadruple?</p>
+<p>So we describe an algorithm’s work as a function of its input size,
+<strong>n</strong> (array length, string length, and so on), counting
+basic steps such as comparisons or loop iterations. This is
+<strong>asymptotic analysis</strong>: we care about the trend for big
+inputs, not exact counts for small ones.</p>
+<h2 id="counting-loop-iterations">18.2 Counting Loop Iterations</h2>
+<p>The program below counts how many times the innermost statement runs
+in four common loop shapes.</p>
+<pre class="java"><code>public class StepCounter {
+    public static void main(String[] args) {
+        int[] sizes = {10, 100, 1000};
+        for (int n : sizes) {
+            long single = 0, nested = 0, triangle = 0, halving = 0;
+            for (int i = 0; i &lt; n; i++) {
+                single++;
+            }
+            for (int i = 0; i &lt; n; i++) {
+                for (int j = 0; j &lt; n; j++) {
+                    nested++;
+                }
+            }
+            for (int i = 0; i &lt; n; i++) {
+                for (int j = i + 1; j &lt; n; j++) {
+                    triangle++;
+                }
+            }
+            for (int k = n; k &gt; 1; k = k / 2) {
+                halving++;
+            }
+            System.out.println(&quot;n=&quot; + n + &quot; single=&quot; + single + &quot; nested=&quot; + nested
+                    + &quot; triangle=&quot; + triangle + &quot; halving=&quot; + halving);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>n=10 single=10 nested=100 triangle=45 halving=3
+n=100 single=100 nested=10000 triangle=4950 halving=6
+n=1000 single=1000 nested=1000000 triangle=499500 halving=9</code></pre>
+<p>Look at how each column grows when n becomes 10 times bigger:</p>
+<ul>
+<li><strong>single</strong> grows 10 times. Work proportional to n.</li>
+<li><strong>nested</strong> grows 100 times. Work proportional to n
+squared.</li>
+<li><strong>triangle</strong> is n(n - 1)/2, half of nested, yet it
+<em>also</em> grows about 100 times.</li>
+<li><strong>halving</strong> barely moves: from 3 to 6 to 9. Each pass
+cuts k in half, so the count is about log base 2 of n.</li>
+</ul>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> The AP exam does not use Big-O
+notation, but it does ask how many times a statement in a loop runs.
+Count exactly, as <code>StepCounter</code> does, by listing the first
+and last values of each loop variable.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common Mistake:</strong> Assuming every nested loop is n^2.
+The inner loop’s bounds matter. If the inner loop always runs exactly 5
+times, the nest is 5n, which grows like n.</p>
+</blockquote>
+<h2 id="big-o-notation">18.3 Big-O Notation</h2>
+<p>Big-O keeps only the part of the count that dominates for large
+n. Two rules do almost all the work:</p>
+<ol type="1">
+<li><strong>Drop constant factors.</strong> 3n and n/2 both grow like n,
+so both are O(n).</li>
+<li><strong>Drop lower-order terms.</strong> n^2/2 - n/2 is O(n^2),
+because for large n the n^2 part swamps the rest.</li>
+</ol>
+<p>Formally, f(n) is <strong>O(g(n))</strong> if some constant c makes
+f(n) ≤ c * g(n) for all large n: “f grows no faster than g.” In
+practice, people state the tightest simple bound.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Big-O</th>
+<th>Name</th>
+<th>Typical example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O(1)</td>
+<td>constant</td>
+<td>reading <code>arr[i]</code>, <code>ArrayList.get</code></td>
+</tr>
+<tr class="even">
+<td>O(log n)</td>
+<td>logarithmic</td>
+<td>binary search</td>
+</tr>
+<tr class="odd">
+<td>O(n)</td>
+<td>linear</td>
+<td>linear search, summing an array</td>
+</tr>
+<tr class="even">
+<td>O(n log n)</td>
+<td>linearithmic</td>
+<td>merge sort</td>
+</tr>
+<tr class="odd">
+<td>O(n^2)</td>
+<td>quadratic</td>
+<td>selection sort, comparing every pair</td>
+</tr>
+<tr class="even">
+<td>O(2^n)</td>
+<td>exponential</td>
+<td>trying every subset of n items</td>
+</tr>
+</tbody>
+</table>
+<p>To feel the difference, here are approximate step counts:</p>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>log n</th>
+<th>n log n</th>
+<th>n^2</th>
+<th>2^n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>3</td>
+<td>33</td>
+<td>100</td>
+<td>1,024</td>
+</tr>
+<tr class="even">
+<td>1,000</td>
+<td>10</td>
+<td>10,000</td>
+<td>1,000,000</td>
+<td>a 302-digit number</td>
+</tr>
+<tr class="odd">
+<td>1,000,000</td>
+<td>20</td>
+<td>20,000,000</td>
+<td>10^12</td>
+<td>hopeless</td>
+</tr>
+</tbody>
+</table>
+<p>At a billion steps per second, 10^12 steps take about 17 minutes; n
+log n on the same million items takes a fiftieth of a second. That gap,
+not hardware speed, is why algorithm choice matters.</p>
+<h2 id="analyzing-code">18.4 Analyzing Code</h2>
+<p>Three rules let you read the Big-O straight off most code:</p>
+<ul>
+<li><strong>Sequence adds.</strong> An O(n) loop followed by an O(n^2)
+loop is O(n + n^2), which is O(n^2). The bigger term wins.</li>
+<li><strong>Nesting multiplies.</strong> A loop that runs n times around
+a body costing O(n) is O(n * n) = O(n^2).</li>
+<li><strong>Halving gives a log.</strong> A loop whose variable is
+multiplied or divided by 2 each pass runs O(log n) times.</li>
+</ul>
+<p>Method calls count for their cost, not as one step.
+<code>ArrayList</code> methods are a common trap:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Call on an <code>ArrayList</code> of size n</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>get(i)</code>, <code>set(i, x)</code>,
+<code>size()</code></td>
+<td>O(1)</td>
+</tr>
+<tr class="even">
+<td><code>add(x)</code> at the end</td>
+<td>O(1) on average</td>
+</tr>
+<tr class="odd">
+<td><code>add(0, x)</code>, <code>remove(0)</code></td>
+<td>O(n): every element shifts</td>
+</tr>
+<tr class="even">
+<td><code>contains(x)</code>, <code>indexOf(x)</code></td>
+<td>O(n): linear search</td>
+</tr>
+</tbody>
+</table>
+<p>So this innocent-looking method is quadratic:</p>
+<pre class="java"><code>public static ArrayList&lt;String&gt; unique(ArrayList&lt;String&gt; names) {
+    ArrayList&lt;String&gt; result = new ArrayList&lt;String&gt;();
+    for (String name : names) {          // n times
+        if (!result.contains(name)) {    // up to n steps each
+            result.add(name);
+        }
+    }
+    return result;
+}</code></pre>
+<p>Fine for the robotics club’s 30 members; painful for every student in
+Minnesota. Chapter 19 shows a <code>HashSet</code> that turns this into
+O(n).</p>
+<h2 id="searching-and-sorting-revisited">18.5 Searching and Sorting,
+Revisited</h2>
+<p>The algorithms from Chapter 13 now get precise labels. Many
+algorithms have different costs depending on the input, so we
+distinguish the <strong>best case</strong>, the <strong>worst
+case</strong>, and the <strong>average case</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear search</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>best: target is first</td>
+</tr>
+<tr class="even">
+<td>Binary search</td>
+<td>O(1)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>array must be sorted</td>
+</tr>
+<tr class="odd">
+<td>Selection sort</td>
+<td>O(n^2)</td>
+<td>O(n^2)</td>
+<td>O(n^2)</td>
+<td>same work on any input</td>
+</tr>
+<tr class="even">
+<td>Insertion sort</td>
+<td>O(n)</td>
+<td>O(n^2)</td>
+<td>O(n^2)</td>
+<td>best: already sorted</td>
+</tr>
+<tr class="odd">
+<td>Merge sort</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>uses O(n) extra space</td>
+</tr>
+</tbody>
+</table>
+<p>Why is merge sort O(n log n)? Splitting the array in half repeatedly
+creates about log n levels, and merging all the pieces on any one level
+touches each of the n elements once. That is n work per level, times log
+n levels.</p>
+<p>Insertion sort’s best case keeps it useful: on <em>almost</em> sorted
+data, like a leaderboard where one score changed, it runs in nearly
+linear time.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Saying binary search is “always
+faster.” On an unsorted array you must sort first, which costs O(n log
+n), more than one O(n) linear search. Sorting pays off only when you
+will search many times.</p>
+</blockquote>
+<h2 id="checking-a-prediction-the-doubling-experiment">18.6 Checking a
+Prediction: The Doubling Experiment</h2>
+<p>Big-O predicts how the running time changes when n doubles: O(n)
+doubles it, O(n^2) multiplies it by 4, and O(n log n) a little more than
+doubles it. You can test this with <code>System.nanoTime()</code>:</p>
+<pre class="java"><code>import java.util.Arrays;
+import java.util.Random;
+
+public class DoublingTest {
+    public static void selectionSort(int[] a) {
+        for (int i = 0; i &lt; a.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j &lt; a.length; j++) {
+                if (a[j] &lt; a[min]) {
+                    min = j;
+                }
+            }
+            int temp = a[i];
+            a[i] = a[min];
+            a[min] = temp;
+        }
+    }
+
+    public static void main(String[] args) {
+        Random rand = new Random(2026);
+        for (int w = 0; w &lt; 3; w++) {                  // warm up the JVM
+            int[] junk = new int[10000];
+            for (int i = 0; i &lt; junk.length; i++) {
+                junk[i] = rand.nextInt();
+            }
+            Arrays.sort(Arrays.copyOf(junk, junk.length));
+            selectionSort(junk);
+        }
+        for (int n = 10000; n &lt;= 80000; n *= 2) {
+            int[] data = new int[n];
+            for (int i = 0; i &lt; n; i++) {
+                data[i] = rand.nextInt(1000000);
+            }
+            int[] copy = Arrays.copyOf(data, n);
+            long t0 = System.nanoTime();
+            selectionSort(data);
+            long t1 = System.nanoTime();
+            Arrays.sort(copy);                         // an O(n log n) library sort
+            long t2 = System.nanoTime();
+            System.out.printf(&quot;n=%6d  selection %7.1f ms   Arrays.sort %4.1f ms%n&quot;,
+                    n, (t1 - t0) / 1e6, (t2 - t1) / 1e6);
+        }
+    }
+}</code></pre>
+<p>One run produced this output; your times will differ, but the pattern
+should not:</p>
+<pre class="text"><code>n= 10000  selection    57.2 ms   Arrays.sort  0.9 ms
+n= 20000  selection   226.5 ms   Arrays.sort  1.4 ms
+n= 40000  selection   924.4 ms   Arrays.sort  2.9 ms
+n= 80000  selection  5457.1 ms   Arrays.sort 13.8 ms</code></pre>
+<p>From 10,000 to 40,000, each doubling multiplied the selection sort
+time by almost exactly 4, as O(n^2) predicts. The last jump came in
+nearer 6, a reminder that real machines add noise (other programs,
+memory caches), so repeat experiments and trust the trend over any one
+number. The library sort stays in milliseconds throughout.
+(<code>printf</code> is beyond the AP subset; it just lines up the
+columns.)</p>
+<h2 id="space-and-tractability">18.7 Space and Tractability</h2>
+<p>Big-O also describes memory: selection sort needs O(1) extra space,
+merge sort O(n) for its temporary array.</p>
+<p>The line between O(n^2) and O(2^n) is the line between “slow” and
+“impossible.” Polynomial-cost algorithms (n, n^2, n^3) are called
+<strong>tractable</strong>. One that tries every subset or ordering of
+its input, such as every seating chart for a 30-person banquet, is
+exponential or worse, and no hardware upgrade will rescue it.</p>
+<h2 id="lab-mystery-methods">Lab: Mystery Methods</h2>
+<p>Each method below returns how many times its inner statement ran.
+Your job is to predict, then check.</p>
+<pre class="java"><code>public class MysteryLab {
+    public static long mysteryA(int n) {
+        long count = 0;
+        for (int i = 0; i &lt; n; i += 2) {
+            count++;
+        }
+        return count;
+    }
+
+    public static long mysteryB(int n) {
+        long count = 0;
+        for (int i = 1; i &lt; n; i *= 2) {
+            for (int j = 0; j &lt; n; j++) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static long mysteryC(int n) {
+        long count = 0;
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; i; j++) {
+                for (int k = 0; k &lt; 10; k++) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        for (int n = 1000; n &lt;= 4000; n *= 2) {
+            System.out.println(&quot;n=&quot; + n + &quot;  A=&quot; + mysteryA(n) + &quot;  B=&quot; + mysteryB(n)
+                    + &quot;  C=&quot; + mysteryC(n));
+        }
+    }
+}</code></pre>
+<ol type="1">
+<li>Before running anything, write down the Big-O of each method and
+explain your reasoning in one sentence each.</li>
+<li>Predict how each count changes when n doubles from 1000 to
+2000.</li>
+<li>Run <code>MysteryLab</code>. Expected output:</li>
+</ol>
+<pre class="text"><code>n=1000  A=500  B=10000  C=4995000
+n=2000  A=1000  B=22000  C=19990000
+n=4000  A=2000  B=48000  C=79980000</code></pre>
+<ol start="4" type="1">
+<li>Compute the ratio of each count from n = 2000 to n = 4000. Which
+ratios are close to 2, close to 4, or a bit more than 2?</li>
+<li>Write a <code>mysteryD</code> that is O(n^3), add it to
+<code>main</code>, and confirm with the ratios.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Algorithms are compared by how their step counts grow with input
+size n, not by seconds on one machine.</li>
+<li>Big-O keeps the dominant term and drops constants: 3n^2 + 5n + 7 is
+O(n^2).</li>
+<li>Common classes, slowest-growing first: O(1), O(log n), O(n), O(n log
+n), O(n^2), O(2^n).</li>
+<li>Sequences add (biggest term wins), nesting multiplies, and halving
+gives log n; method calls count for their real cost.</li>
+<li>Linear search is O(n), binary search O(log n), selection and
+insertion sort O(n^2) worst case, merge sort O(n log n).</li>
+<li>A doubling experiment checks a prediction: ratios near 2 suggest
+O(n), near 4 suggest O(n^2).</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input size (n)</td>
+<td>The quantity, such as array length, that an algorithm’s work is
+measured against.</td>
+</tr>
+<tr class="even">
+<td>Asymptotic analysis</td>
+<td>Studying how an algorithm’s cost grows as n becomes large.</td>
+</tr>
+<tr class="odd">
+<td>Big-O notation</td>
+<td>A notation for an upper bound on growth, keeping only the dominant
+term without constants.</td>
+</tr>
+<tr class="even">
+<td>Logarithmic time, O(log n)</td>
+<td>Work that grows by one step each time n doubles.</td>
+</tr>
+<tr class="odd">
+<td>Linear time, O(n)</td>
+<td>Work proportional to n.</td>
+</tr>
+<tr class="even">
+<td>Linearithmic time, O(n log n)</td>
+<td>Work proportional to n times log n, typical of efficient sorts.</td>
+</tr>
+<tr class="odd">
+<td>Quadratic time, O(n^2)</td>
+<td>Work proportional to n squared, typical of comparing every
+pair.</td>
+</tr>
+<tr class="even">
+<td>Exponential time, O(2^n)</td>
+<td>Work that doubles each time n grows by one.</td>
+</tr>
+<tr class="odd">
+<td>Best case</td>
+<td>The input of size n that needs the least work.</td>
+</tr>
+<tr class="even">
+<td>Worst case</td>
+<td>The input of size n that needs the most work.</td>
+</tr>
+<tr class="odd">
+<td>Doubling experiment</td>
+<td>Measuring cost at n, 2n, 4n, … and using the ratios to estimate
+growth.</td>
+</tr>
+<tr class="even">
+<td>Tractable</td>
+<td>Solvable in polynomial time, so practical for large inputs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>What is the Big-O of a step count of 4n^2 + 100n + 7?</p>
+<ul>
+<li>A. O(4n^2)</li>
+<li>B. O(n^2)</li>
+<li>C. O(n^2 + n)</li>
+<li>D. O(100n)</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int count = 0;
+for (int i = 0; i &lt; 20; i++) {
+    for (int j = i; j &lt; 20; j++) {
+        count++;
+    }
+}</code></pre>
+<p>What is the value of <code>count</code> after it runs?</p>
+<ul>
+<li>A. 190</li>
+<li>B. 200</li>
+<li>C. 210</li>
+<li>D. 400</li>
+</ul></li>
+<li><p>How many times does the body of
+<code>for (int k = 64; k &gt; 1; k /= 2)</code> execute?</p>
+<ul>
+<li>A. 5</li>
+<li>B. 6</li>
+<li>C. 7</li>
+<li>D. 32</li>
+</ul></li>
+<li><p>Which <code>ArrayList</code> operation is O(n) for a list of size
+n?</p>
+<ul>
+<li>A. <code>get(i)</code></li>
+<li>B. <code>size()</code></li>
+<li>C. <code>add(0, x)</code></li>
+<li>D. <code>set(i, x)</code></li>
+</ul></li>
+<li><p>An O(n^2) algorithm takes 3 seconds for n = 10,000. About how
+long should it take for n = 20,000?</p>
+<ul>
+<li>A. 3 seconds</li>
+<li>B. 6 seconds</li>
+<li>C. 12 seconds</li>
+<li>D. 9 seconds</li>
+</ul></li>
+<li><p>Which algorithm has a best case of O(n) and a worst case of
+O(n^2)?</p>
+<ul>
+<li>A. Selection sort</li>
+<li>B. Insertion sort</li>
+<li>C. Merge sort</li>
+<li>D. Binary search</li>
+</ul></li>
+<li><p>A method contains one loop that runs n times, followed by a
+separate nested loop where each loop runs n times. What is its
+Big-O?</p>
+<ul>
+<li>A. O(n)</li>
+<li>B. O(n^2)</li>
+<li>C. O(n^3)</li>
+<li>D. O(2n)</li>
+</ul></li>
+<li><p>About how many comparisons does binary search need, at most, on a
+sorted array of 1,000,000 elements?</p>
+<ul>
+<li>A. 20</li>
+<li>B. 1,000</li>
+<li>C. 500,000</li>
+<li>D. 1,000,000</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Give the Big-O of each segment: (a) a loop from 0 to n with an inner
+loop from 0 to 100; (b) a loop where <code>i</code> starts at 1 and
+doubles until it reaches n, with an inner loop from 0 to i; (c) three
+separate, non-nested loops each from 0 to n.</li>
+<li>Write a method <code>hasDuplicate(int[] a)</code> that is O(n^2),
+then describe in words an O(n log n) approach.</li>
+<li>A friend times a program at 2 ms for n = 1,000 and 8 ms for n =
+2,000. Is that strong evidence for O(n^2)? What would you do to be more
+confident?</li>
+<li>Explain why merge sort is O(n log n) in every case, while insertion
+sort’s cost depends on the input.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li>B. Drop the constant 4 and the lower-order terms.</li>
+<li>C. The inner loop runs 20, 19, …, 1 times: 20 * 21 / 2 = 210.</li>
+<li>B. k takes the values 64, 32, 16, 8, 4, 2; the loop stops at 1.</li>
+<li>C. Inserting at the front shifts every element one place.</li>
+<li>C. Doubling n multiplies O(n^2) work by 4: 3 * 4 = 12.</li>
+<li>B. Insertion sort does about n comparisons on already sorted
+data.</li>
+<li>B. O(n) + O(n^2) is O(n^2); the larger term wins.</li>
+<li>A. log base 2 of 1,000,000 is about 20.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><ol type="a">
+<li>O(n): 100n, constant dropped. (b) O(n): the inner loop runs 1 + 2 +
+4 + … up to n, which totals less than 2n. (c) O(n): 3n.</li>
+</ol></li>
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static boolean hasDuplicate(int[] a) {
+    for (int i = 0; i &lt; a.length; i++) {
+        for (int j = i + 1; j &lt; a.length; j++) {
+            if (a[i] == a[j]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}</code></pre>
+<p>Faster: sort a copy (O(n log n)), then check neighbors in one O(n)
+pass; duplicates end up side by side.</p>
+<ol start="3" type="1">
+<li>A ratio of 4 is consistent with O(n^2), but two short measurements
+are weak evidence. Run several sizes (n, 2n, 4n, 8n), repeat each a few
+times, warm up the JVM, and check that the ratios stay near 4. Counting
+steps directly is even more reliable.</li>
+<li>Merge sort always splits into about log n levels and always merges n
+elements per level, no matter the order of the data. Insertion sort’s
+inner loop stops as soon as the element is in place, so it does little
+work on sorted data and the most on reversed data.</li>
+</ol>
+<div class="pager"><a href="java-ch17.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch19.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 24: Lookup Tables and Hashing | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch23.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch25.html">Next chapter &rarr;</a></div><h1 id="chapter-24-lookup-tables-and-hashing">Chapter 24: Lookup Tables
+and Hashing</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>When you swipe your student ID at the library, the system finds your
+record instantly among a couple thousand students. It does not search
+the list one name at a time, and it does not even do a binary search. It
+<em>computes</em> where your record lives. That trick, turning a key
+into an array index, is called <strong>hashing</strong>, and it powers
+<code>HashMap</code>, <code>HashSet</code>, databases, password
+checkers, and the caches that make websites fast. In this chapter you
+will start with the simplest lookup table, then build a real hash table
+and measure how it behaves as it fills up.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Use a direct-address lookup table when keys are small integers or
+characters.</li>
+<li>Explain how a hash function and compression map a key to an array
+index.</li>
+<li>Resolve collisions with chaining and with linear probing.</li>
+<li>Explain load factor and rehashing, and why hash table operations
+average O(1).</li>
+<li>Override <code>equals</code> and <code>hashCode</code> consistently
+so objects work as keys in <code>HashMap</code> and
+<code>HashSet</code>.</li>
+</ul>
+<h2 id="direct-address-lookup-tables">24.1 Direct-Address Lookup
+Tables</h2>
+<p>If keys are small integers, the fastest possible lookup is to <em>use
+the key as the index</em>. To count letters in a phrase, keep an array
+of 26 counters and map each letter to a slot with <code>c - 'A'</code>
+(‘A’ becomes 0, ‘B’ becomes 1, and so on):</p>
+<pre class="java"><code>public class LetterCount {
+    public static void main(String[] args) {
+        String phrase = &quot;STEELE COUNTY FREE FAIR&quot;;
+        int[] counts = new int[26];              // one slot per letter
+        for (int i = 0; i &lt; phrase.length(); i++) {
+            char c = phrase.charAt(i);
+            if (c &gt;= &#39;A&#39; &amp;&amp; c &lt;= &#39;Z&#39;) {
+                counts[c - &#39;A&#39;]++;               // key -&gt; index, no search
+            }
+        }
+        for (int k = 0; k &lt; 26; k++) {
+            if (counts[k] &gt;= 2) {
+                System.out.print((char) (&#39;A&#39; + k) + &quot;=&quot; + counts[k] + &quot; &quot;);
+            }
+        }
+        System.out.println();
+    }
+}</code></pre>
+<p>Output (letters that appear at least twice):</p>
+<pre><code>E=5 F=2 R=2 T=2 </code></pre>
+<p>Each lookup is one array access, O(1), with no searching at all. This
+is a <strong>lookup table</strong>. Other examples: an array of 24
+hourly temperatures indexed by hour, or a table of 256 entries, one per
+byte value, that an image program uses to brighten pixels.</p>
+<p>The catch is that the keys must be small, dense integers. A table
+indexed directly by six-digit student IDs would need a million slots for
+two thousand students, and a table indexed by email address is
+impossible. Hashing solves that.</p>
+<h2 id="hash-functions">24.2 Hash Functions</h2>
+<p>A <strong>hash function</strong> turns any key into an integer called
+its <strong>hash code</strong>. Every Java object has a
+<code>hashCode()</code> method. For a <code>String</code>, Java combines
+the characters with powers of 31:</p>
+<p><code>s.hashCode()</code> = s[0]*31^(n-1) + s[1]*31^(n-2) + … +
+s[n-1]</p>
+<p>For example, <code>"pie"</code> is 112*31^2 + 105*31 + 101 = 110,988.
+The arithmetic is done with <code>int</code>, so long strings overflow,
+and hash codes are often negative. That is fine; they only need to be
+consistent.</p>
+<p>A hash code can be any <code>int</code>, so we
+<strong>compress</strong> it into the range of our array with the
+remainder operator. Because <code>%</code> keeps the sign in Java, use
+<code>Math.floorMod</code>, which always returns a value from 0 to size
+− 1:</p>
+<pre class="java"><code>public class HashCodes {
+    public static void main(String[] args) {
+        String[] keys = {&quot;Huskies&quot;, &quot;robotics&quot;, &quot;Owatonna&quot;, &quot;fair&quot;, &quot;pie&quot;};
+        int buckets = 7;
+        for (String k : keys) {
+            int h = k.hashCode();
+            int index = Math.floorMod(h, buckets);
+            System.out.println(k + &quot; hashCode=&quot; + h + &quot; bucket=&quot; + index);
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>Huskies hashCode=-1360104334 bucket=6
+robotics hashCode=-542696465 bucket=4
+Owatonna hashCode=1369390733 bucket=4
+fair hashCode=3135268 bucket=3
+pie hashCode=110988 bucket=3</code></pre>
+<p>A good hash function is fast, always gives the same code for equal
+keys, and spreads different keys evenly over the buckets. Notice that
+“robotics” and “Owatonna” both landed in bucket 4. Two keys sharing an
+index is a <strong>collision</strong>, and with more keys than slots,
+collisions are guaranteed. Using a prime table size, like 7, helps
+spread keys evenly.</p>
+<h2 id="collisions-chaining">24.3 Collisions: Chaining</h2>
+<p>The simplest fix is <strong>chaining</strong>: each array slot,
+called a <strong>bucket</strong>, holds a small list of all the entries
+that hashed there. To find a key, hash it to pick a bucket, then search
+only that short list with <code>equals</code>.</p>
+<pre class="java"><code>import java.util.LinkedList;
+
+/** A hash table that resolves collisions by chaining. */
+public class ChainedHashMap&lt;K, V&gt; {
+    private static class Entry&lt;K, V&gt; {
+        K key;
+        V value;
+
+        Entry(K key, V value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    private LinkedList&lt;Entry&lt;K, V&gt;&gt;[] buckets;
+    private int size;
+
+    @SuppressWarnings({&quot;unchecked&quot;, &quot;rawtypes&quot;})
+    public ChainedHashMap(int capacity) {
+        buckets = new LinkedList[capacity];
+        for (int i = 0; i &lt; capacity; i++) {
+            buckets[i] = new LinkedList&lt;Entry&lt;K, V&gt;&gt;();
+        }
+    }
+
+    private int indexFor(Object key) {
+        return Math.floorMod(key.hashCode(), buckets.length);
+    }
+
+    /** Stores value under key, replacing any old value. */
+    public void put(K key, V value) {
+        for (Entry&lt;K, V&gt; e : buckets[indexFor(key)]) {
+            if (e.key.equals(key)) {
+                e.value = value;                 // key already present
+                return;
+            }
+        }
+        buckets[indexFor(key)].add(new Entry&lt;K, V&gt;(key, value));
+        size++;
+        if (size &gt; 0.75 * buckets.length) {
+            rehash();
+        }
+    }
+
+    /** Returns the value for key, or null if key is absent. */
+    public V get(K key) {
+        for (Entry&lt;K, V&gt; e : buckets[indexFor(key)]) {
+            if (e.key.equals(key)) {
+                return e.value;
+            }
+        }
+        return null;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public int capacity() {
+        return buckets.length;
+    }
+
+    @SuppressWarnings({&quot;unchecked&quot;, &quot;rawtypes&quot;})
+    private void rehash() {
+        LinkedList&lt;Entry&lt;K, V&gt;&gt;[] old = buckets;
+        buckets = new LinkedList[old.length * 2 + 1];
+        for (int i = 0; i &lt; buckets.length; i++) {
+            buckets[i] = new LinkedList&lt;Entry&lt;K, V&gt;&gt;();
+        }
+        for (LinkedList&lt;Entry&lt;K, V&gt;&gt; chain : old) {
+            for (Entry&lt;K, V&gt; e : chain) {
+                buckets[indexFor(e.key)].add(e);  // new index, new table
+            }
+        }
+    }
+}</code></pre>
+<p>Two details deserve attention:</p>
+<ul>
+<li>Java does not allow creating an array of a generic type directly, so
+the constructor creates a raw <code>LinkedList[]</code> and suppresses
+the compiler’s warnings. This is a well-known quirk of Java
+generics.</li>
+<li>When the table grows, every entry must be moved to its <em>new</em>
+index, because <code>indexFor</code> depends on
+<code>buckets.length</code>.</li>
+</ul>
+<p>The <strong>load factor</strong> is the number of entries divided by
+the number of buckets. It is the average chain length. Our table, like
+Java’s <code>HashMap</code>, doubles its size (plus one, to stay odd)
+whenever the load factor passes 0.75. This <strong>rehashing</strong>
+costs O(n) once in a while, but it happens so rarely that
+<code>put</code> and <code>get</code> average O(1).</p>
+<pre class="java"><code>public class LockerLookup {
+    public static void main(String[] args) {
+        ChainedHashMap&lt;String, Integer&gt; lockers = new ChainedHashMap&lt;String, Integer&gt;(4);
+        lockers.put(&quot;ana.ruiz@example.org&quot;, 112);
+        lockers.put(&quot;ben.lund@example.org&quot;, 340);
+        lockers.put(&quot;cal.moe@example.org&quot;, 207);
+        System.out.println(&quot;capacity &quot; + lockers.capacity());
+        lockers.put(&quot;dee.vang@example.org&quot;, 518);    // 4 &gt; 0.75 * 4: rehash
+        System.out.println(&quot;capacity &quot; + lockers.capacity());
+        lockers.put(&quot;ben.lund@example.org&quot;, 341);    // update, size unchanged
+        System.out.println(&quot;Ben: &quot; + lockers.get(&quot;ben.lund@example.org&quot;));
+        System.out.println(&quot;Eve: &quot; + lockers.get(&quot;eve.olson@example.org&quot;));
+        System.out.println(&quot;size &quot; + lockers.size());
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>capacity 4
+capacity 9
+Ben: 341
+Eve: null
+size 4</code></pre>
+<h2 id="collisions-open-addressing">24.4 Collisions: Open
+Addressing</h2>
+<p><strong>Open addressing</strong> stores every entry directly in the
+array. When a key’s home slot is taken, the table
+<strong>probes</strong> other slots in a fixed sequence until it finds
+an empty one. In <strong>linear probing</strong>, the sequence is just
+the next slot, then the next, wrapping around at the end. A search
+follows the same sequence and stops when it finds the key or reaches an
+empty slot.</p>
+<p>For example, with 7 slots and keys whose home slots are 3, 3, 4: the
+first key goes in slot 3, the second probes 3 then lands in 4, and the
+third finds 4 taken and lands in 5. Notice that the third key collided
+even though no other key had home slot 4. Runs of filled slots tend to
+grow and merge, a problem called <strong>clustering</strong>, so
+open-addressed tables must stay well below full. The lab measures how
+fast probes grow.</p>
+<p>Removing from an open-addressed table is tricky: emptying a slot
+would break the probe chain for keys stored past it. Real
+implementations mark removed slots with a special “deleted” marker
+instead.</p>
+<h2 id="equals-and-hashcode">24.5 equals and hashCode</h2>
+<p>Java’s <code>HashMap</code> and <code>HashSet</code> use both
+methods: <code>hashCode</code> to choose a bucket, <code>equals</code>
+to find the key inside it. That leads to the <strong>hashCode
+contract</strong>: <em>if two objects are equal according to
+<code>equals</code>, they must have the same hash code.</em> (Unequal
+objects may share a hash code; that is just a collision.)</p>
+<pre class="java"><code>import java.util.HashSet;
+import java.util.Objects;
+
+/** A fair ribbon identified by category and place. */
+public class Ribbon {
+    private String category;
+    private int place;
+
+    public Ribbon(String category, int place) {
+        this.category = category;
+        this.place = place;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (!(other instanceof Ribbon)) {
+            return false;
+        }
+        Ribbon r = (Ribbon) other;
+        return category.equals(r.category) &amp;&amp; place == r.place;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(category, place);
+    }
+
+    public static void main(String[] args) {
+        HashSet&lt;Ribbon&gt; won = new HashSet&lt;Ribbon&gt;();
+        won.add(new Ribbon(&quot;Pie&quot;, 1));
+        won.add(new Ribbon(&quot;Pie&quot;, 1));
+        won.add(new Ribbon(&quot;Quilt&quot;, 2));
+        System.out.println(&quot;Ribbons stored: &quot; + won.size());
+        System.out.println(&quot;Won Pie 1st? &quot; + won.contains(new Ribbon(&quot;Pie&quot;, 1)));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>Ribbons stored: 2
+Won Pie 1st? true</code></pre>
+<p><code>Objects.hash(category, place)</code> combines the hash codes of
+the fields used in <code>equals</code>. The duplicate “Pie, 1st” ribbon
+was not stored twice, and <code>contains</code> found a different object
+with equal fields.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Overriding <code>equals</code> but
+not <code>hashCode</code>. Then two equal <code>Ribbon</code> objects
+inherit <code>Object</code>’s hash codes, which are based on identity,
+so they usually land in different buckets. The set stores “duplicates”
+and <code>contains</code> returns <code>false</code> for an object that
+is “equal” to one inside.</p>
+</blockquote>
+<p>Also avoid using a <em>mutable</em> object as a key and then changing
+the fields <code>hashCode</code> depends on. The entry stays in its old
+bucket, where lookups no longer look.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Lookup by key</th>
+<th>Keeps keys sorted?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>HashMap</code> / <code>HashSet</code></td>
+<td>O(1) average</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><code>TreeMap</code> / <code>TreeSet</code> (Chapter 23)</td>
+<td>O(log n)</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Sorted array + binary search</td>
+<td>O(log n)</td>
+<td>Yes, but inserts are O(n)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lab-how-full-is-too-full">Lab: How Full Is Too Full?</h2>
+<p>You will build a linear-probing table of six-digit student IDs and
+measure the average number of probes for a successful search as the
+table fills.</p>
+<ol type="1">
+<li>Create <code>ProbeLab.java</code>:</li>
+</ol>
+<pre class="java"><code>import java.util.Random;
+
+/** Lab: measuring linear probing as a hash table fills up. */
+public class ProbeLab {
+    private int[] table;          // 0 means empty
+    private int probes;           // probes used by the last call
+
+    public ProbeLab(int capacity) {
+        table = new int[capacity];
+    }
+
+    public void insert(int id) {
+        int i = id % table.length;
+        while (table[i] != 0) {
+            i = (i + 1) % table.length;          // try the next slot
+        }
+        table[i] = id;
+    }
+
+    public boolean contains(int id) {
+        int i = id % table.length;
+        probes = 1;
+        while (table[i] != 0) {
+            if (table[i] == id) {
+                return true;
+            }
+            i = (i + 1) % table.length;
+            probes++;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int capacity = 1009;                     // a prime
+        double[] loads = {0.25, 0.5, 0.75, 0.9};
+        for (double load : loads) {
+            ProbeLab t = new ProbeLab(capacity);
+            Random rand = new Random(42);
+            int n = (int) (load * capacity);
+            int[] ids = new int[n];
+            for (int k = 0; k &lt; n; k++) {
+                ids[k] = 100000 + rand.nextInt(900000);  // 6-digit IDs
+                t.insert(ids[k]);
+            }
+            int total = 0;
+            for (int id : ids) {
+                t.contains(id);
+                total += t.probes;
+            }
+            System.out.printf(&quot;load %.2f: %d keys, %.2f probes per search%n&quot;,
+                load, n, (double) total / n);
+        }
+    }
+}</code></pre>
+<ol start="2" type="1">
+<li>Before running, predict the probes per search at load 0.25 and
+0.9.</li>
+<li>Run it. <strong>Expected output</strong> (the fixed seed 42 makes
+the IDs the same every run):</li>
+</ol>
+<pre><code>load 0.25: 252 keys, 1.22 probes per search
+load 0.50: 504 keys, 1.54 probes per search
+load 0.75: 756 keys, 2.30 probes per search
+load 0.90: 908 keys, 4.55 probes per search</code></pre>
+<ol start="4" type="1">
+<li>Compare with the theory: for linear probing, a successful search
+averages about (1 + 1/(1 − L)) / 2 probes, where L is the load factor.
+Compute this for each L. How close are the measured values?</li>
+<li>Add a load of 0.99. What happens, and why does <code>insert</code>
+loop forever if you try a load above 1.0?</li>
+<li><strong>Extension.</strong> Change the probe step from
+<code>i + 1</code> to <code>i + k * k</code> on the k-th probe
+(quadratic probing) and compare the results at load 0.9.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A direct-address lookup table uses the key itself as an index: O(1),
+but only for small, dense integer keys.</li>
+<li>A hash function turns a key into an <code>int</code>; compression
+(<code>Math.floorMod(h, size)</code>) turns that into an index.</li>
+<li>A collision happens when two keys map to the same index. Chaining
+stores colliding entries in a list per bucket; open addressing probes
+for another empty slot.</li>
+<li>The load factor (entries ÷ slots) controls performance. Rehashing
+into a bigger table keeps it low, so operations average O(1).</li>
+<li>Objects used as keys must override <code>equals</code> and
+<code>hashCode</code> together: equal objects must have equal hash
+codes.</li>
+<li>Choose <code>HashMap</code> for fast lookup and <code>TreeMap</code>
+when you also need keys in sorted order.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lookup table</td>
+<td>An array in which a key is used, directly or after computation, to
+find a value in one step.</td>
+</tr>
+<tr class="even">
+<td>Hashing</td>
+<td>Computing an array index from a key.</td>
+</tr>
+<tr class="odd">
+<td>Hash function</td>
+<td>A function that maps a key to an integer hash code.</td>
+</tr>
+<tr class="even">
+<td>Hash code</td>
+<td>The integer a hash function produces for a key; in Java, the result
+of <code>hashCode()</code>.</td>
+</tr>
+<tr class="odd">
+<td>Compression</td>
+<td>Reducing a hash code to a valid index, such as with
+<code>Math.floorMod(h, size)</code>.</td>
+</tr>
+<tr class="even">
+<td>Collision</td>
+<td>Two different keys mapping to the same index.</td>
+</tr>
+<tr class="odd">
+<td>Bucket</td>
+<td>One slot of a hash table, often holding a list of entries.</td>
+</tr>
+<tr class="even">
+<td>Chaining</td>
+<td>Resolving collisions by storing all entries for a bucket in a
+list.</td>
+</tr>
+<tr class="odd">
+<td>Open addressing</td>
+<td>Resolving collisions by placing an entry in another slot of the same
+array.</td>
+</tr>
+<tr class="even">
+<td>Linear probing</td>
+<td>Open addressing that tries consecutive slots until it finds an empty
+one.</td>
+</tr>
+<tr class="odd">
+<td>Clustering</td>
+<td>The growth of long runs of filled slots in an open-addressed
+table.</td>
+</tr>
+<tr class="even">
+<td>Load factor</td>
+<td>The number of entries divided by the number of slots.</td>
+</tr>
+<tr class="odd">
+<td>Rehashing</td>
+<td>Moving all entries into a larger table, recomputing each index.</td>
+</tr>
+<tr class="even">
+<td>hashCode contract</td>
+<td>The rule that objects equal by <code>equals</code> must return equal
+hash codes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>An array <code>int[] tally = new int[10]</code> counts how many
+students chose each digit 0–9. Why is a lookup in <code>tally</code>
+O(1)?
+<ul>
+<li>A. The array is sorted.</li>
+<li>B. The digit itself is used as the index.</li>
+<li>C. Java caches recently used values.</li>
+<li>D. Binary search is used on the array.</li>
+</ul></li>
+<li>A hash table has 11 buckets and uses
+<code>Math.floorMod(key, 11)</code> for integer keys. Which keys
+collide?
+<ul>
+<li>A. 13 and 24</li>
+<li>B. 13 and 31</li>
+<li>C. 22 and 23</li>
+<li>D. 11 and 12</li>
+</ul></li>
+<li>Why does <code>indexFor</code> use <code>Math.floorMod</code>
+instead of <code>%</code>?
+<ul>
+<li>A. <code>%</code> does not work on <code>int</code> values.</li>
+<li>B. <code>Math.floorMod</code> is faster.</li>
+<li>C. A negative hash code with <code>%</code> can give a negative
+index.</li>
+<li>D. <code>Math.floorMod</code> prevents collisions.</li>
+</ul></li>
+<li>A chained table has 20 buckets and 30 entries. What is its load
+factor?
+<ul>
+<li>A. 0.67</li>
+<li>B. 50</li>
+<li>C. 10</li>
+<li>D. 1.5</li>
+</ul></li>
+<li>A linear-probing table has 7 slots. Keys with home slots 2, 2, 3, 6,
+6 are inserted in that order. In which slot does the last key end up?
+<ul>
+<li>A. 6</li>
+<li>B. 0</li>
+<li>C. 1</li>
+<li>D. 4</li>
+</ul></li>
+<li>A class overrides <code>equals</code> but not <code>hashCode</code>.
+What is most likely when two equal objects are added to a
+<code>HashSet</code>?
+<ul>
+<li>A. A compile-time error occurs.</li>
+<li>B. A <code>NullPointerException</code> is thrown.</li>
+<li>C. The set stores only one object.</li>
+<li>D. The set stores both objects.</li>
+</ul></li>
+<li>In <code>ChainedHashMap</code>, why must <code>rehash</code> call
+<code>indexFor</code> again for every entry?
+<ul>
+<li>A. The index depends on the number of buckets, which changed.</li>
+<li>B. Hash codes change when the table grows.</li>
+<li>C. Entries must be sorted after rehashing.</li>
+<li>D. It removes duplicate keys.</li>
+</ul></li>
+<li>Which is the best choice for storing usernames when the program must
+list them in alphabetical order <em>and</em> check membership quickly?
+<ul>
+<li>A. <code>HashSet&lt;String&gt;</code></li>
+<li>B. A direct-address table</li>
+<li>C. <code>TreeSet&lt;String&gt;</code></li>
+<li>D. An unsorted <code>ArrayList&lt;String&gt;</code></li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Using <code>Math.floorMod(key, 7)</code> and linear probing, insert
+15, 22, 8, 29, 6 into an empty table of 7 slots. Show the final table
+and the number of probes to find 29.</li>
+<li>A <code>Locker</code> class has fields <code>int number</code> and
+<code>String hallway</code>, and its <code>equals</code> compares both.
+Write a correct <code>hashCode</code> method.</li>
+<li>Write a static method <code>char mostCommon(String s)</code> that
+returns the most frequent uppercase letter in <code>s</code> using a
+26-element lookup table. (Assume <code>s</code> has at least one
+uppercase letter.)</li>
+<li>Our <code>ChainedHashMap</code> rehashes when the load factor
+exceeds 0.75. What would happen to <code>get</code> performance if it
+never rehashed and one million entries were added to a table of 4
+buckets?</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> The digit is the index, so no search is
+needed.</li>
+<li><strong>A.</strong> 13 % 11 = 2 and 24 % 11 = 2.</li>
+<li><strong>C.</strong> In Java, <code>-5 % 7</code> is <code>-5</code>,
+which is not a valid index; <code>Math.floorMod(-5, 7)</code> is 2.</li>
+<li><strong>D.</strong> 30 ÷ 20 = 1.5.</li>
+<li><strong>B.</strong> Slots fill as 2, 3 (second key probes past 2), 4
+(third key’s home 3 is taken), 6, then the last key wraps from 6 to
+0.</li>
+<li><strong>D.</strong> The objects usually get different identity-based
+hash codes and land in different buckets, so <code>equals</code> is
+never even called.</li>
+<li><strong>A.</strong> <code>indexFor</code> uses
+<code>buckets.length</code>, so every entry’s index changes with the new
+size.</li>
+<li><strong>C.</strong> <code>TreeSet</code> keeps keys sorted and still
+checks membership in O(log n).</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li>Home slots: 15 → 1, 22 → 1, 8 → 1, 29 → 1, 6 → 6. Final table: slot
+1 = 15, slot 2 = 22, slot 3 = 8, slot 4 = 29, slot 6 = 6 (slots 0 and 5
+empty). Finding 29 takes 4 probes (slots 1, 2, 3, 4).</li>
+<li></li>
+</ol>
+<pre class="java"><code>@Override
+public int hashCode() {
+    return Objects.hash(number, hallway);
+}</code></pre>
+<ol start="3" type="1">
+<li></li>
+</ol>
+<pre class="java"><code>public static char mostCommon(String s) {
+    int[] counts = new int[26];
+    for (int i = 0; i &lt; s.length(); i++) {
+        char c = s.charAt(i);
+        if (c &gt;= &#39;A&#39; &amp;&amp; c &lt;= &#39;Z&#39;) {
+            counts[c - &#39;A&#39;]++;
+        }
+    }
+    int best = 0;
+    for (int k = 1; k &lt; 26; k++) {
+        if (counts[k] &gt; counts[best]) {
+            best = k;
+        }
+    }
+    return (char) (&#39;A&#39; + best);
+}</code></pre>
+<ol start="4" type="1">
+<li>Each bucket would hold about 250,000 entries, so <code>get</code>
+would search a list of that length: O(n) instead of O(1). The table
+would be no faster than a plain list.</li>
+</ol>
+<p><strong>Lab notes.</strong> Theory gives about 1.17, 1.50, 2.50, and
+5.50 probes; the measurements (1.22, 1.54, 2.30, 4.55) are close, and
+the sharp rise near full is the key lesson. At 0.99 the table still
+works, but searches average about 13 probes, ten times the cost at 0.25,
+because nearly every slot sits in one giant cluster. Above a load of 1.0
+there is no empty slot, so the <code>while</code> loop in
+<code>insert</code> never ends.</p>
+<div class="pager"><a href="java-ch23.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch25.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

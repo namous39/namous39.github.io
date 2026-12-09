@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23: Binary Trees | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch22.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch24.html">Next chapter &rarr;</a></div><h1 id="chapter-23-binary-trees">Chapter 23: Binary Trees</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>Your computer’s folders, a tournament bracket for the Huskies’
+conference, and the “Did you mean…?” lookup in a search box all share a
+shape: one starting point that branches, and branches again. Computer
+scientists call this shape a <strong>tree</strong>. Lists are great when
+data has a natural order, but a tree can find any item among a million
+in about twenty steps while still letting you add and remove items
+quickly. In this chapter you will build a binary search tree, walk it in
+four different orders, and discover why the order you insert data
+matters so much.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Use tree vocabulary: root, child, parent, leaf, subtree, depth, and
+height.</li>
+<li>Implement a binary search tree with recursive <code>add</code>,
+<code>size</code>, and <code>height</code> methods.</li>
+<li>Trace pre-order, in-order, post-order, and level-order
+traversals.</li>
+<li>Explain why search in a balanced BST is O(log n) and in a degenerate
+one O(n).</li>
+<li>Use <code>TreeSet</code> and <code>TreeMap</code> from the Java
+library.</li>
+</ul>
+<h2 id="tree-vocabulary">23.1 Tree Vocabulary</h2>
+<p>A <strong>binary tree</strong> is either empty, or it is a
+<strong>node</strong> holding a value plus two smaller binary trees
+called its <strong>left subtree</strong> and <strong>right
+subtree</strong>. That definition is recursive, which is why recursive
+methods fit trees so naturally.</p>
+<p>Here is a tree of robotics club members we will build in Section
+23.2:</p>
+<pre><code>             Maya
+           /      \
+       Diego      Tess
+       /   \      /   \
+   Aiden   Kira  Sam   Zoe
+             \
+             Lena</code></pre>
+<ul>
+<li>The <strong>root</strong> is the top node (Maya). Every other node
+has exactly one <strong>parent</strong>; Diego is Maya’s left
+<strong>child</strong>.</li>
+<li>A <strong>leaf</strong> has no children (Aiden, Lena, Sam,
+Zoe).</li>
+<li>The <strong>depth</strong> of a node is the number of edges from the
+root to it: Maya 0, Kira 2, Lena 3.</li>
+<li>The <strong>height</strong> of a tree is the greatest depth of any
+node, so this tree has height 3. By convention a one-node tree has
+height 0 and an empty tree has height −1.</li>
+</ul>
+<h2 id="binary-search-trees">23.2 Binary Search Trees</h2>
+<p>A <strong>binary search tree (BST)</strong> keeps this rule at
+<em>every</em> node: all values in the left subtree are smaller than the
+node’s value, and all values in the right subtree are larger. Check the
+tree above: everything left of Maya comes before “Maya” alphabetically,
+and everything right of it comes after.</p>
+<p>To search, start at the root and compare: go left if the target is
+smaller, right if larger, and stop when you find it or fall off the
+tree. Each comparison discards an entire subtree, the same idea as
+binary search on a sorted array.</p>
+<p>To add a value, search for it; the empty spot where the search falls
+off the tree is exactly where the new node belongs.</p>
+<p>Here is a generic BST. It is long, but each method is short. Notice
+the pattern: a public method calls a private recursive
+<strong>helper</strong> that takes a node as a parameter.</p>
+<pre class="java"><code>import java.util.ArrayDeque;
+import java.util.Queue;
+
+/** A binary search tree of Comparable values (no duplicates). */
+public class BST&lt;E extends Comparable&lt;E&gt;&gt; {
+    private static class Node&lt;E&gt; {
+        E value;
+        Node&lt;E&gt; left;
+        Node&lt;E&gt; right;
+
+        Node(E value) {
+            this.value = value;
+        }
+    }
+
+    private Node&lt;E&gt; root;
+
+    public void add(E value) {
+        root = add(root, value);
+    }
+
+    private Node&lt;E&gt; add(Node&lt;E&gt; node, E value) {
+        if (node == null) {
+            return new Node&lt;E&gt;(value);              // empty spot found
+        }
+        int cmp = value.compareTo(node.value);
+        if (cmp &lt; 0) {
+            node.left = add(node.left, value);
+        } else if (cmp &gt; 0) {
+            node.right = add(node.right, value);
+        }                                           // cmp == 0: duplicate, ignore
+        return node;
+    }
+
+    public boolean contains(E value) {
+        Node&lt;E&gt; node = root;
+        while (node != null) {
+            int cmp = value.compareTo(node.value);
+            if (cmp == 0) {
+                return true;
+            }
+            node = (cmp &lt; 0) ? node.left : node.right;
+        }
+        return false;
+    }
+
+    public int size() {
+        return size(root);
+    }
+
+    private int size(Node&lt;E&gt; node) {
+        if (node == null) {
+            return 0;
+        }
+        return 1 + size(node.left) + size(node.right);
+    }
+
+    public int height() {
+        return height(root);
+    }
+
+    /** Height of an empty tree is -1; of a single node, 0. */
+    private int height(Node&lt;E&gt; node) {
+        if (node == null) {
+            return -1;
+        }
+        return 1 + Math.max(height(node.left), height(node.right));
+    }
+
+    public String inOrder() {
+        return inOrder(root).trim();
+    }
+
+    private String inOrder(Node&lt;E&gt; node) {
+        if (node == null) {
+            return &quot;&quot;;
+        }
+        return inOrder(node.left) + node.value + &quot; &quot; + inOrder(node.right);
+    }
+
+    public String preOrder() {
+        return preOrder(root).trim();
+    }
+
+    private String preOrder(Node&lt;E&gt; node) {
+        if (node == null) {
+            return &quot;&quot;;
+        }
+        return node.value + &quot; &quot; + preOrder(node.left) + preOrder(node.right);
+    }
+
+    public String postOrder() {
+        return postOrder(root).trim();
+    }
+
+    private String postOrder(Node&lt;E&gt; node) {
+        if (node == null) {
+            return &quot;&quot;;
+        }
+        return postOrder(node.left) + postOrder(node.right) + node.value + &quot; &quot;;
+    }
+
+    /** Visits nodes level by level, left to right, using a queue. */
+    public String levelOrder() {
+        String result = &quot;&quot;;
+        Queue&lt;Node&lt;E&gt;&gt; q = new ArrayDeque&lt;Node&lt;E&gt;&gt;();
+        if (root != null) {
+            q.add(root);
+        }
+        while (!q.isEmpty()) {
+            Node&lt;E&gt; node = q.remove();
+            result += node.value + &quot; &quot;;
+            if (node.left != null) {
+                q.add(node.left);
+            }
+            if (node.right != null) {
+                q.add(node.right);
+            }
+        }
+        return result.trim();
+    }
+}</code></pre>
+<p>A few design notes:</p>
+<ul>
+<li><code>E extends Comparable&lt;E&gt;</code> means the tree accepts
+only types that have a <code>compareTo</code> method, like
+<code>String</code> and <code>Integer</code>.</li>
+<li><code>Node</code> is a <strong>private static nested class</strong>.
+Users of <code>BST</code> never see nodes; they see only values.</li>
+<li>The recursive <code>add</code> <em>returns</em> the root of the
+updated subtree, and the caller reattaches it with
+<code>node.left = add(node.left, value)</code>. This trick handles the
+empty-tree case and the “attach new leaf” case with the same line of
+code.</li>
+<li><code>contains</code> uses a loop instead of recursion. Both work;
+searching only ever goes down one path, so a loop is natural.</li>
+<li>The <code>? :</code> in <code>contains</code> is the
+<strong>conditional operator</strong>: <code>(test) ? a : b</code> means
+“a if the test is true, otherwise b.”</li>
+</ul>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>add(node.left, value);</code> without assigning the result. When
+<code>node.left</code> is null, the new node is created and then thrown
+away, so the tree never grows.</p>
+</blockquote>
+<h2 id="traversals">23.3 Traversals</h2>
+<p>A <strong>traversal</strong> visits every node once. For a binary
+tree there are three natural recursive orders, named for when the node
+itself is visited relative to its subtrees:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Traversal</th>
+<th>Order</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pre-order</td>
+<td>node, left, right</td>
+<td>Copying a tree; printing an outline</td>
+</tr>
+<tr class="even">
+<td>In-order</td>
+<td>left, node, right</td>
+<td>Listing a BST’s values in sorted order</td>
+</tr>
+<tr class="odd">
+<td>Post-order</td>
+<td>left, right, node</td>
+<td>Deleting a tree; computing folder sizes</td>
+</tr>
+</tbody>
+</table>
+<p>A fourth, <strong>level-order</strong>, is not recursive. It uses a
+<em>queue</em> (Chapter 21): remove a node, visit it, and enqueue its
+children, so the tree is read top to bottom, left to right.</p>
+<pre class="java"><code>public class RosterTree {
+    public static void main(String[] args) {
+        BST&lt;String&gt; club = new BST&lt;String&gt;();
+        String[] names = {&quot;Maya&quot;, &quot;Diego&quot;, &quot;Tess&quot;, &quot;Aiden&quot;, &quot;Kira&quot;, &quot;Sam&quot;, &quot;Zoe&quot;, &quot;Lena&quot;};
+        for (String n : names) {
+            club.add(n);
+        }
+        System.out.println(&quot;In-order:    &quot; + club.inOrder());
+        System.out.println(&quot;Pre-order:   &quot; + club.preOrder());
+        System.out.println(&quot;Post-order:  &quot; + club.postOrder());
+        System.out.println(&quot;Level-order: &quot; + club.levelOrder());
+        System.out.println(&quot;Size &quot; + club.size() + &quot;, height &quot; + club.height());
+        System.out.println(&quot;Has Kira? &quot; + club.contains(&quot;Kira&quot;));
+        System.out.println(&quot;Has Omar? &quot; + club.contains(&quot;Omar&quot;));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>In-order:    Aiden Diego Kira Lena Maya Sam Tess Zoe
+Pre-order:   Maya Diego Aiden Kira Lena Tess Sam Zoe
+Post-order:  Aiden Lena Kira Diego Sam Zoe Tess Maya
+Level-order: Maya Diego Tess Aiden Kira Sam Zoe Lena
+Size 8, height 3
+Has Kira? true
+Has Omar? false</code></pre>
+<p>The in-order line is alphabetical. That is no accident: an in-order
+traversal of any BST lists its values in sorted order, because
+everything smaller is printed before each node and everything larger
+after it. This gives a sorting method called <strong>tree sort</strong>:
+insert everything into a BST, then traverse in order.</p>
+<h2 id="shape-matters">23.4 Shape Matters</h2>
+<p>Searching a BST follows one path from the root down, so it takes at
+most height + 1 comparisons. A <strong>balanced</strong> tree with n
+nodes has height about log2(n). But a BST does not balance itself. If
+you insert values in sorted order, every new node goes to the right of
+the last one, and the “tree” becomes a linked list of height n − 1. That
+is called a <strong>degenerate</strong> tree, and searching it is
+O(n).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Balanced BST</th>
+<th>Degenerate BST</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>contains</code>, <code>add</code></td>
+<td>O(log n)</td>
+<td>O(n)</td>
+</tr>
+<tr class="even">
+<td>In-order traversal</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>Removing a node has three cases. A leaf is simply detached. A node
+with one child is replaced by that child. A node with two children is
+the tricky one: copy into it the <em>smallest</em> value of its right
+subtree (its in-order successor), then remove that successor, which has
+at most one child.</p>
+<p>Professional libraries avoid degenerate trees with
+<strong>self-balancing</strong> trees, such as red-black trees, that
+rotate nodes after each change to keep the height O(log n). Java’s
+<code>TreeSet</code> and <code>TreeMap</code> are red-black trees:</p>
+<pre class="java"><code>TreeSet&lt;String&gt; club = new TreeSet&lt;String&gt;();
+club.add(&quot;Maya&quot;);
+club.add(&quot;Aiden&quot;);
+club.add(&quot;Tess&quot;);
+System.out.println(club);           // [Aiden, Maya, Tess]
+System.out.println(club.first());   // Aiden
+
+TreeMap&lt;String, Integer&gt; points = new TreeMap&lt;String, Integer&gt;();
+points.put(&quot;Tess&quot;, 40);
+points.put(&quot;Diego&quot;, 25);
+System.out.println(points);         // {Diego=25, Tess=40}</code></pre>
+<p>Both keep their contents sorted, and <code>add</code>,
+<code>contains</code>, <code>put</code>, and <code>get</code> are all
+O(log n).</p>
+<h2 id="lab-does-insertion-order-matter">Lab: Does Insertion Order
+Matter?</h2>
+<p>You will insert the same 1,023 keys into three BSTs in three
+different orders and compare heights.</p>
+<ol type="1">
+<li>Put <code>BST.java</code> from this chapter in your project.</li>
+<li>Create <code>HeightLab.java</code>:</li>
+</ol>
+<pre class="java"><code>import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Random;
+
+/** Lab: how insertion order changes the shape of a BST. */
+public class HeightLab {
+    public static void main(String[] args) {
+        int n = 1023;
+        ArrayList&lt;Integer&gt; keys = new ArrayList&lt;Integer&gt;();
+        for (int i = 1; i &lt;= n; i++) {
+            keys.add(i);
+        }
+
+        BST&lt;Integer&gt; sorted = new BST&lt;Integer&gt;();
+        for (int k : keys) {
+            sorted.add(k);
+        }
+
+        Collections.shuffle(keys, new Random(2026));   // fixed seed
+        BST&lt;Integer&gt; shuffled = new BST&lt;Integer&gt;();
+        for (int k : keys) {
+            shuffled.add(k);
+        }
+
+        BST&lt;Integer&gt; balanced = new BST&lt;Integer&gt;();
+        addMiddleFirst(balanced, 1, n);
+
+        System.out.println(&quot;Sorted order:   height &quot; + sorted.height());
+        System.out.println(&quot;Shuffled order: height &quot; + shuffled.height());
+        System.out.println(&quot;Middle first:   height &quot; + balanced.height());
+    }
+
+    /** Adds lo..hi so that each subtree&#39;s middle key goes in first. */
+    private static void addMiddleFirst(BST&lt;Integer&gt; t, int lo, int hi) {
+        if (lo &gt; hi) {
+            return;
+        }
+        int mid = (lo + hi) / 2;
+        t.add(mid);
+        addMiddleFirst(t, lo, mid - 1);
+        addMiddleFirst(t, mid + 1, hi);
+    }
+}</code></pre>
+<ol start="3" type="1">
+<li>Before running, predict each height. Hint: 1,023 = 2^10 − 1, so a
+perfectly balanced tree of 1,023 nodes has 10 levels.</li>
+<li>Run the program. <strong>Expected output:</strong></li>
+</ol>
+<pre><code>Sorted order:   height 1022
+Shuffled order: height 21
+Middle first:   height 9</code></pre>
+<ol start="5" type="1">
+<li>Explain each result. Why is the sorted tree’s height 1,022? Why does
+inserting each range’s middle key first give the smallest possible
+height? A shuffled order is far better than sorted order but not
+perfect; roughly how many comparisons would the worst search in the
+shuffled tree take?</li>
+<li><strong>Extension.</strong> Change <code>n</code> to 100,000 in the
+sorted case. Your program will likely crash with a
+<code>StackOverflowError</code>. Explain why, using what you learned in
+Chapter 22.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A binary tree is empty or a node with a left and right subtree; this
+recursive definition makes recursive methods a natural fit.</li>
+<li>In a BST, every left subtree holds smaller values and every right
+subtree larger ones.</li>
+<li><code>add</code> and <code>contains</code> follow one path from the
+root, so they take time proportional to the tree’s height.</li>
+<li>Pre-order, in-order, and post-order traversals are recursive;
+level-order uses a queue. In-order lists a BST in sorted order.</li>
+<li>Inserting sorted data makes a degenerate tree of height n − 1;
+balanced trees have height about log2(n).</li>
+<li><code>TreeSet</code> and <code>TreeMap</code> are self-balancing
+trees with O(log n) operations.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary tree</td>
+<td>A structure that is empty or a node with a left subtree and a right
+subtree.</td>
+</tr>
+<tr class="even">
+<td>Node</td>
+<td>One element of a tree, holding a value and references to its
+children.</td>
+</tr>
+<tr class="odd">
+<td>Root</td>
+<td>The top node of a tree, which has no parent.</td>
+</tr>
+<tr class="even">
+<td>Leaf</td>
+<td>A node with no children.</td>
+</tr>
+<tr class="odd">
+<td>Subtree</td>
+<td>A node together with all of its descendants.</td>
+</tr>
+<tr class="even">
+<td>Depth</td>
+<td>The number of edges from the root to a node.</td>
+</tr>
+<tr class="odd">
+<td>Height</td>
+<td>The greatest depth of any node in a tree (−1 for an empty
+tree).</td>
+</tr>
+<tr class="even">
+<td>Binary search tree (BST)</td>
+<td>A binary tree where, at every node, left values are smaller and
+right values are larger.</td>
+</tr>
+<tr class="odd">
+<td>Traversal</td>
+<td>A process that visits every node of a tree exactly once.</td>
+</tr>
+<tr class="even">
+<td>In-order traversal</td>
+<td>Visit the left subtree, then the node, then the right subtree.</td>
+</tr>
+<tr class="odd">
+<td>Level-order traversal</td>
+<td>Visit nodes top to bottom and left to right, using a queue.</td>
+</tr>
+<tr class="even">
+<td>Degenerate tree</td>
+<td>A tree in which each node has at most one child, so its height is n
+− 1.</td>
+</tr>
+<tr class="odd">
+<td>Self-balancing tree</td>
+<td>A search tree that restructures itself to keep its height O(log
+n).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>In the robotics club tree from Section 23.1, what is the depth of
+Sam?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 1</li>
+<li>C. 2</li>
+<li>D. 3</li>
+</ul></li>
+<li><p>The integers 50, 30, 70, 20, 40, 60 are added in that order to an
+empty <code>BST&lt;Integer&gt;</code>. What is the pre-order
+traversal?</p>
+<ul>
+<li>A. 20 30 40 50 60 70</li>
+<li>B. 50 30 70 20 40 60</li>
+<li>C. 20 40 30 60 70 50</li>
+<li>D. 50 30 20 40 70 60</li>
+</ul></li>
+<li><p>For the same tree as question 2, what is the post-order
+traversal?</p>
+<ul>
+<li>A. 20 40 30 60 70 50</li>
+<li>B. 50 30 20 40 70 60</li>
+<li>C. 20 30 40 50 60 70</li>
+<li>D. 40 20 30 60 70 50</li>
+</ul></li>
+<li><p>Which traversal of a BST always produces its values in sorted
+order?</p>
+<ul>
+<li>A. Pre-order</li>
+<li>B. In-order</li>
+<li>C. Post-order</li>
+<li>D. Level-order</li>
+</ul></li>
+<li><p>What is the height of a BST built by adding 1, 2, 3, 4, 5, 6 in
+that order?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 5</li>
+<li>D. 6</li>
+</ul></li>
+<li><p>Consider this method added to the <code>BST</code> class.</p>
+<pre class="java"><code>private int mystery(Node&lt;E&gt; node) {
+    if (node == null) {
+        return 0;
+    }
+    if (node.left == null &amp;&amp; node.right == null) {
+        return 1;
+    }
+    return mystery(node.left) + mystery(node.right);
+}</code></pre>
+<p>What does <code>mystery(root)</code> return?</p>
+<ul>
+<li>A. The number of nodes in the tree</li>
+<li>B. The number of leaves in the tree</li>
+<li>C. The height of the tree</li>
+<li>D. The number of nodes with two children</li>
+</ul></li>
+<li><p>A node with two children is removed from a BST. Which value
+should replace it?</p>
+<ul>
+<li>A. The root’s value</li>
+<li>B. Its parent’s value</li>
+<li>C. The smallest value in its left subtree</li>
+<li>D. The smallest value in its right subtree</li>
+</ul></li>
+<li><p>In a balanced BST of about 1,000,000 values, about how many
+comparisons does an unsuccessful <code>contains</code> take?</p>
+<ul>
+<li>A. 20</li>
+<li>B. 1</li>
+<li>C. 1,000</li>
+<li>D. 1,000,000</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Draw the BST that results from adding these words in order:
+<code>fair</code>, <code>barn</code>, <code>ribbon</code>,
+<code>apple</code>, <code>cow</code>, <code>pie</code>,
+<code>tractor</code>. Give its height and its level-order
+traversal.</li>
+<li>Write a method <code>public E min()</code> for the <code>BST</code>
+class that returns the smallest value, or <code>null</code> if the tree
+is empty. (Hint: keep going left.)</li>
+<li>Write a private recursive helper
+<code>int countInRange(Node&lt;E&gt; node, E lo, E hi)</code> that
+returns how many values <code>v</code> satisfy
+<code>lo &lt;= v &lt;= hi</code>. For full credit, skip subtrees that
+cannot contain values in range.</li>
+<li>Explain why the recursive <code>add</code> method returns a
+<code>Node&lt;E&gt;</code> instead of being <code>void</code>. What
+would go wrong with a <code>void</code> version that just did
+<code>if (node == null) { node = new Node&lt;E&gt;(value); }</code>?</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> Maya (0), Tess (1), Sam (2).</li>
+<li><strong>D.</strong> The tree has root 50, children 30 and 70, and
+20, 40 under 30 and 60 under 70; pre-order visits node, left,
+right.</li>
+<li><strong>A.</strong> Post-order visits both subtrees before the node,
+so 50 comes last.</li>
+<li><strong>B.</strong> In-order visits smaller values, then the node,
+then larger values.</li>
+<li><strong>C.</strong> Each value becomes the right child of the
+previous one, giving 6 nodes in a line, height 5.</li>
+<li><strong>B.</strong> Only nodes with no children count 1; the method
+adds the counts from both subtrees.</li>
+<li><strong>D.</strong> The in-order successor is larger than everything
+on the left and smaller than everything else on the right.</li>
+<li><strong>A.</strong> The height is about log2(1,000,000) ≈ 20.</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li>Root <code>fair</code>; left child <code>barn</code> (children
+<code>apple</code>, <code>cow</code>); right child <code>ribbon</code>
+(children <code>pie</code>, <code>tractor</code>). Height 2.
+Level-order: fair barn ribbon apple cow pie tractor.</li>
+<li></li>
+</ol>
+<pre class="java"><code>public E min() {
+    if (root == null) {
+        return null;
+    }
+    Node&lt;E&gt; node = root;
+    while (node.left != null) {
+        node = node.left;
+    }
+    return node.value;
+}</code></pre>
+<ol start="3" type="1">
+<li></li>
+</ol>
+<pre class="java"><code>private int countInRange(Node&lt;E&gt; node, E lo, E hi) {
+    if (node == null) {
+        return 0;
+    }
+    if (node.value.compareTo(lo) &lt; 0) {
+        return countInRange(node.right, lo, hi);     // whole left side too small
+    }
+    if (node.value.compareTo(hi) &gt; 0) {
+        return countInRange(node.left, lo, hi);      // whole right side too big
+    }
+    return 1 + countInRange(node.left, lo, hi) + countInRange(node.right, lo, hi);
+}</code></pre>
+<ol start="4" type="1">
+<li>Java passes references by value. Assigning
+<code>node = new Node&lt;E&gt;(value)</code> changes only the helper’s
+local parameter; the parent’s <code>left</code> or <code>right</code>
+field still holds <code>null</code>. Returning the subtree’s root lets
+the caller store it with <code>node.left = add(node.left, value)</code>,
+which actually links the new node into the tree.</li>
+</ol>
+<p><strong>Lab notes.</strong> Sorted insertion makes each key the right
+child of the one before, so 1,023 nodes form a chain of height 1,022.
+Inserting each range’s middle first makes every subtree split evenly,
+giving the minimum height of 9 (10 levels). The shuffled tree’s height
+of 21 means its worst search takes 22 comparisons, versus 1,023 for the
+chain. In the extension, the recursive <code>add</code> must go 100,000
+calls deep on a chain, which overflows the call stack.</p>
+<div class="pager"><a href="java-ch22.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch24.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

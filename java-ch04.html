@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Algorithms | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch03.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch05.html">Next chapter &rarr;</a></div><h1 id="chapter-4-algorithms">Chapter 4: Algorithms</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 2 (Selection and Iteration), topic 2.1;
+Unit 1 (Using Objects and Methods), topic 1.1 (algorithms)</p>
+</blockquote>
+<p>Before the robotics club’s robot can stack a single ring, someone has
+to answer a plain question: <em>exactly</em> what should it do, step by
+step? “Pick up the ring” is not enough. Drive forward until the sensor
+sees the ring; stop; lower the arm; close the gripper; check that the
+gripper is closed; if not, open it and try again. Writing those steps
+down precisely, before any code exists, is the heart of programming.
+This chapter is about <strong>algorithms</strong>: what they are, how to
+describe them, the three building blocks they are made of, and two
+different ways (iteration and recursion) to make an algorithm
+repeat.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Define an algorithm and describe the properties a good algorithm
+must have.</li>
+<li>Represent an algorithm using written language, pseudocode, or a
+flowchart description.</li>
+<li>Identify sequencing, selection, and repetition in an algorithm and
+explain how their order affects the result.</li>
+<li>Trace Euclid’s algorithm for the greatest common divisor by hand and
+in Java.</li>
+<li>Explain the difference between an iterative and a recursive approach
+to repetition.</li>
+<li>Compare two algorithms for the same task by counting the steps each
+takes.</li>
+</ul>
+<h2 id="what-is-an-algorithm">4.1 What Is an Algorithm?</h2>
+<p>An <strong>algorithm</strong> is a step-by-step process for
+completing a task or solving a problem. Recipes and fire-drill
+directions are algorithms for people; computer algorithms are written
+precisely enough for a machine with no judgment.</p>
+<p>A good algorithm has these properties:</p>
+<ul>
+<li><strong>Precise:</strong> every step has exactly one meaning. “Add a
+little salt” is not precise; “add 2 grams of salt” is.</li>
+<li><strong>Finite:</strong> it finishes after a limited number of
+steps. An algorithm that loops forever on some input is broken.</li>
+<li><strong>Correct:</strong> it produces the right result for every
+valid input, not just the ones you tried.</li>
+<li><strong>Defined inputs and outputs:</strong> it is clear what
+information goes in and what comes out.</li>
+</ul>
+<p>Algorithms are independent of programming languages: the same one can
+be written in English, drawn, or coded in Java or Python.</p>
+<h2 id="the-three-building-blocks">4.2 The Three Building Blocks</h2>
+<p>Every algorithm, from a vending machine to a search engine, is built
+from three structures.</p>
+<h3 id="sequencing">Sequencing</h3>
+<p><strong>Sequencing</strong> means steps are done in a definite order,
+one at a time. Order matters. Consider this algorithm for checking out
+at the school store:</p>
+<ol type="1">
+<li>Scan each item.</li>
+<li>Apply the student discount.</li>
+<li>Add sales tax.</li>
+<li>Collect payment.</li>
+</ol>
+<p>Swap steps 2 and 3 and, depending on how the discount is calculated,
+the customer may pay a different amount. Swap steps 1 and 4 and you
+collect payment before you know the total.</p>
+<h3 id="selection">Selection</h3>
+<p><strong>Selection</strong> means the algorithm chooses what to do
+next based on a condition that is either true or false. “If the customer
+is in the robotics club, apply the discount; otherwise, do not.” In
+Java, selection is written with <code>if</code> and <code>else</code>,
+which you will study in Chapter 7.</p>
+<h3 id="repetition">Repetition</h3>
+<p><strong>Repetition</strong> (also called <strong>iteration</strong>
+or looping) means a group of steps is done over and over until some
+condition is met. “Scan each item” really means “while there are items
+left in the cart, scan the next one.” In Java, repetition is written
+with <code>while</code> and <code>for</code> loops (Chapter 8).</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Exam questions often describe an
+everyday process and ask which building blocks it uses, or ask what
+changes if two steps are swapped. Look for the words <em>if</em>
+(selection) and <em>each</em>, <em>until</em>, or <em>while</em>
+(repetition).</p>
+</blockquote>
+<h2 id="describing-algorithms">4.3 Describing Algorithms</h2>
+<h3 id="pseudocode">Pseudocode</h3>
+<p><strong>Pseudocode</strong> is a structured, informal way of writing
+an algorithm that looks like code but ignores the strict rules of any
+real language. There is no single official pseudocode, so this book uses
+a simple style: capitalized keywords, indentation to show which steps
+belong together, and an arrow for storing a value.</p>
+<p>Here is an algorithm for finding the highest score among the judges’
+cards at the Steele County Fair talent show:</p>
+<pre class="text"><code>best &lt;- first card&#39;s score
+WHILE there are more cards
+    score &lt;- next card&#39;s score
+    IF score &gt; best
+        best &lt;- score
+DISPLAY best</code></pre>
+<p>All three building blocks appear: the steps run in order
+(sequencing), the <code>WHILE</code> repeats (repetition), and the
+<code>IF</code> chooses whether to update <code>best</code> (selection).
+Notice that <code>best</code> is set from the first card <em>before</em>
+the loop, which works for any numbers, even negative ones.</p>
+<h3 id="flowcharts">Flowcharts</h3>
+<p>A <strong>flowchart</strong> draws an algorithm with rectangles for
+actions, diamonds for yes/no questions, and arrows for the order of
+steps; a loop is an arrow leading back to an earlier diamond. Try
+drawing the talent-show algorithm with one diamond for “more cards?” and
+one for “score &gt; best?”</p>
+<h3 id="tracing">Tracing</h3>
+<p>To <strong>trace</strong> an algorithm, you play the role of the
+computer: follow each step by hand and record the value of every
+variable as it changes. A trace table has one column per variable and
+one row per step. For judges’ scores 7, 9, 6, 10, 8:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>score</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>start</td>
+<td>-</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>next card</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>next card</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>next card</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>next card</td>
+<td>8</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>The algorithm displays 10. Tracing is the single most important skill
+for the AP exam’s multiple-choice section, and it is how you find logic
+errors in your own code.</p>
+<h2 id="euclids-algorithm">4.4 Euclid’s Algorithm</h2>
+<h3 id="the-problem">The Problem</h3>
+<p>The <strong>greatest common divisor</strong> (GCD) of two positive
+whole numbers is the largest whole number that divides both evenly. The
+GCD of 84 and 36 is 12. The robotics club might need it to find the
+largest identical teams that two groups can be split into, and a
+fractions calculator needs it to reduce 36/84 to 3/7.</p>
+<p>You could find a GCD by listing every divisor of both numbers, but
+that gets slow for big numbers. Around 300 BCE, the Greek mathematician
+Euclid described a much better method. It rests on one fact: <em>the GCD
+of a and b is the same as the GCD of b and the remainder of a divided by
+b.</em> And the GCD of any number and 0 is that number.</p>
+<h3 id="euclids-algorithm-in-pseudocode">Euclid’s Algorithm in
+Pseudocode</h3>
+<pre class="text"><code>INPUT two positive whole numbers a and b
+WHILE b is not 0
+    r &lt;- remainder of a divided by b
+    a &lt;- b
+    b &lt;- r
+DISPLAY a</code></pre>
+<p>Trace for a = 84, b = 36:</p>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>84</td>
+<td>36</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>0</td>
+<td>(stop)</td>
+</tr>
+</tbody>
+</table>
+<p>The answer is 12.</p>
+<h3 id="euclids-algorithm-in-java">Euclid’s Algorithm in Java</h3>
+<p>Java’s <code>%</code> operator computes the remainder of a division,
+so <code>84 % 36</code> is 12. The pseudocode translates almost line for
+line. This version also prints each step so you can watch it work.</p>
+<pre class="java"><code>public class EuclidTrace {
+    /**
+     * Returns the greatest common divisor of a and b.
+     * Precondition: a &gt; 0 and b &gt; 0
+     */
+    public static int gcd(int a, int b) {
+        while (b != 0) {
+            int r = a % b;
+            System.out.println(&quot;  &quot; + a + &quot; % &quot; + b + &quot; = &quot; + r);
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;gcd(84, 36):&quot;);
+        System.out.println(&quot;Answer: &quot; + gcd(84, 36));
+        System.out.println(&quot;gcd(270, 192):&quot;);
+        System.out.println(&quot;Answer: &quot; + gcd(270, 192));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>gcd(84, 36):
+  84 % 36 = 12
+  36 % 12 = 0
+Answer: 12
+gcd(270, 192):
+  270 % 192 = 78
+  192 % 78 = 36
+  78 % 36 = 6
+  36 % 6 = 0
+Answer: 6</code></pre>
+<p>The <code>while (b != 0)</code> line is repetition: the indented
+block runs again and again as long as <code>b</code> is not 0. The three
+statements inside are sequencing; their order matters. If you wrote
+<code>b = r;</code> before <code>a = b;</code>, <code>a</code> would
+receive the new value of <code>b</code> and the algorithm would
+break.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Losing a value by overwriting it too
+early. When several variables must be updated “at the same time,” you
+often need a temporary variable (here <code>r</code>) to hold one value
+while the others change.</p>
+</blockquote>
+<h2 id="iteration-and-recursion">4.5 Iteration and Recursion</h2>
+<p>There are two different ways to make an algorithm repeat.</p>
+<p><strong>Iteration</strong> uses a loop: “keep doing these steps while
+the condition holds.” The <code>EuclidTrace</code> program is
+iterative.</p>
+<p><strong>Recursion</strong> solves a problem by having an algorithm
+use <em>itself</em> on a smaller version of the same problem. Euclid’s
+key fact is naturally recursive: the GCD of a and b <em>is</em> the GCD
+of b and a % b. Every recursive algorithm needs a <strong>base
+case</strong>, a version of the problem small enough to answer directly,
+so the process stops.</p>
+<pre class="text"><code>GCD(a, b):
+    IF b = 0
+        RETURN a              (base case)
+    ELSE
+        RETURN GCD(b, remainder of a divided by b)</code></pre>
+<p>In Java, a method can call itself:</p>
+<pre class="java"><code>public class RecursiveGcd {
+    public static int gcd(int a, int b) {
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gcd(84, 36));
+        System.out.println(gcd(17, 5));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>12
+1</code></pre>
+<p>To trace a recursive method, write each call on its own line and
+follow it down to the base case:</p>
+<pre class="text"><code>gcd(84, 36) calls gcd(36, 12)
+gcd(36, 12) calls gcd(12, 0)
+gcd(12, 0)  returns 12        (base case)
+so gcd(36, 12) returns 12, and gcd(84, 36) returns 12</code></pre>
+<p>Two numbers whose GCD is 1, like 17 and 5, are called
+<strong>relatively prime</strong>.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> On the AP exam you will be asked to
+<em>trace</em> recursive methods (find what they return or print), not
+to write them. Chapter 22 returns to recursion in depth. For now,
+practice the “write each call on its own line” habit.</p>
+</blockquote>
+<p>Any algorithm that can be written recursively can also be written
+iteratively, and vice versa. Iteration is usually more efficient in
+Java; recursion is often shorter and closer to the mathematical
+idea.</p>
+<h2 id="comparing-algorithms">4.6 Comparing Algorithms</h2>
+<p>Two correct algorithms can differ a lot in how much work they do.
+Euclid’s original version actually used subtraction instead of
+remainders: repeatedly subtract the smaller number from the larger until
+the two are equal. That also finds the GCD, but how many steps does it
+take? Let a program count.</p>
+<pre class="java"><code>public class GcdRace {
+    /** Precondition: a &gt; 0 and b &gt; 0 */
+    public static int subtractSteps(int a, int b) {
+        int steps = 0;
+        while (a != b) {
+            if (a &gt; b) {
+                a = a - b;
+            } else {
+                b = b - a;
+            }
+            steps = steps + 1;
+        }
+        return steps;
+    }
+
+    /** Precondition: a &gt; 0 and b &gt; 0 */
+    public static int remainderSteps(int a, int b) {
+        int steps = 0;
+        while (b != 0) {
+            int r = a % b;
+            a = b;
+            b = r;
+            steps = steps + 1;
+        }
+        return steps;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;84, 36:   subtract &quot; + subtractSteps(84, 36)
+                + &quot;, remainder &quot; + remainderSteps(84, 36));
+        System.out.println(&quot;270, 192: subtract &quot; + subtractSteps(270, 192)
+                + &quot;, remainder &quot; + remainderSteps(270, 192));
+        System.out.println(&quot;1000, 7:  subtract &quot; + subtractSteps(1000, 7)
+                + &quot;, remainder &quot; + remainderSteps(1000, 7));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>84, 36:   subtract 4, remainder 2
+270, 192: subtract 10, remainder 4
+1000, 7:  subtract 148, remainder 3</code></pre>
+<p>For 1000 and 7, subtraction takes 148 steps because it removes 7 from
+1000 over and over; the remainder version does all those subtractions in
+one <code>%</code>. Counting how many times a loop’s body runs is called
+<strong>informal run-time analysis</strong>, and you will practice it in
+Chapter 8. A better algorithm usually beats a faster computer.</p>
+<h2 id="lab-the-smart-guesser">Lab: The Smart Guesser</h2>
+<p>A classic party game: “I’m thinking of a number from 1 to 100.” The
+naive algorithm guesses 1, 2, 3, … and might take 100 guesses. The smart
+algorithm always guesses the middle of the numbers that are still
+possible, and uses the “too high” or “too low” answer to throw away half
+of them.</p>
+<p><strong>Part 1: Pseudocode.</strong> Before looking at the code,
+write pseudocode for the smart algorithm using variables
+<code>low</code>, <code>high</code>, and <code>guess</code>. Trace it by
+hand for the secret number 37.</p>
+<p><strong>Part 2: Run it.</strong> Type and run this program.</p>
+<pre class="java"><code>public class SmartGuesser {
+    /**
+     * Plays the halving strategy for a secret number from 1 to 100,
+     * printing each guess. Returns the number of guesses used.
+     */
+    public static int play(int secret) {
+        int low = 1;
+        int high = 100;
+        int guesses = 1;
+        int guess = (low + high) / 2;
+        while (guess != secret) {
+            if (guess &gt; secret) {
+                System.out.println(&quot;  &quot; + guess + &quot; is too high&quot;);
+                high = guess - 1;
+            } else {
+                System.out.println(&quot;  &quot; + guess + &quot; is too low&quot;);
+                low = guess + 1;
+            }
+            guess = (low + high) / 2;
+            guesses = guesses + 1;
+        }
+        System.out.println(&quot;  &quot; + guess + &quot; is correct!&quot;);
+        return guesses;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(&quot;Secret 37:&quot;);
+        System.out.println(&quot;Guesses: &quot; + play(37));
+        System.out.println(&quot;Secret 100:&quot;);
+        System.out.println(&quot;Guesses: &quot; + play(100));
+    }
+}</code></pre>
+<p><strong>Expected output:</strong></p>
+<pre class="text"><code>Secret 37:
+  50 is too high
+  25 is too low
+  37 is correct!
+Guesses: 3
+Secret 100:
+  50 is too low
+  75 is too low
+  88 is too low
+  94 is too low
+  97 is too low
+  99 is too low
+  100 is correct!
+Guesses: 7</code></pre>
+<p><strong>Part 3: Analyze.</strong></p>
+<ol type="1">
+<li>Compare the program’s guesses for 37 with your hand trace.</li>
+<li>Find the line that does selection and the line that starts
+repetition.</li>
+<li>Add calls for secrets 1, 50, and 64. Which needs the most
+guesses?</li>
+<li>Each wrong guess cuts the possible numbers roughly in half: 100, 50,
+25, 12, 6, 3, 1. Explain why the smart guesser never needs more than 7
+guesses, while the naive guesser might need 100. (You will meet this
+idea again as <em>binary search</em> in Chapter 13.)</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>An algorithm is a precise, finite, step-by-step process with defined
+inputs and outputs that solves a problem correctly.</li>
+<li>Algorithms are built from sequencing (ordered steps), selection
+(choices based on true/false conditions), and repetition (steps repeated
+until a condition is met). The order in which they are combined affects
+the result.</li>
+<li>Algorithms can be represented in written language, pseudocode, or
+flowcharts, independent of any programming language.</li>
+<li>Tracing means following an algorithm by hand and recording each
+variable’s value; a trace table organizes this.</li>
+<li>Euclid’s algorithm finds the GCD by repeatedly replacing (a, b) with
+(b, a % b) until b is 0.</li>
+<li>Iteration repeats with a loop; recursion has an algorithm call
+itself on a smaller problem and needs a base case.</li>
+<li>Different algorithms for the same task can take very different
+numbers of steps; counting loop iterations is an informal way to compare
+them.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Algorithm</td>
+<td>A step-by-step process for completing a task or solving a
+problem.</td>
+</tr>
+<tr class="even">
+<td>Sequencing</td>
+<td>Performing steps in a definite order, one at a time.</td>
+</tr>
+<tr class="odd">
+<td>Selection</td>
+<td>Choosing which steps to perform based on a true or false
+condition.</td>
+</tr>
+<tr class="even">
+<td>Repetition</td>
+<td>Performing a group of steps repeatedly until a desired outcome is
+reached.</td>
+</tr>
+<tr class="odd">
+<td>Iteration</td>
+<td>Repetition using a loop.</td>
+</tr>
+<tr class="even">
+<td>Pseudocode</td>
+<td>An informal, code-like description of an algorithm that ignores any
+language’s exact rules.</td>
+</tr>
+<tr class="odd">
+<td>Flowchart</td>
+<td>A diagram of an algorithm using shapes for actions and decisions and
+arrows for order.</td>
+</tr>
+<tr class="even">
+<td>Trace</td>
+<td>Following an algorithm by hand, recording how variables change.</td>
+</tr>
+<tr class="odd">
+<td>Trace table</td>
+<td>A table with one column per variable, used to record a trace.</td>
+</tr>
+<tr class="even">
+<td>Greatest common divisor</td>
+<td>The largest whole number that divides two numbers evenly.</td>
+</tr>
+<tr class="odd">
+<td>Remainder operator</td>
+<td>The <code>%</code> operator, which gives the remainder after
+whole-number division.</td>
+</tr>
+<tr class="even">
+<td>Recursion</td>
+<td>A technique in which an algorithm or method solves a problem by
+calling itself on a smaller version.</td>
+</tr>
+<tr class="odd">
+<td>Base case</td>
+<td>The simplest case of a recursive algorithm, answered directly
+without another recursive call.</td>
+</tr>
+<tr class="even">
+<td>Informal run-time analysis</td>
+<td>Comparing algorithms by counting how many times statements
+execute.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which is NOT a required property of a good algorithm?</p>
+<ul>
+<li>A. Each step is precise.</li>
+<li>B. It finishes after a finite number of steps.</li>
+<li>C. It is written in Java.</li>
+<li>D. It produces correct results for valid inputs.</li>
+</ul></li>
+<li><p>“Keep stirring the batter until no lumps remain; then, if the
+oven is hot, put the pan in.” Which building blocks does this use?</p>
+<ul>
+<li>A. Sequencing only</li>
+<li>B. Repetition and sequencing only</li>
+<li>C. Selection and sequencing only</li>
+<li>D. Sequencing, selection, and repetition</li>
+</ul></li>
+<li><p>Using Euclid’s algorithm, how many times is the remainder
+computed when finding the GCD of 48 and 18?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 4</li>
+<li>D. 6</li>
+</ul></li>
+<li><p>Consider the following pseudocode.</p>
+<pre class="text"><code>x &lt;- 1
+count &lt;- 0
+WHILE x &lt; 20
+    x &lt;- x * 3
+    count &lt;- count + 1
+DISPLAY count</code></pre>
+<p>What is displayed?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 9</li>
+<li>D. 27</li>
+</ul></li>
+<li><p>Consider the following method.</p>
+<pre class="java"><code>public static int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}</code></pre>
+<p>What value is returned by <code>gcd(35, 21)</code>?</p>
+<ul>
+<li>A. 1</li>
+<li>B. 3</li>
+<li>C. 7</li>
+<li>D. 14</li>
+</ul></li>
+<li><p>In the <code>gcd</code> method from question 5, which statement
+describes the base case?</p>
+<ul>
+<li>A. When <code>a</code> is 0, return <code>b</code>.</li>
+<li>B. When <code>b</code> is 0, return <code>a</code>.</li>
+<li>C. When <code>a</code> equals <code>b</code>, return 1.</li>
+<li>D. There is no base case; the method uses a loop.</li>
+</ul></li>
+<li><p>In the Euclid loop below, the programmer swapped two lines. What
+happens when the method is called with <code>a = 84</code> and
+<code>b = 36</code>?</p>
+<pre class="java"><code>while (b != 0) {
+    int r = a % b;
+    b = r;
+    a = b;
+}
+return a;</code></pre>
+<ul>
+<li>A. It returns 12, the correct GCD.</li>
+<li>B. It returns 0.</li>
+<li>C. It returns 36.</li>
+<li>D. It never stops.</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int n = 7;
+int steps = 0;
+while (n != 1) {
+    if (n % 2 == 0) {
+        n = n / 2;
+    } else {
+        n = 3 * n + 1;
+    }
+    steps = steps + 1;
+}
+System.out.println(steps);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 11</li>
+<li>C. 16</li>
+<li>D. 17</li>
+</ul></li>
+<li><p>The smart guesser in the lab always picks the middle of the
+remaining range. About how many guesses does it need in the worst case
+for a number from 1 to 1,000?</p>
+<ul>
+<li>A. 10</li>
+<li>B. 100</li>
+<li>C. 500</li>
+<li>D. 1,000</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>Write pseudocode for an algorithm that counts how many of the
+robotics club’s battery readings are below 12.0 volts. Label where each
+of the three building blocks appears.</p></li>
+<li><p>Trace Euclid’s algorithm for a = 252 and b = 105 using a trace
+table with columns a, b, and r. What is the GCD?</p></li>
+<li><p>Trace the call <code>gcd(13, 8)</code> using the recursive method
+from Section 4.5. Write each call on its own line. What is returned, and
+how many calls are made in total?</p></li>
+<li><p>Explain in two or three sentences why counting steps is a better
+way to compare two algorithms than timing them with a stopwatch on one
+computer.</p></li>
+<li><p><strong>FRQ-style.</strong> The <strong>least common
+multiple</strong> (LCM) of two positive whole numbers is the smallest
+positive number that both divide evenly. It can be computed as
+<code>a / gcd(a, b) * b</code>.</p>
+<ol type="a">
+<li>Write pseudocode for an algorithm that inputs two positive numbers
+and displays their LCM, using Euclid’s algorithm as one of the
+steps.</li>
+<li>Write a Java method <code>public static int lcm(int a, int b)</code>
+that returns the LCM of <code>a</code> and <code>b</code>. You may call
+the iterative <code>gcd</code> method from Section 4.4 (assume it no
+longer prints anything). Precondition: <code>a &gt; 0</code> and
+<code>b &gt; 0</code>.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> Algorithms are independent of any programming
+language.</li>
+<li><strong>D.</strong> “In order” is sequencing, “keep stirring until”
+is repetition, “if the oven is hot” is selection.</li>
+<li><strong>B.</strong> 48 % 18 = 12, 18 % 12 = 6, 12 % 6 = 0: three
+remainders; the GCD is 6.</li>
+<li><strong>B.</strong> x becomes 3, 9, 27; the loop runs 3 times.</li>
+<li><strong>C.</strong> gcd(35, 21) -&gt; gcd(21, 14) -&gt; gcd(14, 7)
+-&gt; gcd(7, 0) returns 7.</li>
+<li><strong>B.</strong> The <code>if (b == 0)</code> branch returns
+directly without recursion.</li>
+<li><strong>B.</strong> After <code>b = r</code>, <code>a = b</code>
+copies the same remainder into <code>a</code>; when <code>r</code>
+becomes 0 both are 0, so it returns 0.</li>
+<li><strong>C.</strong> 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5,
+16, 8, 4, 2, 1 takes 16 steps.</li>
+<li><strong>A.</strong> Halving 1,000 reaches 1 after about 10 halvings
+(2^10 = 1,024).</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><p>Sample:</p>
+<pre class="text"><code>count &lt;- 0
+WHILE there are more readings          (repetition)
+    reading &lt;- next reading
+    IF reading &lt; 12.0                  (selection)
+        count &lt;- count + 1
+DISPLAY count</code></pre>
+<p>Steps run top to bottom (sequencing), and <code>count</code> must
+start at 0 before the loop.</p></li>
+<li><p>(252, 105, r = 42), (105, 42, r = 21), (42, 21, r = 0), then (21,
+0). The GCD is 21.</p></li>
+<li><p>gcd(13, 8) -&gt; gcd(8, 5) -&gt; gcd(5, 3) -&gt; gcd(3, 2) -&gt;
+gcd(2, 1) -&gt; gcd(1, 0) returns 1. Six calls in total; 13 and 8 are
+relatively prime.</p></li>
+<li><p>A stopwatch measures the computer and its other tasks as much as
+the algorithm; results change from machine to machine and run to run.
+Counting steps measures the algorithm itself, so the comparison holds on
+any computer and shows how the work grows as inputs get bigger.</p></li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="text"><code>INPUT a, b
+g &lt;- GCD(a, b) using Euclid&#39;s algorithm
+DISPLAY (a / g) * b</code></pre>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static int lcm(int a, int b) {
+    return a / gcd(a, b) * b;
+}</code></pre>
+<p>For example, <code>lcm(4, 6)</code> returns 4 / 2 * 6 = 12. Dividing
+before multiplying keeps the intermediate value small, which reduces the
+chance of <code>int</code> overflow.</p></li>
+</ol>
+<div class="pager"><a href="java-ch03.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch05.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

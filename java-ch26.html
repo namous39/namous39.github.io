@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26: Design Patterns | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch25.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><span></span></div><h1 id="chapter-26-design-patterns">Chapter 26: Design Patterns</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>By now you can write a program that <em>works</em>. The next question
+professional programmers ask is whether it will keep working when the
+requirements change: when the school store adds a new discount, when the
+robotics club wants the scoreboard on a phone as well as a laptop, when
+a new kind of ticket goes on sale. Experienced developers noticed that
+the same few design problems come up again and again, and that certain
+arrangements of classes and interfaces solve them well. These reusable
+solutions are called <strong>design patterns</strong>. In this chapter
+you will learn four of the most common, and then step back to ask what
+makes a program’s design <em>responsible</em>.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain what a design pattern is and why programmers use them.</li>
+<li>Apply the Strategy pattern to make an algorithm swappable.</li>
+<li>Apply the Observer pattern so objects are notified of changes.</li>
+<li>Separate a program into Model, View, and Controller.</li>
+<li>Use a Factory to create objects without exposing their classes.</li>
+<li>Discuss reliability, unintended effects, and intellectual property
+in program design.</li>
+</ul>
+<h2 id="what-is-a-design-pattern">26.1 What Is a Design Pattern?</h2>
+<p>A design pattern is not a piece of code you copy. It is a named,
+proven <em>idea</em> for arranging classes to solve a recurring problem.
+The idea became famous through a 1994 book by four software engineers
+(often called the “Gang of Four”) that catalogued 23 patterns. Knowing
+patterns gives you two things:</p>
+<ul>
+<li><strong>Good designs, faster.</strong> You recognize a problem
+(“several parts of my program need to know when the score changes”) and
+reach for a known solution.</li>
+<li><strong>A shared vocabulary.</strong> Saying “the scoreboard uses
+Observer” tells another programmer a whole paragraph’s worth of
+structure.</li>
+</ul>
+<p>Most patterns rest on two principles you already know:
+<strong>program to an interface</strong> (Chapter 11), and
+<strong>separate what changes from what stays the same</strong>.</p>
+<p>This chapter uses some modern Java features beyond the AP subset
+(lambdas, nested interfaces, and a <code>switch</code> expression); each
+is pointed out when it appears.</p>
+<h2 id="strategy-swappable-algorithms">26.2 Strategy: Swappable
+Algorithms</h2>
+<p>The school store charges regular prices most days, gives staff 10%
+off, and takes $2 off every item on spirit days. A first attempt might
+be an <code>if</code>-<code>else</code> chain inside the checkout
+method. Every new promotion would mean editing, and possibly breaking,
+that method.</p>
+<p>The <strong>Strategy</strong> pattern moves each algorithm into its
+own object behind a common interface. The checkout holds a reference to
+“some pricing rule” and never needs to know which one.</p>
+<pre class="java"><code>/** Strategy pattern: the pricing rule is a swappable object. */
+public class StoreCheckout {
+    interface PriceRule {
+        double apply(double price);
+    }
+
+    static class RegularPrice implements PriceRule {
+        public double apply(double price) {
+            return price;
+        }
+    }
+
+    static class PercentOff implements PriceRule {
+        private double percent;
+
+        PercentOff(double percent) {
+            this.percent = percent;
+        }
+
+        public double apply(double price) {
+            return price * (1 - percent / 100);
+        }
+    }
+
+    private PriceRule rule = new RegularPrice();
+
+    public void setRule(PriceRule rule) {
+        this.rule = rule;
+    }
+
+    public double total(double[] prices) {
+        double sum = 0;
+        for (double p : prices) {
+            sum += rule.apply(p);
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        double[] cart = {12.00, 4.50, 20.00};   // hoodie, lanyard, water bottle
+        StoreCheckout register = new StoreCheckout();
+        System.out.printf(&quot;Regular:        $%.2f%n&quot;, register.total(cart));
+        register.setRule(new PercentOff(10));
+        System.out.printf(&quot;Staff 10%% off:  $%.2f%n&quot;, register.total(cart));
+        register.setRule(p -&gt; Math.max(0, p - 2.00));   // a lambda strategy
+        System.out.printf(&quot;Spirit day:     $%.2f%n&quot;, register.total(cart));
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>Regular:        $36.50
+Staff 10% off:  $32.85
+Spirit day:     $30.50</code></pre>
+<p>Adding a new promotion now means writing a new
+<code>PriceRule</code>, without touching <code>total</code>. Because
+<code>PriceRule</code> has exactly one abstract method, it is a
+<strong>functional interface</strong>, so a lambda (Chapter 16) can
+serve as a quick strategy, as the spirit-day rule shows. You have
+already used Strategy without knowing it: a <code>Comparator</code>
+passed to <code>PriorityQueue</code> or <code>Collections.sort</code> is
+a sorting strategy.</p>
+<h2 id="observer-notify-me-when-it-changes">26.3 Observer: Notify Me
+When It Changes</h2>
+<p>A basketball scoreboard has several parts that care about the score:
+the display, an announcer who calls out lead changes, maybe a stats
+logger. If the game object called each of them directly, it would have
+to know about every one, and adding a phone display would mean editing
+the game class.</p>
+<p>In the <strong>Observer</strong> pattern, the object being watched
+(the <strong>subject</strong>) keeps a list of
+<strong>observers</strong> that share an interface. When its state
+changes, it loops through the list and notifies each one. The subject
+knows nothing about what the observers do.</p>
+<pre class="java"><code>import java.util.ArrayList;
+
+/** Model: holds the game state and notifies observers when it changes. */
+public class GameModel {
+    public interface ScoreListener {
+        void scoreChanged(GameModel game);
+    }
+
+    private String home;
+    private String away;
+    private int homeScore;
+    private int awayScore;
+    private ArrayList&lt;ScoreListener&gt; listeners = new ArrayList&lt;ScoreListener&gt;();
+
+    public GameModel(String home, String away) {
+        this.home = home;
+        this.away = away;
+    }
+
+    public void addListener(ScoreListener listener) {
+        listeners.add(listener);
+    }
+
+    public void score(boolean forHome, int points) {
+        if (points &lt;= 0) {
+            throw new IllegalArgumentException(&quot;points must be positive&quot;);
+        }
+        if (forHome) {
+            homeScore += points;
+        } else {
+            awayScore += points;
+        }
+        for (ScoreListener l : listeners) {
+            l.scoreChanged(this);                  // notify every observer
+        }
+    }
+
+    public String getHome() { return home; }
+    public String getAway() { return away; }
+    public int getHomeScore() { return homeScore; }
+    public int getAwayScore() { return awayScore; }
+}</code></pre>
+<p>Here is one observer, which announces only when the lead changes
+hands:</p>
+<pre class="java"><code>/** An observer that announces only when the lead changes hands. */
+public class LeadTracker implements GameModel.ScoreListener {
+    private int lastLeader = 0;   // 1 home, -1 away, 0 tied
+
+    public void scoreChanged(GameModel g) {
+        int leader = Integer.signum(g.getHomeScore() - g.getAwayScore());
+        if (leader != 0 &amp;&amp; leader != lastLeader) {
+            String team = (leader &gt; 0) ? g.getHome() : g.getAway();
+            System.out.println(&quot;  ** &quot; + team + &quot; take the lead! **&quot;);
+        }
+        lastLeader = leader;
+    }
+}</code></pre>
+<p>Swing’s event listeners (Chapters 16 and 17) are the Observer
+pattern: a <code>JButton</code> is a subject, and every
+<code>ActionListener</code> you add is an observer.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Letting an observer change the
+subject’s state inside its notification method (for example, calling
+<code>game.score(...)</code> from <code>scoreChanged</code>). That
+triggers another round of notifications while the first is still running
+and can loop forever.</p>
+</blockquote>
+<h2 id="model-view-controller">26.4 Model-View-Controller</h2>
+<p><strong>Model-View-Controller (MVC)</strong> is a larger pattern that
+divides an interactive program into three roles:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Job</th>
+<th>In our scoreboard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model</td>
+<td>Holds the data and the rules; knows nothing about screens</td>
+<td><code>GameModel</code></td>
+</tr>
+<tr class="even">
+<td>View</td>
+<td>Displays the model; observes it and redraws on change</td>
+<td>A lambda that prints the score line, plus
+<code>LeadTracker</code></td>
+</tr>
+<tr class="odd">
+<td>Controller</td>
+<td>Turns user input into calls on the model</td>
+<td><code>ScoreboardApp.handle</code></td>
+</tr>
+</tbody>
+</table>
+<p>The payoff is independence. You could replace the console view with a
+Swing panel or a web page without changing a line of
+<code>GameModel</code>, and you could test the model’s rules with no
+user interface at all. Almost every app framework, from Android to web
+frameworks, is organized around some version of MVC. The lab builds the
+controller.</p>
+<h2 id="factory-creating-objects-by-name">26.5 Factory: Creating Objects
+by Name</h2>
+<p>The football game ticket booth sells student, adult, and senior
+tickets. Code all over the program could say
+<code>new StudentTicket()</code>, but then every one of those places
+depends on the concrete class. If senior pricing moves into a new class,
+they all change.</p>
+<p>A <strong>Factory</strong> is a method whose job is creating objects.
+Callers ask for “a student ticket” and get back something that
+implements <code>Ticket</code>; the concrete classes can stay
+private.</p>
+<pre class="java"><code>/** Factory pattern: callers ask for a ticket by name, not by class. */
+public class TicketFactory {
+    public interface Ticket {
+        double price();
+        String describe();
+    }
+
+    private static class StudentTicket implements Ticket {
+        public double price() { return 3.00; }
+        public String describe() { return &quot;Student (ID required)&quot;; }
+    }
+
+    private static class AdultTicket implements Ticket {
+        public double price() { return 6.00; }
+        public String describe() { return &quot;Adult&quot;; }
+    }
+
+    private static class SeniorTicket implements Ticket {
+        public double price() { return 4.00; }
+        public String describe() { return &quot;Senior (62+)&quot;; }
+    }
+
+    public static Ticket create(String kind) {
+        return switch (kind) {
+            case &quot;student&quot; -&gt; new StudentTicket();
+            case &quot;senior&quot; -&gt; new SeniorTicket();
+            case &quot;adult&quot; -&gt; new AdultTicket();
+            default -&gt; throw new IllegalArgumentException(&quot;Unknown ticket: &quot; + kind);
+        };
+    }
+
+    public static void main(String[] args) {
+        String[] orders = {&quot;student&quot;, &quot;adult&quot;, &quot;senior&quot;, &quot;student&quot;};
+        double total = 0;
+        for (String kind : orders) {
+            Ticket t = create(kind);
+            System.out.printf(&quot;%-22s $%.2f%n&quot;, t.describe(), t.price());
+            total += t.price();
+        }
+        System.out.printf(&quot;%-22s $%.2f%n&quot;, &quot;Total&quot;, total);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>Student (ID required)  $3.00
+Adult                  $6.00
+Senior (62+)           $4.00
+Student (ID required)  $3.00
+Total                  $16.00</code></pre>
+<p>The <code>switch</code> expression with <code>-&gt;</code> arrows is
+Java 14+ syntax, beyond the AP subset; an
+<code>if</code>-<code>else</code> chain would work the same way. You
+have used factories before, too: <code>List.of(...)</code> and
+<code>Integer.valueOf(...)</code> are factory methods.</p>
+<h2 id="responsible-design">26.6 Responsible Design</h2>
+<p>Patterns make programs easier to change. Responsible design asks a
+bigger question: what happens when the program meets the real world?</p>
+<p><strong>Reliability.</strong> A <em>reliable</em> program performs
+its tasks as expected under stated conditions without failing. The way
+to get there is testing with a <em>variety</em> of conditions, not just
+the “happy path.” Notice that our controller in the lab is tested with
+bad input on purpose: a misspelled number, a wrong team code, negative
+points. The model also protects itself by rejecting impossible scores
+instead of trusting its callers.</p>
+<p><strong>Unintended effects.</strong> Programs affect society, the
+economy, and culture, and the effects can be harmful even when the
+intent is good. A school-store app that remembers purchases could help
+restock popular items, but it could also expose which students qualify
+for free lunch. A scoreboard app that posts every play publicly could
+invite harassment of a player after a bad game. Designers should ask
+early, “Who could this hurt, and how?” Separating the model from the
+view helps here, too: it is easier to audit what data a model stores
+when it is not tangled with display code.</p>
+<p><strong>Intellectual property.</strong> Programmers constantly reuse
+code written by others. Code published as <strong>open source</strong>
+under a license such as MIT or GPL may be used if you follow that
+license’s terms (for example, keeping the copyright notice). Code that
+is <em>not</em> openly licensed requires the owner’s permission, and
+often payment, before you include it. “I found it online” is not
+permission.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Although patterns are beyond the exam,
+this section matches AP topic 3.2, Impact of Program Design. Be ready to
+explain system reliability, give an example of an unintended harmful
+effect of a program, and distinguish open-source code from code that
+requires permission.</p>
+</blockquote>
+<h2 id="lab-huskies-scoreboard">Lab: Huskies Scoreboard</h2>
+<p>You will finish the MVC scoreboard by writing its controller and
+testing it with good and bad input.</p>
+<ol type="1">
+<li>Add <code>GameModel.java</code> and <code>LeadTracker.java</code>
+from Section 26.3 to your project.</li>
+<li>Create <code>ScoreboardApp.java</code>. Its <code>handle</code>
+method accepts commands like <code>"H 2"</code> (home scores 2) or
+<code>"A 3"</code> (away scores 3). Any bad command should print a
+message and be ignored, never crash the program.
+<code>Integer.parseInt</code> throws <code>NumberFormatException</code>,
+a subclass of <code>IllegalArgumentException</code>, on input like
+<code>"two"</code>.</li>
+</ol>
+<pre class="java"><code>/** Controller: turns typed commands into calls on the model. */
+public class ScoreboardApp {
+    private GameModel game;
+
+    public ScoreboardApp(GameModel game) {
+        this.game = game;
+    }
+
+    /** Handles a command like &quot;H 2&quot; (home scores 2) or &quot;A 3&quot;. */
+    public void handle(String command) {
+        String[] parts = command.trim().split(&quot; &quot;);
+        try {
+            if (parts.length != 2) {
+                throw new IllegalArgumentException(&quot;expected two parts&quot;);
+            }
+            int points = Integer.parseInt(parts[1]);
+            if (parts[0].equals(&quot;H&quot;)) {
+                game.score(true, points);
+            } else if (parts[0].equals(&quot;A&quot;)) {
+                game.score(false, points);
+            } else {
+                throw new IllegalArgumentException(&quot;team must be H or A&quot;);
+            }
+        } catch (IllegalArgumentException e) {   // includes NumberFormatException
+            System.out.println(&quot;Ignored \&quot;&quot; + command + &quot;\&quot;: &quot; + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        GameModel game = new GameModel(&quot;Huskies&quot;, &quot;Bulldogs&quot;);
+        // View: a lambda observer that redraws the scoreboard
+        game.addListener(g -&gt; System.out.println(g.getHome() + &quot; &quot; + g.getHomeScore()
+            + &quot;  -  &quot; + g.getAwayScore() + &quot; &quot; + g.getAway()));
+        game.addListener(new LeadTracker());
+
+        ScoreboardApp controller = new ScoreboardApp(game);
+        String[] commands = {&quot;A 2&quot;, &quot;H 3&quot;, &quot;H two&quot;, &quot;A 2&quot;, &quot;X 1&quot;, &quot;A 1&quot;, &quot;H -4&quot;};
+        for (String c : commands) {
+            controller.handle(c);
+        }
+    }
+}</code></pre>
+<ol start="3" type="1">
+<li>Read <code>main</code>. Which object is the model, which are views,
+and which is the controller? Where does the lambda view get
+registered?</li>
+<li>Run it. <strong>Expected output:</strong></li>
+</ol>
+<pre><code>Huskies 0  -  2 Bulldogs
+  ** Bulldogs take the lead! **
+Huskies 3  -  2 Bulldogs
+  ** Huskies take the lead! **
+Ignored &quot;H two&quot;: For input string: &quot;two&quot;
+Huskies 3  -  4 Bulldogs
+  ** Bulldogs take the lead! **
+Ignored &quot;X 1&quot;: team must be H or A
+Huskies 3  -  5 Bulldogs
+Ignored &quot;H -4&quot;: points must be positive</code></pre>
+<ol start="5" type="1">
+<li>Explain why “A 1” (making it 3–5) printed a new score line but no
+lead announcement.</li>
+<li><strong>Extension.</strong> Add a third observer,
+<code>StatsLogger</code>, that counts how many scoring plays each team
+has made and prints the counts when asked. You should not need to change
+<code>GameModel</code> at all. That is the point of Observer.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A design pattern is a named, reusable solution to a recurring design
+problem; patterns give programmers good designs and a shared
+vocabulary.</li>
+<li><strong>Strategy</strong> puts interchangeable algorithms behind one
+interface so they can be swapped at run time; a <code>Comparator</code>
+is a strategy.</li>
+<li><strong>Observer</strong> lets a subject notify a list of observers
+when its state changes, without knowing what they do; Swing listeners
+are observers.</li>
+<li><strong>MVC</strong> separates data and rules (model), display
+(view), and input handling (controller), so each can change
+independently.</li>
+<li>A <strong>Factory</strong> creates objects by name or parameter,
+hiding concrete classes behind an interface.</li>
+<li>Responsible design means testing for reliability under varied
+conditions, anticipating unintended harms, and respecting licenses when
+reusing code.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Design pattern</td>
+<td>A named, reusable solution to a commonly occurring software design
+problem.</td>
+</tr>
+<tr class="even">
+<td>Strategy pattern</td>
+<td>A pattern that places interchangeable algorithms behind a common
+interface.</td>
+</tr>
+<tr class="odd">
+<td>Functional interface</td>
+<td>An interface with exactly one abstract method, which a lambda can
+implement.</td>
+</tr>
+<tr class="even">
+<td>Observer pattern</td>
+<td>A pattern in which a subject notifies registered observers whenever
+its state changes.</td>
+</tr>
+<tr class="odd">
+<td>Subject</td>
+<td>The object being watched in the Observer pattern.</td>
+</tr>
+<tr class="even">
+<td>Observer</td>
+<td>An object registered with a subject to be notified of changes.</td>
+</tr>
+<tr class="odd">
+<td>Model-View-Controller (MVC)</td>
+<td>A pattern that separates data and rules, display, and input
+handling.</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>The part of an MVC program that holds data and enforces rules.</td>
+</tr>
+<tr class="odd">
+<td>View</td>
+<td>The part of an MVC program that displays the model.</td>
+</tr>
+<tr class="even">
+<td>Controller</td>
+<td>The part of an MVC program that turns user input into actions on the
+model.</td>
+</tr>
+<tr class="odd">
+<td>Factory</td>
+<td>A method or class whose job is to create objects, hiding their
+concrete classes.</td>
+</tr>
+<tr class="even">
+<td>System reliability</td>
+<td>A program’s ability to perform as expected under stated conditions
+without failure.</td>
+</tr>
+<tr class="odd">
+<td>Open source</td>
+<td>Code published under a license that allows others to use, study, and
+modify it under stated terms.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li>A video game lets the player choose an “easy,” “normal,” or “hard”
+enemy AI while playing, and each AI implements <code>EnemyBrain</code>.
+Which pattern is this?
+<ul>
+<li>A. Factory</li>
+<li>B. Strategy</li>
+<li>C. Observer</li>
+<li>D. Model-View-Controller</li>
+</ul></li>
+<li>In the Observer pattern, what does the subject know about its
+observers?
+<ul>
+<li>A. Their exact classes</li>
+<li>B. How each observer displays data</li>
+<li>C. Nothing; observers check the subject repeatedly</li>
+<li>D. Only that they implement a common interface</li>
+</ul></li>
+<li>Using <code>StoreCheckout</code>, what does <code>total</code>
+return for a cart of {10.00, 1.50} after
+<code>setRule(p -&gt; Math.max(0, p - 2.00))</code>?
+<ul>
+<li>A. 8.00</li>
+<li>B. 7.50</li>
+<li>C. 9.50</li>
+<li>D. 11.50</li>
+</ul></li>
+<li>In MVC, where should the rule “a team cannot score negative points”
+live?
+<ul>
+<li>A. The view</li>
+<li>B. The controller</li>
+<li>C. The model</li>
+<li>D. In every class that calls <code>score</code></li>
+</ul></li>
+<li>Which is the main benefit of <code>TicketFactory.create</code>?
+<ul>
+<li>A. Tickets are created faster.</li>
+<li>B. Callers do not depend on the concrete ticket classes.</li>
+<li>C. It prevents more than one ticket from being created.</li>
+<li>D. It sorts tickets by price.</li>
+</ul></li>
+<li>In the lab, a listener class is added with
+<code>game.addListener(new LeadTracker())</code>. Which statement is
+true?
+<ul>
+<li>A. <code>GameModel</code> must be changed to know about
+<code>LeadTracker</code>.</li>
+<li>B. <code>LeadTracker</code> must extend <code>GameModel</code>.</li>
+<li>C. <code>LeadTracker</code> is notified after every successful call
+to <code>score</code>.</li>
+<li>D. <code>LeadTracker</code> is notified even when <code>score</code>
+throws an exception.</li>
+</ul></li>
+<li>A student finds a useful graphing library online with no license
+file and copies it into a class project they plan to sell. What is the
+most accurate statement?
+<ul>
+<li>A. They need the author’s permission, because no open-source license
+grants it.</li>
+<li>B. Anything posted publicly online is free to use.</li>
+<li>C. It is fine as long as they change the variable names.</li>
+<li>D. Only code longer than 100 lines is protected.</li>
+</ul></li>
+<li>Which practice best improves system reliability?
+<ul>
+<li>A. Testing only with the inputs the program was designed for</li>
+<li>B. Adding more design patterns</li>
+<li>C. Removing all exception handling to make code shorter</li>
+<li>D. Testing with a variety of conditions, including invalid and
+boundary inputs</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>The store wants “$5 off when you buy three or more items.” Explain
+why this promotion cannot be written as a <code>PriceRule</code>, and
+suggest how the interface could change to support whole-cart
+promotions.</li>
+<li>Write a lambda <code>PriceRule</code> that rounds each price
+<em>up</em> to the next whole dollar, and give the total for the
+<code>StoreCheckout</code> cart.</li>
+<li>Name the subject and an observer in each: (a) a weather app that
+updates its home-screen panel when new data arrives; (b) a spreadsheet
+chart that redraws when a cell changes.</li>
+<li>Describe one possible unintended harmful effect of a school app that
+shows every student’s current location on a campus map, and one design
+change that reduces the harm.</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>B.</strong> Interchangeable algorithms behind one interface,
+swapped at run time, is Strategy.</li>
+<li><strong>D.</strong> The subject holds a list typed by the listener
+interface.</li>
+<li><strong>A.</strong> (10.00 − 2.00) + max(0, 1.50 − 2.00) = 8.00 + 0
+= 8.00. Choice B forgets the <code>Math.max</code>.</li>
+<li><strong>C.</strong> Rules belong to the model, so every controller
+and view gets them for free.</li>
+<li><strong>B.</strong> Callers depend only on the <code>Ticket</code>
+interface.</li>
+<li><strong>C.</strong> <code>score</code> loops over all listeners
+after updating the totals; if it throws first, no one is notified.</li>
+<li><strong>A.</strong> Without a license, the author keeps all
+rights.</li>
+<li><strong>D.</strong> Reliability comes from testing under varied
+conditions.</li>
+</ol>
+<p><strong>Practice Problems (model answers)</strong></p>
+<ol type="1">
+<li>A per-item rule sees only one price at a time, so it cannot tell
+that three items were bought. A whole-cart interface, such as
+<code>double apply(double[] prices)</code>, would let a rule look at the
+entire cart.</li>
+<li><code>register.setRule(p -&gt; Math.ceil(p));</code> The cart 12.00,
+4.50, 20.00 becomes 12 + 5 + 20 = $37.00.</li>
+<li><ol type="a">
+<li>Subject: the weather data source; observer: the home-screen panel.
+(b) Subject: the cell (or sheet model); observer: the chart.</li>
+</ol></li>
+<li>A live location map could let someone stalk or bully a student.
+Possible fixes: show only aggregate crowding by area, let students opt
+in, or show locations only to staff with a need to know.</li>
+</ol>
+<div class="pager"><a href="java-ch25.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><span></span></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

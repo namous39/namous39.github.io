@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Java Syntax and Style | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch04.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch06.html">Next chapter &rarr;</a></div><h1 id="chapter-5-java-syntax-and-style">Chapter 5: Java Syntax and
+Style</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Unit 1 (Using Objects and Methods), topics
+1.2, 1.8</p>
+</blockquote>
+<p>Every language has rules. In English, “dog the barked loud” breaks
+grammar rules, while “the dog barked loud” follows them but would make
+your English teacher wince. Java is the same, only stricter. Its
+<strong>syntax</strong> rules decide whether the compiler accepts your
+program at all. Its <strong>style</strong> conventions decide whether a
+human (your teacher, your lab partner, or you three weeks from now) can
+read it. The compiler enforces only the first; good programmers care
+about both. In this chapter you will learn the building blocks of Java’s
+grammar (comments, identifiers, keywords, statements, and blocks) and
+the habits that make code easy to read and maintain.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Write the three kinds of Java comments and explain what each is
+for.</li>
+<li>Document a method with a Javadoc comment, including preconditions
+and postconditions.</li>
+<li>Decide whether a name is a legal Java identifier and whether it
+follows naming conventions.</li>
+<li>Recognize Java’s reserved words and explain why Java is
+case-sensitive.</li>
+<li>Identify statements and blocks, and explain how braces and
+semicolons structure a program.</li>
+<li>Format code with consistent indentation, spacing, meaningful names,
+and named constants.</li>
+</ul>
+<h2 id="syntax-versus-style">5.1 Syntax Versus Style</h2>
+<p>The compiler ignores spaces, tabs, line breaks, and comments, except
+where they separate words. This program is perfectly legal Java:</p>
+<pre class="java"><code>public class m{public static void main(String[] a){int x=3;int y=4;System.out.println(&quot;Area: &quot;+x*y);
+System.out.println(&quot;Perimeter: &quot;+2*(x+y));}}</code></pre>
+<p>So is this one:</p>
+<pre class="java"><code>public class RectangleInfo {
+    public static void main(String[] args) {
+        int width = 3;
+        int height = 4;
+        System.out.println(&quot;Area: &quot; + width * height);
+        System.out.println(&quot;Perimeter: &quot; + 2 * (width + height));
+    }
+}</code></pre>
+<p>Both print:</p>
+<pre class="text"><code>Area: 12
+Perimeter: 14</code></pre>
+<p>To the compiler they are equivalent. To a person, only the second is
+readable: its names say what the numbers mean, and its indentation shows
+what belongs inside what. Programs are read far more often than they are
+written, so this book follows standard Java style in every example.</p>
+<h2 id="comments">5.2 Comments</h2>
+<p>A <strong>comment</strong> is a note for human readers. The compiler
+skips it entirely, so comments never change what a program does. Java
+has three kinds.</p>
+<pre class="java"><code>// A single-line comment runs from the two slashes to the end of the line.
+
+/* A block comment starts with slash-star
+   and can span several lines
+   until it reaches star-slash. */
+
+/**
+ * A Javadoc comment starts with slash-star-star.
+ * Tools read these to build API documentation.
+ */</code></pre>
+<p>Use single-line comments to explain a tricky line or mark sections of
+a method. Use block comments for longer explanations, or to temporarily
+“comment out” code while debugging. Use Javadoc comments directly above
+classes, constructors, and methods to describe what they do for anyone
+who will <em>use</em> them.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing comments that repeat the
+code, like <code>x = x + 1; // add 1 to x</code>. Good comments explain
+<em>why</em> or describe <em>what</em> a whole section accomplishes,
+such as <code>// skip the header row</code>.</p>
+</blockquote>
+<h3 id="javadoc-preconditions-and-postconditions">Javadoc,
+Preconditions, and Postconditions</h3>
+<p>Remember the <code>FairRide</code> documentation table from Chapter
+3? Tables like that are generated automatically by the
+<code>javadoc</code> tool from Javadoc comments. A Javadoc comment
+begins with a summary sentence and can include <strong>tags</strong>
+that start with <code>@</code>:</p>
+<ul>
+<li><code>@param name description</code> describes one parameter.</li>
+<li><code>@return description</code> describes the value returned.</li>
+</ul>
+<p>Two more ideas belong in a method’s documentation:</p>
+<ul>
+<li>A <strong>precondition</strong> is a condition that must be true
+just before the method is called for it to work as described. The
+<em>caller</em> is responsible for it; the method is not expected to
+check.</li>
+<li>A <strong>postcondition</strong> is a condition that is guaranteed
+to be true after the method finishes, describing what it returns or how
+it changed an object.</li>
+</ul>
+<p>Together they form a contract: “If you call me with valid input
+(precondition), I promise this result (postcondition).” Here is a fully
+documented class.</p>
+<pre class="java"><code>/**
+ * Computes admission prices for the Steele County Fair.
+ */
+public class FairAdmission {
+    /** Price of an adult ticket, in dollars. */
+    public static final int ADULT_PRICE = 12;
+
+    /** Price of a child ticket (ages 6 to 12), in dollars. */
+    public static final int CHILD_PRICE = 5;
+
+    /**
+     * Returns the total admission cost for a group.
+     * Precondition: adults &gt;= 0 and children &gt;= 0
+     * Postcondition: returns adults * ADULT_PRICE + children * CHILD_PRICE
+     *
+     * @param adults   the number of adult tickets
+     * @param children the number of child tickets
+     * @return the total cost in dollars
+     */
+    public static int groupCost(int adults, int children) {
+        return adults * ADULT_PRICE + children * CHILD_PRICE;
+    }
+
+    public static void main(String[] args) {
+        // A family of two adults and three children
+        System.out.println(&quot;Family: $&quot; + groupCost(2, 3));
+
+        /* A 4-H club bus with 4 chaperones
+           and 25 children */
+        System.out.println(&quot;4-H bus: $&quot; + groupCost(4, 25));
+
+        // System.out.println(&quot;Free day: $&quot; + 0);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Family: $39
+4-H bus: $173</code></pre>
+<p>The last line of <code>main</code> is commented out, so it never
+runs.</p>
+<blockquote>
+<p><strong>AP Exam Tip:</strong> Exam questions often state
+preconditions in a method’s comment, such as “Precondition:
+<code>num &gt; 0</code>.” Assume the precondition holds; do not write
+code to check it unless the question asks. Postconditions tell you
+exactly what your method must accomplish.</p>
+</blockquote>
+<h2 id="identifiers-and-reserved-words">5.3 Identifiers and Reserved
+Words</h2>
+<h3 id="rules-for-identifiers">Rules for Identifiers</h3>
+<p>An <strong>identifier</strong> is a name the programmer chooses for a
+class, method, variable, or constant. Java’s rules:</p>
+<ul>
+<li>It may contain letters, digits, underscores (<code>_</code>), and
+dollar signs (<code>$</code>).</li>
+<li>It may not start with a digit.</li>
+<li>It may not contain spaces or other symbols such as <code>-</code>,
+<code>#</code>, or <code>.</code>.</li>
+<li>It may not be a reserved word.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Legal?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ticketCount</code></td>
+<td>yes</td>
+<td>letters only</td>
+</tr>
+<tr class="even">
+<td><code>team2</code></td>
+<td>yes</td>
+<td>digits are fine after the first character</td>
+</tr>
+<tr class="odd">
+<td><code>_temp</code></td>
+<td>yes</td>
+<td>may start with an underscore (but conventionally avoided)</td>
+</tr>
+<tr class="even">
+<td><code>2ndPlace</code></td>
+<td>no</td>
+<td>starts with a digit</td>
+</tr>
+<tr class="odd">
+<td><code>ticket-count</code></td>
+<td>no</td>
+<td>contains <code>-</code>, which means subtraction</td>
+</tr>
+<tr class="even">
+<td><code>max score</code></td>
+<td>no</td>
+<td>contains a space</td>
+</tr>
+<tr class="odd">
+<td><code>class</code></td>
+<td>no</td>
+<td>reserved word</td>
+</tr>
+</tbody>
+</table>
+<h3 id="case-sensitivity">Case Sensitivity</h3>
+<p>Java is <strong>case-sensitive</strong>: <code>score</code>,
+<code>Score</code>, and <code>SCORE</code> are three different
+identifiers. Even <code>System</code> must be capitalized exactly.</p>
+<pre class="java"><code>public class CaseError {
+    public static void main(String[] args) {
+        int score = 7;
+        system.out.println(Score);
+    }
+}</code></pre>
+<pre class="text"><code>CaseError.java:4: error: cannot find symbol
+        system.out.println(Score);
+                           ^
+  symbol:   variable Score
+  location: class CaseError
+CaseError.java:4: error: package system does not exist
+        system.out.println(Score);
+              ^
+2 errors</code></pre>
+<p>Two small capitalization slips produce two errors.</p>
+<h3 id="reserved-words">Reserved Words</h3>
+<p><strong>Reserved words</strong> (also called
+<strong>keywords</strong>) have fixed meanings in Java and cannot be
+used as identifiers. The ones you will use most in this course are:</p>
+<p><code>boolean</code>, <code>class</code>, <code>double</code>,
+<code>else</code>, <code>extends</code>, <code>final</code>,
+<code>for</code>, <code>if</code>, <code>import</code>,
+<code>int</code>, <code>new</code>, <code>private</code>,
+<code>public</code>, <code>return</code>, <code>static</code>,
+<code>super</code>, <code>this</code>, <code>void</code>,
+<code>while</code></p>
+<p>The words <code>true</code>, <code>false</code>, and
+<code>null</code> are technically literals, not keywords, but they are
+reserved too. All reserved words are lowercase. Using one as a name
+confuses the compiler badly:</p>
+<pre class="java"><code>public class Keyword {
+    public static void main(String[] args) {
+        int class = 5;
+        System.out.println(class);
+    }
+}</code></pre>
+<pre class="text"><code>Keyword.java:3: error: not a statement
+        int class = 5;
+        ^
+Keyword.java:3: error: &#39;;&#39; expected
+        int class = 5;
+           ^
+Keyword.java:3: error: &lt;identifier&gt; expected
+        int class = 5;
+                 ^
+Keyword.java:4: error: illegal start of expression
+        System.out.println(class);
+                           ^
+Keyword.java:4: error: &lt;identifier&gt; expected
+        System.out.println(class);
+                                ^
+5 errors</code></pre>
+<p>One mistake, five error messages. This is why you fix the
+<em>first</em> error and recompile.</p>
+<h3 id="naming-conventions">Naming Conventions</h3>
+<p>Beyond the rules, Java programmers follow strong
+<strong>conventions</strong> so that a name’s <em>shape</em> tells you
+what kind of thing it is:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of name</th>
+<th>Convention</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Class</td>
+<td>Capitalized words run together (PascalCase)</td>
+<td><code>FairRide</code>, <code>StoreItem</code></td>
+</tr>
+<tr class="even">
+<td>Method</td>
+<td>Starts lowercase, then capitalized words (camelCase); usually a
+verb</td>
+<td><code>getRiders</code>, <code>addRider</code></td>
+</tr>
+<tr class="odd">
+<td>Variable</td>
+<td>camelCase; usually a noun</td>
+<td><code>ticketCount</code>, <code>width</code></td>
+</tr>
+<tr class="even">
+<td>Constant</td>
+<td>All capitals with underscores</td>
+<td><code>ADULT_PRICE</code>, <code>MAX_TEAM_SIZE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Choose names that explain meaning: <code>slicesPerPizza</code> beats
+<code>s</code>, and <code>s</code> beats <code>x7q</code>. One-letter
+names are acceptable only for short-lived values with an obvious
+meaning, like loop counters.</p>
+<h2 id="statements-and-blocks">5.4 Statements and Blocks</h2>
+<h3 id="statements">Statements</h3>
+<p>A <strong>statement</strong> is one complete instruction. Most Java
+statements end with a semicolon:</p>
+<pre class="java"><code>int width = 3;                      // declaration with initialization
+width = width + 2;                  // assignment
+System.out.println(width);          // method call</code></pre>
+<p>The semicolon marks the end of a statement the way a period ends a
+sentence. Line breaks do not end statements; this is one statement split
+over two lines:</p>
+<pre class="java"><code>System.out.println(&quot;The Owatonna robotics team scored &quot;
+        + 42 + &quot; points.&quot;);</code></pre>
+<h3 id="blocks">Blocks</h3>
+<p>A <strong>block</strong> is a group of statements enclosed in braces
+<code>{ }</code>. Blocks mark the body of a class, the body of a method,
+and (starting in Chapter 7) the parts of <code>if</code> and loop
+statements. Blocks nest inside each other, and every <code>{</code> must
+have a matching <code>}</code>.</p>
+<p>Class headers, method headers, and the line that opens a block do
+<em>not</em> end with a semicolon:</p>
+<pre class="java"><code>public class Example {                      // no semicolon: opens the class block
+    public static void main(String[] args) { // no semicolon: opens the method block
+        System.out.println(&quot;Inside two blocks&quot;);
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Inside two blocks</code></pre>
+<blockquote>
+<p><strong>Common Mistake:</strong> A missing closing brace. The
+compiler typically reports “reached end of file while parsing,” pointing
+at the <em>end</em> of the file, far from the real problem. Consistent
+indentation lets you spot the missing brace by eye.</p>
+</blockquote>
+<h2 id="style-for-humans">5.5 Style for Humans</h2>
+<h3 id="indentation-and-braces">Indentation and Braces</h3>
+<p>Indent the contents of every block one level (four spaces is
+standard; most IDEs do it for you). This book puts each opening brace at
+the end of the line that starts the block, and each closing brace on its
+own line, lined up with the start of that line. Another common style
+puts the opening brace on a line by itself. Either is fine; mixing
+styles is not.</p>
+<h3 id="spacing-and-line-length">Spacing and Line Length</h3>
+<ul>
+<li>Put one statement on each line.</li>
+<li>Put spaces around operators: <code>total = price * quantity;</code>,
+not <code>total=price*quantity;</code>.</li>
+<li>Use blank lines to separate logical sections, like paragraphs in an
+essay.</li>
+<li>Keep lines short enough to read without scrolling (many teams use 80
+to 100 characters). Break long lines after an operator and indent the
+continuation.</li>
+</ul>
+<h3 id="named-constants-instead-of-magic-numbers">Named Constants
+Instead of Magic Numbers</h3>
+<p>A <strong>magic number</strong> is a literal in the code whose
+meaning is unclear: <code>cost = n * 12;</code>. Twelve what? Replace it
+with a <strong>named constant</strong>, declared with the keyword
+<code>final</code>, which means the value can never change after it is
+set:</p>
+<pre class="java"><code>final int ADULT_PRICE = 12;
+int cost = 4 * ADULT_PRICE;</code></pre>
+<p>Now the code explains itself, and when the fair raises the price you
+change one line instead of hunting for every 12. Trying to assign a new
+value to a <code>final</code> variable is a compile-time error.</p>
+<h2 id="lab-style-makeover">Lab: Style Makeover</h2>
+<p>The robotics club treasurer wrote a program to plan a pizza order. It
+works, but nobody else can read it.</p>
+<pre class="java"><code>public class pz{public static void main(String[]args){int A=23;int b=2;int C=8;
+int d=A*b;int E=(d+C-1)/C;
+System.out.println(&quot;Pizzas to order: &quot;+E);System.out.println(&quot;Extra slices: &quot;+(E*C-d));}}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>Pizzas to order: 6
+Extra slices: 2</code></pre>
+<p>Here is what the variables mean: there are 23 club members, each eats
+2 slices, and each pizza has 8 slices. <code>d</code> is the number of
+slices needed. <code>E</code> is the number of pizzas. (The formula
+<code>(d + C - 1) / C</code> rounds the division <em>up</em>, so no one
+goes hungry.)</p>
+<p><strong>Your tasks:</strong></p>
+<ol type="1">
+<li>Run the original program and confirm the output.</li>
+<li>Create a new file <code>PizzaOrder.java</code> containing a
+rewritten program with the same output. Your version must:
+<ul>
+<li>use the class name <code>PizzaOrder</code>;</li>
+<li>put each statement on its own line with consistent indentation;</li>
+<li>replace <code>A</code>, <code>b</code>, and <code>C</code> with
+named constants (<code>final</code>) such as <code>MEMBERS</code>,
+<code>SLICES_EACH</code>, and <code>SLICES_PER_PIZZA</code>;</li>
+<li>replace <code>d</code> and <code>E</code> with meaningful camelCase
+variable names;</li>
+<li>include a Javadoc comment for the class and at least one single-line
+comment explaining the round-up formula.</li>
+</ul></li>
+<li>Run your version and confirm that the output is identical.</li>
+<li>Change the number of members to 30. Predict the new output, then run
+it. (Expected: 8 pizzas and 4 extra slices.)</li>
+<li>Trade programs with a partner and check each other’s work against
+the list in step 2.</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Syntax rules determine whether a program compiles; style conventions
+determine whether people can read it. The compiler ignores whitespace
+and comments.</li>
+<li>Java has single-line (<code>//</code>), block (<code>/* */</code>),
+and Javadoc (<code>/** */</code>) comments. Javadoc comments produce API
+documentation and use tags like <code>@param</code> and
+<code>@return</code>.</li>
+<li>A precondition must be true before a method is called; the method
+need not check it. A postcondition describes what is true after the
+method runs.</li>
+<li>Identifiers use letters, digits, <code>_</code>, and <code>$</code>,
+cannot start with a digit, and cannot be reserved words. Java is
+case-sensitive.</li>
+<li>Conventions: PascalCase for classes, camelCase for methods and
+variables, ALL_CAPS for constants.</li>
+<li>Statements usually end with semicolons; blocks are enclosed in
+matching braces and can nest.</li>
+<li>Indent blocks consistently, use spaces and blank lines, keep lines
+short, and replace magic numbers with <code>final</code> named
+constants.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Syntax</td>
+<td>The rules that determine whether code is legal in a programming
+language.</td>
+</tr>
+<tr class="even">
+<td>Style</td>
+<td>Conventions for formatting and naming that make code readable.</td>
+</tr>
+<tr class="odd">
+<td>Comment</td>
+<td>Text in a program for human readers, ignored by the compiler.</td>
+</tr>
+<tr class="even">
+<td>Javadoc comment</td>
+<td>A <code>/** */</code> comment used to generate API
+documentation.</td>
+</tr>
+<tr class="odd">
+<td>Precondition</td>
+<td>A condition that must be true just before a method is called for it
+to behave as expected.</td>
+</tr>
+<tr class="even">
+<td>Postcondition</td>
+<td>A condition guaranteed to be true after a method executes.</td>
+</tr>
+<tr class="odd">
+<td>Identifier</td>
+<td>A programmer-chosen name for a class, method, variable, or
+constant.</td>
+</tr>
+<tr class="even">
+<td>Reserved word</td>
+<td>A word with a fixed meaning in Java that cannot be used as an
+identifier.</td>
+</tr>
+<tr class="odd">
+<td>Case-sensitive</td>
+<td>Treating uppercase and lowercase letters as different.</td>
+</tr>
+<tr class="even">
+<td>camelCase</td>
+<td>Naming style that starts lowercase and capitalizes each later word,
+used for methods and variables.</td>
+</tr>
+<tr class="odd">
+<td>Statement</td>
+<td>One complete instruction, usually ending with a semicolon.</td>
+</tr>
+<tr class="even">
+<td>Block</td>
+<td>A group of statements enclosed in braces.</td>
+</tr>
+<tr class="odd">
+<td>Magic number</td>
+<td>An unexplained literal value in code.</td>
+</tr>
+<tr class="even">
+<td>Named constant</td>
+<td>A <code>final</code> variable whose value cannot change after it is
+set.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which is a legal Java identifier?</p>
+<ul>
+<li>A. <code>3rdQuarter</code></li>
+<li>B. <code>total-score</code></li>
+<li>C. <code>totalScore2</code></li>
+<li>D. <code>public</code></li>
+</ul></li>
+<li><p>Which kind of comment is used to generate API documentation?</p>
+<ul>
+<li>A. <code>// ...</code></li>
+<li>B. <code>/* ... */</code></li>
+<li>C. <code>/** ... */</code></li>
+<li>D. <code>&lt;!-- ... --&gt;</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>int points = 10;
+// points = points + 5;
+points = points * 2;
+/* points = points - 1;
+points = points + 100; */
+System.out.println(points);</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. <code>10</code></li>
+<li>B. <code>20</code></li>
+<li>C. <code>30</code></li>
+<li>D. <code>119</code></li>
+</ul></li>
+<li><p>A method’s documentation says “Precondition:
+<code>count &gt; 0</code>.” Which statement is true?</p>
+<ul>
+<li>A. The method will print an error if <code>count</code> is 0.</li>
+<li>B. The caller should make sure <code>count</code> is positive before
+calling the method.</li>
+<li>C. The method will change <code>count</code> to a positive
+number.</li>
+<li>D. The compiler will reject any call that passes 0.</li>
+</ul></li>
+<li><p>Which name follows Java conventions for a constant?</p>
+<ul>
+<li>A. <code>maxRiders</code></li>
+<li>B. <code>MaxRiders</code></li>
+<li>C. <code>MAX_RIDERS</code></li>
+<li>D. <code>max_riders</code></li>
+</ul></li>
+<li><p>Which statement about Java is true?</p>
+<ul>
+<li>A. <code>Total</code> and <code>total</code> refer to the same
+variable.</li>
+<li>B. A line break ends a statement, so semicolons are optional.</li>
+<li>C. Whitespace inside a statement generally does not affect how it
+runs.</li>
+<li>D. Every line of a program must end with a semicolon.</li>
+</ul></li>
+<li><p>Which line is a correctly written method header?</p>
+<ul>
+<li>A. <code>public static int area(int w, int h);</code></li>
+<li>B. <code>public static int area(int w, int h) {</code></li>
+<li>C. <code>public static int area(w, h) {</code></li>
+<li>D. <code>Public Static int area(int w, int h) {</code></li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>final int TEAM_SIZE = 5;
+TEAM_SIZE = 6;
+System.out.println(TEAM_SIZE);</code></pre>
+<p>What happens?</p>
+<ul>
+<li>A. <code>5</code> is printed.</li>
+<li>B. <code>6</code> is printed.</li>
+<li>C. A compile-time error occurs.</li>
+<li>D. A run-time error occurs.</li>
+</ul></li>
+<li><p>A method has the Javadoc tags <code>@param laps</code> and
+<code>@return</code>. What do they document?</p>
+<ul>
+<li>A. The method’s name and class</li>
+<li>B. A parameter named <code>laps</code> and the value the method
+returns</li>
+<li>C. Two local variables used inside the method</li>
+<li>D. The precondition and postcondition</li>
+</ul></li>
+<li><p>Which change would most improve this line’s style:
+<code>int t=n*12;</code>?</p>
+<ul>
+<li>A. Rename the variables to <code>T</code> and <code>N</code>.</li>
+<li>B. Use meaningful names, add spaces around operators, and replace 12
+with a named constant.</li>
+<li>C. Move it onto the same line as the next statement.</li>
+<li>D. Add the comment <code>// multiply n by 12</code>.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li><p>For each name, say whether it is legal, and if legal, whether it
+follows conventions for a variable: (a) <code>numHuskies</code> (b)
+<code>Num_Huskies</code> (c) <code>num huskies</code> (d)
+<code>$cost</code> (e) <code>while</code>.</p></li>
+<li><p>Rewrite the following with good style (indentation, spacing,
+meaningful names). It should still compile and print the same thing.</p>
+<pre class="java"><code>public class q{public static void main(String[] args){int a=4;int b=25;System.out.println(a*b);}}</code></pre>
+<p>Assume <code>a</code> is the number of buses and <code>b</code> is
+the number of students per bus.</p></li>
+<li><p>Explain the difference between a precondition and a
+postcondition, using a method
+<code>double average(int total, int count)</code> as your
+example.</p></li>
+<li><p>A student’s program has one missing closing brace at the end of
+<code>main</code>, but the compiler reports the error on the last line
+of the file. Explain why, and how consistent indentation helps.</p></li>
+<li><p><strong>FRQ-style.</strong> The athletic office uses this
+method:</p>
+<pre class="java"><code>public static int f(int w, int l) {
+    return 2 * w + l;
+}</code></pre>
+<p>Each win is worth 2 standings points and each overtime loss is worth
+1.</p>
+<ol type="a">
+<li>Write a complete Javadoc comment for the method, including a
+one-sentence summary, a precondition, a postcondition,
+<code>@param</code> tags, and an <code>@return</code> tag.</li>
+<li>Rewrite the method with a meaningful name, meaningful parameter
+names, and named constants instead of magic numbers. It must return the
+same values.</li>
+</ol></li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li><strong>C.</strong> A starts with a digit, B contains
+<code>-</code>, and D is a reserved word.</li>
+<li><strong>C.</strong> <code>/** */</code> comments are read by the
+Javadoc tool.</li>
+<li><strong>B.</strong> Only <code>points = points * 2;</code> runs; the
+others are comments. 10 * 2 = 20.</li>
+<li><strong>B.</strong> Preconditions are the caller’s responsibility;
+the method is not required to check them.</li>
+<li><strong>C.</strong> Constants use all capitals with
+underscores.</li>
+<li><strong>C.</strong> Spacing inside a statement is ignored by the
+compiler; Java is case-sensitive, and semicolons end statements.</li>
+<li><strong>B.</strong> A header has typed parameters, lowercase
+keywords, and is followed by <code>{</code>, not <code>;</code>.</li>
+<li><strong>C.</strong> Assigning to a <code>final</code> variable after
+it is set does not compile.</li>
+<li><strong>B.</strong> <code>@param</code> describes a parameter and
+<code>@return</code> describes the return value.</li>
+<li><strong>B.</strong> Meaningful names, spacing, and a named constant
+all improve readability; D only repeats the code.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li><ol type="a">
+<li>Legal, follows conventions. (b) Legal, but not conventional (looks
+like a mix of class and constant style). (c) Illegal, contains a space.
+(d) Legal, but <code>$</code> is conventionally avoided. (e) Illegal,
+reserved word.</li>
+</ol></li>
+<li><pre class="java"><code>public class BusCount {
+    public static void main(String[] args) {
+        int buses = 4;
+        int studentsPerBus = 25;
+        System.out.println(buses * studentsPerBus);
+    }
+}</code></pre>
+<pre class="text"><code>100</code></pre></li>
+<li>The precondition is what the caller must guarantee, such as
+<code>count &gt; 0</code> so there is no division by zero. The
+postcondition is what the method promises afterward, such as “returns
+<code>total / count</code> as a <code>double</code>.”</li>
+<li>The compiler keeps reading, expecting more code inside
+<code>main</code>, and only discovers the problem when the file ends.
+With consistent indentation, the misaligned closing braces show where
+the missing one belongs.</li>
+<li><ol type="a">
+<li></li>
+</ol>
+<pre class="java"><code>/**
+ * Computes a team&#39;s standings points.
+ * Precondition: wins &gt;= 0 and overtimeLosses &gt;= 0
+ * Postcondition: returns 2 points per win plus 1 point per overtime loss
+ *
+ * @param wins           the number of wins
+ * @param overtimeLosses the number of overtime losses
+ * @return the total standings points
+ */</code></pre>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre class="java"><code>public static final int POINTS_PER_WIN = 2;
+public static final int POINTS_PER_OT_LOSS = 1;
+
+public static int standingsPoints(int wins, int overtimeLosses) {
+    return POINTS_PER_WIN * wins + POINTS_PER_OT_LOSS * overtimeLosses;
+}</code></pre></li>
+</ol>
+<div class="pager"><a href="java-ch04.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch06.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>

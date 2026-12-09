@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20: Linked Lists | Mr. Kong'a Computer Science</title>
+<meta name="description" content="Mr. Kong'a's computer science courses at Owatonna High School.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="--accent:#e76f00">
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span> Mr. Kong'a <small>Computer Science</small></a>
+    <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
+  </div>
+</header>
+<main>
+<section class="wrap prose" style="--accent:#e76f00"><div class="pager"><a href="java-ch19.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch21.html">Next chapter &rarr;</a></div><h1 id="chapter-20-linked-lists">Chapter 20: Linked Lists</h1>
+<blockquote>
+<p><strong>AP CSA:</strong> Beyond the AP exam (enrichment)</p>
+</blockquote>
+<p>At the robotics club’s scavenger hunt, nobody gets a map. You get one
+clue, and each clue tells you where the next one is hidden. To add a
+stop, the organizers change just one clue to point at it. That is
+exactly how a <strong>linked list</strong> works. In this chapter you
+will build one from scratch, which is the best way to understand what
+<code>java.util.LinkedList</code> does and when it beats an array.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Explain how a linked list stores data in nodes connected by
+references, and contrast it with an array.</li>
+<li>Write a self-referential <code>ListNode</code> class and build a
+list by hand.</li>
+<li>Traverse a linked list to count, search, and print, without falling
+off the end.</li>
+<li>Insert and remove nodes at the front, in the middle, and at the end,
+and state the Big-O of each.</li>
+<li>Implement a generic linked list class with <code>head</code>,
+<code>tail</code>, and <code>size</code>.</li>
+<li>Describe doubly linked lists, circular lists, and dummy head
+nodes.</li>
+</ul>
+<h2 id="why-link">20.1 Why Link?</h2>
+<p>An array stores its elements side by side in one block of memory, so
+<code>arr[i]</code> is instant. But inserting at the front shifts every
+element, an O(n) job, and an array cannot grow without copying itself.
+(<code>ArrayList</code> does that copying for you, which is why its
+<code>add(0, x)</code> is O(n).)</p>
+<p>A linked list takes the opposite approach. Each element lives in its
+own small object, a <strong>node</strong>, which can be anywhere in
+memory. Each node holds a value and a <strong>reference</strong> to the
+next node. The list itself only needs to remember the first node, the
+<strong>head</strong>. The last node’s reference is <code>null</code>,
+which marks the end.</p>
+<pre class="text"><code>head
+ |
+ v
+[Avery | o]---&gt;[Blake | o]---&gt;[Casey | null]</code></pre>
+<p>Inserting at the front now takes two reference changes, no matter how
+long the list is. The price: there is no way to jump to element 500; you
+must follow 500 links to get there.</p>
+<h2 id="the-node-class">20.2 The Node Class</h2>
+<p>A node class is <strong>self-referential</strong>: it has a field
+whose type is the class itself.</p>
+<pre class="java"><code>public class ListNode {
+    public String value;
+    public ListNode next;
+
+    public ListNode(String value, ListNode next) {
+        this.value = value;
+        this.next = next;
+    }
+}</code></pre>
+<p>The fields are public here to keep the first examples short; a
+polished list class hides its nodes, as you will see in Section 20.5.
+Here is the three-node list above, built two ways:</p>
+<pre class="java"><code>ListNode head = new ListNode(&quot;Casey&quot;, null);
+head = new ListNode(&quot;Blake&quot;, head);      // new node points at the old head
+head = new ListNode(&quot;Avery&quot;, head);
+
+ListNode same = new ListNode(&quot;Avery&quot;, new ListNode(&quot;Blake&quot;, new ListNode(&quot;Casey&quot;, null)));</code></pre>
+<p>As in Unit 3, a variable of a class type holds a reference:
+<code>head</code> is not the whole list, just an arrow to the first
+node.</p>
+<h2 id="traversal">20.3 Traversal</h2>
+<p>To visit every node, start a reference at the head and keep following
+<code>next</code> until you reach <code>null</code>:</p>
+<pre class="java"><code>for (ListNode cur = head; cur != null; cur = cur.next) {
+    System.out.println(cur.value);
+}</code></pre>
+<p>Read it as “start at the head; while there is a node; move to the
+next one.” Every traversal algorithm follows this pattern: counting,
+summing, searching, finding the maximum.</p>
+<pre class="java"><code>public static int count(ListNode head) {
+    int n = 0;
+    for (ListNode cur = head; cur != null; cur = cur.next) {
+        n++;
+    }
+    return n;
+}
+
+public static boolean contains(ListNode head, String target) {
+    for (ListNode cur = head; cur != null; cur = cur.next) {
+        if (cur.value.equals(target)) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+<p>Notice that <code>head</code> never changes. Writing
+<code>head = head.next</code> in a loop would lose the front of the list
+for good, and Java’s garbage collector would reclaim the unreachable
+nodes.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Writing
+<code>while (cur.next != null)</code> when you mean
+<code>while (cur != null)</code>. The first version stops <em>on</em>
+the last node without processing it, and it crashes with a
+<code>NullPointerException</code> if the list is empty, because
+<code>cur</code> is <code>null</code> and has no <code>next</code>.</p>
+</blockquote>
+<h2 id="inserting-and-removing">20.4 Inserting and Removing</h2>
+<p>Every change to a linked list is a matter of redirecting a few
+arrows, and the <em>order</em> of the changes matters.</p>
+<p><strong>Insert at the front</strong> (O(1)):</p>
+<pre class="java"><code>head = new ListNode(&quot;Zoe&quot;, head);</code></pre>
+<p><strong>Insert after a given node</strong> <code>prev</code> (O(1)
+once you have <code>prev</code>):</p>
+<pre class="java"><code>prev.next = new ListNode(&quot;Max&quot;, prev.next);</code></pre>
+<p>The new node first points where <code>prev</code> used to point; then
+<code>prev</code> points at the new node. If you did those in the other
+order, setting <code>prev.next</code> first, you would lose the rest of
+the list.</p>
+<p><strong>Remove the node after</strong> <code>prev</code> (O(1)):</p>
+<pre class="java"><code>prev.next = prev.next.next;      // skip over the removed node</code></pre>
+<p><strong>Remove the first node</strong> (O(1)):</p>
+<pre class="java"><code>head = head.next;</code></pre>
+<p><strong>Add at the end</strong> is O(n) if you only know the head,
+because you must walk to the last node first. Keeping a second
+reference, <strong>tail</strong>, to the last node makes it O(1).</p>
+<p>To remove a node by value you need the node <em>before</em> it, so
+the first node is a special case. Section 20.6 shows a trick that avoids
+it.</p>
+<blockquote>
+<p><strong>Common Mistake:</strong> Skipping the picture. Sketch boxes
+and arrows, update them one statement at a time, and test the empty and
+one-node lists.</p>
+</blockquote>
+<h2 id="a-linked-list-class">20.5 A Linked List Class</h2>
+<p>Now wrap the nodes inside a proper class. The node becomes a
+<strong>private static nested class</strong>, so code outside cannot
+break the links, and the class is generic (Chapter 19) so it holds any
+type.</p>
+<pre class="java"><code>public class SimpleLinkedList&lt;E&gt; {
+    private static class Node&lt;E&gt; {
+        E value;
+        Node&lt;E&gt; next;
+
+        Node(E value, Node&lt;E&gt; next) {
+            this.value = value;
+            this.next = next;
+        }
+    }
+
+    private Node&lt;E&gt; head;
+    private Node&lt;E&gt; tail;
+    private int size;
+
+    public void addFirst(E x) {
+        head = new Node&lt;&gt;(x, head);
+        if (tail == null) {
+            tail = head;              // the list was empty
+        }
+        size++;
+    }
+
+    public void addLast(E x) {
+        Node&lt;E&gt; n = new Node&lt;&gt;(x, null);
+        if (tail == null) {
+            head = n;
+        } else {
+            tail.next = n;
+        }
+        tail = n;
+        size++;
+    }
+
+    public E removeFirst() {
+        if (head == null) {
+            throw new IllegalStateException(&quot;empty list&quot;);
+        }
+        E x = head.value;
+        head = head.next;
+        if (head == null) {
+            tail = null;              // the list is now empty
+        }
+        size--;
+        return x;
+    }
+
+    public E get(int i) {
+        if (i &lt; 0 || i &gt;= size) {
+            throw new IndexOutOfBoundsException(&quot;index &quot; + i);
+        }
+        Node&lt;E&gt; cur = head;
+        for (int k = 0; k &lt; i; k++) {
+            cur = cur.next;
+        }
+        return cur.value;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    @Override
+    public String toString() {
+        String s = &quot;[&quot;;
+        for (Node&lt;E&gt; cur = head; cur != null; cur = cur.next) {
+            s += cur.value;
+            if (cur.next != null) {
+                s += &quot;, &quot;;
+            }
+        }
+        return s + &quot;]&quot;;
+    }
+}</code></pre>
+<p>The fields <code>head</code>, <code>tail</code>, and
+<code>size</code> must always agree with each other. A condition every
+method must keep true is a <strong>class invariant</strong>; here,
+“<code>tail</code> is the last node, and both are <code>null</code>
+exactly when <code>size</code> is 0.” The comments mark where it needs
+care.</p>
+<p>A test driver:</p>
+<pre class="java"><code>public class LinkedListDemo {
+    public static void main(String[] args) {
+        SimpleLinkedList&lt;String&gt; line = new SimpleLinkedList&lt;&gt;();
+        line.addLast(&quot;Blake&quot;);
+        line.addLast(&quot;Casey&quot;);
+        line.addFirst(&quot;Avery&quot;);
+        System.out.println(line + &quot; size &quot; + line.size());
+        System.out.println(&quot;index 1: &quot; + line.get(1));
+        System.out.println(&quot;served: &quot; + line.removeFirst());
+        line.addLast(&quot;Drew&quot;);
+        System.out.println(line + &quot; size &quot; + line.size());
+        try {
+            line.get(5);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println(&quot;error: &quot; + e.getMessage());
+        }
+    }
+}</code></pre>
+<p>Output:</p>
+<pre class="text"><code>[Avery, Blake, Casey] size 3
+index 1: Blake
+served: Avery
+[Blake, Casey, Drew] size 3
+error: index 5</code></pre>
+<p>With <code>addLast</code> and <code>removeFirst</code>, this class
+already works as a line at the cheese curd stand: people join at the
+back and are served from the front, each in O(1). Chapter 21 calls that
+structure a queue.</p>
+<h2 id="variations">20.6 Variations</h2>
+<p><strong>Doubly linked lists.</strong> Each node also has a
+<code>prev</code> reference to the node before it. That costs a little
+memory but lets you walk backward and remove a node when you only have a
+reference to that node. <code>java.util.LinkedList</code> is doubly
+linked.</p>
+<p><strong>Circular lists.</strong> The last node points back to the
+first, which suits taking turns forever, like players in a board
+game.</p>
+<p><strong>Dummy head nodes.</strong> A <strong>dummy</strong> (or
+<strong>sentinel</strong>) node holds no real data and always sits in
+front of the first real node. Because every real node now has a node
+before it, inserting and removing at the front need no special case:</p>
+<pre class="java"><code>public static void removeAll(ListNode dummy, String target) {
+    ListNode prev = dummy;
+    while (prev.next != null) {
+        if (prev.next.value.equals(target)) {
+            prev.next = prev.next.next;     // unlink, and stay put to check the new next
+        } else {
+            prev = prev.next;
+        }
+    }
+}</code></pre>
+<p><strong>Linked list or array list?</strong> For access by index,
+which most programs need, use <code>ArrayList</code>. If you mostly add
+and remove at the ends, or in the middle while traversing, a linked
+structure wins.</p>
+<h2 id="lab-ride-line-tools">Lab: Ride Line Tools</h2>
+<p>Add three methods to <code>SimpleLinkedList&lt;E&gt;</code>, then
+test them with the driver below.</p>
+<ol type="1">
+<li><code>boolean contains(E x)</code>: traverse and compare with
+<code>equals</code>.</li>
+<li><code>boolean remove(E x)</code>: remove the first node whose value
+equals <code>x</code> and return <code>true</code>, or return
+<code>false</code> if none does. Handle three cases: the list is empty,
+<code>x</code> is in the head, and <code>x</code> is later. Remember to
+update <code>tail</code> if you remove the last node, and decrement
+<code>size</code>.</li>
+<li><code>void reverse()</code>: reverse the list in place, in O(n),
+without creating new nodes. Hint: walk the list with three references,
+<code>prev</code>, <code>cur</code>, and <code>next</code>, turning each
+arrow around; then swap <code>head</code> and <code>tail</code>.</li>
+<li>Run this driver:</li>
+</ol>
+<pre class="java"><code>public class LabDriver {
+    public static void main(String[] args) {
+        SimpleLinkedList&lt;String&gt; ride = new SimpleLinkedList&lt;&gt;();
+        String[] riders = {&quot;Avery&quot;, &quot;Blake&quot;, &quot;Casey&quot;, &quot;Drew&quot;, &quot;Emery&quot;};
+        for (String r : riders) {
+            ride.addLast(r);
+        }
+        System.out.println(ride);
+        System.out.println(&quot;has Casey? &quot; + ride.contains(&quot;Casey&quot;));
+        System.out.println(&quot;removed Avery? &quot; + ride.remove(&quot;Avery&quot;));
+        System.out.println(&quot;removed Emery? &quot; + ride.remove(&quot;Emery&quot;));
+        System.out.println(&quot;removed Zoe? &quot; + ride.remove(&quot;Zoe&quot;));
+        ride.addLast(&quot;Finley&quot;);
+        System.out.println(ride + &quot; size &quot; + ride.size());
+        ride.reverse();
+        System.out.println(&quot;reversed: &quot; + ride);
+        ride.addLast(&quot;Gray&quot;);
+        System.out.println(&quot;after addLast: &quot; + ride);
+    }
+}</code></pre>
+<p>Expected output:</p>
+<pre class="text"><code>[Avery, Blake, Casey, Drew, Emery]
+has Casey? true
+removed Avery? true
+removed Emery? true
+removed Zoe? false
+[Blake, Casey, Drew, Finley] size 4
+reversed: [Finley, Drew, Casey, Blake]
+after addLast: [Finley, Drew, Casey, Blake, Gray]</code></pre>
+<p>The last line tests your invariant: a wrong <code>tail</code> puts
+“Gray” in the wrong place.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A linked list stores each value in a node holding a reference to the
+next node; the list keeps a reference to the head, and <code>null</code>
+marks the end.</li>
+<li>Traverse with
+<code>for (cur = head; cur != null; cur = cur.next)</code>, never by
+moving <code>head</code> itself.</li>
+<li>Inserting or removing at the front, or after a known node, is O(1);
+reaching index i is O(i).</li>
+<li>A tail reference makes adding at the end O(1); <code>head</code>,
+<code>tail</code>, and <code>size</code> must stay consistent (a class
+invariant).</li>
+<li>Doubly linked lists, circular lists, and dummy head nodes are common
+variations; <code>java.util.LinkedList</code> is doubly linked.</li>
+</ul>
+<h2 id="vocabulary">Vocabulary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linked list</td>
+<td>A sequence of nodes in which each node refers to the next.</td>
+</tr>
+<tr class="even">
+<td>Node</td>
+<td>An object holding one value and one or more references to other
+nodes.</td>
+</tr>
+<tr class="odd">
+<td>Self-referential class</td>
+<td>A class with a field whose type is the class itself.</td>
+</tr>
+<tr class="even">
+<td>Head</td>
+<td>The reference to the first node of a linked list.</td>
+</tr>
+<tr class="odd">
+<td>Tail</td>
+<td>A reference to the last node, kept to make adding at the end
+O(1).</td>
+</tr>
+<tr class="even">
+<td>null terminator</td>
+<td>The <code>null</code> in the last node’s <code>next</code> field
+that marks the end of the list.</td>
+</tr>
+<tr class="odd">
+<td>Traversal</td>
+<td>Visiting each node in order by following <code>next</code>
+references.</td>
+</tr>
+<tr class="even">
+<td>Nested class</td>
+<td>A class declared inside another class; <code>private static</code>
+hides it from outside code.</td>
+</tr>
+<tr class="odd">
+<td>Class invariant</td>
+<td>A condition about an object’s fields that every method must keep
+true.</td>
+</tr>
+<tr class="even">
+<td>Doubly linked list</td>
+<td>A list whose nodes refer to both the next and the previous
+node.</td>
+</tr>
+<tr class="odd">
+<td>Circular list</td>
+<td>A list whose last node refers back to the first.</td>
+</tr>
+<tr class="even">
+<td>Dummy node</td>
+<td>A node with no real data placed before the first real node to remove
+special cases.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-your-understanding">Check Your Understanding</h2>
+<ol type="1">
+<li><p>Which operation is faster on a linked list than on an array of
+the same length?</p>
+<ul>
+<li>A. Accessing the element at index n/2</li>
+<li>B. Inserting a new element at the front</li>
+<li>C. Finding the element at the last index without a tail
+reference</li>
+<li>D. Binary search</li>
+</ul></li>
+<li><p>Consider the following code segment.</p>
+<pre class="java"><code>ListNode head = new ListNode(&quot;A&quot;, null);
+head = new ListNode(&quot;B&quot;, head);
+head.next = new ListNode(&quot;C&quot;, head.next);</code></pre>
+<p>What is the order of the values from the head?</p>
+<ul>
+<li>A. A, B, C</li>
+<li>B. B, C, A</li>
+<li>C. B, A, C</li>
+<li>D. C, B, A</li>
+</ul></li>
+<li><p><code>cur</code> refers to some node in the middle of a list.
+Which statement removes the node <em>after</em> <code>cur</code>?</p>
+<ul>
+<li>A. <code>cur = cur.next;</code></li>
+<li>B. <code>cur.next = cur;</code></li>
+<li>C. <code>cur.next = cur.next.next;</code></li>
+<li>D. <code>cur.next.next = cur;</code></li>
+</ul></li>
+<li><p>What happens when this loop runs on an empty list
+(<code>head</code> is <code>null</code>)?</p>
+<pre class="java"><code>ListNode cur = head;
+while (cur.next != null) {
+    cur = cur.next;
+}</code></pre>
+<ul>
+<li>A. The loop runs zero times.</li>
+<li>B. It throws a <code>NullPointerException</code>.</li>
+<li>C. It runs forever.</li>
+<li>D. <code>cur</code> ends up referring to a new node.</li>
+</ul></li>
+<li><p>A list holds 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; null. What is
+printed?</p>
+<pre class="java"><code>int total = 0;
+for (ListNode cur = head; cur != null; cur = cur.next.next) {
+    total += cur.value;
+}
+System.out.println(total);</code></pre>
+<p>Assume <code>value</code> is an <code>int</code> here.</p>
+<ul>
+<li>A. 4</li>
+<li>B. 6</li>
+<li>C. 10</li>
+<li>D. It throws a <code>NullPointerException</code>.</li>
+</ul></li>
+<li><p>Without a tail reference, what is the Big-O of adding at the end
+of a linked list of n nodes?</p>
+<ul>
+<li>A. O(1)</li>
+<li>B. O(log n)</li>
+<li>C. O(n)</li>
+<li>D. O(n^2)</li>
+</ul></li>
+<li><p>To insert a new node after <code>prev</code>, a student writes
+<code>prev.next = new ListNode(x, null);</code>. What goes wrong?</p>
+<ul>
+<li>A. Nothing; this is correct.</li>
+<li>B. Every node that used to follow <code>prev</code> is lost from the
+list.</li>
+<li>C. The new node is inserted before <code>prev</code>.</li>
+<li>D. It does not compile.</li>
+</ul></li>
+<li><p>Why does <code>SimpleLinkedList</code> declare its
+<code>Node</code> class <code>private</code>?</p>
+<ul>
+<li>A. Private classes run faster.</li>
+<li>B. So code outside the list cannot change the links and break its
+invariants.</li>
+<li>C. Generic classes must be private.</li>
+<li>D. So nodes can hold <code>null</code>.</li>
+</ul></li>
+</ol>
+<h2 id="practice-problems">Practice Problems</h2>
+<ol type="1">
+<li>Write a static method <code>int sum(IntNode head)</code> that
+returns the sum of a list of integers, where <code>IntNode</code> has
+fields <code>int value</code> and <code>IntNode next</code>.</li>
+<li>Write a static method <code>String last(ListNode head)</code> that
+returns the value in the last node, or <code>null</code> if the list is
+empty.</li>
+<li>Write a recursive method <code>int length(ListNode head)</code>
+(recursion is revisited in Chapter 22).</li>
+<li>Explain why <code>SimpleLinkedList.get(i)</code> is O(n) and why
+calling it inside a loop
+<code>for (int i = 0; i &lt; list.size(); i++)</code> makes the whole
+loop O(n^2).</li>
+</ol>
+<h2 id="answer-key">Answer Key</h2>
+<p><strong>Check Your Understanding</strong></p>
+<ol type="1">
+<li>B. The front insert just creates a node and moves <code>head</code>;
+an array must shift everything.</li>
+<li>B. After line 2 the list is B -&gt; A; line 3 inserts C right after
+the head, giving B -&gt; C -&gt; A.</li>
+<li>C. Redirecting <code>cur.next</code> skips the node after
+<code>cur</code>.</li>
+<li>B. <code>cur</code> is <code>null</code>, so <code>cur.next</code>
+throws.</li>
+<li>A. <code>cur</code> visits 1, then 3 (total 4); then
+<code>cur.next.next</code> is <code>null</code> and the loop ends.</li>
+<li>C. You must walk all n nodes to find the last one.</li>
+<li>B. The old <code>prev.next</code> reference is overwritten without
+being saved.</li>
+<li>B. Hiding the nodes protects <code>head</code>, <code>tail</code>,
+and <code>size</code> from outside changes.</li>
+</ol>
+<p><strong>Practice Problems</strong></p>
+<ol type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static int sum(IntNode head) {
+    int total = 0;
+    for (IntNode cur = head; cur != null; cur = cur.next) {
+        total += cur.value;
+    }
+    return total;
+}</code></pre>
+<ol start="2" type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static String last(ListNode head) {
+    if (head == null) {
+        return null;
+    }
+    ListNode cur = head;
+    while (cur.next != null) {
+        cur = cur.next;
+    }
+    return cur.value;
+}</code></pre>
+<ol start="3" type="1">
+<li>One solution:</li>
+</ol>
+<pre class="java"><code>public static int length(ListNode head) {
+    if (head == null) {
+        return 0;
+    }
+    return 1 + length(head.next);
+}</code></pre>
+<ol start="4" type="1">
+<li><code>get(i)</code> follows i links from the head, so it costs O(i),
+up to O(n). The loop calls it n times with i = 0, 1, …, n - 1, for a
+total of about n^2/2 steps, which is O(n^2). Traversing with a node
+reference visits each node once, O(n).</li>
+</ol>
+<p><strong>Lab reference solution</strong> (methods to add inside
+<code>SimpleLinkedList</code>):</p>
+<pre class="java"><code>public boolean contains(E x) {
+    for (Node&lt;E&gt; cur = head; cur != null; cur = cur.next) {
+        if (cur.value.equals(x)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+public boolean remove(E x) {
+    if (head == null) {
+        return false;
+    }
+    if (head.value.equals(x)) {
+        head = head.next;
+        if (head == null) {
+            tail = null;
+        }
+        size--;
+        return true;
+    }
+    Node&lt;E&gt; prev = head;
+    while (prev.next != null &amp;&amp; !prev.next.value.equals(x)) {
+        prev = prev.next;
+    }
+    if (prev.next == null) {
+        return false;
+    }
+    if (prev.next == tail) {
+        tail = prev;
+    }
+    prev.next = prev.next.next;
+    size--;
+    return true;
+}
+
+public void reverse() {
+    Node&lt;E&gt; prev = null;
+    Node&lt;E&gt; cur = head;
+    tail = head;
+    while (cur != null) {
+        Node&lt;E&gt; next = cur.next;
+        cur.next = prev;
+        prev = cur;
+        cur = next;
+    }
+    head = prev;
+}</code></pre>
+<p>In <code>reverse</code>, the old head becomes the new tail, which is
+why <code>tail = head</code> comes first. The <code>while</code> loop in
+<code>remove</code> stops either at the end or just before the node to
+delete.</p>
+<div class="pager"><a href="java-ch19.html">&larr; Previous chapter</a><a href="java-textbook.html">Contents</a><a href="java-ch21.html">Next chapter &rarr;</a></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
+  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
+</div></footer>
+</body>
+</html>
