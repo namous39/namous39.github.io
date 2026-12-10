@@ -42,10 +42,12 @@
 <section id="assignments" class="card"><h2>Assignments</h2><div class="tbl"><table><thead><tr><th>Assignment</th><th>Unit</th><th>Type</th><th>Due</th></tr></thead><tbody><tr><td>Hello, World! and Mad Libs</td><td>1</td><td>Lab</td><td>TBA</td></tr><tr><td>Choose Your Own Adventure</td><td>2</td><td>Lab</td><td>TBA</td></tr><tr><td>Number Guessing Game</td><td>3</td><td>Lab</td><td>TBA</td></tr><tr><td>Function Toolkit</td><td>4</td><td>Project</td><td>TBA</td></tr><tr><td>Word Games with Strings</td><td>5</td><td>Lab</td><td>TBA</td></tr><tr><td>Data Detective</td><td>6</td><td>Project</td><td>TBA</td></tr><tr><td>Journal Keeper: save and load notes</td><td>7</td><td>Lab</td><td>TBA</td></tr><tr><td>Gradebook from a CSV File</td><td>7</td><td>Project</td><td>TBA</td></tr><tr><td>Capstone Program</td><td>9</td><td>Project</td><td>TBA</td></tr></tbody></table></div><p class="note">Due dates are posted in class and updated here each unit.</p></section>
 <section id="resources" class="card"><h2>Resources</h2><div class="res"><a class="rcard" href="https://allendowney.github.io/ThinkPython/" target="_blank" rel="noopener"><strong>Textbook: Think Python, 3rd ed.</strong><span>Free online, by Allen B. Downey</span></a><a class="rcard" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener"><strong>Python Documentation</strong><span>Official tutorial and reference</span></a><a class="rcard" href="https://apstudents.collegeboard.org/courses/ap-computer-science-principles" target="_blank" rel="noopener"><strong>AP CSP at College Board</strong><span>Course framework and student resources</span></a><a class="rcard" href="https://pythontutor.com/" target="_blank" rel="noopener"><strong>Python Tutor</strong><span>Visualize your code step by step</span></a><a class="rcard" href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener"><strong>Reading and Writing Files</strong><span>Python tutorial on file input and output</span></a><a class="rcard" href="https://replit.com/" target="_blank" rel="noopener"><strong>Replit</strong><span>Write and run Python in your browser</span></a></div></section>
 <section id="play" class="card"><h2>Play</h2>
-<p>A word-guessing adventure written in Python, the kind of program you'll build in Units 2 to 4. Press <strong>Play</strong>, read the story, and guess the secret word one lower-case letter at a time. A wrong letter costs one of your 10 trials. Find the whole word to open the treasure chest.</p>
+<p>Two word games written in Python, the kind of program you&#39;ll build in Units 2 to 4. Press <strong>Play</strong> on either one, then type your guesses.</p>
+<h3>The Talking Eye</h3>
+<p>A story-driven word game. Read the story, then guess the secret word one lower-case letter at a time. A wrong letter costs one of your 10 trials. Find the whole word to open the treasure chest.</p>
 <div class="game" data-src="treasure-game.py">
-  <div class="lab-bar lab-bar-dark"><strong>The Talking Eye</strong><span class="lab-spacer"></span><span class="game-status lab-status">Loading Python&hellip;</span>
-    <button class="game-play lab-btn lab-go" disabled>&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
+  <div class="lab-bar lab-bar-dark"><strong>The Talking Eye</strong><span class="lab-spacer"></span><span class="game-status lab-status">Press Play</span>
+    <button class="game-play lab-btn lab-go">&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
   <div class="lab-termwrap game-wrap">
     <pre class="game-term lab-term" aria-live="polite"></pre>
     <div class="lab-inputline"><span class="game-prompt" style="visibility:hidden">&gt;</span><input class="game-line" disabled spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer"></div>
@@ -121,7 +123,164 @@ def get_guess():
 
 get_guess()
 </pre></details>
-<p class="note">Want to change it? Copy the code into the <a href="csp-lab.html">Python Practice Lab</a>, or into Thonny or Colab, and make it your own: add words, give hints, or keep score.</p>
+<h3>Leeland's Hangman</h3>
+<p>A classic, with a twist of attitude. Guess the word one lower-case letter at a time before the stick figure is finished. You get 10 wrong guesses, and the game cheers your streaks and roasts your misses.</p>
+<div class="game" data-src="hangman-game.py">
+  <div class="lab-bar lab-bar-dark"><strong>Leeland's Hangman</strong><span class="lab-spacer"></span><span class="game-status lab-status">Press Play</span>
+    <button class="game-play lab-btn lab-go">&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
+  <div class="lab-termwrap game-wrap">
+    <pre class="game-term lab-term" aria-live="polite"></pre>
+    <div class="lab-inputline"><span class="game-prompt" style="visibility:hidden">&gt;</span><input class="game-line" disabled spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer"></div>
+  </div>
+</div>
+<details class="unit game-src"><summary>See the Python code</summary><pre>import time
+import random
+
+BANNER = &quot;&quot;&quot;⣰⣾⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣾⣿⣾⣾⣾⣿⣶⣶⣶⣶⣤⣦⣤⣦⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶
+⣸⣿⡀⠂⣸⡇⡀⠂⣸⡿⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡈⠋⡉⢻⣿⡋⣩⡏⡉⠋⡉⠋⡉⠋⡉⠋⡉⠋⡉⢻⣿⣿
+⣸⣿⡄⠂⣾⡃⡀⠂⣼⡇⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⣲⣾⣷⣦⠂⡀⠂⡀⢺⣿⣶⣿⡇⡀⠂⡀⠂⣀⡂⡀⠂⡀⠂⣤⣺⣿⣿
+⡸⣿⡆⠂⣿⠃⡀⠂⣿⠃⣀⣂⡀⣶⡆⠂⡀⣺⣿⠂⣀⣿⡃⠊⣿⡆⡀⠂⣠⣿⣿⢺⣿⡇⡀⣲⣦⢺⣿⡇⡀⠂⡀⢢⣿⢻⣿⣿
+⡀⣿⡀⢲⣿⠂⡀⢺⡿⠂⣼⣿⡀⣿⡇⠂⡀⣿⡏⠂⣼⠃⡀⠂⡘⠃⡀⠂⣾⢻⡟⣾⣿⡇⣀⣿⣿⢺⡿⣧⡀⠂⡀⢺⡏⢺⣿⣿
+⣸⣿⡀⢺⣧⣦⣤⣾⡇⢺⣿⣿⡀⣿⣿⣆⡀⣿⡇⢲⣿⠂⡀⠂⡀⠂⡀⢺⣿⢺⣧⣿⣾⡇⣼⣿⣿⢺⣇⢻⣆⠂⡀⢺⡇⢺⣿⡟
+⣸⣿⡀⣾⡋⠋⡀⣿⡆⣺⣇⣿⣦⢻⡿⣿⡄⣿⡀⢺⣿⠂⡾⠛⣿⠛⡛⣻⡏⣿⣿⡏⣾⣧⣿⣟⣿⡾⣿⡂⣿⡆⡀⣺⡇⢺⣿⡇
+⣼⣿⡀⣿⡀⠂⡀⣿⣇⣿⡿⠻⣷⠺⣿⠻⣧⣿⡀⠚⣿⣂⣀⣺⣿⠂⣀⣿⡀⣿⡿⠃⣾⣿⣿⠛⣻⡇⣿⡇⡈⢿⣄⣿⡀⢺⣿⡇
+⣾⣿⡀⣿⡀⠂⡀⣿⣿⡿⡀⠂⣿⡆⣿⡂⣻⣿⡀⠂⡘⠻⡿⠟⡁⠂⣸⡏⡀⠊⡀⠂⣿⣿⡿⠂⡘⣿⣸⣧⡀⠊⣿⣿⡀⣺⣿⡇
+⣺⣿⣀⣻⣀⣂⣀⣋⣈⣃⡀⠂⡘⠃⣈⣃⣀⣋⣀⣂⣀⣂⣀⣂⣀⣂⣛⣃⣀⣂⣀⣢⣤⣮⣤⣦⣤⣻⣿⣋⣀⣂⣈⣛⣠⣿⣿⠃
+⣾⣿⣿⣿⡿⠿⡿⣿⣿⣿⣿⠿⡿⠿⡿⠻⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡛⠛⡛⠛⡛⠛⡛⠛⡛⠛⡛⠻⡿⠿⡿⠿⣿⠇&quot;&quot;&quot;
+
+WORDS = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;computer&quot;, &quot;python&quot;, &quot;keyboard&quot;, &quot;mountain&quot;,
+         &quot;river&quot;, &quot;ocean&quot;, &quot;forest&quot;, &quot;sunshine&quot;, &quot;moon&quot;, &quot;star&quot;, &quot;cloud&quot;, &quot;thunder&quot;,
+         &quot;happy&quot;, &quot;creative&quot;, &quot;adventure&quot;, &quot;mystery&quot;, &quot;freedom&quot;, &quot;wonder&quot;, &quot;beautiful&quot;,
+         &quot;curious&quot;, &quot;journey&quot;, &quot;dream&quot;, &quot;code&quot;]
+
+MAX_GUESSES = 10
+
+GOOD = [&quot;🎯 Nailed it!&quot;, &quot;🔥 You&#x27;re on fire!&quot;, &quot;😎 Too easy.&quot;, &quot;✨ Ooh, shiny letter!&quot;,
+        &quot;🧠 Big brain move.&quot;, &quot;👏 The crowd goes wild!&quot;, &quot;🍀 Lucky guess... or skill?&quot;]
+BAD = [&quot;💀 Ouch. That one hurt.&quot;, &quot;😬 Yikes, nope.&quot;, &quot;🪦 The rope gets tighter...&quot;,
+       &quot;🙈 Not even close.&quot;, &quot;🐌 The hangman is getting closer...&quot;, &quot;😱 Noooo!&quot;,
+       &quot;🤡 Swing and a miss!&quot;]
+
+
+def clear():
+    print(&quot;\033c&quot;, end=&quot;&quot;)          # clears the screen
+
+
+def greeting():
+    print(&quot;Welcome To....&quot;)
+    time.sleep(1)
+    print(&quot;Leeland&#x27;s HANGMAN&quot;)
+    time.sleep(1)
+    print(BANNER)
+
+
+def draw(wrong):
+    # Draws one more piece of the hangman for each wrong guess (10 pieces)
+    def part(n, s):
+        return s if wrong &gt;= n else &quot; &quot; * len(s)
+    print(&quot;  &quot; + part(3, &quot;+---+&quot;))
+    print(&quot;  &quot; + part(4, &quot;|&quot;) + &quot;   &quot; + part(2, &quot;|&quot;))
+    print(&quot;  &quot; + part(5, &quot;O&quot;) + &quot;   &quot; + part(2, &quot;|&quot;))
+    print(&quot; &quot; + part(7, &quot;/&quot;) + part(6, &quot;|&quot;) + part(8, &quot;\\&quot;) + &quot;  &quot; + part(2, &quot;|&quot;))
+    print(&quot; &quot; + part(9, &quot;/&quot;) + &quot; &quot; + part(10, &quot;\\&quot;) + &quot;  &quot; + part(2, &quot;|&quot;))
+    print(&quot;      &quot; + part(2, &quot;|&quot;))
+    print(part(1, &quot;=========&quot;))
+
+
+def show(secret_word, guessed):
+    return &quot; &quot;.join(ch if ch in guessed else &quot;_&quot; for ch in secret_word)
+
+
+def mood(left):
+    # The little guy gets more nervous as guesses run out
+    if left &gt;= 7:
+        return &quot;🙂 Feeling good.&quot;
+    if left &gt;= 4:
+        return &quot;😟 Getting a little nervous...&quot;
+    if left &gt;= 2:
+        return &quot;😰 Sweating bullets!&quot;
+    return &quot;🚨 LAST CHANCE! Choose wisely!&quot;
+
+
+def celebrate():
+    for frame in (&quot;   *    .   *   &quot;, &quot; .  🎆   *  🎇 . &quot;, &quot;🎉  YOU  WIN!  🎉&quot;):
+        clear()
+        print(frame)
+        time.sleep(0.4)
+
+
+def get_guess(guessed):
+    while True:
+        guess = input(&quot;enter a letter: &quot;)
+        if len(guess) != 1:
+            print(&quot;Needs to be 1 letter&quot;)
+        elif not (guess.isalpha() and guess.islower()):
+            print(&quot;Needs to be a lowercase letter&quot;)
+        elif guess in guessed:
+            print(&quot;You already guessed &#x27;&quot; + guess + &quot;&#x27;&quot;)
+        else:
+            return guess
+
+
+def drumroll(secret_word):
+    for i in range(3):
+        for frame in (&quot;  / _ &quot;, &quot;  _ \\ &quot;):
+            clear()
+            print(&quot;The word was...&quot;)
+            print(frame)
+            time.sleep(0.5)
+    print(secret_word + &quot;!&quot;)
+    time.sleep(1)
+    print(&quot;Thanks for playing! 👋&quot;)
+
+
+def play():
+    secret_word = random.choice(WORDS)
+    guessed = set()
+    wrong = 0
+    streak = 0
+    greeting()
+    print(&quot;\nI&#x27;m thinking of a word with &quot; + str(len(secret_word)) + &quot; letters. Save the stick figure! 🕴️&quot;)
+
+    while wrong &lt; MAX_GUESSES and not set(secret_word) &lt;= guessed:
+        left = MAX_GUESSES - wrong
+        print(&quot;\n&quot; + show(secret_word, guessed))
+        print(&quot;❤️&quot; * left + &quot;  &quot; + mood(left))
+        letter = get_guess(guessed)
+        guessed.add(letter)
+        clear()
+        if letter in secret_word:
+            streak += 1
+            hits = secret_word.count(letter)
+            print(&quot;Good guess! &quot; + random.choice(GOOD))
+            if hits &gt; 1:
+                print(&quot;&#x27;&quot; + letter + &quot;&#x27; shows up &quot; + str(hits) + &quot; times! 💥&quot;)
+            if streak &gt;= 3:
+                print(&quot;🔥 &quot; + str(streak) + &quot; in a row! Combo!&quot;)
+        else:
+            streak = 0
+            print(&quot;No good. &quot; + random.choice(BAD))
+            wrong += 1
+        draw(wrong)
+
+    time.sleep(1)
+    if wrong &lt; MAX_GUESSES:
+        celebrate()
+        print(&quot;\n&quot; + show(secret_word, guessed))
+        spare = MAX_GUESSES - wrong
+        print(&quot;You got it with &quot; + str(spare) + (&quot; guess&quot; if spare == 1 else &quot; guesses&quot;) + &quot; to spare! 🏆 The stick figure lives!&quot;)
+    else:
+        print(&quot;Better luck next time... 🪦 The stick figure did not make it.&quot;)
+        time.sleep(1)
+        drumroll(secret_word)
+        return
+    time.sleep(1)
+    print(&quot;Thanks for playing! 👋&quot;)
+
+
+play()
+</pre></details>
+<p class="note">Want to change a game? Copy its code into the <a href="csp-lab.html">Python Practice Lab</a>, or into Thonny or Colab, and make it your own: add words, give hints, or keep score.</p>
 <script src="game.js"></script>
 </section>
 </div>
