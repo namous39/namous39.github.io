@@ -16,14 +16,22 @@ const ready = (async () => {
   postMessage({ type: "ready", version: py.runPython("import sys; sys.version.split()[0]") });
 })().catch(e => postMessage({ type: "fatal", text: String(e) }));
 
+let inputResolve = null;
+self.labRequestInput = (prompt) => new Promise((resolve) => { inputResolve = resolve; postMessage({ type: "input", prompt }); });
+
 onmessage = async (e) => {
-  await ready;
   const m = e.data;
+  if (m.kind === "stdin") { if (inputResolve) { const r = inputResolve; inputResolve = null; r(m.value); } return; }
+  await ready;
   try {
     if (m.kind === "run") {
       try { await py.loadPackagesFromImports(m.code); } catch (_) {}
       py.globals.get("_lab_set_input")(m.stdin || "");
       py.globals.get("_lab_run")(m.code);
+      postMessage({ type: "done", id: m.id });
+    } else if (m.kind === "play") {
+      try { await py.loadPackagesFromImports(m.code); } catch (_) {}
+      await py.globals.get("_lab_play")(m.code);
       postMessage({ type: "done", id: m.id });
     } else if (m.kind === "push") {
       try { await py.loadPackagesFromImports(m.line); } catch (_) {}

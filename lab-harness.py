@@ -83,3 +83,58 @@ def _lab_check(src, tests_json, forbid_json):
     finally:
         sys.stdout = old
     return json.dumps(res)
+
+# ---------- Interactive play mode: input() waits for the student to type ----------
+import inspect as _inspect
+class _LabAsyncify(ast.NodeTransformer):
+    def __init__(self, names):
+        self.names = names
+    def visit_Call(self, node):
+        self.generic_visit(node)
+        if isinstance(node.func, ast.Name) and node.func.id in self.names:
+            return ast.copy_location(ast.Await(value=node), node)
+        return node
+    def visit_FunctionDef(self, node):
+        self.generic_visit(node)
+        if node.name in self.names:
+            new = ast.AsyncFunctionDef(name=node.name, args=node.args, body=node.body,
+                                       decorator_list=node.decorator_list, returns=node.returns,
+                                       type_comment=node.type_comment, **({"type_params": node.type_params} if hasattr(node, "type_params") else {}))
+            return ast.copy_location(new, node)
+        return node
+def _lab_asyncify(src):
+    tree = ast.parse(src, "<editor>")
+    funcs = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]
+    names = {"input"}
+    changed = True
+    while changed:
+        changed = False
+        for f in funcs:
+            if f.name in names:
+                continue
+            for n in ast.walk(f):
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in names:
+                    names.add(f.name); changed = True; break
+    tree = ast.fix_missing_locations(_LabAsyncify(names).visit(tree))
+    return compile(tree, "<editor>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+async def _lab_ainput(prompt=""):
+    import js
+    sys.stdout.write(str(prompt)); sys.stdout.flush()
+    v = await js.labRequestInput(str(prompt))
+    v = "" if v is None else str(v)
+    sys.stdout.write(v + "\n"); sys.stdout.flush()
+    return v
+async def _lab_play(src):
+    global _lab_ns, _lab_console
+    _lab_ns = {"__name__": "__main__", "input": _lab_ainput}
+    _lab_console = _code.InteractiveConsole(_lab_ns)
+    try:
+        c = _lab_asyncify(src)
+        r = eval(c, _lab_ns)
+        if _inspect.iscoroutine(r):
+            await r
+    except SystemExit:
+        pass
+    except BaseException:
+        _lab_print_exc()
+    sys.stdout.flush(); sys.stderr.flush()

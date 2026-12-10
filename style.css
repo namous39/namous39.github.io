@@ -109,3 +109,5 @@ footer .fine{font-size:.78rem;margin-top:.3rem}
 .lab-ex.done{background:#f0fdf4;border-color:#86efac}
 .lab-ch{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}
 .lab-tick{color:#16a34a}
+.game{margin:1rem 0}.game .lab-termwrap{height:460px}
+.game-src pre{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:10px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin-top:.6rem}
