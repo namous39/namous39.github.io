@@ -91,6 +91,9 @@ class _LabAsyncify(ast.NodeTransformer):
         self.names = names
     def visit_Call(self, node):
         self.generic_visit(node)
+        if _lab_is_sleep(node):
+            new = ast.Call(func=ast.Name(id="_lab_sleep", ctx=ast.Load()), args=node.args, keywords=node.keywords)
+            return ast.copy_location(ast.Await(value=new), node)
         if isinstance(node.func, ast.Name) and node.func.id in self.names:
             return ast.copy_location(ast.Await(value=node), node)
         return node
@@ -102,6 +105,11 @@ class _LabAsyncify(ast.NodeTransformer):
                                        type_comment=node.type_comment, **({"type_params": node.type_params} if hasattr(node, "type_params") else {}))
             return ast.copy_location(new, node)
         return node
+def _lab_is_sleep(n):
+    # time.sleep(...) or sleep(...) after "from time import sleep"
+    f = n.func
+    return (isinstance(f, ast.Attribute) and f.attr == "sleep" and isinstance(f.value, ast.Name) and f.value.id == "time") or \
+           (isinstance(f, ast.Name) and f.id == "sleep")
 def _lab_asyncify(src):
     tree = ast.parse(src, "<editor>")
     funcs = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]
@@ -113,10 +121,14 @@ def _lab_asyncify(src):
             if f.name in names:
                 continue
             for n in ast.walk(f):
-                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in names:
+                if isinstance(n, ast.Call) and (_lab_is_sleep(n) or (isinstance(n.func, ast.Name) and n.func.id in names)):
                     names.add(f.name); changed = True; break
     tree = ast.fix_missing_locations(_LabAsyncify(names).visit(tree))
     return compile(tree, "<editor>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+async def _lab_sleep(secs=0):
+    import asyncio
+    sys.stdout.flush()
+    await asyncio.sleep(min(float(secs), 5))
 async def _lab_ainput(prompt=""):
     import js
     sys.stdout.write(str(prompt)); sys.stdout.flush()
@@ -126,7 +138,7 @@ async def _lab_ainput(prompt=""):
     return v
 async def _lab_play(src):
     global _lab_ns, _lab_console
-    _lab_ns = {"__name__": "__main__", "input": _lab_ainput}
+    _lab_ns = {"__name__": "__main__", "input": _lab_ainput, "_lab_sleep": _lab_sleep}
     _lab_console = _code.InteractiveConsole(_lab_ns)
     try:
         c = _lab_asyncify(src)
