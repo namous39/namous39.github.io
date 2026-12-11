@@ -18,10 +18,11 @@
         const t = seg.trim(); let cls = "g-story";
         if (/^Story:/.test(t)) cls = "g-title";
         else if (/[\u2800-\u28ff]/.test(t)) cls = "g-banner";
-        else if (/^(Welcome|Leeland|The word was)/.test(t)) cls = "g-title";
+        else if (/^(Welcome|꧁?[Ll]eeland|The word was)/.test(t)) cls = "g-title";
         else if (/DOES exist|^Good guess|in a row|shows up/.test(t)) cls = "g-yes";
         else if (/^No good|Better luck/.test(t)) cls = "g-no";
-        else if (/^[\s+|O\/\\=-]+$/.test(t) && /[|=+O]/.test(t)) cls = "g-art";
+        else if (/^[\s+|O()_\/\\=-]+$/.test(t) && /[|=+O()\/\\]/.test(t)) cls = "g-art";
+        else if (/𒄆/.test(t)) cls = "g-word";
         else if (/^❤/.test(t)) cls = "g-trials";
         else if (/^([a-z_]\s)+[a-z_]$/.test(t)) cls = "g-word";
         else if (/YOU\s+WIN|You got it|lives!|^[a-z]+!$|Thanks for playing|[🎆🎇]|^\s*\*/.test(t)) cls = "g-win";
