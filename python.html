@@ -124,7 +124,7 @@ def get_guess():
 get_guess()
 </pre></details>
 <h3>Leeland's Hangman</h3>
-<p>A classic, with a twist of attitude. Guess the word one lower-case letter at a time before the stick figure is finished. You get 10 wrong guesses, and the game cheers your streaks and roasts your misses.</p>
+<p>Pick Easy, Medium, or Hard, then guess the word one lower-case letter at a time before the stick figure is finished. Leeland packed in 300 words, from "map" to "constellation", and you get 10 wrong guesses. Stick around for the drumroll at the end.</p>
 <div class="game" data-src="hangman-game.py">
   <div class="lab-bar lab-bar-dark"><strong>Leeland's Hangman</strong><span class="lab-spacer"></span><span class="game-status lab-status">Press Play</span>
     <button class="game-play lab-btn lab-go">&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
@@ -136,149 +136,187 @@ get_guess()
 <details class="unit game-src"><summary>See the Python code</summary><pre>import time
 import random
 
-BANNER = &quot;&quot;&quot;⣰⣾⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣾⣿⣾⣾⣾⣿⣶⣶⣶⣶⣤⣦⣤⣦⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶
-⣸⣿⡀⠂⣸⡇⡀⠂⣸⡿⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡈⠋⡉⢻⣿⡋⣩⡏⡉⠋⡉⠋⡉⠋⡉⠋⡉⠋⡉⢻⣿⣿
-⣸⣿⡄⠂⣾⡃⡀⠂⣼⡇⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⣲⣾⣷⣦⠂⡀⠂⡀⢺⣿⣶⣿⡇⡀⠂⡀⠂⣀⡂⡀⠂⡀⠂⣤⣺⣿⣿
-⡸⣿⡆⠂⣿⠃⡀⠂⣿⠃⣀⣂⡀⣶⡆⠂⡀⣺⣿⠂⣀⣿⡃⠊⣿⡆⡀⠂⣠⣿⣿⢺⣿⡇⡀⣲⣦⢺⣿⡇⡀⠂⡀⢢⣿⢻⣿⣿
-⡀⣿⡀⢲⣿⠂⡀⢺⡿⠂⣼⣿⡀⣿⡇⠂⡀⣿⡏⠂⣼⠃⡀⠂⡘⠃⡀⠂⣾⢻⡟⣾⣿⡇⣀⣿⣿⢺⡿⣧⡀⠂⡀⢺⡏⢺⣿⣿
-⣸⣿⡀⢺⣧⣦⣤⣾⡇⢺⣿⣿⡀⣿⣿⣆⡀⣿⡇⢲⣿⠂⡀⠂⡀⠂⡀⢺⣿⢺⣧⣿⣾⡇⣼⣿⣿⢺⣇⢻⣆⠂⡀⢺⡇⢺⣿⡟
-⣸⣿⡀⣾⡋⠋⡀⣿⡆⣺⣇⣿⣦⢻⡿⣿⡄⣿⡀⢺⣿⠂⡾⠛⣿⠛⡛⣻⡏⣿⣿⡏⣾⣧⣿⣟⣿⡾⣿⡂⣿⡆⡀⣺⡇⢺⣿⡇
-⣼⣿⡀⣿⡀⠂⡀⣿⣇⣿⡿⠻⣷⠺⣿⠻⣧⣿⡀⠚⣿⣂⣀⣺⣿⠂⣀⣿⡀⣿⡿⠃⣾⣿⣿⠛⣻⡇⣿⡇⡈⢿⣄⣿⡀⢺⣿⡇
-⣾⣿⡀⣿⡀⠂⡀⣿⣿⡿⡀⠂⣿⡆⣿⡂⣻⣿⡀⠂⡘⠻⡿⠟⡁⠂⣸⡏⡀⠊⡀⠂⣿⣿⡿⠂⡘⣿⣸⣧⡀⠊⣿⣿⡀⣺⣿⡇
-⣺⣿⣀⣻⣀⣂⣀⣋⣈⣃⡀⠂⡘⠃⣈⣃⣀⣋⣀⣂⣀⣂⣀⣂⣀⣂⣛⣃⣀⣂⣀⣢⣤⣮⣤⣦⣤⣻⣿⣋⣀⣂⣈⣛⣠⣿⣿⠃
-⣾⣿⣿⣿⡿⠿⡿⣿⣿⣿⣿⠿⡿⠿⡿⠻⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡛⠛⡛⠛⡛⠛⡛⠛⡛⠛⡛⠻⡿⠿⡿⠿⣿⠇&quot;&quot;&quot;
-
-WORDS = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;computer&quot;, &quot;python&quot;, &quot;keyboard&quot;, &quot;mountain&quot;,
-         &quot;river&quot;, &quot;ocean&quot;, &quot;forest&quot;, &quot;sunshine&quot;, &quot;moon&quot;, &quot;star&quot;, &quot;cloud&quot;, &quot;thunder&quot;,
-         &quot;happy&quot;, &quot;creative&quot;, &quot;adventure&quot;, &quot;mystery&quot;, &quot;freedom&quot;, &quot;wonder&quot;, &quot;beautiful&quot;,
-         &quot;curious&quot;, &quot;journey&quot;, &quot;dream&quot;, &quot;code&quot;]
-
-MAX_GUESSES = 10
-
-GOOD = [&quot;🎯 Nailed it!&quot;, &quot;🔥 You&#x27;re on fire!&quot;, &quot;😎 Too easy.&quot;, &quot;✨ Ooh, shiny letter!&quot;,
-        &quot;🧠 Big brain move.&quot;, &quot;👏 The crowd goes wild!&quot;, &quot;🍀 Lucky guess... or skill?&quot;]
-BAD = [&quot;💀 Ouch. That one hurt.&quot;, &quot;😬 Yikes, nope.&quot;, &quot;🪦 The rope gets tighter...&quot;,
-       &quot;🙈 Not even close.&quot;, &quot;🐌 The hangman is getting closer...&quot;, &quot;😱 Noooo!&quot;,
-       &quot;🤡 Swing and a miss!&quot;]
-
-
-def clear():
-    print(&quot;\033c&quot;, end=&quot;&quot;)          # clears the screen
-
-
 def greeting():
     print(&quot;Welcome To....&quot;)
     time.sleep(1)
-    print(&quot;Leeland&#x27;s HANGMAN&quot;)
+    print(&quot;꧁leeland&#x27;s HANGMAN꧂&quot;)
+    print(&quot; &quot;)
     time.sleep(1)
-    print(BANNER)
-
-
-def draw(wrong):
-    # Draws one more piece of the hangman for each wrong guess (10 pieces)
-    def part(n, s):
-        return s if wrong &gt;= n else &quot; &quot; * len(s)
-    print(&quot;  &quot; + part(3, &quot;+---+&quot;))
-    print(&quot;  &quot; + part(4, &quot;|&quot;) + &quot;   &quot; + part(2, &quot;|&quot;))
-    print(&quot;  &quot; + part(5, &quot;O&quot;) + &quot;   &quot; + part(2, &quot;|&quot;))
-    print(&quot; &quot; + part(7, &quot;/&quot;) + part(6, &quot;|&quot;) + part(8, &quot;\\&quot;) + &quot;  &quot; + part(2, &quot;|&quot;))
-    print(&quot; &quot; + part(9, &quot;/&quot;) + &quot; &quot; + part(10, &quot;\\&quot;) + &quot;  &quot; + part(2, &quot;|&quot;))
-    print(&quot;      &quot; + part(2, &quot;|&quot;))
-    print(part(1, &quot;=========&quot;))
-
-
-def show(secret_word, guessed):
-    return &quot; &quot;.join(ch if ch in guessed else &quot;_&quot; for ch in secret_word)
-
-
-def mood(left):
-    # The little guy gets more nervous as guesses run out
-    if left &gt;= 7:
-        return &quot;🙂 Feeling good.&quot;
-    if left &gt;= 4:
-        return &quot;😟 Getting a little nervous...&quot;
-    if left &gt;= 2:
-        return &quot;😰 Sweating bullets!&quot;
-    return &quot;🚨 LAST CHANCE! Choose wisely!&quot;
-
-
-def celebrate():
-    for frame in (&quot;   *    .   *   &quot;, &quot; .  🎆   *  🎇 . &quot;, &quot;🎉  YOU  WIN!  🎉&quot;):
-        clear()
-        print(frame)
-        time.sleep(0.4)
-
-
-def get_guess(guessed):
-    while True:
-        guess = input(&quot;enter a letter: &quot;)
-        if len(guess) != 1:
-            print(&quot;Needs to be 1 letter&quot;)
-        elif not (guess.isalpha() and guess.islower()):
-            print(&quot;Needs to be a lowercase letter&quot;)
-        elif guess in guessed:
-            print(&quot;You already guessed &#x27;&quot; + guess + &quot;&#x27;&quot;)
-        else:
-            return guess
-
-
-def drumroll(secret_word):
-    for i in range(3):
-        for frame in (&quot;  / _ &quot;, &quot;  _ \\ &quot;):
-            clear()
-            print(&quot;The word was...&quot;)
-            print(frame)
-            time.sleep(0.5)
+    print(&quot;⣰⣾⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣾⣿⣾⣾⣾⣿⣶⣶⣶⣶⣤⣦⣤⣦⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶&quot;)
+    print(&quot;⣸⣿⡀⠂⣸⡇⡀⠂⣸⡿⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡈⠋⡉⢻⣿⡋⣩⡏⡉⠋⡉⠋⡉⠋⡉⠋⡉⠋⡉⢻⣿⣿&quot;)
+    time.sleep(1)
+    print(&quot;⣸⣿⡄⠂⣾⡃⡀⠂⣼⡇⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⣲⣾⣷⣦⠂⡀⠂⡀⢺⣿⣶⣿⡇⡀⠂⡀⠂⣀⡂⡀⠂⡀⠂⣤⣺⣿⣿&quot;)
+    print(&quot;⡸⣿⡆⠂⣿⠃⡀⠂⣿⠃⣀⣂⡀⣶⡆⠂⡀⣺⣿⠂⣀⣿⡃⠊⣿⡆⡀⠂⣠⣿⣿⢺⣿⡇⡀⣲⣦⢺⣿⡇⡀⠂⡀⢢⣿⢻⣿⣿&quot;)
+    time.sleep(1)
+    print(&quot;⡀⣿⡀⢲⣿⠂⡀⢺⡿⠂⣼⣿⡀⣿⡇⠂⡀⣿⡏⠂⣼⠃⡀⠂⡘⠃⡀⠂⣾⢻⡟⣾⣿⡇⣀⣿⣿⢺⡿⣧⡀⠂⡀⢺⡏⢺⣿⣿&quot;)
+    print(&quot;⣸⣿⡀⢺⣧⣦⣤⣾⡇⢺⣿⣿⡀⣿⣿⣆⡀⣿⡇⢲⣿⠂⡀⠂⡀⠂⡀⢺⣿⢺⣧⣿⣾⡇⣼⣿⣿⢺⣇⢻⣆⠂⡀⢺⡇⢺⣿⡟&quot;)
+    time.sleep(1)
+    print(&quot;⣸⣿⡀⣾⡋⠋⡀⣿⡆⣺⣇⣿⣦⢻⡿⣿⡄⣿⡀⢺⣿⠂⡾⠛⣿⠛⡛⣻⡏⣿⣿⡏⣾⣧⣿⣟⣿⡾⣿⡂⣿⡆⡀⣺⡇⢺⣿⡇&quot;)
+    print(&quot;⣼⣿⡀⣿⡀⠂⡀⣿⣇⣿⡿⠻⣷⠺⣿⠻⣧⣿⡀⠚⣿⣂⣀⣺⣿⠂⣀⣿⡀⣿⡿⠃⣾⣿⣿⠛⣻⡇⣿⡇⡈⢿⣄⣿⡀⢺⣿⡇&quot;)
+    time.sleep(1)
+    print(&quot;⣾⣿⡀⣿⡀⠂⡀⣿⣿⡿⡀⠂⣿⡆⣿⡂⣻⣿⡀⠂⡘⠻⡿⠟⡁⠂⣸⡏⡀⠊⡀⠂⣿⣿⡿⠂⡘⣿⣸⣧⡀⠊⣿⣿⡀⣺⣿⡇&quot;)
+    print(&quot;⣺⣿⣀⣻⣀⣂⣀⣋⣈⣃⡀⠂⡘⠃⣈⣃⣀⣋⣀⣂⣀⣂⣀⣂⣀⣂⣛⣃⣀⣂⣀⣢⣤⣮⣤⣦⣤⣻⣿⣋⣀⣂⣈⣛⣠⣿⣿⠃&quot;)
+    print(&quot;⣾⣿⣿⣿⡿⠿⡿⣿⣿⣿⣿⠿⡿⠿⡿⠻⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡛⠛⡛⠛⡛⠛⡛⠛⡛⠛⡛⠻⡿⠿⡿⠿⣿⠇&quot;)
+    time.sleep(1)
+    
+def drumroll():
+    for i in range(5):
+        print(&quot;The word was...&quot;)
+        print(r&quot;  / _ &quot;)
+        time.sleep(1)
+        print(&#x27;\033c&#x27;)
+        print(&quot;The word was...&quot;)
+        print(r&quot;  _ \ &quot;)
+        time.sleep(1)
+        print(&#x27;\033c&#x27;)
     print(secret_word + &quot;!&quot;)
     time.sleep(1)
-    print(&quot;Thanks for playing! 👋&quot;)
+    print(&quot;Thanks for playing!&quot;)
+
+words = [
+     &quot;map&quot;, &quot;moon&quot;, &quot;star&quot;, &quot;code&quot;, &quot;crab&quot;, &quot;seal&quot;, &quot;plum&quot;, &quot;harp&quot;, &quot;echo&quot;, &quot;onion&quot;,
+    &quot;fox&quot;, &quot;apple&quot;, &quot;panda&quot;, &quot;cello&quot;, &quot;armor&quot;, &quot;banana&quot;, &quot;pepper&quot;, &quot;ocean&quot;, &quot;cloud&quot;, &quot;dream&quot;,
+    &quot;tiger&quot;, &quot;polar&quot;, &quot;mango&quot;, &quot;peach&quot;, &quot;piano&quot;, &quot;flute&quot;, &quot;drums&quot;, &quot;tempo&quot;, &quot;comet&quot;, &quot;orbit&quot;,
+    &quot;pearl&quot;, &quot;tomato&quot;, &quot;potato&quot;, &quot;cosmos&quot;, &quot;museum&quot;, &quot;wolf&quot;, &quot;ruby&quot;, &quot;wand&quot;, &quot;myth&quot;, &quot;turtle&quot;,
+    &quot;rabbit&quot;, &quot;carrot&quot;, &quot;meteor&quot;, &quot;desert&quot;, &quot;lagoon&quot;, &quot;copper&quot;, &quot;palace&quot;, &quot;camera&quot;, &quot;potion&quot;, &quot;riddle&quot;,
+    &quot;secret&quot;, &quot;legend&quot;, &quot;create&quot;, &quot;river&quot;, &quot;happy&quot;, &quot;koala&quot;, &quot;ninja&quot;, &quot;papaya&quot;, &quot;kiwi&quot;, &quot;orange&quot;,
+    &quot;forest&quot;, &quot;garlic&quot;, &quot;guitar&quot;, &quot;planet&quot;, &quot;nebula&quot;, &quot;island&quot;, &quot;tundra&quot;, &quot;golden&quot;, &quot;marble&quot;, &quot;castle&quot;,
+    &quot;bridge&quot;, &quot;garden&quot;, &quot;pencil&quot;, &quot;mosaic&quot;, &quot;dragon&quot;, &quot;pirate&quot;, &quot;shield&quot;, &quot;mirage&quot;, &quot;enigma&quot;, &quot;cheetah&quot;,
+    &quot;raccoon&quot;, &quot;coconut&quot;, &quot;cabbage&quot;, &quot;lettuce&quot;, &quot;prairie&quot;, &quot;theater&quot;, &quot;tractor&quot;, &quot;griffin&quot;, &quot;succeed&quot;, &quot;circuit&quot;,
+    &quot;zebra&quot;, &quot;shark&quot;, &quot;whale&quot;, &quot;topaz&quot;, &quot;crown&quot;, &quot;server&quot;, &quot;freedom&quot;, &quot;curious&quot;, &quot;giraffe&quot;, &quot;penguin&quot;,
+    &quot;octopus&quot;, &quot;trumpet&quot;, &quot;concert&quot;, &quot;eclipse&quot;, &quot;tornado&quot;, &quot;diamond&quot;, &quot;emerald&quot;, &quot;scooter&quot;, &quot;compass&quot;, &quot;lantern&quot;,
+    &quot;origami&quot;, &quot;unicorn&quot;, &quot;samurai&quot;, &quot;dungeon&quot;, &quot;scepter&quot;, &quot;inspire&quot;, &quot;imagine&quot;, &quot;persist&quot;, &quot;monitor&quot;, &quot;printer&quot;,
+    &quot;scanner&quot;, &quot;charger&quot;, &quot;caramel&quot;, &quot;hedgehog&quot;, &quot;internet&quot;, &quot;coyote&quot;, &quot;cherry&quot;, &quot;violin&quot;, &quot;rhythm&quot;, &quot;canyon&quot;,
+    &quot;canvas&quot;, &quot;invent&quot;, &quot;memory&quot;, &quot;savanna&quot;, &quot;thunder&quot;, &quot;dolphin&quot;, &quot;leopard&quot;, &quot;ostrich&quot;, &quot;lobster&quot;, &quot;hamster&quot;,
+    &quot;apricot&quot;, &quot;spinach&quot;, &quot;tsunami&quot;, &quot;glacier&quot;, &quot;granite&quot;, &quot;stadium&quot;, &quot;courage&quot;, &quot;triumph&quot;, &quot;sunshine&quot;, &quot;tortoise&quot;,
+    &quot;seahorse&quot;, &quot;broccoli&quot;, &quot;cucumber&quot;, &quot;mushroom&quot;, &quot;electric&quot;, &quot;titanium&quot;, &quot;fortress&quot;, &quot;monument&quot;, &quot;carriage&quot;, &quot;passport&quot;,
+    &quot;treasure&quot;, &quot;illusion&quot;, &quot;database&quot;, &quot;cinnamon&quot;, &quot;python&quot;, &quot;wonder&quot;, &quot;walrus&quot;, &quot;melody&quot;, &quot;rocket&quot;, &quot;jungle&quot;,
+    &quot;silver&quot;, &quot;bronze&quot;, &quot;sketch&quot;, &quot;knight&quot;, &quot;shadow&quot;, &quot;wisdom&quot;, &quot;avocado&quot;, &quot;believe&quot;, &quot;vanilla&quot;, &quot;mountain&quot;,
+    &quot;elephant&quot;, &quot;starfish&quot;, &quot;eggplant&quot;, &quot;acoustic&quot;, &quot;sapphire&quot;, &quot;obsidian&quot;, &quot;fountain&quot;, &quot;airplane&quot;, &quot;sailboat&quot;, &quot;umbrella&quot;,
+    &quot;suitcase&quot;, &quot;patience&quot;, &quot;function&quot;, &quot;pineapple&quot;, &quot;satellite&quot;, &quot;processor&quot;, &quot;peacock&quot;, &quot;pumpkin&quot;, &quot;horizon&quot;, &quot;volcano&quot;,
+    &quot;library&quot;, &quot;gallery&quot;, &quot;bicycle&quot;, &quot;pottery&quot;, &quot;explore&quot;, &quot;achieve&quot;, &quot;speaker&quot;, &quot;battery&quot;, &quot;browser&quot;, &quot;galaxy&quot;,
+    &quot;valley&quot;, &quot;viking&quot;, &quot;computer&quot;, &quot;flamingo&quot;, &quot;clarinet&quot;, &quot;asteroid&quot;, &quot;platinum&quot;, &quot;crocodile&quot;, &quot;alligator&quot;, &quot;telescope&quot;,
+    &quot;astronaut&quot;, &quot;spaceship&quot;, &quot;sandstone&quot;, &quot;headphone&quot;, &quot;chocolate&quot;, &quot;harmony&quot;, &quot;crystal&quot;, &quot;pyramid&quot;, &quot;balcony&quot;, &quot;phoenix&quot;,
+    &quot;whisper&quot;, &quot;justice&quot;, &quot;honesty&quot;, &quot;kangaroo&quot;, &quot;zucchini&quot;, &quot;windmill&quot;, &quot;notebook&quot;, &quot;kindness&quot;, &quot;hardware&quot;, &quot;quartz&quot;,
+    &quot;wizard&quot;, &quot;beautiful&quot;, &quot;chameleon&quot;, &quot;orchestra&quot;, &quot;hurricane&quot;, &quot;peninsula&quot;, &quot;limestone&quot;, &quot;cathedral&quot;, &quot;sculpture&quot;, &quot;peppermint&quot;,
+    &quot;creative&quot;, &quot;squirrel&quot;, &quot;universe&quot;, &quot;amethyst&quot;, &quot;pavilion&quot;, &quot;tapestry&quot;, &quot;serenity&quot;, &quot;variable&quot;, &quot;blueberry&quot;, &quot;mystery&quot;,
+    &quot;backpack&quot;, &quot;submarine&quot;, &quot;algorithm&quot;, &quot;flashlight&quot;, &quot;discover&quot;, &quot;software&quot;, &quot;raspberry&quot;, &quot;avalanche&quot;, &quot;waterfall&quot;, &quot;spellbook&quot;,
+    &quot;journey&quot;, &quot;gravity&quot;, &quot;victory&quot;, &quot;network&quot;, &quot;microphone&quot;, &quot;atmosphere&quot;, &quot;lighthouse&quot;, &quot;helicopter&quot;, &quot;adventure&quot;, &quot;butterfly&quot;,
+    &quot;saxophone&quot;, &quot;courtyard&quot;, &quot;symphony&quot;, &quot;blizzard&quot;, &quot;grizzly&quot;, &quot;binoculars&quot;, &quot;paintbrush&quot;, &quot;supernova&quot;, &quot;labyrinth&quot;, &quot;motorcycle&quot;,
+    &quot;locomotive&quot;, &quot;keyboard&quot;, &quot;archipelago&quot;, &quot;watermelon&quot;, &quot;jellyfish&quot;, &quot;constellation&quot;, &quot;strawberry&quot;, &quot;blackberry&quot;, &quot;earthquake&quot;, &quot;skyscraper&quot;
+
+]
+
+greeting()
+dif = input(&quot;Easy Medium or Hard? enter the first letter of the word: &quot;).strip().lower()
+
+if dif == &quot;e&quot;:
+    print(&quot;You&#x27;ve selected Easy mode&quot;)
+    randomnumb = random.randint(0,99)
+elif dif == &quot;m&quot;:
+    print(&quot;You&#x27;ve selected Medium mode&quot;)
+    randomnumb = random.randint(100,199)
+elif dif == &quot;h&quot;:
+    print(&quot;You&#x27;ve selected Hard mode&quot;)
+    randomnumb = random.randint(200,299)
+else:
+    print(&quot;You&#x27;ve selected easy mode&quot;)
+    randomnumb = random.randint(0,99)
+    
+secret_word = words[randomnumb]
+
+guesses = 10
+blanklist = []
+
+for letter in secret_word:
+  blanklist.append(&quot;𒄆&quot;)
+
+blankword = &quot;&quot;.join(blanklist)
 
 
-def play():
-    secret_word = random.choice(WORDS)
-    guessed = set()
-    wrong = 0
-    streak = 0
-    greeting()
-    print(&quot;\nI&#x27;m thinking of a word with &quot; + str(len(secret_word)) + &quot; letters. Save the stick figure! 🕴️&quot;)
-
-    while wrong &lt; MAX_GUESSES and not set(secret_word) &lt;= guessed:
-        left = MAX_GUESSES - wrong
-        print(&quot;\n&quot; + show(secret_word, guessed))
-        print(&quot;❤️&quot; * left + &quot;  &quot; + mood(left))
-        letter = get_guess(guessed)
-        guessed.add(letter)
-        clear()
-        if letter in secret_word:
-            streak += 1
-            hits = secret_word.count(letter)
-            print(&quot;Good guess! &quot; + random.choice(GOOD))
-            if hits &gt; 1:
-                print(&quot;&#x27;&quot; + letter + &quot;&#x27; shows up &quot; + str(hits) + &quot; times! 💥&quot;)
-            if streak &gt;= 3:
-                print(&quot;🔥 &quot; + str(streak) + &quot; in a row! Combo!&quot;)
-        else:
-            streak = 0
-            print(&quot;No good. &quot; + random.choice(BAD))
-            wrong += 1
-        draw(wrong)
-
-    time.sleep(1)
-    if wrong &lt; MAX_GUESSES:
-        celebrate()
-        print(&quot;\n&quot; + show(secret_word, guessed))
-        spare = MAX_GUESSES - wrong
-        print(&quot;You got it with &quot; + str(spare) + (&quot; guess&quot; if spare == 1 else &quot; guesses&quot;) + &quot; to spare! 🏆 The stick figure lives!&quot;)
+def get_guess():
+  while True:
+    guess = input(&quot;enter a letter: &quot;)
+    if guess.islower():
+      if len(guess) == 1:
+        return guess
+      else:
+        print(&quot;Needs to be 1 letter&quot;)
     else:
-        print(&quot;Better luck next time... 🪦 The stick figure did not make it.&quot;)
+      print(&quot;Needs to be lowercase&quot;)
+
+
+while guesses &gt; 0:
+    
+    print(blankword)
+    current_letter = get_guess()
+    print(&#x27;\033c&#x27;)
+
+    if current_letter in secret_word:
+        print(&quot;Good guess&quot;)
+        for index in range(len(secret_word)):
+            if secret_word[index] == current_letter:
+                blanklist[index] = current_letter
+                blankword = &quot;&quot;.join(blanklist)
+    else:
+        print(&quot;No good&quot;)
+        guesses = guesses - 1
+        
+        
+    if guesses == 9:
+        print(r&quot; ( ) &quot;)
+    if guesses == 8:
+        print(r&quot; ( ) &quot;)
+        print(r&quot;  |  &quot;)
+    if guesses == 7:
+        print(r&quot; ( ) &quot;)
+        print(r&quot;  |\ &quot;)
+    if guesses == 6:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+    if guesses == 5:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;  | &quot;)
+    if guesses == 4:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;/ |  &quot;)
+    if guesses == 3:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;/ | \ &quot;)
+    if guesses == 2:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;/ | \ &quot;)
+        print(r&quot; / \ &quot;)
+    if guesses == 1:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;/ | \ &quot;)
+        print(r&quot; / \ &quot;)
+        print(r&quot;/     &quot;)
+    if guesses == 0:
+        print(r&quot; ( ) &quot;)
+        print(r&quot; /|\ &quot;)
+        print(r&quot;/ | \ &quot;)
+        print(r&quot; / \ &quot;)
+        print(r&quot;/   \  &quot;)     
+        
+        
+    if blankword == secret_word:
+        print(&#x27;\033c&#x27;)
+        print(&quot;You got it&quot;)
         time.sleep(1)
-        drumroll(secret_word)
-        return
-    time.sleep(1)
-    print(&quot;Thanks for playing! 👋&quot;)
-
-
-play()
+        break
+        
+        
+if blankword != secret_word:
+    print(&quot;Better luck next time&quot;)
+    drumroll()
+if blankword == secret_word:
+    drumroll()
 </pre></details>
 <p class="note">Want to change a game? Copy its code into the <a href="csp-lab.html">Python Practice Lab</a>, or into Thonny or Colab, and make it your own: add words, give hints, or keep score.</p>
 <script src="game.js"></script>
