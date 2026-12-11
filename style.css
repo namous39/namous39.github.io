@@ -73,6 +73,13 @@ footer .fine{font-size:.78rem;margin-top:.3rem}
 .game .t-sys{color:#a5b4fc}
 @media (max-width:640px){.game .lab-term{font-size:18px}.game .lab-inputline,.game .lab-inputline input{font-size:20px}.game .lab-termwrap.game-wrap{height:520px}}
 .g-banner{color:#c084fc;line-height:1.05;font-size:.8em}.g-art{color:#fda4af;font-weight:700}
+.game{display:flex;flex-direction:column;height:calc(100vh - var(--hdr,64px) - 24px);height:calc(100dvh - var(--hdr,64px) - 24px);min-height:340px;max-height:780px;scroll-margin-top:calc(var(--hdr,64px) + 12px)}
+.game .lab-bar{flex:0 0 auto;flex-wrap:wrap;row-gap:.4rem}
+.game .lab-termwrap.game-wrap{flex:1 1 auto;height:auto;min-height:0}
+.game .lab-term{font-size:clamp(15px,1.15vw + 7px,22px);overflow-x:hidden}
+.game .lab-inputline,.game .lab-inputline input{font-size:clamp(16px,1.2vw + 8px,24px)}
+.game .g-banner{font-size:min(.8em,1.7vw)}
+@media (max-width:640px){.game .lab-bar-dark strong{font-size:1.1rem;width:100%}.game .lab-status{font-size:.8rem}.game .lab-spacer{display:none}.game .lab-btn{font-size:1rem;padding:.45rem .9rem}.game .lab-term{padding:.8rem}}
 
 .prose{max-width:820px;padding-top:2rem;padding-bottom:3rem;line-height:1.7}
 .prose h1{font-size:2rem;margin:1rem 0}.prose h2{margin:2.2rem 0 .8rem;font-size:1.45rem}.prose h3{margin:1.6rem 0 .5rem}

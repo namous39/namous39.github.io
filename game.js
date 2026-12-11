@@ -1,5 +1,9 @@
 // Plays a Python program in the browser with live input(): used on the Python course page.
 (function () {
+  // Keep each game window sized to the screen below the sticky header
+  const hdr = document.querySelector("header.site");
+  const setHdr = () => document.documentElement.style.setProperty("--hdr", (hdr ? hdr.offsetHeight : 0) + "px");
+  setHdr(); window.addEventListener("resize", setHdr);
   document.querySelectorAll(".game").forEach((box) => {
     const term = box.querySelector(".game-term"), line = box.querySelector(".game-line"), lp = box.querySelector(".game-prompt");
     const playBtn = box.querySelector(".game-play"), stopBtn = box.querySelector(".game-stop"), status = box.querySelector(".game-status");
@@ -50,10 +54,11 @@
       };
     }
     async function play() {
-      if (!worker) { want = true; boot(); return; }
+      if (!worker) { want = true; boot(); box.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       if (!ready || playing) return;
       if (!code) code = await (await fetch(src)).text();
       term.textContent = ""; playing = true; ui();
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
       worker.postMessage({ kind: "play", code, id: 1 });
     }
     function send() {
