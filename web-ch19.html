@@ -25,26 +25,26 @@ Computing)</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Explain how domain names, DNS, and web hosting work together to
-deliver your site to visitors.</li>
-<li>Compare ways of uploading a site, including FTP/SFTP and Git, and
+<li>Explain how domain names, DNS, and web hosting work together to get
+your site to visitors.</li>
+<li>Compare ways to upload a site, including FTP/SFTP and Git, and
 publish a site with GitHub Pages.</li>
 <li>Use basic Git commands to save, describe, and share versions of your
 work.</li>
-<li>Improve a page’s search visibility with titles, meta descriptions,
-headings, and alt text.</li>
+<li>Help people find a page in search results with good titles, meta
+descriptions, headings, and alt text.</li>
 <li>Describe how analytics collect data, and weigh the privacy
-trade-offs involved.</li>
-<li>Apply basic practices for page speed, HTTPS security, and
-copyright/licensing of your own work.</li>
+trade-offs.</li>
+<li>Use basic habits for page speed, HTTPS security, and copyright and
+licensing of your own work.</li>
 </ul>
 <h2 id="how-a-site-gets-online-domains-and-hosting">19.1 How a Site Gets
 Online: Domains and Hosting</h2>
-<p>So far your pages have lived on your own computer, opening as
+<p>So far, your pages have lived on your own computer, opening as
 <code>file:///...</code> in the browser. Nobody else can see them. To
-put them on the web, you need two things: a <strong>host</strong> (a
-computer that’s always online and serves your files) and an
-<strong>address</strong> that people can type to find it.</p>
+put them on the web, you need a <strong>host</strong> (a computer that’s
+always online and sends out your files) and an <strong>address</strong>
+people can type to find it.</p>
 <h3 id="what-happens-when-someone-visits-your-site">What happens when
 someone visits your site</h3>
 <pre class="text"><code> 1. You type  huskiesrobotics.org  into the browser
@@ -61,26 +61,26 @@ someone visits your site</h3>
                      |
  6. Browser assembles and displays the page</code></pre>
 <p>This is the <strong>Computing Systems and Networks</strong> big idea
-in action. Data travels across the internet in small
-<strong>packets</strong>, which may take different routes and get
-reassembled at the other end. Agreed-upon rules called
-<strong>protocols</strong> (like HTTP, TCP/IP, and DNS) make it possible
-for billions of different devices to cooperate.</p>
+in action. Data travels in small chunks called <strong>packets</strong>,
+which may take different routes and get put back together at the end.
+<strong>Protocols</strong>, agreed-upon rules like HTTP, TCP/IP, and
+DNS, let billions of different devices work together.</p>
 <h3 id="domain-names">Domain names</h3>
-<p>A <strong>domain name</strong> is a human-friendly address like
-<code>owatonna.k12.mn.us</code> or <code>example.com</code>. Computers
-really find each other with numeric <strong>IP addresses</strong>; the
-<strong>Domain Name System (DNS)</strong> works like the internet’s
-contacts app, translating names into numbers.</p>
+<p>A <strong>domain name</strong> is an easy-to-remember address like
+<code>owatonna.k12.mn.us</code> or <code>example.com</code>. But
+computers really find each other with number addresses called <strong>IP
+addresses</strong>. The <strong>Domain Name System (DNS)</strong> works
+like your phone’s contacts app: you pick a name, and it looks up the
+number.</p>
 <p>Parts of a domain:</p>
 <pre class="text"><code>   blog.huskiesrobotics.org
    ^    ^              ^
    |    |              +-- top-level domain (TLD): .org, .com, .edu, .us
    |    +----------------- domain name you register
    +---------------------- subdomain (you create these freely)</code></pre>
-<p>You don’t buy a domain forever; you <strong>register</strong> it,
-usually for a yearly fee (often around $10 to $20 for common endings)
-through a company called a <strong>registrar</strong>. Then you point
+<p>You don’t buy a domain forever. You <strong>register</strong> it
+through a company called a <strong>registrar</strong>, usually for a
+yearly fee (often around $10 to $20 for common endings). Then you point
 its DNS records at your host.</p>
 <h3 id="hosting-options">Hosting options</h3>
 <table>
@@ -100,7 +100,7 @@ its DNS records at your host.</p>
 <tr class="odd">
 <td>Static hosting (GitHub Pages, Netlify, Cloudflare Pages,
 Render)</td>
-<td>Serves HTML, CSS, JS, and images as-is</td>
+<td>Sends out HTML, CSS, JS, and images just as they are</td>
 <td>Portfolios, club sites, class projects; often free</td>
 </tr>
 <tr class="even">
@@ -110,40 +110,44 @@ Render)</td>
 </tr>
 <tr class="odd">
 <td>Cloud / virtual servers</td>
-<td>You rent a whole virtual machine</td>
+<td>You rent a whole virtual computer</td>
 <td>Apps with databases and custom software</td>
 </tr>
 </tbody>
 </table>
 <p>Everything you’ve built in this course is a <strong>static
-site</strong>: the server sends the same files to everyone. That makes
-free static hosting a perfect fit.</p>
+site</strong>: the server sends the same files to everyone. So free
+static hosting is a perfect fit.</p>
 <blockquote>
-<p><strong>Key idea:</strong> A domain name is the address; hosting is
-the building. DNS connects the two by translating names into IP
+<p><strong>Key idea:</strong> A domain name is the address. Hosting is
+the building. DNS connects the two by turning names into IP
 addresses.</p>
 </blockquote>
 <h2 id="version-control-with-git">19.2 Version Control with Git</h2>
-<p>Have you ever had files named <code>final.html</code>,
+<p>Ever had files named <code>final.html</code>,
 <code>final2.html</code>, and <code>final-REAL-this-time.html</code>?
-<strong>Version control</strong> solves that problem properly.</p>
+<strong>Version control</strong> tracks every version of your files and
+solves that problem for real.</p>
 <h3 id="what-git-does">What Git does</h3>
-<p><strong>Git</strong> is a version control system: it records
-snapshots of your project over time, so you can see what changed, when,
-and why, and go back if something breaks. Each snapshot is called a
-<strong>commit</strong>. A folder tracked by Git is called a
+<p><strong>Git</strong> is a version control system. It saves snapshots
+of your project over time, so you can see what changed, when, and why,
+and go back if something breaks. Each snapshot is a
+<strong>commit</strong>. A folder Git tracks is a
 <strong>repository</strong> (or “repo”).</p>
-<p><strong>GitHub</strong> is a website that hosts Git repositories
-online so you can back them up, share them, and collaborate. Git is the
-tool; GitHub is one place to store Git projects. (GitLab and Bitbucket
-are others.)</p>
+<p><strong>GitHub</strong> is a website that stores Git repositories
+online so you can back up, share, and work with others. Git is the tool;
+GitHub is one place to keep Git projects. (GitLab and Bitbucket are
+others.)</p>
 <h3 id="the-basic-workflow">The basic workflow</h3>
 <p>Git uses three areas:</p>
 <pre class="text"><code>  Working folder  --git add--&gt;  Staging area  --git commit--&gt;  Repository history
   (files you edit)              (changes you&#39;ve              (saved snapshots)
                                  chosen to save)</code></pre>
-<p>Here are the commands you’ll use most, run in a terminal inside your
-project folder:</p>
+<p>You edit files, <code>git add</code> puts chosen changes in a “ready
+to save” pile (the staging area), and <code>git commit</code> saves that
+pile as a snapshot.</p>
+<p>The most-used commands, typed in a terminal (a window for text
+commands) in your project folder:</p>
 <pre class="text"><code>git init                          # start tracking this folder (once per project)
 git status                        # what has changed?
 git add index.html styles.css     # stage specific files
@@ -154,17 +158,17 @@ git remote add origin https://github.com/yourname/club-site.git
 git push -u origin main           # upload commits to GitHub (first time)
 git push                          # upload new commits after that
 git pull                          # download changes from GitHub</code></pre>
-<p>The first time you use Git on a computer, tell it who you are so
-commits are labeled:</p>
+<p>(The text after <code>#</code> is a note; you don’t type it.) The
+first time you use Git on a computer, tell it who you are so commits are
+labeled:</p>
 <pre class="text"><code>git config --global user.name &quot;Your Name&quot;
 git config --global user.email &quot;you@example.com&quot;</code></pre>
-<p>If command lines feel intimidating at first, <strong>GitHub
-Desktop</strong> and the source control panel in <strong>VS
-Code</strong> do the same things with buttons. It still helps to
-understand what the buttons mean.</p>
+<p>If command lines feel scary, <strong>GitHub Desktop</strong> and the
+source control panel in <strong>VS Code</strong> do the same things with
+buttons. It still helps to know what the buttons mean.</p>
 <h3 id="writing-good-commit-messages">Writing good commit messages</h3>
-<p>A commit message tells future-you (and your teammates) what changed.
-Write it as a short command:</p>
+<p>A commit message tells future-you (and teammates) what changed. Write
+it as a short command:</p>
 <table>
 <thead>
 <tr class="header">
@@ -187,36 +191,36 @@ Write it as a short command:</p>
 </tr>
 </tbody>
 </table>
-<p>Commit often, in small logical chunks. A commit is a save point in a
-video game: the more save points you have, the less you lose when
-something goes wrong.</p>
+<p>Commit often, in small logical chunks. A commit is like a save point
+in a video game: the more you have, the less you lose when something
+goes wrong.</p>
 <h3 id="never-commit-secrets">Never commit secrets</h3>
 <p>Anything you push to a public GitHub repo can be seen by anyone, and
 it stays in the history even if you delete it later. Never commit
-passwords, API keys, or personal information like home addresses or
-phone numbers.</p>
+passwords, API keys (secret codes for online services), or personal info
+like home addresses or phone numbers.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Git saves snapshots (commits) of your
-project with messages explaining each change. Commit small and often,
-write clear messages, and keep secrets out of your repository.</p>
+project, each with a message explaining the change. Commit small and
+often, write clear messages, and keep secrets out of your
+repository.</p>
 </blockquote>
 <h2 id="uploading-and-publishing">19.3 Uploading and Publishing</h2>
 <h3 id="the-old-way-ftp-and-sftp">The old way: FTP and SFTP</h3>
-<p><strong>FTP</strong> (File Transfer Protocol) is a long-standing way
-to copy files from your computer to a server, often using a program like
-FileZilla. You connect with a hostname, username, and password, then
-drag files across. Plain FTP sends your password and files unencrypted,
-so if you use this method, choose <strong>SFTP</strong> (SSH File
-Transfer Protocol) instead, which encrypts everything.</p>
-<p>FTP-style uploading works, but it has problems: there’s no history,
-it’s easy to overwrite the wrong file, and teammates can accidentally
-erase each other’s work.</p>
+<p><strong>FTP</strong> (File Transfer Protocol) is an old way to copy
+files to a server, often with a program like FileZilla. You connect with
+a hostname, username, and password, then drag files over. Plain FTP
+doesn’t encrypt (scramble) your password or files, so snoopers could
+read them. If you use this method, pick <strong>SFTP</strong> (SSH File
+Transfer Protocol), which encrypts everything.</p>
+<p>FTP-style uploading works, but there’s no history, it’s easy to
+overwrite the wrong file, and teammates can accidentally erase each
+other’s work.</p>
 <h3 id="the-modern-way-deploying-from-git">The modern way: deploying
 from Git</h3>
 <p>Many hosts now <strong>deploy</strong> (publish) straight from a Git
-repository. You push commits to GitHub, and the host automatically
-updates the live site. Your history, backups, and publishing are all one
-workflow.</p>
+repository. You push commits to GitHub, and the live site updates
+automatically. History, backups, and publishing become one workflow.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -239,29 +243,29 @@ workflow.</p>
 <tr class="even">
 <td>Undo a bad change</td>
 <td>Re-upload old files (if you kept them)</td>
-<td>Revert to an earlier commit</td>
+<td>Go back to an earlier commit</td>
 </tr>
 <tr class="odd">
 <td>Teamwork</td>
 <td>Easy to overwrite others</td>
-<td>Changes are merged and tracked</td>
+<td>Changes are combined and tracked</td>
 </tr>
 <tr class="even">
 <td>Publishing step</td>
-<td>Manual drag and drop</td>
-<td>Automatic on push</td>
+<td>Drag and drop by hand</td>
+<td>Automatic when you push</td>
 </tr>
 </tbody>
 </table>
 <h3 id="worked-example-publishing-with-github-pages">Worked example:
 publishing with GitHub Pages</h3>
 <p><strong>GitHub Pages</strong> is a free static host built into
-GitHub. Here’s the full process for a simple site.</p>
-<p><strong>Step 1. Prepare your files.</strong> Your home page must be
+GitHub. Here’s the whole process for a simple site.</p>
+<p><strong>Step 1. Get your files ready.</strong> Your home page must be
 named <code>index.html</code> and sit at the top level of the folder.
 Use relative links (<code>href="about.html"</code>,
-<code>src="images/logo.png"</code>) rather than paths that point to your
-own computer (<code>C:\Users\...</code>).</p>
+<code>src="images/logo.png"</code>), not paths to your own computer
+(<code>C:\Users\...</code>).</p>
 <pre class="text"><code>club-site/
   index.html
   about.html
@@ -288,38 +292,44 @@ own computer (<code>C:\Users\...</code>).</p>
   &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p><strong>Step 2. Create a repository</strong> on GitHub (click
+<p><strong>Step 2. Create a repository</strong> on GitHub. Click
 <strong>New repository</strong>, give it a name like
-<code>club-site</code>, and make it public).</p>
-<p><strong>Step 3. Push your files</strong> using the Git commands from
-Section 19.2, or with GitHub Desktop, or by using the “uploading an
-existing file” link on the new repository’s page.</p>
+<code>club-site</code>, and make it public.</p>
+<p><strong>Step 3. Push your files</strong> with the Git commands from
+Section 19.2, GitHub Desktop, or the “uploading an existing file” link
+on the new repository’s page.</p>
 <p><strong>Step 4. Turn on Pages.</strong> In the repository, go to
 <strong>Settings</strong>, then <strong>Pages</strong>. Under “Build and
-deployment,” choose <strong>Deploy from a branch</strong>, select the
+deployment,” choose <strong>Deploy from a branch</strong>. Select the
 <code>main</code> branch and the <code>/ (root)</code> folder, and
 save.</p>
 <p><strong>Step 5. Wait a minute or two,</strong> then visit the address
 GitHub shows, which looks like:</p>
 <pre class="text"><code>https://yourusername.github.io/club-site/</code></pre>
-<p>From now on, each time you push a new commit to <code>main</code>,
-the live site updates automatically. GitHub Pages also lets you connect
-a custom domain you’ve registered, in the same Settings page.</p>
-<p><strong>Note for students:</strong> Check your school’s policy before
+<p>From now on, each push to <code>main</code> updates the live site
+automatically. You can also connect a custom domain on the same Settings
+page.</p>
+<blockquote>
+<p><strong>Try it:</strong> Once your site is live, change one word in
+the <code>&lt;h1&gt;</code>, then commit and push. Reload the live site
+after a minute. Did it update?</p>
+</blockquote>
+<p><strong>Note for students:</strong> Check your school’s rules before
 creating accounts or publishing. GitHub’s terms require users to be at
 least 13. Use your first name or a nickname, and leave out personal
 details like your address or class schedule.</p>
 <h3 id="before-you-publish-a-checklist">Before you publish: a
 checklist</h3>
 <ol type="1">
-<li>Every page has a unique <code>&lt;title&gt;</code>.</li>
+<li>Every page has its own unique <code>&lt;title&gt;</code>.</li>
 <li>All links and images work (click through everything).</li>
 <li>File names are lowercase with no spaces
-(<code>team-photo.jpg</code>, not <code>Team Photo.JPG</code>). Web
-servers are often case-sensitive.</li>
+(<code>team-photo.jpg</code>, not <code>Team Photo.JPG</code>). Servers
+often treat <code>Logo.png</code> and <code>logo.png</code> as different
+files.</li>
 <li>The HTML passes the W3C validator (validator.w3.org).</li>
 <li>The site works on a phone.</li>
-<li>No private information appears anywhere.</li>
+<li>No private information shows up anywhere.</li>
 </ol>
 <blockquote>
 <p><strong>Key idea:</strong> Publishing from Git keeps a full history
@@ -328,34 +338,31 @@ repository with an <code>index.html</code> into a free, live
 website.</p>
 </blockquote>
 <h2 id="getting-found-seo-basics">19.4 Getting Found: SEO Basics</h2>
-<p><strong>Search engine optimization (SEO)</strong> means making your
-pages easy for search engines to understand, so they show up when people
-search for what you offer. Good news: honest SEO is mostly the same as
-good HTML and good writing. There are no magic tricks, and “tricks”
-(like stuffing a page with repeated keywords) can get a site ranked
-<em>lower</em>.</p>
+<p><strong>Search engine optimization (SEO)</strong> means making pages
+easy for search engines to understand, so they show up when people
+search. Good news: honest SEO is mostly good HTML and good writing.
+There are no magic tricks, and “tricks” like stuffing in the same
+keyword over and over can get a site ranked <em>lower</em>.</p>
 <h3 id="the-title-element">The title element</h3>
 <p>The <code>&lt;title&gt;</code> is usually the clickable blue headline
-in search results, and it’s what appears on the browser tab and in
-bookmarks. Make it unique and descriptive, with the most specific
-information first:</p>
+in search results, and it shows on the browser tab and in bookmarks.
+Make it unique and descriptive, most specific information first:</p>
 <pre class="html"><code>&lt;title&gt;Spring Musical Tickets, Apr 16-18 | Owatonna High School Theater&lt;/title&gt;</code></pre>
-<p>Keep titles roughly under 60 characters so they don’t get cut off in
-results.</p>
+<p>Keep titles under about 60 characters so they don’t get cut off in
+search results.</p>
 <h3 id="the-meta-description">The meta description</h3>
-<p>The meta description is a short summary that search engines
-<em>may</em> show under your title. It doesn’t directly raise your
-ranking, but a clear one convinces people to click.</p>
+<p>The <strong>meta description</strong> is a short summary that search
+engines <em>may</em> show under your title. It doesn’t directly raise
+your ranking, but a clear one gets people to click.</p>
 <pre class="html"><code>&lt;meta name=&quot;description&quot;
       content=&quot;Get tickets for the OHS spring musical, April 16-18 in the Performing Arts Center. Adults $10, students $5.&quot;&gt;</code></pre>
-<p>Aim for about 150 to 160 characters, write it for humans, and make
-each page’s description different.</p>
+<p>Aim for about 150 to 160 characters. Write it for humans, and give
+each page its own description.</p>
 <h3 id="headings-and-content">Headings and content</h3>
-<p>Search engines use your headings to understand a page’s topics, just
-like screen readers do (Chapter 17). One clear <code>&lt;h1&gt;</code>,
-logical <code>&lt;h2&gt;</code>s, and plain language that uses the words
-your audience actually searches for (“tickets,” “tryouts,” “schedule”)
-all help.</p>
+<p>Search engines use headings to understand a page, just like screen
+readers do (Chapter 17). One clear <code>&lt;h1&gt;</code>, logical
+<code>&lt;h2&gt;</code>s, and the words your audience actually searches
+for (“tickets,” “tryouts,” “schedule”) all help.</p>
 <h3 id="alt-text-and-link-text">Alt text and link text</h3>
 <p>Search engines can’t see images, so they read <code>alt</code> text.
 Descriptive link text helps too:</p>
@@ -364,47 +371,44 @@ Descriptive link text helps too:</p>
 
 &lt;!-- Strong --&gt;
 &lt;a href=&quot;schedule.html&quot;&gt;2026-27 robotics competition schedule&lt;/a&gt;</code></pre>
-<p>Notice how SEO and accessibility keep agreeing. Writing for people
-who can’t see the page also helps a search engine that can’t see the
-page.</p>
+<p>SEO and accessibility keep agreeing. Writing for people who can’t see
+the page also helps a search engine that can’t see it.</p>
 <h3 id="other-helpful-basics">Other helpful basics</h3>
 <ul>
 <li>Use <code>&lt;html lang="en"&gt;</code> so search engines know the
-language.</li>
-<li>Readable URLs: <code>/clubs/robotics.html</code> beats
+page’s language.</li>
+<li>Use readable URLs: <code>/clubs/robotics.html</code> beats
 <code>/page?id=8832</code>.</li>
-<li>Fast, mobile-friendly pages rank better.</li>
-<li>Earn links from other sites by having useful content (a school site
-linking to your club page is valuable).</li>
+<li>Fast, phone-friendly pages rank better.</li>
+<li>Earn links from other sites with useful content (a school site
+linking to your club is valuable).</li>
 </ul>
 <blockquote>
-<p><strong>Key idea:</strong> Honest SEO is good HTML: unique titles,
-clear meta descriptions, logical headings, descriptive alt and link
-text, and fast mobile-friendly pages.</p>
+<p><strong>Key idea:</strong> Honest SEO is just good HTML: unique
+titles, clear meta descriptions, logical headings, useful alt and link
+text, and fast pages that work on phones.</p>
 </blockquote>
 <h2 id="analytics-privacy-speed-copyright-and-security">19.5 Analytics,
 Privacy, Speed, Copyright, and Security</h2>
 <h3 id="analytics-and-privacy">Analytics and privacy</h3>
 <p><strong>Web analytics</strong> tools count and describe visitors: how
-many came, which pages they viewed, what device they used, how they
-found the site. This data can help you make good decisions, like
-noticing most visitors are on phones, or that nobody finds the “Join”
-page.</p>
-<p>To collect this, analytics tools typically run a script on every page
-and may use <strong>cookies</strong> (small pieces of data stored in the
-browser) to recognize returning visitors. Some tools also share data
-with advertisers and track people across many websites. That raises real
+many came, which pages they viewed, what device they used, and how they
+found the site. This data helps you decide things, like noticing most
+visitors use phones, or nobody finds the “Join” page.</p>
+<p>To collect this, analytics tools usually run a script on every page
+and may use <strong>cookies</strong> (small bits of data saved in the
+browser) to recognize returning visitors. Some also share data with
+advertisers and track people across many sites. That raises real
 questions:</p>
 <ul>
-<li>Did visitors agree to be tracked? Many laws, such as the EU’s GDPR,
-require consent for certain tracking.</li>
-<li>Is the data really needed? Collecting less means less to
+<li>Did visitors agree to be tracked? Many laws, like the EU’s GDPR,
+require permission for some tracking.</li>
+<li>Do you really need the data? Collect less, and you have less to
 protect.</li>
-<li>Is anything personally identifiable being collected, especially from
-minors? In the U.S., COPPA puts rules on collecting data from children
-under 13.</li>
+<li>Does anything identify a person, especially a minor? In the U.S.,
+COPPA sets rules for collecting data from children under 13.</li>
 </ul>
-<p><strong>Privacy-friendly analytics</strong> tools (such as Plausible,
+<p><strong>Privacy-friendly analytics</strong> tools (like Plausible,
 GoatCounter, or Umami) count visits without cookies or personal
 profiles. For a class or club site, those, or no analytics at all, are
 often the right choice. This is a classic <strong>Impact of
@@ -413,12 +417,14 @@ Computing</strong> trade-off: useful data versus people’s privacy.</p>
 <p>Fast pages keep visitors. Many people give up on a page that takes
 more than a few seconds to load, especially on phones. Quick wins:</p>
 <ul>
-<li>Compress and resize images; use WebP/AVIF; lazy-load below the fold
-(Chapter 16).</li>
-<li>Use system fonts or limit web fonts to one or two weights.</li>
-<li>Avoid unnecessary scripts and huge libraries for small tasks.</li>
-<li>Link CSS in the <code>&lt;head&gt;</code>; add <code>defer</code> to
-scripts so they don’t block the page from appearing.</li>
+<li>Compress and resize images, use WebP/AVIF, and lazy-load below the
+fold (Chapter 16).</li>
+<li>Use system fonts, or limit web fonts to one or two weights.</li>
+<li>Skip scripts you don’t need and huge code libraries for small
+jobs.</li>
+<li>Link CSS in the <code>&lt;head&gt;</code>. If a page uses script
+files (code for interactive features, not covered in this course), add
+<code>defer</code> so they don’t block the page from showing.</li>
 </ul>
 <pre class="html"><code>&lt;head&gt;
   &lt;link rel=&quot;stylesheet&quot; href=&quot;css/styles.css&quot;&gt;
@@ -430,61 +436,62 @@ load”). It scores performance, accessibility, best practices, and SEO,
 and lists specific fixes.</p>
 <h3 id="copyright-and-licensing-your-own-work">Copyright and licensing
 your own work</h3>
-<p>The moment you create original work, including your code, writing,
-and photos, you automatically own its <strong>copyright</strong> in the
-U.S. and most countries. You don’t have to register anything. Others
-can’t legally copy it without permission, unless a legal exception like
-fair use applies.</p>
-<p>If you <em>want</em> others to reuse your work, you grant permission
+<p>The moment you create original work, like code, writing, or photos,
+you automatically own its <strong>copyright</strong> in the U.S. and
+most countries. No sign-up needed. Others can’t legally copy it without
+permission, unless an exception like fair use applies.</p>
+<p>If you <em>want</em> others to reuse your work, you give permission
 with a <strong>license</strong>:</p>
 <ul>
 <li><strong>Creative Commons</strong> licenses are popular for writing,
 images, and design. For example, <strong>CC BY 4.0</strong> lets anyone
 reuse your work as long as they give you credit.</li>
 <li><strong>Open-source licenses</strong> like the <strong>MIT
-License</strong> are common for code. To apply one on GitHub, add a file
-named <code>LICENSE</code> to your repository (GitHub’s “Add file” menu
-offers templates).</li>
+License</strong> are common for code. On GitHub, add a file named
+<code>LICENSE</code> to your repository (the “Add file” menu has
+templates).</li>
 </ul>
 <pre class="html"><code>&lt;footer&gt;
   &lt;p&gt;&amp;copy; 2026 Huskies Robotics.
      Text and photos licensed under
      &lt;a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;CC BY 4.0&lt;/a&gt;.&lt;/p&gt;
 &lt;/footer&gt;</code></pre>
-<p>The reverse matters too. Images you find through a search engine are
+<p>It works the other way too. Images from a search engine are
 <em>not</em> automatically free to use. Use your own photos, public
 domain images, or openly licensed images, and give credit as the license
-requires.</p>
+asks.</p>
 <h3 id="security-basics-https">Security basics: HTTPS</h3>
 <p><strong>HTTPS</strong> is HTTP with encryption (using a protocol
-called TLS). It scrambles data between the browser and the server so
+called TLS). It scrambles data between the browser and the server, so
 others on the network, like someone on the same public Wi-Fi, can’t read
-or change it. Browsers show a lock icon for HTTPS and warn people away
-from forms on plain HTTP pages. This uses <strong>public key
-encryption</strong>, a topic you’ll meet in AP CSP: the server shares a
-public key that anyone can use to start a secure connection, but only
-the server holds the matching private key.</p>
+or change it. Browsers show a lock icon for HTTPS and warn people about
+forms on plain HTTP pages.</p>
+<p>HTTPS uses <strong>public key encryption</strong>, which you’ll meet
+in AP CSP. The server shares a public key anyone can use to start a
+secure connection, but only the server holds the matching private
+key.</p>
 <p>Every site should use HTTPS, and it’s usually free. GitHub Pages
-provides it automatically; check the <strong>Enforce HTTPS</strong> box
-in Pages settings. Other hosts offer free certificates through services
-like Let’s Encrypt.</p>
+provides it; check the <strong>Enforce HTTPS</strong> box in Pages
+settings. Other hosts offer free certificates through services like
+Let’s Encrypt.</p>
 <p>A few more security habits:</p>
 <ul>
-<li>Use strong, unique passwords and turn on <strong>two-factor
-authentication</strong> for GitHub and your host.</li>
+<li>Use strong, unique passwords, and turn on <strong>two-factor
+authentication</strong> (a second check, like a code texted to you) for
+GitHub and your host.</li>
 <li>Keep secrets out of public repositories (Section 19.2).</li>
 <li>Link to other sites with full <code>https://</code> addresses.</li>
-<li>Be cautious about embedding scripts from unknown sources; any script
-you add runs with full access to your page.</li>
+<li>Be careful adding scripts from unknown sources; any script you add
+has full access to your page.</li>
 </ul>
-<p><strong>Accessibility check:</strong> Run Lighthouse’s accessibility
-audit, plus a manual keyboard test, as part of your publishing
-checklist. Automated tools catch only a portion of issues, so they’re a
-starting point, not a guarantee.</p>
+<p><strong>Accessibility check:</strong> Add Lighthouse’s accessibility
+audit and a keyboard-only test to your publishing checklist. Automatic
+tools catch only some problems, so they’re a starting point, not a
+guarantee.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Publishing is a responsibility. Respect
-visitors’ privacy, keep pages fast, protect connections with HTTPS, and
-know your rights and duties as a creator.</p>
+<p><strong>Key idea:</strong> Publishing comes with responsibility.
+Respect visitors’ privacy, keep pages fast, protect connections with
+HTTPS, and know your rights and duties as a creator.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -501,40 +508,39 @@ know your rights and duties as a creator.</p>
 <tbody>
 <tr class="odd">
 <td>Domain name</td>
-<td>A human-readable address for a website, such as example.com.</td>
+<td>An easy-to-read address for a website, such as example.com.</td>
 </tr>
 <tr class="even">
 <td>DNS</td>
-<td>The Domain Name System, which translates domain names into IP
+<td>The Domain Name System, which turns domain names into IP
 addresses.</td>
 </tr>
 <tr class="odd">
 <td>IP address</td>
-<td>A numeric address that identifies a device on a network.</td>
+<td>A number address that identifies a device on a network.</td>
 </tr>
 <tr class="even">
 <td>Web host</td>
-<td>A service that stores website files on servers that are always
+<td>A service that keeps website files on servers that are always
 connected to the internet.</td>
 </tr>
 <tr class="odd">
 <td>Static site</td>
-<td>A website made of fixed files sent to every visitor the same
-way.</td>
+<td>A website made of fixed files that are sent the same way to every
+visitor.</td>
 </tr>
 <tr class="even">
 <td>FTP / SFTP</td>
-<td>Protocols for transferring files to a server; SFTP encrypts the
-connection.</td>
+<td>Ways to copy files to a server; SFTP encrypts the connection.</td>
 </tr>
 <tr class="odd">
 <td>Git</td>
-<td>A version control system that records snapshots of a project over
+<td>A version control system that saves snapshots of a project over
 time.</td>
 </tr>
 <tr class="even">
 <td>Repository</td>
-<td>A project folder tracked by Git, including its full history.</td>
+<td>A project folder that Git tracks, including its full history.</td>
 </tr>
 <tr class="odd">
 <td>Commit</td>
@@ -543,7 +549,7 @@ change.</td>
 </tr>
 <tr class="even">
 <td>Deploy</td>
-<td>To publish a version of a site so it is live for visitors.</td>
+<td>To publish a version of a site so visitors can see it live.</td>
 </tr>
 <tr class="odd">
 <td>SEO</td>
@@ -553,7 +559,7 @@ understand and rank.</td>
 <tr class="even">
 <td>Meta description</td>
 <td>A short page summary in the HTML head that search results may
-display.</td>
+show.</td>
 </tr>
 <tr class="odd">
 <td>Web analytics</td>
@@ -562,12 +568,12 @@ display.</td>
 <tr class="even">
 <td>HTTPS</td>
 <td>The encrypted version of HTTP, which protects data traveling between
-browser and server.</td>
+the browser and the server.</td>
 </tr>
 <tr class="odd">
 <td>License</td>
-<td>A legal statement that grants others permission to use a creative
-work under certain conditions.</td>
+<td>A legal statement that lets others use a creative work under certain
+rules.</td>
 </tr>
 </tbody>
 </table>
@@ -576,15 +582,16 @@ work under certain conditions.</td>
 <li>What is the main job of DNS?
 <ul>
 <li>A. Storing website files</li>
-<li>B. Translating domain names into IP addresses</li>
+<li>B. Turning domain names into IP addresses</li>
 <li>C. Encrypting web traffic</li>
 <li>D. Ranking pages in search results</li>
 </ul></li>
 <li>Which statement about registering a domain is true?
 <ul>
 <li>A. You buy it once and own it forever</li>
-<li>B. It’s automatically included with every HTML file</li>
-<li>C. You register it through a registrar, usually renewing yearly</li>
+<li>B. It comes free with every HTML file</li>
+<li>C. You register it through a registrar, usually renewing every
+year</li>
 <li>D. Only schools and governments can register domains</li>
 </ul></li>
 <li>In Git, what does <code>git commit -m "Add footer"</code> do?
@@ -594,11 +601,11 @@ work under certain conditions.</td>
 <li>C. Deletes the footer</li>
 <li>D. Starts tracking a new folder</li>
 </ul></li>
-<li>Why is SFTP preferred over plain FTP?
+<li>Why is SFTP better than plain FTP?
 <ul>
 <li>A. SFTP is faster at drawing pages</li>
-<li>B. SFTP encrypts passwords and files during transfer</li>
-<li>C. SFTP automatically writes commit messages</li>
+<li>B. SFTP encrypts passwords and files while they’re being sent</li>
+<li>C. SFTP writes commit messages for you</li>
 <li>D. SFTP doesn’t need a server</li>
 </ul></li>
 <li>For GitHub Pages to show your home page at the site’s main address,
@@ -609,7 +616,7 @@ the home page file should be named:
 <li>C. <code>index.html</code></li>
 <li>D. <code>start.html</code></li>
 </ul></li>
-<li>Which is the strongest <code>&lt;title&gt;</code> for a page selling
+<li>Which is the best <code>&lt;title&gt;</code> for a page selling
 tickets to a school play?
 <ul>
 <li>A. <code>Home</code></li>
@@ -617,11 +624,11 @@ tickets to a school play?
 <li>C. <code>Tickets Tickets Tickets Cheap Tickets</code></li>
 <li>D. <code>Spring Musical Tickets, Apr 16-18 | OHS Theater</code></li>
 </ul></li>
-<li>You took an original photo of the school building and posted it on
-your site. Who holds its copyright?
+<li>You took your own photo of the school building and posted it on your
+site. Who owns its copyright?
 <ul>
 <li>A. Nobody, because it’s on the internet</li>
-<li>B. You, automatically, as the creator</li>
+<li>B. You, automatically, because you made it</li>
 <li>C. The school, because the building is theirs</li>
 <li>D. Your web host</li>
 </ul></li>
@@ -629,60 +636,58 @@ your site. Who holds its copyright?
 <ul>
 <li>A. Spelling errors in your HTML</li>
 <li>B. Slow image loading</li>
-<li>C. Others reading or changing data sent between browser and
-server</li>
-<li>D. Search engines indexing your site</li>
+<li>C. Other people reading or changing data sent between the browser
+and the server</li>
+<li>D. Search engines listing your site</li>
 </ul></li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Trace a request.</strong> Pick a website you visit often.
+<li><p><strong>Trace a request.</strong> Pick a site you visit often.
 Using the diagram in Section 19.1, write out each step that happens when
-you load it. Then open the Network tab in your browser’s developer
-tools, reload the page, and record how many requests were made and which
-file was the largest.</p></li>
-<li><p><strong>Git diary.</strong> Create a new project folder,
-initialize Git, and make at least five commits as you build a simple
-page (for example: add HTML skeleton, add navigation, add styles, add
-images, fix mobile layout). Each commit message must clearly describe
-one change. Submit a screenshot or copy of
-<code>git log --oneline</code>.</p></li>
-<li><p><strong>Go live.</strong> Publish a multi-page site (at least
-three pages with shared CSS and images) on GitHub Pages. Make sure every
-link works on the live site, HTTPS is enforced, and the site works on a
-phone. Submit the live URL.</p></li>
-<li><p><strong>SEO tune-up.</strong> For each page of your site, write a
-unique title (under 60 characters) and meta description (under 160
-characters), check the heading outline, and rewrite any “click here”
-links and weak alt text. Show a before-and-after table.</p></li>
+you load it. Then open your browser’s Network tab, reload, and record
+how many requests were made and which file was biggest.</p></li>
+<li><p><strong>Git diary.</strong> Make a new project folder and start
+Git. Make at least five commits while building a simple page (for
+example: add HTML skeleton, add navigation, add styles, add images, fix
+mobile layout). Each commit message must clearly describe one change.
+Turn in a screenshot or copy of <code>git log --oneline</code>.</p></li>
+<li><p><strong>Go live.</strong> Publish a site with at least three
+pages that share CSS and images on GitHub Pages. Make sure every link
+works on the live site, HTTPS is turned on, and the site works on a
+phone. Turn in the live URL.</p></li>
+<li><p><strong>SEO tune-up.</strong> Give each page a unique title
+(under 60 characters) and meta description (under 160). Check the
+heading outline. Rewrite “click here” links and weak alt text. Show a
+before-and-after table.</p></li>
 <li><p><strong>Speed audit.</strong> Run Lighthouse on your published
-site. Record the Performance, Accessibility, Best Practices, and SEO
-scores. Make at least three improvements, push them, run Lighthouse
-again, and explain what changed.</p></li>
-<li><p><strong>License and privacy statement.</strong> Choose a license
-for your site’s content (for example, CC BY 4.0) and for your code (for
-example, MIT). Add a <code>LICENSE</code> file and a footer credit. Then
-write a short, honest privacy note for your site’s About page explaining
-what data, if any, your site collects and why.</p></li>
+site. Write down the Performance, Accessibility, Best Practices, and SEO
+scores. Make at least three improvements and push them. Run Lighthouse
+again and explain what changed.</p></li>
+<li><p><strong>License and privacy statement.</strong> Pick a license
+for your content (for example, CC BY 4.0) and your code (for example,
+MIT). Add a <code>LICENSE</code> file and a footer credit. Then write a
+short, honest privacy note for your About page saying what data your
+site collects, if any, and why.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>B</strong> — DNS translates human-readable domain names into
-the numeric IP addresses computers use.</li>
+<li><strong>B</strong> — DNS turns easy-to-read domain names into the
+number IP addresses computers use.</li>
 <li><strong>C</strong> — Domains are registered through registrars,
-typically for a renewable yearly fee.</li>
+usually for a yearly fee you renew.</li>
 <li><strong>B</strong> — A commit saves a snapshot of staged changes in
-the local history; pushing is what uploads it.</li>
-<li><strong>B</strong> — SFTP encrypts the connection, protecting your
-login and files.</li>
-<li><strong>C</strong> — Web servers, including GitHub Pages, serve
+your local history; pushing is what uploads it.</li>
+<li><strong>B</strong> — SFTP encrypts the connection, which protects
+your login and files.</li>
+<li><strong>C</strong> — Web servers, including GitHub Pages, show
 <code>index.html</code> by default for a folder’s address.</li>
 <li><strong>D</strong> — It’s unique, descriptive, and puts the most
-specific information first, without keyword stuffing.</li>
+specific information first, without stuffing in keywords.</li>
 <li><strong>B</strong> — Copyright belongs to the creator automatically
 as soon as the original work is made.</li>
 <li><strong>C</strong> — HTTPS encrypts traffic so others on the network
-can’t read or tamper with it.</li>
+can’t read it or mess with it.</li>
 </ol>
 <div class="pager"><a href="web-ch18.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><span></span></div></section>
 </main>

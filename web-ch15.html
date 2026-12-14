@@ -24,41 +24,40 @@
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
 <li>Describe how the browser places elements in <strong>normal
-flow</strong> and explain the difference between block and inline
+flow</strong>, and explain the difference between block and inline
 boxes.</li>
 <li>Use the <code>position</code> property (<code>static</code>,
 <code>relative</code>, <code>absolute</code>, <code>fixed</code>,
 <code>sticky</code>) and <code>z-index</code> to move and stack elements
 on purpose.</li>
-<li>Build one-dimensional layouts, such as navigation bars and card
-rows, with <strong>Flexbox</strong>.</li>
-<li>Build two-dimensional page layouts with <strong>CSS Grid</strong>,
+<li>Build one-direction layouts, like nav bars and card rows, with
+<strong>Flexbox</strong>.</li>
+<li>Build two-direction page layouts with <strong>CSS Grid</strong>,
 including named grid areas.</li>
 <li>Write <strong>mobile-first</strong> CSS with media queries and the
-viewport meta tag so one page works on a phone, a tablet, and a
+viewport meta tag, so one page works on a phone, tablet, and
 laptop.</li>
-<li>Recognize floats as an older layout tool and know when you might
-still meet them.</li>
+<li>Recognize floats as an older layout tool and know where you might
+still see them.</li>
 </ul>
 <h2 id="normal-flow-what-the-browser-does-on-its-own">15.1 Normal Flow:
 What the Browser Does on Its Own</h2>
-<p>Before you start moving things around, it helps to know what the
-browser does when you give it no layout instructions at all. That
-default behavior is called <strong>normal flow</strong>.</p>
+<p>Before moving things around, know what the browser does with no
+layout rules at all. That default is called <strong>normal
+flow</strong>.</p>
 <h3 id="block-and-inline-boxes">Block and inline boxes</h3>
-<p>Every element on a page is a rectangle, or <em>box</em>. In normal
-flow, boxes come in two main kinds:</p>
+<p>Every element is a rectangle, or <em>box</em>. In normal flow, there
+are two main kinds:</p>
 <ul>
 <li><strong>Block boxes</strong> (like <code>&lt;h1&gt;</code>,
 <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>,
 <code>&lt;section&gt;</code>) start on a new line and stretch as wide as
-their container. They stack top to bottom, like books piled on a
-desk.</li>
+their container. They stack like books on a desk.</li>
 <li><strong>Inline boxes</strong> (like <code>&lt;a&gt;</code>,
 <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>,
-<code>&lt;img&gt;</code>) sit inside a line of text and only take up as
-much width as their content. They flow left to right, like words in a
-sentence, and wrap when they run out of room.</li>
+<code>&lt;img&gt;</code>) sit inside a line of text and are only as wide
+as their content. They flow left to right like words, wrapping when out
+of room.</li>
 </ul>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -76,27 +75,25 @@ sentence, and wrap when they run out of room.</li>
   &lt;p&gt;Everyone is welcome, no experience needed.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Open that file and you’ll see the blue paragraph backgrounds run the
-full width of the window, while the yellow highlights only cover the
-words inside each <code>&lt;span&gt;</code>.</p>
+<p>Open it. The blue paragraph backgrounds run the full window width.
+The yellow only covers the words in each <code>&lt;span&gt;</code>.</p>
 <h3 id="changing-display">Changing display</h3>
-<p>You can switch a box’s type with the <code>display</code> property.
-<code>display: block</code> makes an inline element stack;
-<code>display: inline</code> makes a block element flow in a line; and
-<code>display: inline-block</code> gives you a box that flows in a line
-but still respects width, height, and vertical padding. Later in this
-chapter you’ll meet two more powerful values: <code>display: flex</code>
-and <code>display: grid</code>.</p>
+<p>The <code>display</code> property switches a box’s type.
+<code>display: block</code> makes an inline element stack.
+<code>display: inline</code> makes a block flow in a line.
+<code>display: inline-block</code> flows in a line but follows width,
+height, and vertical padding. Later you will meet
+<code>display: flex</code> and <code>display: grid</code>.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Normal flow is not a problem to fight.
-Good layouts start by working <em>with</em> normal flow and only step in
-where the default isn’t enough.</p>
+<p><strong>Key idea:</strong> Do not fight normal flow. Good layouts
+work <em>with</em> it and step in only where the default is not
+enough.</p>
 </blockquote>
 <h2 id="positioning-and-stacking">15.2 Positioning and Stacking</h2>
-<p>The <code>position</code> property lets you take control of exactly
-where a box sits. It works together with the <strong>offset
-properties</strong> <code>top</code>, <code>right</code>,
-<code>bottom</code>, and <code>left</code>.</p>
+<p>The <code>position</code> property controls exactly where a box sits.
+It works with the <strong>offset properties</strong> <code>top</code>,
+<code>right</code>, <code>bottom</code>, and <code>left</code>, which
+say how far to move it from each edge.</p>
 <h3 id="the-five-position-values">The five position values</h3>
 <table>
 <thead>
@@ -114,7 +111,7 @@ properties</strong> <code>top</code>, <code>right</code>,
 </tr>
 <tr class="even">
 <td><code>relative</code></td>
-<td>Yes (its original space is kept)</td>
+<td>Yes (its old space is saved)</td>
 <td>Its own normal spot</td>
 </tr>
 <tr class="odd">
@@ -134,14 +131,15 @@ properties</strong> <code>top</code>, <code>right</code>,
 </tr>
 </tbody>
 </table>
-<p>A <strong>positioned ancestor</strong> is any parent, grandparent,
-and so on that has a <code>position</code> value other than
-<code>static</code>. If none exists, an absolutely positioned box
-measures from the page itself.</p>
+<p>An <strong>ancestor</strong> is any element holding this one: parent,
+grandparent, and so on. A <strong>positioned ancestor</strong> has a
+<code>position</code> other than <code>static</code>. If none exists, an
+absolute box measures from the page. The <strong>viewport</strong> is
+the visible area of the browser window.</p>
 <h3 id="worked-example-a-new-badge">Worked example: a “NEW” badge</h3>
-<p>A common trick is to set a card to <code>position: relative</code>
-(without moving it) just so a child can be placed
-<code>absolute</code>ly inside it.</p>
+<p>A common trick: set a card to <code>position: relative</code> without
+moving it, so a child can be placed <code>absolute</code>ly inside
+it.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -176,13 +174,13 @@ measures from the page itself.</p>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>Remove <code>position: relative</code> from <code>.card</code> and
-the badge will jump to the top-right corner of the whole page. That’s
-the most common positioning bug beginners hit.</p>
+the badge jumps to the page’s top-right corner. That is the most common
+beginner positioning bug.</p>
 <h3 id="fixed-and-sticky">Fixed and sticky</h3>
-<p><code>position: fixed</code> pins a box to the window, so it stays
-put while you scroll. It’s handy for a “Back to top” button.
+<p><code>position: fixed</code> pins a box to the window so it stays put
+while you scroll, handy for a “Back to top” button.
 <code>position: sticky</code> is a mix: the box scrolls normally until
-it reaches an offset you choose, then it sticks.</p>
+it reaches a spot you choose, then sticks.</p>
 <pre class="css"><code>.site-header {
   position: sticky;
   top: 0;              /* stick when it reaches the top edge */
@@ -196,66 +194,66 @@ it reaches an offset you choose, then it sticks.</p>
   right: 1rem;
 }</code></pre>
 <h3 id="z-index-whats-on-top">z-index: what’s on top</h3>
-<p>When positioned boxes overlap, <code>z-index</code> decides which one
-appears in front. Higher numbers come forward. <code>z-index</code> only
-works on positioned elements (and on flex or grid children).</p>
+<p>When positioned boxes overlap, <code>z-index</code> decides which is
+in front. Higher numbers come forward. It only works on positioned
+elements (and flex or grid children).</p>
 <pre class="css"><code>.menu    { position: relative; z-index: 10; }
 .overlay { position: fixed; inset: 0; z-index: 100; }</code></pre>
 <p><code>inset: 0</code> is shorthand for
-<code>top: 0; right: 0; bottom: 0; left: 0;</code>. Keep your z-index
-numbers simple, like 1, 10, 100, so you don’t end up in a “z-index:
-99999” arms race.</p>
+<code>top: 0; right: 0; bottom: 0; left: 0;</code>. Keep z-index numbers
+simple, like 1, 10, 100, to avoid a “z-index: 99999” arms race.</p>
 <p><strong>Accessibility check:</strong> Fixed and sticky elements can
-cover content, especially on small screens or when a user zooms to 200%.
-Keep them short, and never let a fixed box hide links or form
-fields.</p>
+cover content, especially on small screens or at 200% zoom. Keep them
+short, and never let one hide links or form fields.</p>
 <blockquote>
 <p><strong>Key idea:</strong> <code>relative</code> on the parent plus
-<code>absolute</code> on the child is the standard pattern for placing
-something precisely inside a component.</p>
+<code>absolute</code> on the child is the standard way to place
+something exactly inside a component.</p>
 </blockquote>
 <h2 id="floats-the-legacy-layout-tool">15.3 Floats: The Legacy Layout
 Tool</h2>
-<p>Before Flexbox and Grid existed, developers built whole page layouts
-with <code>float</code>. Floats were designed for something much
-smaller: letting text wrap around an image, the way a newspaper wraps a
-column around a photo.</p>
+<p>Before Flexbox and Grid, developers built whole layouts with
+<code>float</code>, a <strong>legacy</strong> (older, still around)
+tool. Floats were made for something smaller: wrapping text around an
+image, like in a magazine.</p>
 <pre class="css"><code>.pull-photo {
   float: left;
   width: 150px;
   margin: 0 1rem 0.5rem 0;
 }</code></pre>
 <p>A floated element moves to the left or right edge, and text flows
-around it. The trouble starts when a container holds <em>only</em>
-floated children: the container “collapses” to zero height because
-floats are partly removed from normal flow. Old code fixed this with
-“clearfix” hacks. Today you can fix it with one line on the
-container:</p>
+around it. Trouble starts when a container holds <em>only</em> floats:
+it “collapses” to zero height, because floats are partly removed from
+normal flow. Old code used “clearfix” hacks. Today, one line on the
+container fixes it:</p>
 <pre class="css"><code>.container { display: flow-root; }</code></pre>
-<p>You’ll still see floats in older websites and tutorials, and they are
-still the right tool for wrapping text around an image. For everything
-else, use Flexbox or Grid.</p>
+<p>You will still see floats in older sites and tutorials, and they are
+still right for wrapping text around an image. For everything else, use
+Flexbox or Grid.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Use floats only for wrapping text around
 something. Use Flexbox and Grid for layout.</p>
 </blockquote>
 <h2 id="flexbox-in-depth">15.4 Flexbox in Depth</h2>
-<p><strong>Flexbox</strong> (the Flexible Box Layout) arranges items
-along <em>one</em> direction at a time: a row or a column. It’s perfect
-for navigation bars, button groups, card rows, and centering things.</p>
+<p><strong>Flexbox</strong> (Flexible Box Layout) lines items up in
+<em>one</em> direction at a time: a row or a column. It is perfect for
+nav bars, button groups, card rows, and centering.</p>
 <h3 id="the-container-and-the-items">The container and the items</h3>
-<p>You turn on Flexbox on the <strong>parent</strong>. Its direct
-children automatically become <strong>flex items</strong>.</p>
+<p>Turn on Flexbox on the <strong>parent</strong>, the <strong>flex
+container</strong>. Its direct children become <strong>flex
+items</strong>.</p>
 <pre class="css"><code>.nav {
   display: flex;
 }</code></pre>
-<p>Flexbox thinks in two axes:</p>
+<p>Flexbox uses two <strong>axes</strong> (directions). The <strong>main
+axis</strong> is the direction items line up in. The <strong>cross
+axis</strong> runs across it:</p>
 <pre class="text"><code> main axis (flex-direction: row) ---&gt;
 +------------------------------------------+
 |  [item 1]   [item 2]   [item 3]          |   ^ cross axis
 +------------------------------------------+   v</code></pre>
-<p>If you set <code>flex-direction: column</code>, the axes swap: the
-main axis runs top to bottom.</p>
+<p>With <code>flex-direction: column</code>, the axes swap, and the main
+axis runs top to bottom.</p>
 <h3 id="container-properties">Container properties</h3>
 <table>
 <colgroup>
@@ -284,7 +282,7 @@ main axis runs top to bottom.</p>
 </tr>
 <tr class="odd">
 <td><code>align-items</code></td>
-<td>Alignment on the cross axis</td>
+<td>Lines items up on the cross axis</td>
 <td><code>stretch</code>, <code>center</code>, <code>flex-start</code>,
 <code>flex-end</code></td>
 </tr>
@@ -302,10 +300,10 @@ main axis runs top to bottom.</p>
 </table>
 <h3 id="item-properties">Item properties</h3>
 <p>The <code>flex</code> shorthand controls how an item grows and
-shrinks. <code>flex: 1</code> means “share the leftover space equally.”
-<code>flex: 2</code> gets twice as big a share as <code>flex: 1</code>.
-You can also reorder items visually with <code>order</code>, but use it
-sparingly (see the accessibility check below).</p>
+shrinks. <code>flex: 1</code> means “share leftover space equally.”
+<code>flex: 2</code> gets twice the share of <code>flex: 1</code>.
+<code>order</code> changes the visual order, but use it rarely (see the
+accessibility check below).</p>
 <h3 id="worked-example-a-navigation-bar">Worked example: a navigation
 bar</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -347,9 +345,13 @@ bar</h3>
   &lt;/header&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Notice there are <em>two</em> flex containers: the header (logo
-vs. nav) and the list (the links themselves). Nesting flex containers is
-normal.</p>
+<p>Notice <em>two</em> flex containers: the header (logo vs. nav) and
+the list (the links). Nesting flex containers is normal.</p>
+<blockquote>
+<p><strong>Try it:</strong> In <code>.topbar</code>, change
+<code>space-between</code> to <code>center</code>, then to
+<code>flex-end</code>. Where do the logo and links end up each time?</p>
+</blockquote>
 <h3 id="worked-example-perfect-centering">Worked example: perfect
 centering</h3>
 <p>For years, “how do I center a div?” was a running joke. With Flexbox
@@ -370,47 +372,51 @@ card row</h3>
 .cards &gt; article {
   flex: 1 1 250px;  /* grow, shrink, start at 250px */
 }</code></pre>
-<p>Each card wants to be about 250px wide. When there’s room, cards
-stretch to fill the row; when there isn’t, they wrap to the next line.
-That’s a responsive layout without a single media query.</p>
+<p>Each card wants to be about 250px wide. With room, cards stretch to
+fill the row. Without it, they wrap. That is a responsive layout with no
+media query.</p>
 <p><strong>Accessibility check:</strong> <code>order</code> and
-<code>flex-direction: row-reverse</code> change what people <em>see</em>
-but not the order a keyboard or screen reader follows. If you visually
-reverse items, someone pressing Tab will jump around confusingly. Keep
-the HTML in a sensible order to begin with.</p>
+<code>flex-direction: row-reverse</code> change what people
+<em>see</em>, not the order a keyboard or screen reader follows. Flip
+items on screen and Tab users jump around confusingly. Put the HTML in a
+sensible order to begin with.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Flexbox is for one direction at a time.
+<p><strong>Key idea:</strong> Flexbox works in one direction at a time.
 Turn it on with <code>display: flex</code> on the parent, then control
 spacing with <code>justify-content</code>, <code>align-items</code>, and
 <code>gap</code>.</p>
 </blockquote>
 <h2 id="css-grid-in-depth">15.5 CSS Grid in Depth</h2>
-<p><strong>CSS Grid</strong> arranges items in rows <em>and</em> columns
-at the same time. If Flexbox is a single shelf, Grid is a whole
-bookcase.</p>
+<p><strong>CSS Grid</strong> lines items up in rows <em>and</em> columns
+at once. If Flexbox is a shelf, Grid is a bookcase.</p>
 <h3 id="defining-tracks">Defining tracks</h3>
+<p>A <strong>track</strong> is one row or one column of the grid.</p>
 <pre class="css"><code>.gallery {
   display: grid;
   grid-template-columns: 200px 200px 200px;
   gap: 1rem;
 }</code></pre>
-<p>That makes three columns, each 200px wide. Children fill the cells
-left to right, top to bottom, and new rows are created
-automatically.</p>
-<p>Grid introduced a new unit, <code>fr</code>, meaning “a fraction of
-the free space”:</p>
+<p>That makes three 200px columns. Children fill cells left to right,
+top to bottom, and new rows appear automatically.</p>
+<p>Grid added the <code>fr</code> unit, “a fraction of the free space.”
+Like splitting a pizza, <code>1fr 2fr 1fr</code> cuts space into 4
+slices, and the middle gets 2:</p>
 <pre class="css"><code>grid-template-columns: 1fr 2fr 1fr;     /* middle column twice as wide */
 grid-template-columns: repeat(4, 1fr);  /* four equal columns */</code></pre>
 <h3 id="the-auto-fit-trick">The auto-fit trick</h3>
-<p>This single line creates a gallery that adds or removes columns based
-on the screen width:</p>
+<p>This one line makes a gallery that adds or removes columns based on
+screen width:</p>
 <pre class="css"><code>.gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
 }</code></pre>
-<p>Read it out loud: “Fit as many columns as you can, each at least
-180px but able to stretch to share leftover space.”</p>
+<p>Read it aloud: “Fit as many columns as you can, each at least 180px
+but able to stretch.”</p>
+<blockquote>
+<p><strong>Try it:</strong> Change <code>180px</code> to
+<code>300px</code> and resize the window. How many columns fit now?</p>
+</blockquote>
 <h3 id="placing-items-by-line-number">Placing items by line number</h3>
 <p>Grid lines are numbered starting at 1. A three-column grid has lines
 1, 2, 3, and 4.</p>
@@ -424,7 +430,7 @@ on the screen width:</p>
 <h3 id="named-areas-drawing-your-layout">Named areas: drawing your
 layout</h3>
 <p><code>grid-template-areas</code> lets you sketch the page in text.
-Each quoted string is a row; each word is a cell.</p>
+Each quoted string is a row. Each word is a cell.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -459,7 +465,7 @@ Each quoted string is a row; each word is a cell.</p>
   &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Want the sidebar on the right instead? Change one string to
+<p>Want the sidebar on the right? Change one string to
 <code>"main sidebar"</code> and swap the column sizes. The HTML stays
 the same.</p>
 <h3 id="flexbox-or-grid">Flexbox or Grid?</h3>
@@ -480,49 +486,46 @@ the same.</p>
 <td>You need rows <em>and</em> columns</td>
 </tr>
 <tr class="even">
-<td>Content size should decide the layout</td>
-<td>The layout should decide content size</td>
+<td>The content’s size should decide the layout</td>
+<td>The layout should decide the content’s size</td>
 </tr>
 <tr class="odd">
 <td>Building nav bars, toolbars, button groups</td>
-<td>Building page skeletons, galleries, dashboards</td>
+<td>Building page frames, galleries, dashboards</td>
 </tr>
 </tbody>
 </table>
-<p>Most real sites use both: Grid for the overall page and Flexbox
-inside components.</p>
+<p>Most real sites use both: Grid for the page and Flexbox inside
+smaller parts.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Grid controls two dimensions. Define
-columns with <code>grid-template-columns</code> (often using
+<p><strong>Key idea:</strong> Grid controls two directions. Define
+columns with <code>grid-template-columns</code> (often with
 <code>fr</code> and <code>repeat</code>), and use
-<code>grid-template-areas</code> to lay out a page you can read like a
-map.</p>
+<code>grid-template-areas</code> to lay out a page like a map.</p>
 </blockquote>
 <h2 id="responsive-design-and-mobile-first">15.6 Responsive Design and
 Mobile-First</h2>
-<p>More than half of web traffic comes from phones. A
-<strong>responsive</strong> page adapts its layout to whatever screen
-it’s on.</p>
+<p>Over half of web traffic comes from phones. A
+<strong>responsive</strong> page adapts its layout to any screen.</p>
 <h3 id="step-1-the-viewport-meta-tag">Step 1: the viewport meta tag</h3>
-<p>Without this tag, phones pretend to be a wide desktop screen and
-shrink your page to tiny, unreadable text. Put it in every
+<p>Without this tag, phones pretend to be a wide desktop and shrink your
+page to tiny, unreadable text. Put it in every
 <code>&lt;head&gt;</code>:</p>
 <pre class="html"><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre>
 <h3 id="step-2-media-queries">Step 2: media queries</h3>
 <p>A <strong>media query</strong> applies CSS only when a condition is
-true, such as the screen being at least a certain width.</p>
+true, like “the screen is at least 700px wide.”</p>
 <pre class="css"><code>@media (min-width: 700px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
 }</code></pre>
-<p>The width where your layout changes is called a
-<strong>breakpoint</strong>. Pick breakpoints where <em>your
-content</em> starts to look awkward, not to match a specific phone
-model.</p>
+<p>The width where your layout changes is a <strong>breakpoint</strong>.
+Pick breakpoints where <em>your content</em> looks awkward, not to match
+a phone model.</p>
 <h3 id="step-3-think-mobile-first">Step 3: think mobile-first</h3>
-<p><strong>Mobile-first</strong> means you write your base CSS for the
-smallest screen, then add <code>min-width</code> media queries to
-enhance the layout as space grows. Small screens get simple,
-single-column CSS; bigger screens get extra rules.</p>
+<p><strong>Mobile-first</strong> means writing base CSS for the smallest
+screen, then adding <code>min-width</code> media queries as screens
+grow. Small screens get simple, one-column CSS. Bigger screens get extra
+rules.</p>
 <pre class="css"><code>/* Base: phones. One column, everything stacked. */
 .page {
   display: grid;
@@ -552,35 +555,40 @@ single-column CSS; bigger screens get extra rules.</p>
     margin: 0 auto;
   }
 }</code></pre>
-<p>Why mobile-first? Phones are often slower, so they should download
-and process the least amount of CSS. It also forces you to decide what
-content matters most, because the small screen only has room for
-priorities.</p>
+<p>Why mobile-first? Phones are often slower, so they should process the
+least CSS. It also makes you decide what matters most, since a small
+screen only fits priorities.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change the tablet query to
+<code>min-width: 500px</code>. Does the sidebar move beside main at a
+narrower width?</p>
+</blockquote>
 <h3 id="flexible-units-help">Flexible units help</h3>
 <p>Responsive layouts work best with flexible units:</p>
 <ul>
 <li><code>%</code> and <code>fr</code> for widths that share space</li>
-<li><code>rem</code> for font sizes and spacing that respect a user’s
+<li><code>rem</code> for font sizes and spacing that respect the user’s
 text-size settings</li>
-<li><code>vw</code> / <code>vh</code> for sizes tied to the
-viewport</li>
+<li><code>vw</code> / <code>vh</code> for sizes tied to the viewport
+(<code>1vw</code> is 1% of the window’s width, and <code>1vh</code> is
+1% of its height)</li>
 <li><code>max-width</code> instead of <code>width</code> so things can
 shrink</li>
 </ul>
 <h3 id="testing">Testing</h3>
 <p>Every major browser has a device toolbar in its developer tools
-(press F12, then look for the phone-and-tablet icon). Drag the width
-slowly from narrow to wide and watch for the moment something breaks.
-That’s where a breakpoint belongs.</p>
+(press F12, then find the phone-and-tablet icon). Drag the width slowly
+from narrow to wide. Where something breaks, a breakpoint belongs.</p>
 <p><strong>Accessibility check:</strong> Never use
 <code>user-scalable=no</code> or <code>maximum-scale=1</code> in the
 viewport tag. Blocking zoom stops people with low vision from enlarging
-your page. Also test your layout at 200% browser zoom; a good responsive
-layout handles that just like a narrow screen.</p>
+your page. Also test at 200% zoom; a good responsive layout handles it
+like a narrow screen.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Responsive design = viewport meta tag +
-flexible units + media queries. Write mobile styles first, then add
-<code>min-width</code> queries to enhance for larger screens.</p>
+flexible units + media queries. Write phone styles first, then add
+<code>min-width</code> queries to improve the layout on bigger
+screens.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -597,8 +605,8 @@ flexible units + media queries. Write mobile styles first, then add
 <tbody>
 <tr class="odd">
 <td>Normal flow</td>
-<td>The default way a browser lays out elements: blocks stack vertically
-and inline elements run along lines of text.</td>
+<td>The default way a browser lays out elements, with blocks stacking
+down the page and inline elements running along lines of text.</td>
 </tr>
 <tr class="even">
 <td>Block box</td>
@@ -607,7 +615,7 @@ container.</td>
 </tr>
 <tr class="odd">
 <td>Inline box</td>
-<td>A box that sits within a line of text and is only as wide as its
+<td>A box that sits inside a line of text and is only as wide as its
 content.</td>
 </tr>
 <tr class="even">
@@ -617,57 +625,56 @@ content.</td>
 </tr>
 <tr class="odd">
 <td>Absolute positioning</td>
-<td>Removing an element from flow and placing it relative to its nearest
+<td>Taking an element out of flow and placing it based on its nearest
 positioned ancestor.</td>
 </tr>
 <tr class="even">
 <td>Sticky positioning</td>
-<td>An element that scrolls normally until it reaches a set offset, then
-stays in place.</td>
+<td>A way of placing an element so it scrolls normally until it reaches
+a set spot, then stays there.</td>
 </tr>
 <tr class="odd">
 <td>z-index</td>
-<td>A property that controls which overlapping positioned element
-appears in front.</td>
+<td>A property that decides which overlapping positioned element shows
+in front.</td>
 </tr>
 <tr class="even">
 <td>Float</td>
-<td>A legacy property that pushes an element to one side so text can
+<td>An older property that pushes an element to one side so text can
 wrap around it.</td>
 </tr>
 <tr class="odd">
 <td>Flexbox</td>
-<td>A CSS layout system for arranging items along a single row or
+<td>A CSS layout system for lining up items in a single row or
 column.</td>
 </tr>
 <tr class="even">
 <td>Main axis</td>
-<td>The direction flex items are laid out in, set by
+<td>The direction flex items line up in, set by
 <code>flex-direction</code>.</td>
 </tr>
 <tr class="odd">
 <td>CSS Grid</td>
-<td>A CSS layout system for arranging items in rows and columns at the
+<td>A CSS layout system for placing items in rows and columns at the
 same time.</td>
 </tr>
 <tr class="even">
 <td>fr unit</td>
-<td>A Grid unit that represents a fraction of the available free
-space.</td>
+<td>A Grid unit that stands for one share of the free space.</td>
 </tr>
 <tr class="odd">
 <td>Media query</td>
-<td>A CSS rule that applies styles only when a condition, such as screen
-width, is met.</td>
+<td>A CSS rule that applies styles only when a condition, like screen
+width, is true.</td>
 </tr>
 <tr class="even">
 <td>Breakpoint</td>
-<td>A width at which a responsive layout changes.</td>
+<td>A screen width where a responsive layout changes.</td>
 </tr>
 <tr class="odd">
 <td>Mobile-first</td>
 <td>Writing base CSS for small screens and adding <code>min-width</code>
-media queries for larger ones.</td>
+media queries for bigger ones.</td>
 </tr>
 </tbody>
 </table>
@@ -681,7 +688,7 @@ media queries for larger ones.</td>
 <li>D. <code>&lt;h2&gt;</code></li>
 </ul></li>
 <li>A child has <code>position: absolute; top: 0; right: 0;</code> but
-appears in the top-right corner of the whole page instead of its card.
+shows up in the top-right corner of the whole page instead of its card.
 What is the most likely fix?
 <ul>
 <li>A. Add <code>z-index: 1</code> to the child</li>
@@ -698,7 +705,7 @@ the page scrolls, measured from the browser window?
 <li>D. <code>fixed</code></li>
 </ul></li>
 <li>In a flex container with <code>flex-direction: row</code>, which
-property spaces items out horizontally?
+property spaces items out from left to right?
 <ul>
 <li>A. <code>justify-content</code></li>
 <li>B. <code>align-items</code></li>
@@ -708,11 +715,12 @@ property spaces items out horizontally?
 <li>What does <code>grid-template-columns: 1fr 3fr;</code> create?
 <ul>
 <li>A. One column 1px wide and one 3px wide</li>
-<li>B. Two columns, the second three times as wide as the first</li>
+<li>B. Two columns, with the second three times as wide as the
+first</li>
 <li>C. Four equal columns</li>
 <li>D. One row and three columns</li>
 </ul></li>
-<li>Which task is the best fit for CSS Grid rather than Flexbox?
+<li>Which job is a better fit for CSS Grid than for Flexbox?
 <ul>
 <li>A. A row of three buttons</li>
 <li>B. Centering a heading in a box</li>
@@ -722,7 +730,7 @@ property spaces items out horizontally?
 <li>In mobile-first CSS, media queries usually use:
 <ul>
 <li>A. <code>max-width</code>, to remove styles for phones</li>
-<li>B. <code>min-width</code>, to add styles as screens get larger</li>
+<li>B. <code>min-width</code>, to add styles as screens get bigger</li>
 <li>C. <code>orientation: landscape</code> only</li>
 <li>D. No media queries at all</li>
 </ul></li>
@@ -738,7 +746,7 @@ vision</li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Flow detective.</strong> Create a page with an
+<li><p><strong>Flow detective.</strong> Make a page with an
 <code>&lt;h1&gt;</code>, two paragraphs, and several
 <code>&lt;span&gt;</code> and <code>&lt;a&gt;</code> elements. Give
 every block element a light blue background and every inline element a
@@ -747,12 +755,12 @@ yellow one. Then change one <code>&lt;span&gt;</code> to
 <code>display: inline</code>. Write two sentences explaining what
 changed.</p></li>
 <li><p><strong>Sale tag.</strong> Build a product card for a school
-store item (hoodie, water bottle, etc.). Use relative/absolute
-positioning to place a “SALE” ribbon in the top-left corner that
-overlaps the card’s edge. Add a sticky header above several cards so it
-stays visible as you scroll.</p></li>
+store item (hoodie, water bottle, and so on). Use relative/absolute
+positioning to put a “SALE” ribbon in the top-left corner that hangs
+over the card’s edge. Add a sticky header above several cards so it
+stays on screen as you scroll.</p></li>
 <li><p><strong>Flex footer.</strong> Build a footer with three groups
-(About, Links, Follow Us) that sit side by side on wide screens, using
+(About, Links, Follow Us) that sit side by side on wide screens. Use
 Flexbox with <code>gap</code> and <code>flex-wrap: wrap</code> so they
 stack on narrow screens. No media queries allowed.</p></li>
 <li><p><strong>Grid gallery.</strong> Make a gallery of 9 colored boxes
@@ -762,34 +770,33 @@ first box span two columns and two rows.</p></li>
 <li><p><strong>Redraw the map.</strong> Using
 <code>grid-template-areas</code>, build a page with header, nav, main,
 aside, and footer. On phones, everything stacks in one column. At 800px
-and up, place nav on the left, main in the middle, and aside on the
-right. Include the viewport meta tag.</p></li>
-<li><p><strong>Break it and fix it.</strong> Take a layout from problem
-5, open your browser’s device toolbar, and slowly drag from 320px to
-1400px wide. Write down each width where something looks bad, add a
+and up, put nav on the left, main in the middle, and aside on the right.
+Include the viewport meta tag.</p></li>
+<li><p><strong>Break it and fix it.</strong> Take your layout from
+problem 5 and open your browser’s device toolbar. Slowly drag from 320px
+to 1400px wide. Write down each width where something looks bad. Add a
 breakpoint to fix it, and explain each change in a CSS comment.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>C</strong> — <code>&lt;a&gt;</code> is inline; it flows
-within a line of text. The other three are block elements.</li>
+<li><strong>C</strong> — <code>&lt;a&gt;</code> is inline, so it flows
+inside a line of text. The other three are block elements.</li>
 <li><strong>B</strong> — Absolute elements measure from the nearest
 positioned ancestor. Giving the card <code>position: relative</code>
 makes it that reference box.</li>
 <li><strong>D</strong> — <code>fixed</code> pins an element to the
-viewport. <code>sticky</code> only sticks after reaching an offset
-inside its scroll container.</li>
+viewport. <code>sticky</code> only sticks after it reaches a set spot
+inside its scrolling container.</li>
 <li><strong>A</strong> — <code>justify-content</code> controls the main
-axis, which runs horizontally in a row.</li>
-<li><strong>B</strong> — <code>fr</code> divides free space into
-fractions; 1 part and 3 parts makes the second column three times as
-wide.</li>
-<li><strong>C</strong> — A full page skeleton needs rows and columns at
-once, which is Grid’s specialty.</li>
+axis, which runs left to right in a row.</li>
+<li><strong>B</strong> — <code>fr</code> splits free space into shares.
+1 share and 3 shares make the second column three times as wide.</li>
+<li><strong>C</strong> — A full page frame needs rows and columns at
+once, which is what Grid does best.</li>
 <li><strong>B</strong> — Mobile-first starts with phone styles and adds
-enhancements with <code>min-width</code> queries.</li>
-<li><strong>C</strong> — Blocking zoom is an accessibility barrier for
-people who need to enlarge text.</li>
+improvements with <code>min-width</code> queries.</li>
+<li><strong>C</strong> — Blocking zoom is a barrier for people who need
+to make text bigger.</li>
 </ol>
 <div class="pager"><a href="web-ch14.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch16.html">Next chapter &rarr;</a></div></section>
 </main>

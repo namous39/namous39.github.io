@@ -21,82 +21,80 @@
 (Computer Systems and Networks), DAT (Data), IOC (Impact of
 Computing)</p>
 </blockquote>
-<p>You now know the big building blocks of HTML: text, lists, links,
-images, tables, and forms. This chapter is a toolbox of smaller pieces
-that hold real projects together. You’ll learn how to leave notes in
-your code, how to label elements so CSS can find them, how to group
-content into boxes, how to show other websites inside yours, how to
-describe your page to browsers and search engines, how to type
-characters that HTML normally treats as code, and how to check your work
-with a validator. None of these is flashy, but every professional page
-uses all of them.</p>
+<p>You know the big building blocks of HTML: text, lists, links, images,
+tables, and forms. This chapter is a toolbox of smaller, less flashy
+pieces that hold real projects together.</p>
+<p>You’ll leave notes in your code, name elements for CSS, group content
+into boxes, and show other sites inside yours. You’ll also describe your
+page to search engines, type special characters, and check your work
+with a validator. Every professional page uses all of these.</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter you will be able to:</p>
 <ul>
-<li>Write HTML comments to document your code, and explain why comments
+<li>Write HTML comments to explain your code, and explain why comments
 are not private.</li>
-<li>Use <code>id</code> and <code>class</code> attributes correctly and
-know the difference between them.</li>
-<li>Explain block versus inline elements and group content with
+<li>Use the <code>id</code> and <code>class</code> attributes correctly
+and tell them apart.</li>
+<li>Explain block versus inline elements, and group content with
 <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>.</li>
-<li>Embed other content with <code>&lt;iframe&gt;</code>, including a
-meaningful <code>title</code> for accessibility.</li>
-<li>Add essential <code>&lt;meta&gt;</code> tags for character encoding,
-mobile viewport, and page description.</li>
-<li>Use HTML entities for reserved and special characters, and validate
-a page with the W3C Markup Validation Service.</li>
+<li>Show other content with <code>&lt;iframe&gt;</code>, including a
+clear <code>title</code> for accessibility.</li>
+<li>Add the key <code>&lt;meta&gt;</code> tags for character encoding,
+phone screens, and page description.</li>
+<li>Use HTML entities for special characters, and check a page with the
+W3C Markup Validation Service.</li>
 </ul>
 <h2 id="comments-notes-to-your-future-self">8.1 Comments: Notes to Your
 Future Self</h2>
 <p>A <strong>comment</strong> is text in your code that the browser
-ignores. It starts with <code>&lt;!--</code> and ends with
+skips. It starts with <code>&lt;!--</code> and ends with
 <code>--&gt;</code>.</p>
 <pre class="html"><code>&lt;!-- Navigation: update this on every page when you add a new page --&gt;
 &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt; | &lt;a href=&quot;projects.html&quot;&gt;Projects&lt;/a&gt;&lt;/p&gt;</code></pre>
 <p>Comments are for people: you next month, your teacher, or a teammate.
-Good uses include:</p>
+Good ways to use them:</p>
 <ul>
-<li><strong>Labeling sections</strong> of a long page:
+<li><strong>Label sections</strong> of a long page:
 <code>&lt;!-- ===== PHOTO GALLERY ===== --&gt;</code></li>
-<li><strong>Explaining a decision:</strong>
+<li><strong>Explain a choice:</strong>
 <code>&lt;!-- Using a table here because this is real score data --&gt;</code></li>
-<li><strong>Leaving a to-do:</strong>
+<li><strong>Leave a to-do:</strong>
 <code>&lt;!-- TODO: replace with final team photo --&gt;</code></li>
-<li><strong>Temporarily hiding code</strong> while you debug. Wrap the
-code in a comment to switch it off without deleting it.</li>
+<li><strong>Hide code for a while</strong> when you are fixing bugs.
+Wrap the code in a comment to turn it off without deleting it.</li>
 </ul>
-<p>Comments can span several lines, but they can’t be nested (you can’t
-put one comment inside another), and they can’t contain <code>--</code>
-in the middle.</p>
+<p>A comment can run over several lines. But you can’t put one comment
+inside another, and it can’t have <code>--</code> in the middle.</p>
 <h3 id="comments-are-not-secret">Comments are not secret</h3>
-<p>Anyone can see your comments by choosing <strong>View Page
-Source</strong> in their browser. Never put passwords, private notes
+<p>Anyone can read your comments by choosing <strong>View Page
+Source</strong> in their browser. So never put passwords, private notes
 about people, or anything embarrassing in a comment. This is a
-real-world lesson: what’s sent to a browser is public, even if it’s not
-displayed.</p>
+real-world lesson: anything sent to a browser is public, even if it
+doesn’t show on the screen.</p>
 <h3 id="commenting-is-part-of-creative-development">Commenting is part
 of creative development</h3>
-<p>In AP CSP, <em>program documentation</em> means written descriptions
-of how code works and why. It makes collaboration possible and helps you
-remember your own choices. Comments in HTML are the simplest form of
+<p>In AP CSP, <strong>program documentation</strong> means written notes
+about how code works and why. It makes teamwork possible and helps you
+remember your choices. HTML comments are the simplest kind of
 documentation you’ll write.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Comments document your code for humans,
-but anyone can read them in the page source, so keep them helpful and
-never private.</p>
+<p><strong>Key idea:</strong> Comments explain your code to people. But
+anyone can read them in the page source, so keep them helpful and never
+private.</p>
 </blockquote>
 <h2 id="id-and-class-naming-elements">8.2 <code>id</code> and
 <code>class</code>: Naming Elements</h2>
 <p>Every HTML element can take two special attributes that give it a
-name. They don’t change how the element looks on their own, but CSS (and
-JavaScript) use them to find elements.</p>
+name. They don’t change how it looks, but CSS (and JavaScript) use these
+names to find elements.</p>
 <h3 id="id-one-of-a-kind"><code>id</code>: one of a kind</h3>
 <p>An <strong><code>id</code></strong> gives an element a unique name.
-No two elements on the same page may share an id.</p>
+No two elements on the same page can share an id. Like a jersey number,
+only one player gets number 23.</p>
 <pre class="html"><code>&lt;h2 id=&quot;schedule&quot;&gt;Practice Schedule&lt;/h2&gt;</code></pre>
-<p>You’ve already used ids in two places: to connect a
-<code>&lt;label&gt;</code> to an input (Chapter 7) and to link to a spot
-on the same page (Chapter 4):</p>
+<p>You’ve already used ids to connect a <code>&lt;label&gt;</code> to an
+input (Chapter 7) and to link to a spot on the same page (Chapter
+4):</p>
 <pre class="html"><code>&lt;a href=&quot;#schedule&quot;&gt;Jump to the schedule&lt;/a&gt;</code></pre>
 <h3 id="class-a-group"><code>class</code>: a group</h3>
 <p>A <strong><code>class</code></strong> puts an element into a group.
@@ -106,8 +104,8 @@ classes separated by spaces.</p>
 &lt;p class=&quot;announcement urgent&quot;&gt;Picture retakes are tomorrow!&lt;/p&gt;
 &lt;p&gt;Regular paragraph, no class.&lt;/p&gt;</code></pre>
 <p>Later you’ll write one CSS rule, like “make every
-<code>.announcement</code> yellow,” and it will apply to all of them at
-once. Here’s a preview so you can see the connection:</p>
+<code>.announcement</code> yellow,” that styles all of them at once.
+Here’s a sneak peek:</p>
 <pre class="css"><code>.announcement {
   background-color: #fff6c2;
   padding: 8px;
@@ -120,36 +118,40 @@ once. Here’s a preview so you can see the connection:</p>
 #schedule {
   border-bottom: 2px solid #333;
 }</code></pre>
-<p>A dot (<code>.</code>) targets a class; a hash (<code>#</code>)
-targets an id.</p>
+<p>A dot (<code>.</code>) picks a class. A hash (<code>#</code>) picks
+an id.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change the first paragraph to
+<code>class="announcement urgent"</code>. With the CSS above, it should
+turn bold too.</p>
+</blockquote>
 <h3 id="naming-tips">Naming tips</h3>
 <ul>
 <li>Names are case-sensitive: <code>Hero</code> and <code>hero</code>
-are different.</li>
+are different names.</li>
 <li>Don’t use spaces in an id. Hyphens work well:
 <code>team-roster</code>.</li>
-<li>Describe <strong>what it is</strong>, not how it looks:
-<code>class="warning"</code> is better than
-<code>class="red-text"</code>. If the design changes to orange next
-year, the first name still makes sense.</li>
+<li>Name things by <strong>what they are</strong>, not how they look.
+<code>class="warning"</code> beats <code>class="red-text"</code>,
+because it still makes sense if the design turns orange next year.</li>
 </ul>
 <blockquote>
-<p><strong>Key idea:</strong> Use <code>id</code> for one unique element
-and <code>class</code> for a group of elements that share a role; name
-them by meaning, not appearance.</p>
+<p><strong>Key idea:</strong> Use <code>id</code> for one unique
+element. Use <code>class</code> for a group of elements with the same
+role. Name them by meaning, not by looks.</p>
 </blockquote>
 <h2 id="block-inline-div-and-span">8.3 Block, Inline,
 <code>&lt;div&gt;</code>, and <code>&lt;span&gt;</code></h2>
 <h3 id="block-and-inline-elements">Block and inline elements</h3>
-<p>Browsers treat elements in two main ways:</p>
+<p>Browsers show elements in two main ways:</p>
 <ul>
 <li><strong>Block elements</strong> start on a new line and stretch
-across the full width available, like a paragraph. Examples:
+across the full width, like a paragraph. Examples:
 <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>,
 <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>,
 <code>&lt;table&gt;</code>, <code>&lt;form&gt;</code>,
 <code>&lt;figure&gt;</code>.</li>
-<li><strong>Inline elements</strong> sit within a line of text and are
+<li><strong>Inline elements</strong> sit inside a line of text and are
 only as wide as their content, like a word. Examples:
 <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>,
 <code>&lt;em&gt;</code>, <code>&lt;img&gt;</code>,
@@ -162,36 +164,34 @@ only as wide as their content, like a word. Examples:
 +------------------------------+
 | &lt;p&gt; also takes a full row    |
 +------------------------------+</code></pre>
-<p>You can change how any element displays with CSS later, but knowing
-the defaults explains a lot of “why did that jump to a new line?”
-moments.</p>
-<h3 id="div-a-generic-box"><code>&lt;div&gt;</code>: a generic box</h3>
+<p>You can change this with CSS later, but knowing the defaults explains
+a lot of “why did that jump to a new line?” moments.</p>
+<h3 id="div-a-plain-box"><code>&lt;div&gt;</code>: a plain box</h3>
 <p>A <strong><code>&lt;div&gt;</code></strong> (division) is a block
-element with no meaning of its own. It’s a container for grouping other
-elements so you can style or position them together.</p>
+element with no meaning of its own. It’s a box for grouping other
+elements so you can style or move them together.</p>
 <pre class="html"><code>&lt;div class=&quot;player-card&quot;&gt;
   &lt;h3&gt;Jordan Lee&lt;/h3&gt;
   &lt;p&gt;Position: Goalkeeper&lt;/p&gt;
   &lt;p&gt;Grade: 11&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-<h3 id="span-a-generic-inline-wrapper"><code>&lt;span&gt;</code>: a
-generic inline wrapper</h3>
-<p>A <strong><code>&lt;span&gt;</code></strong> is the inline version:
-it wraps a bit of text inside a line so you can style just that
+<h3 id="span-a-plain-inline-wrapper"><code>&lt;span&gt;</code>: a plain
+inline wrapper</h3>
+<p>A <strong><code>&lt;span&gt;</code></strong> is the inline version.
+It wraps a bit of text inside a line so you can style just that
 part.</p>
 <pre class="html"><code>&lt;p&gt;Final score: Huskies &lt;span class=&quot;score&quot;&gt;3&lt;/span&gt;, Eagles &lt;span class=&quot;score&quot;&gt;1&lt;/span&gt;&lt;/p&gt;</code></pre>
 <h3 id="use-meaningful-elements-first">Use meaningful elements
 first</h3>
 <p><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> mean nothing
-to a screen reader or search engine. Before reaching for one, ask
-whether a more meaningful element exists. A navigation menu should be
-<code>&lt;nav&gt;</code>, the main content <code>&lt;main&gt;</code>, an
-emphasized word <code>&lt;em&gt;</code>, a self-contained story
-<code>&lt;article&gt;</code>, and a captioned image
-<code>&lt;figure&gt;</code>. Use <code>&lt;div&gt;</code> and
-<code>&lt;span&gt;</code> when you just need a hook for styling and no
-meaningful element fits. Pages built entirely from divs are sometimes
-called “div soup.”</p>
+to screen readers or search engines. So first ask: is there a more
+meaningful element? Use <code>&lt;nav&gt;</code> for a menu,
+<code>&lt;main&gt;</code> for the main content, <code>&lt;em&gt;</code>
+for an emphasized word, <code>&lt;article&gt;</code> for a stand-alone
+story, and <code>&lt;figure&gt;</code> for a captioned image.</p>
+<p>Use <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> only when
+you need a hook for styling and nothing else fits. A page built only
+from divs is called “div soup.”</p>
 <h3 id="worked-example-a-club-page-with-structure-and-hooks">Worked
 example: a club page with structure and hooks</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -240,106 +240,113 @@ example: a club page with structure and hooks</h3>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <blockquote>
-<p><strong>Key idea:</strong> Block elements stack; inline elements flow
+<p><strong>Try it:</strong> Change the <code>.date</code> color from
+<code>#1a5e8a</code> to <code>crimson</code>. Both trip dates change at
+once, because they share the <code>date</code> class.</p>
+</blockquote>
+<blockquote>
+<p><strong>Key idea:</strong> Block elements stack. Inline elements flow
 in a line. <code>&lt;div&gt;</code> (block) and
 <code>&lt;span&gt;</code> (inline) are meaning-free containers for
-styling, used only when no meaningful element fits.</p>
+styling. Use them only when no meaningful element fits.</p>
 </blockquote>
 <h2 id="iframes-and-embedded-content">8.4 Iframes and Embedded
 Content</h2>
-<p>An <strong><code>&lt;iframe&gt;</code></strong> (inline frame)
-displays another web page inside a rectangle on your page. It’s how you
-embed maps, videos, slideshows, and calendars that other services
-host.</p>
+<p>An <strong><code>&lt;iframe&gt;</code></strong> (inline frame) shows
+another web page inside a rectangle on your page. It’s how you
+<strong>embed</strong>, or place, maps, videos, slideshows, and
+calendars that other services host.</p>
 <pre class="html"><code>&lt;iframe src=&quot;https://www.openstreetmap.org/export/embed.html?bbox=-93.24%2C44.07%2C-93.20%2C44.10&amp;amp;layer=mapnik&quot;
         title=&quot;Map of downtown Owatonna&quot;
         width=&quot;600&quot; height=&quot;400&quot;
         loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre>
-<p>Key attributes:</p>
+<p>The key attributes:</p>
 <ul>
-<li><strong><code>src</code></strong>: the URL of the page to embed.
-Services like Google Maps, OpenStreetMap, and YouTube give you a
-ready-made embed code under a “Share” or “Embed” button.</li>
-<li><strong><code>title</code></strong>: a description of what the frame
-contains. This is essential for accessibility (see below).</li>
+<li><strong><code>src</code></strong>: the web address of the page to
+show. Google Maps, OpenStreetMap, and YouTube give ready-made embed code
+under a “Share” or “Embed” button.</li>
+<li><strong><code>title</code></strong>: a description of what’s in the
+frame. This is a must for accessibility (see below).</li>
 <li><strong><code>width</code></strong> and
 <strong><code>height</code></strong>: the frame’s size in pixels.</li>
-<li><strong><code>loading="lazy"</code></strong>: wait to load the frame
-until the user scrolls near it, which speeds up the page.</li>
+<li><strong><code>loading="lazy"</code></strong>: waits to load the
+frame until the user scrolls near it, so the page loads faster.</li>
 </ul>
-<p>Notice the <code>&amp;amp;</code> in the URL. Inside an HTML
-attribute, a bare <code>&amp;</code> should be written as
-<code>&amp;amp;</code>; you’ll see why in section 8.6.</p>
+<p>Notice the <code>&amp;amp;</code> in the web address. Inside an HTML
+attribute, a plain <code>&amp;</code> should be written as
+<code>&amp;amp;</code>. You’ll see why in section 8.6.</p>
 <h3 id="things-to-know-about-iframes">Things to know about iframes</h3>
 <ul>
 <li><strong>The other site controls the content.</strong> If they change
-or delete the page, your frame changes too.</li>
+or delete it, your frame changes too.</li>
 <li><strong>Some sites refuse to be framed.</strong> Banks, many social
-networks, and lots of news sites block embedding for security. If you
-see a blank box or an error, that’s probably why. Only use embed codes
-the site provides.</li>
+networks, and news sites block embedding for security. That’s probably
+why you see a blank box or error. Only use embed code the site gives
+you.</li>
 <li><strong>Iframes cost speed and privacy.</strong> Each one loads a
-whole extra page, and the embedded site can often track visitors. Embed
-only what adds real value.</li>
-<li><strong>The <code>&lt;embed&gt;</code> element</strong> also exists
-for inserting external content like a PDF, but iframes (or a simple
-link) are more widely used today. The old
-<code>&lt;object&gt;</code>-based plug-ins like Flash are gone (more on
-that in Chapter 9).</li>
+whole extra page, and the embedded site can often track visitors. Only
+embed what really adds value.</li>
+<li><strong>The <code>&lt;embed&gt;</code> element</strong> can also
+insert outside content like a PDF, but iframes (or a simple link) are
+used much more today. The old <code>&lt;object&gt;</code>-based plug-ins
+like Flash are gone (more on that in Chapter 9).</li>
 </ul>
 <blockquote>
 <p><strong>Accessibility check:</strong> Every
 <code>&lt;iframe&gt;</code> needs a <code>title</code> that says what’s
-inside it, like <code>title="Map of downtown Owatonna"</code> or
+inside, like <code>title="Map of downtown Owatonna"</code> or
 <code>title="Video: How to tie a bowline knot"</code>. Screen readers
-announce the title so users can decide whether to enter the frame.</p>
+read the title out loud, so users can decide whether to go into the
+frame.</p>
 </blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> An <code>&lt;iframe&gt;</code> shows
-another site’s page inside yours; always give it a descriptive
+another site’s page inside yours. Always give it a clear
 <code>title</code>, and remember the content belongs to someone
 else.</p>
 </blockquote>
 <h2 id="meta-tags-information-about-your-page">8.5 Meta Tags:
 Information About Your Page</h2>
 <p>Everything in the <code>&lt;head&gt;</code> is information
-<em>about</em> the page rather than content on it. The
+<em>about</em> the page, not content <em>on</em> it. The
 <strong><code>&lt;meta&gt;</code></strong> element adds
-<strong>metadata</strong>, data about data. It’s an empty element and
-goes only in the <code>&lt;head&gt;</code>. Three meta tags belong on
-nearly every page you build.</p>
+<strong>metadata</strong>, which means data about data. It’s an empty
+element (no closing tag), and it only goes in the
+<code>&lt;head&gt;</code>. Three meta tags belong on almost every page
+you build.</p>
 <h3 id="character-encoding">1. Character encoding</h3>
 <pre class="html"><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></pre>
 <p>Computers store text as numbers. A <strong>character
-encoding</strong> is the agreement about which number means which
-character. <strong>UTF-8</strong> can represent nearly every character
-in every language, plus emoji, and it’s the standard for the web.
-Without it, curly quotes, accented letters like “é,” or emoji can turn
-into garbage symbols like <code>Ã©</code>. Put this tag first in the
-<code>&lt;head&gt;</code>, because the browser needs it before it reads
+encoding</strong> is the agreement about which number stands for which
+character. <strong>UTF-8</strong> can show almost every character in
+every language, plus emoji. It’s the standard for the web.</p>
+<p>Without it, curly quotes, accented letters like “é,” or emoji can
+turn into junk like <code>Ã©</code>. Put this tag first in the
+<code>&lt;head&gt;</code>, because the browser needs it before reading
 other text.</p>
-<p>This connects directly to AP CSP’s Data big idea: the same bits can
-mean different things depending on how they’re interpreted.</p>
+<p>This ties right into AP CSP’s Data big idea: the same bits can mean
+different things, depending on how they’re read.</p>
 <h3 id="viewport-for-phones">2. Viewport (for phones)</h3>
 <pre class="html"><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre>
-<p>Without this line, phones pretend to be a wide desktop screen and
-shrink the whole page down, so text becomes tiny. With it, the page uses
-the phone’s real width. You’ll need it for responsive design later in
-the book, so add it now to every page.</p>
+<p>The <strong>viewport</strong> is the part of the page you can see on
+a screen. Without this line, phones pretend to be a wide computer screen
+and shrink the page, so text gets tiny. With it, the page uses the
+phone’s real width. You’ll need it for phone-friendly design later, so
+add it to every page now.</p>
 <h3 id="description">3. Description</h3>
 <pre class="html"><code>&lt;meta name=&quot;description&quot; content=&quot;Schedules, trip info, and sign-up forms for the Owatonna High School Ski Club.&quot;&gt;</code></pre>
 <p>Search engines often show this text under your page title in results.
-Write one or two clear sentences (around 150 characters) that would make
-someone want to click, and write a different one for each page.</p>
+Write one or two clear sentences (about 150 characters) that make people
+want to click, and write a new one for each page.</p>
 <h3 id="other-meta-tags-you-might-see">Other meta tags you might
 see</h3>
 <ul>
 <li><code>&lt;meta name="author" content="..."&gt;</code> names the
-page’s author.</li>
+person who made the page.</li>
 <li><code>&lt;meta name="robots" content="noindex"&gt;</code> asks
 search engines not to list the page.</li>
-<li>Keyword meta tags were once used to stuff pages with search terms;
-search engines now ignore them.</li>
+<li>Keyword meta tags were once used to stuff pages with search words.
+Search engines ignore them now.</li>
 </ul>
 <h3 id="worked-example-a-complete-head">Worked example: a complete
 head</h3>
@@ -357,23 +364,23 @@ head</h3>
   &lt;p&gt;Welcome! Here are the sites I built this semester.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Treat this as your starter template from now on. The
-<code>lang="en"</code> on <code>&lt;html&gt;</code> also matters: it
-tells screen readers which language and pronunciation to use.</p>
+<p>Use this as your starter template from now on. The
+<code>lang="en"</code> on <code>&lt;html&gt;</code> tells screen readers
+which language to speak.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Every page should declare
-<code>charset="utf-8"</code>, set the mobile viewport, and include a
-unique description; these meta tags are invisible but shape how the page
-is read, shown, and found.</p>
+<p><strong>Key idea:</strong> Every page should set
+<code>charset="utf-8"</code>, set the phone viewport, and include its
+own description. You can’t see these meta tags, but they shape how the
+page is read, shown, and found.</p>
 </blockquote>
 <h2 id="html-entities-versions-and-validation">8.6 HTML Entities,
 Versions, and Validation</h2>
 <h3 id="escaping-special-characters">Escaping special characters</h3>
-<p>Some characters have special meaning in HTML. If you type
+<p>Some characters have a special job in HTML. If you type
 <code>&lt;p&gt;</code> in your text, the browser thinks it’s a tag. To
-display these characters, you write an <strong>HTML entity</strong>
-(also called an <em>escape</em> or <em>character reference</em>): an
-ampersand, a name or number, and a semicolon.</p>
+show these as plain text, write an <strong>HTML entity</strong> (also
+called an <em>escape</em> or <em>character reference</em>). An entity is
+an ampersand, then a name or number, then a semicolon.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -406,7 +413,7 @@ ampersand, a name or number, and a semicolon.</p>
 <tr class="even">
 <td><code>"</code></td>
 <td><code>&amp;quot;</code></td>
-<td>Would end an attribute value written in double quotes</td>
+<td>Would end an attribute value in double quotes</td>
 </tr>
 <tr class="odd">
 <td>(non-breaking space)</td>
@@ -421,17 +428,17 @@ ampersand, a name or number, and a semicolon.</p>
 <tr class="odd">
 <td>—</td>
 <td><code>&amp;mdash;</code></td>
-<td>Em dash</td>
+<td>Em dash (a long dash)</td>
 </tr>
 </tbody>
 </table>
 <p>Example: teaching someone HTML on your own website.</p>
 <pre class="html"><code>&lt;p&gt;To make a paragraph, type &amp;lt;p&amp;gt; before your text and &amp;lt;/p&amp;gt; after it.&lt;/p&gt;
 &lt;p&gt;Tom &amp;amp; Jerry &amp;mdash; &amp;copy; 2026 Owatonna Film Club&lt;/p&gt;</code></pre>
-<p>Because your pages use UTF-8, you can type most symbols like ©, é, or
-★ directly. You still <strong>must</strong> escape <code>&lt;</code> and
-<code>&amp;</code> when you mean them as text. Entities can also be
-numeric: <code>&amp;#169;</code> is the same as
+<p>With UTF-8, you can type most symbols like ©, é, or ★ directly. But
+you still <strong>must</strong> escape <code>&lt;</code> and
+<code>&amp;</code> when you mean them as text. Entities can also use
+numbers: <code>&amp;#169;</code> is the same as
 <code>&amp;copy;</code>.</p>
 <h3 id="html-versions-a-very-short-history">HTML versions: a very short
 history</h3>
@@ -441,25 +448,25 @@ history</h3>
 2000  XHTML 1.0                      — stricter, XML-style rules
 2014  HTML5                          — video, audio, forms, semantic elements
 now   HTML Living Standard (WHATWG)  — continuously updated &quot;HTML5&quot;</code></pre>
-<p>Today there are no more numbered versions. The <strong>HTML Living
-Standard</strong> is updated as browsers add features. The
-<code>&lt;!DOCTYPE html&gt;</code> at the top of your file tells
-browsers to use modern standards mode. Old tags like
-<code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, and
-<code>&lt;marquee&gt;</code> are <strong>obsolete</strong>: browsers may
-still display them, but they’re not valid, because styling now belongs
-in CSS.</p>
+<p>There are no more numbered versions. The <strong>HTML Living
+Standard</strong> keeps getting updated as browsers add features. The
+<code>&lt;!DOCTYPE html&gt;</code> at the top tells browsers to use
+modern rules.</p>
+<p>Old tags like <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>,
+and <code>&lt;marquee&gt;</code> are <strong>obsolete</strong>: out of
+date and no longer valid. Browsers may still show them, but styling
+belongs in CSS now.</p>
 <h3 id="validating-your-code">Validating your code</h3>
 <p>Browsers are forgiving. If you forget a closing tag, they guess what
-you meant. That’s nice for visitors but bad for you, because different
-browsers might guess differently, and screen readers might get confused.
-A <strong>validator</strong> checks your code against the rules and
-lists every error.</p>
+you meant. That’s bad for you, because different browsers might guess
+differently, and screen readers might get confused.</p>
+<p>A <strong>validator</strong> is a tool that checks your code against
+the rules and lists every error. It’s like spell-check for HTML.</p>
 <p>The <strong>W3C Markup Validation Service</strong> at
 <strong>validator.w3.org</strong> is free. You can:</p>
 <ol type="1">
-<li><strong>Validate by URI</strong>: paste the address of a published
-page.</li>
+<li><strong>Validate by URI</strong>: paste the address of a page that’s
+already online.</li>
 <li><strong>Validate by File Upload</strong>: upload your
 <code>.html</code> file.</li>
 <li><strong>Validate by Direct Input</strong>: paste your code.</li>
@@ -477,26 +484,28 @@ page.</li>
   &lt;p&gt;Fish &amp; chips
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>The validator would report problems like these (exact wording
-varies):</p>
+<p>The validator would report problems like these (the exact words may
+vary):</p>
 <pre class="text"><code>Error: End tag &quot;h2&quot; seen, but there were open elements.
 Error: An img element must have an alt attribute, except under certain conditions.
 Error: End tag for &quot;body&quot; seen, but there were unclosed elements.</code></pre>
 <p>Read errors from the <strong>top down</strong> and fix the first one
-first, because one mistake can cause a chain of others. Revalidate after
-each fix. Note that a bare <code>&amp;</code> followed by a space and a
-missing <code>&lt;/p&gt;</code> are both technically allowed, so the
-validator may not flag them, but writing <code>&amp;amp;</code> and
-closing every paragraph are good habits. Warnings are suggestions;
-errors are rule violations you should fix.</p>
-<p>Validation is a form of <strong>testing</strong>, a step in the
-development process AP CSP calls out: you design, build, test, and
-refine.</p>
+first, since one mistake can cause a chain of others. Check again after
+each fix.</p>
+<p>Some mistakes slip through: a plain <code>&amp;</code> followed by a
+space and a missing <code>&lt;/p&gt;</code> are both allowed, so the
+validator may not flag them. Still, writing <code>&amp;amp;</code> and
+closing every paragraph are good habits. Also, <strong>warnings</strong>
+are just suggestions. <strong>Errors</strong> break the rules, and you
+should fix them.</p>
+<p>Validating is a kind of <strong>testing</strong>. AP CSP describes
+the development process as a cycle: you design, build, test, and
+improve.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Escape <code>&lt;</code> and
-<code>&amp;</code> with entities, start every page with
-<code>&lt;!DOCTYPE html&gt;</code>, and run your code through the W3C
-validator until it reports no errors.</p>
+<code>&amp;</code> with entities. Start every page with
+<code>&lt;!DOCTYPE html&gt;</code>. Run your code through the W3C
+validator until it shows no errors.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -514,75 +523,73 @@ validator until it reports no errors.</p>
 <tr class="odd">
 <td>Comment</td>
 <td>Text between <code>&lt;!--</code> and <code>--&gt;</code> that
-browsers ignore; visible in page source</td>
+browsers skip, but anyone can see in the page source.</td>
 </tr>
 <tr class="even">
 <td><code>id</code></td>
-<td>Attribute giving an element a name that must be unique on the
-page</td>
+<td>Gives an element a name no other element on the page can use.</td>
 </tr>
 <tr class="odd">
 <td><code>class</code></td>
-<td>Attribute placing an element in a group that may include many
-elements</td>
+<td>Puts an element in a group that many elements can share.</td>
 </tr>
 <tr class="even">
 <td>Block element</td>
-<td>Element that starts on a new line and fills the available width</td>
+<td>Starts on a new line and fills the full width.</td>
 </tr>
 <tr class="odd">
 <td>Inline element</td>
-<td>Element that flows within a line of text</td>
+<td>Flows inside a line of text.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;div&gt;</code></td>
-<td>Generic block container with no meaning of its own</td>
+<td>A plain block container with no meaning of its own.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;span&gt;</code></td>
-<td>Generic inline container with no meaning of its own</td>
+<td>A plain inline container with no meaning of its own.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;iframe&gt;</code></td>
-<td>Element that displays another web page inside the current page</td>
+<td>Shows another web page inside the current page.</td>
 </tr>
 <tr class="odd">
 <td>Metadata</td>
-<td>Data that describes other data, such as information about a
-page</td>
+<td>Data that describes other data, like information about a page.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;meta&gt;</code></td>
-<td>Empty element in the <code>&lt;head&gt;</code> that provides
-metadata</td>
+<td>An empty element in the <code>&lt;head&gt;</code> that gives
+metadata about the page.</td>
 </tr>
 <tr class="odd">
 <td>Character encoding</td>
-<td>System that maps numbers to characters; the web uses UTF-8</td>
+<td>A system that matches numbers to characters (the web uses
+UTF-8).</td>
 </tr>
 <tr class="even">
 <td>Viewport</td>
-<td>The visible area of a page on a device’s screen</td>
+<td>The part of a page you can see on a device’s screen.</td>
 </tr>
 <tr class="odd">
 <td>HTML entity</td>
-<td>Code like <code>&amp;lt;</code> or <code>&amp;amp;</code> that
-displays a reserved or special character</td>
+<td>A code like <code>&amp;lt;</code> or <code>&amp;amp;</code> that
+shows a special or reserved character.</td>
 </tr>
 <tr class="even">
 <td>Obsolete element</td>
-<td>An old element, like <code>&lt;font&gt;</code>, no longer valid in
-modern HTML</td>
+<td>An old element, like <code>&lt;font&gt;</code>, that is no longer
+valid in modern HTML.</td>
 </tr>
 <tr class="odd">
 <td>Validator</td>
-<td>Tool that checks code against HTML rules and reports errors</td>
+<td>Checks code against the HTML rules and lists errors.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>Which line is a valid HTML comment?
+<li>Which line is a correct HTML comment?
 <ul>
 <li>A. <code>// Main menu</code></li>
 <li>B. <code>&lt;!-- Main menu --&gt;</code></li>
@@ -630,18 +637,18 @@ a desktop-sized page</li>
 <li>C. Adds a description for search engines</li>
 <li>D. Blocks the page from search engines</li>
 </ul></li>
-<li>How do you display the text <code>&lt;br&gt;</code> on a page so
-readers see it literally?
+<li>How do you show the text <code>&lt;br&gt;</code> on a page so
+readers see it exactly as typed?
 <ul>
 <li>A. <code>&lt;br&gt;</code></li>
 <li>B. <code>"&lt;br&gt;"</code></li>
 <li>C. <code>&amp;lt;br&amp;gt;</code></li>
 <li>D. <code>&amp;br;</code></li>
 </ul></li>
-<li>The W3C validator lists twelve errors. What’s the best strategy?
+<li>The W3C validator lists twelve errors. What’s the best plan?
 <ul>
 <li>A. Ignore them if the page looks fine in Chrome.</li>
-<li>B. Fix the first error, then revalidate, since one error can cause
+<li>B. Fix the first error, then check again, since one error can cause
 others.</li>
 <li>C. Delete the DOCTYPE.</li>
 <li>D. Start with the last error.</li>
@@ -649,60 +656,56 @@ others.</li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Comment your code.</strong> Open your biggest project so
-far and add at least five useful comments: section labels, one
-explanation of a design decision, and one TODO. Then view the page
-source in your browser to confirm the comments are visible
-there.</p></li>
+<li><p><strong>Comment your code.</strong> In your biggest project so
+far, add at least five useful comments: section labels, one note
+explaining a design choice, and one TODO. Then view the page source to
+see that they show up.</p></li>
 <li><p><strong>Class vs. id.</strong> Build a “Tips for Freshmen” page
-with eight tips. Give every tip <code>class="tip"</code>, give three of
-them a second class <code>important</code>, and give the single best tip
+with eight tips. Give every tip <code>class="tip"</code>, give three a
+second class <code>important</code>, and give the best tip
 <code>id="top-tip"</code>. Add a link at the top that jumps to
 <code>#top-tip</code>, and write a small <code>&lt;style&gt;</code>
 block that styles each.</p></li>
-<li><p><strong>Div and span cards.</strong> Create a page of four
-“profile cards” for favorite books, games, or athletes. Use a
-<code>&lt;div&gt;</code> for each card and a <code>&lt;span&gt;</code>
-to highlight one key detail (like a rating). Use real headings inside
-each card.</p></li>
+<li><p><strong>Div and span cards.</strong> Make four “profile cards”
+for favorite books, games, or athletes. Use a <code>&lt;div&gt;</code>
+for each card, a <code>&lt;span&gt;</code> to highlight one key detail
+(like a rating), and real headings inside.</p></li>
 <li><p><strong>Embed a map.</strong> Use OpenStreetMap’s Share → HTML
 option to embed a map of a place in your town. Give the iframe a clear
-<code>title</code>, <code>loading="lazy"</code>, and a sensible width
-and height. Add a text link to the same map underneath for people who
-can’t use the frame.</p></li>
-<li><p><strong>Code-teaching page.</strong> Write a short tutorial page
-explaining how to make a link. Show the HTML code on the page using
-entities (<code>&amp;lt;</code>, <code>&amp;gt;</code>,
-<code>&amp;quot;</code>, <code>&amp;amp;</code>) so it appears as text
-rather than turning into a real link. Wrap the examples in
+<code>title</code>, <code>loading="lazy"</code>, and a sensible size.
+Below it, add a text link to the map for people who can’t use the
+frame.</p></li>
+<li><p><strong>Code-teaching page.</strong> Write a short tutorial on
+making a link. Show the HTML code using entities (<code>&amp;lt;</code>,
+<code>&amp;gt;</code>, <code>&amp;quot;</code>, <code>&amp;amp;</code>)
+so it appears as text, not a real link. Wrap the examples in
 <code>&lt;code&gt;</code> elements.</p></li>
 <li><p><strong>Validator challenge.</strong> Copy the “Oops” page from
-section 8.6 into a file, run it through validator.w3.org, and fix it
-until there are zero errors. Then validate two of your own earlier pages
-and keep a log: each error, what caused it, and how you fixed
-it.</p></li>
+8.6 into a file, run it through validator.w3.org, and fix it until there
+are zero errors. Then validate two of your earlier pages, logging each
+error, its cause, and your fix.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
 <li><strong>B</strong> — HTML comments use <code>&lt;!--</code> and
-<code>--&gt;</code>; the others are comment styles from other languages
-or don’t exist.</li>
-<li><strong>B</strong> — A class can be shared by many elements; an id
-must be unique.</li>
-<li><strong>C</strong> — <code>&lt;span&gt;</code> is inline;
+<code>--&gt;</code>. The others are comment styles from other languages,
+or they don’t exist.</li>
+<li><strong>B</strong> — Many elements can share a class. An id must be
+unique.</li>
+<li><strong>C</strong> — <code>&lt;span&gt;</code> is inline.
 <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, and
 <code>&lt;h2&gt;</code> are block elements.</li>
-<li><strong>C</strong> — Use <code>&lt;div&gt;</code> as a styling
-container only when no meaningful element such as
-<code>&lt;nav&gt;</code> or <code>&lt;article&gt;</code> fits.</li>
+<li><strong>C</strong> — Use <code>&lt;div&gt;</code> as a styling box
+only when no meaningful element, like <code>&lt;nav&gt;</code> or
+<code>&lt;article&gt;</code>, fits.</li>
 <li><strong>B</strong> — The <code>title</code> tells screen-reader
-users what the frame contains; <code>alt</code> is for images.</li>
+users what’s in the frame. <code>alt</code> is for images.</li>
 <li><strong>B</strong> — The viewport tag makes the page use the
-device’s actual width on phones.</li>
+device’s real width on phones.</li>
 <li><strong>C</strong> — <code>&amp;lt;</code> and <code>&amp;gt;</code>
-display the angle brackets instead of creating a tag.</li>
-<li><strong>B</strong> — Errors can cascade, so fix from the top and
-revalidate after each fix.</li>
+show the angle brackets instead of making a tag.</li>
+<li><strong>B</strong> — One error can cause others, so fix from the top
+and check again after each fix.</li>
 </ol>
 <div class="pager"><a href="web-ch07.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch09.html">Next chapter &rarr;</a></div></section>
 </main>

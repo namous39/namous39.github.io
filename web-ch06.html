@@ -21,38 +21,37 @@
 Development), AAP (Algorithms and Programming), IOC (Impact of
 Computing)</p>
 </blockquote>
-<p>Bus schedules, sports standings, nutrition labels, the gradebook your
-teacher uses: a lot of the information in your life lives in rows and
-columns. When data has two directions (each row is a thing, each column
-is a property of that thing), a table is the clearest way to show it. In
-this chapter you’ll learn how to build tables in HTML so that they are
-clear for sighted readers <em>and</em> understandable to screen readers,
-and you’ll learn the one big rule about tables that trips up a lot of
-beginners: tables are for data, not for page layout.</p>
+<p>Bus schedules, sports standings, nutrition labels, your teacher’s
+gradebook: a lot of your life lives in rows and columns. When each row
+is a thing and each column is a fact about it, a table is the clearest
+way to show the data.</p>
+<p>In this chapter, you’ll build HTML tables that are clear to the eye
+<em>and</em> to screen readers. You’ll also learn the one big rule that
+trips up many beginners: tables are for data, not page layout.</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter you will be able to:</p>
 <ul>
-<li>Build a table using <code>&lt;table&gt;</code>,
+<li>Build a table with <code>&lt;table&gt;</code>,
 <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, and
 <code>&lt;th&gt;</code>.</li>
 <li>Use the <code>scope</code> attribute so screen readers can connect
 each data cell to its headers.</li>
-<li>Organize a table into <code>&lt;thead&gt;</code>,
-<code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code>, and title it
-with <code>&lt;caption&gt;</code>.</li>
+<li>Split a table into <code>&lt;thead&gt;</code>,
+<code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code>, and give it
+a title with <code>&lt;caption&gt;</code>.</li>
 <li>Merge cells across columns and rows with <code>colspan</code> and
 <code>rowspan</code>.</li>
-<li>Plan a table on paper before writing code, treating it as a grid of
-data.</li>
-<li>Explain why tables should not be used for page layout, and what to
+<li>Plan a table on paper before writing code, thinking of it as a grid
+of data.</li>
+<li>Explain why tables shouldn’t be used for page layout, and what to
 use instead.</li>
 </ul>
 <h2 id="what-a-table-is">6.1 What a Table Is</h2>
-<p>A table is a grid. Each horizontal line is a <strong>row</strong>,
-each vertical line is a <strong>column</strong>, and each box where a
-row and column meet is a <strong>cell</strong>. Before writing any HTML,
-it helps to sketch the grid.</p>
-<p>Suppose you want to show the lunch menu for three days:</p>
+<p>A table is a grid. A line going across is a <strong>row</strong>, a
+line going up and down is a <strong>column</strong>, and each box where
+they meet is a <strong>cell</strong>. Before writing HTML, sketch the
+grid.</p>
+<p>Say you want to show the lunch menu for three days:</p>
 <pre class="text"><code>+-----------+----------------+-------------+
 | Day       | Main           | Side        |
 +-----------+----------------+-------------+
@@ -63,26 +62,27 @@ it helps to sketch the grid.</p>
 <p>That’s 4 rows and 3 columns, or 12 cells. The first row holds labels,
 not data.</p>
 <h3 id="data-that-belongs-in-a-table">Data that belongs in a table</h3>
-<p>Ask yourself: <em>Would this make sense in a spreadsheet?</em> If
-yes, a table is probably right. Good candidates include:</p>
+<p>Ask: <em>Would this make sense in a spreadsheet?</em> If yes, a table
+is probably right. Data like this is called <strong>tabular
+data</strong>. Good examples:</p>
 <ul>
 <li>Schedules and timetables</li>
-<li>Scores, standings, and statistics</li>
+<li>Scores, standings, and stats</li>
 <li>Price comparisons</li>
 <li>Results of a survey or experiment</li>
 <li>Conversion charts (like inches to centimeters)</li>
 </ul>
-<p>A list of your favorite songs is not a table; it’s a list. A song
-list with title, artist, year, and length for each song <em>is</em> a
-table, because every item has the same set of properties.</p>
+<p>A list of your favorite songs is just a list. But a song list with
+title, artist, year, and length for each song <em>is</em> a table,
+because every song has the same set of facts.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Use a table when your data has two
-dimensions: rows of items that each share the same set of columns.</p>
+<p><strong>Key idea:</strong> Use a table when your data goes two ways:
+rows of items that each share the same set of columns.</p>
 </blockquote>
 <h2 id="building-a-basic-table">6.2 Building a Basic Table</h2>
-<p>HTML builds tables <strong>row by row</strong>. You never write a
-column directly; columns appear because each row has the same number of
-cells.</p>
+<p>HTML builds tables <strong>one row at a time</strong>. You never
+write a column directly; columns appear because each row has the same
+number of cells.</p>
 <ul>
 <li><strong><code>&lt;table&gt;</code></strong> wraps the whole
 table.</li>
@@ -91,8 +91,8 @@ row.</li>
 <li><strong><code>&lt;td&gt;</code></strong> (table data) is a regular
 cell.</li>
 <li><strong><code>&lt;th&gt;</code></strong> (table header) is a header
-cell. Browsers display it bold and centered by default, but more
-importantly, it tells software “this cell is a label.”</li>
+cell. Browsers show it bold and centered, but more importantly, it tells
+software “this cell is a label.”</li>
 </ul>
 <h3 id="worked-example-the-lunch-menu">Worked example: the lunch
 menu</h3>
@@ -128,51 +128,54 @@ menu</h3>
   &lt;/table&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Open this in a browser and you’ll notice it looks pretty plain: no
-borders, cells squished together. That’s normal. HTML describes the
-<em>structure</em>; CSS will handle the looks. If you want to see the
-grid while you work, add this small style block inside
+<p>In a browser, this looks plain: no borders, cells squished together.
+That’s normal. HTML describes the <em>structure</em>; CSS handles the
+looks. To see the grid while you work, add this style block inside
 <code>&lt;head&gt;</code>:</p>
 <pre class="css"><code>table, th, td {
   border: 1px solid #555;
   border-collapse: collapse;
   padding: 6px 10px;
 }</code></pre>
-<p>(<code>border-collapse: collapse</code> merges the double borders
-between cells into single lines. You’ll learn more about CSS borders and
-padding in later chapters.)</p>
+<p>(<code>border-collapse: collapse</code> merges double borders between
+cells into single lines. You’ll learn more about borders and padding
+later.)</p>
+<blockquote>
+<p><strong>Try it:</strong> Add a Thursday row with a main and side
+you’d actually eat: a new <code>&lt;tr&gt;</code> with three
+<code>&lt;td&gt;</code> cells.</p>
+</blockquote>
 <h3 id="headers-on-the-side">Headers on the side</h3>
-<p>Headers don’t have to be only in the top row. In the menu, the day
-names are also labels for their rows. You can make them
-<code>&lt;th&gt;</code> too:</p>
+<p>Headers aren’t only for the top row. The day names label their rows,
+so make them <code>&lt;th&gt;</code> too:</p>
 <pre class="html"><code>&lt;tr&gt;
   &lt;th&gt;Monday&lt;/th&gt;
   &lt;td&gt;Chicken wrap&lt;/td&gt;
   &lt;td&gt;Apple slices&lt;/td&gt;
 &lt;/tr&gt;</code></pre>
-<p>Now the table has column headers across the top and row headers down
-the left side, which is common for schedules.</p>
+<p>Now there are column headers across the top and row headers down the
+left, which is common for schedules.</p>
 <h3 id="count-your-cells">Count your cells</h3>
-<p>The most common table bug is a row with the wrong number of cells. If
-one row has three cells and another has two, the table looks ragged.
-Before you test, count the cells in every row. This is a small algorithm
-you can run in your head: for each row, count; if any count differs,
-find the missing or extra cell.</p>
+<p>The most common table bug is a row with the wrong number of cells,
+which makes the table look ragged. Before you test, count the cells in
+every row. This is a small <strong>algorithm</strong> (a set of steps)
+you can run in your head: count each row, and if any count differs, find
+the missing or extra cell.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Tables are built row by row with
-<code>&lt;tr&gt;</code>; inside each row, use <code>&lt;th&gt;</code>
-for labels and <code>&lt;td&gt;</code> for data, and keep the cell count
-the same in every row.</p>
+<code>&lt;tr&gt;</code>. Inside each row, use <code>&lt;th&gt;</code>
+for labels and <code>&lt;td&gt;</code> for data. Keep the same number of
+cells in every row.</p>
 </blockquote>
 <h2 id="headers-for-everyone-scope-and-caption">6.3 Headers for
 Everyone: <code>scope</code> and <code>&lt;caption&gt;</code></h2>
-<p>A sighted reader glances up at the column header and left at the row
-header to understand a cell. A screen reader user can’t glance. Instead,
-as they move from cell to cell, the screen reader announces the related
-headers: “Tuesday, Side, Corn.” For that to work, the browser needs to
-know which headers belong to which cells.</p>
+<p>To understand a cell, you glance up at its column header and left at
+its row header. A screen reader user can’t glance. Instead, the screen
+reader reads the matching headers aloud: “Tuesday, Side, Corn.” So the
+browser needs to know which headers go with which cells.</p>
 <h3 id="the-scope-attribute">The <code>scope</code> attribute</h3>
-<p>Add <code>scope</code> to each <code>&lt;th&gt;</code>:</p>
+<p>Add the <strong><code>scope</code></strong> attribute to each
+<code>&lt;th&gt;</code>:</p>
 <ul>
 <li><code>scope="col"</code> means “I am the header for this
 column.”</li>
@@ -188,15 +191,15 @@ column.”</li>
   &lt;td&gt;Chicken wrap&lt;/td&gt;
   &lt;td&gt;Apple slices&lt;/td&gt;
 &lt;/tr&gt;</code></pre>
-<p>For simple tables, browsers can often guess, but writing
-<code>scope</code> removes the guesswork, and it costs you only a few
-seconds.</p>
+<p>Browsers can often guess for simple tables, but <code>scope</code>
+removes the guessing in a few seconds.</p>
 <h3 id="the-caption-element">The <code>&lt;caption&gt;</code>
 element</h3>
-<p>A <code>&lt;caption&gt;</code> gives the table a title. It must be
-the <strong>first thing inside <code>&lt;table&gt;</code></strong>.
-Screen readers announce it when the user arrives at the table, so they
-know what they’re about to explore before wading through cells.</p>
+<p>A <strong><code>&lt;caption&gt;</code></strong> gives the table a
+title. It must be the <strong>first thing inside
+<code>&lt;table&gt;</code></strong>. Screen readers announce it when the
+user reaches the table, so they know what it’s about before digging
+through cells.</p>
 <pre class="html"><code>&lt;table&gt;
   &lt;caption&gt;Lunch menu, week of December 7&lt;/caption&gt;
   &lt;tr&gt;
@@ -208,44 +211,40 @@ know what they’re about to explore before wading through cells.</p>
     &lt;td&gt;Chicken wrap&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
-<p>Write captions that say what the data is and, when it matters, when
-or where it’s from: “Varsity girls’ basketball standings, Big 9
-Conference, 2026–27” is far more useful than “Standings.”</p>
+<p>Say what the data is and, when it matters, when or where it’s from.
+“Varsity girls’ basketball standings, Big 9 Conference, 2026–27” is much
+more useful than just “Standings.”</p>
 <blockquote>
-<p><strong>Accessibility check:</strong> Every data table should have a
+<p><strong>Accessibility check:</strong> Every data table needs a
 <code>&lt;caption&gt;</code> and <code>&lt;th&gt;</code> cells with
-<code>scope</code>. Test by turning on a screen reader and moving
-through the table with its table navigation keys (in VoiceOver,
-Ctrl+Option+arrow keys). You should hear the headers announced as you
-move.</p>
+<code>scope</code>. To test, move through the table with a screen
+reader’s table keys (in VoiceOver, Ctrl+Option+arrow keys). You should
+hear the headers as you move.</p>
 </blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> <code>scope</code> connects headers to
-their cells, and <code>&lt;caption&gt;</code> names the table, so
-screen-reader users get the same context sighted users get at a
-glance.</p>
+cells, and <code>&lt;caption&gt;</code> names the table, so screen
+reader users get the context others get at a glance.</p>
 </blockquote>
 <h2 id="organizing-long-tables-thead-tbody-tfoot">6.4 Organizing Long
 Tables: <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
 <code>&lt;tfoot&gt;</code></h2>
-<p>Big tables benefit from being divided into sections:</p>
+<p>Big tables work better split into sections:</p>
 <ul>
-<li><strong><code>&lt;thead&gt;</code></strong> holds the header
-row(s).</li>
+<li><strong><code>&lt;thead&gt;</code></strong> holds the header row or
+rows.</li>
 <li><strong><code>&lt;tbody&gt;</code></strong> holds the main data
 rows.</li>
-<li><strong><code>&lt;tfoot&gt;</code></strong> holds summary rows, such
-as totals or averages.</li>
+<li><strong><code>&lt;tfoot&gt;</code></strong> holds summary rows, like
+totals or averages.</li>
 </ul>
-<p>These elements don’t change what the table looks like by default, but
-they help in three ways: they make your code easier to read, they give
-CSS an easy way to style each part differently, and when a long table is
-printed across several pages, browsers can repeat the header on each
-page.</p>
+<p>These don’t change how the table looks by default. But they make your
+code easier to read, let CSS style each part differently, and let
+browsers repeat the header on each printed page.</p>
 <p>The order in the code is <code>&lt;caption&gt;</code>, then
 <code>&lt;thead&gt;</code>, then <code>&lt;tbody&gt;</code>, then
-<code>&lt;tfoot&gt;</code>. Each section contains
-<code>&lt;tr&gt;</code> rows as usual.</p>
+<code>&lt;tfoot&gt;</code>. Each holds <code>&lt;tr&gt;</code> rows as
+usual.</p>
 <h3 id="worked-example-a-fundraiser-tracker">Worked example: a
 fundraiser tracker</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -302,31 +301,35 @@ fundraiser tracker</h3>
   &lt;/table&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Notice that the totals had to be calculated by hand. A plain HTML
-table just displays data; it can’t add numbers up. In a later course,
-you’d use JavaScript to compute the totals automatically. That is the
-difference between <em>presenting</em> data and <em>processing</em> it,
-an important idea in AP CSP.</p>
+<p>Someone had to add up the totals by hand. A plain HTML table just
+shows data; it can’t do math. In a later course, you’d use JavaScript
+for that. This is the difference between <em>presenting</em> data
+(showing it) and <em>processing</em> it (working with it), an important
+AP CSP idea.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change Brass tubs sold from 48 to 50. Does
+the total update itself? (No. HTML only presents data.)</p>
+</blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> <code>&lt;thead&gt;</code>,
-<code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> divide a
-table into header, body, and summary sections, which makes it easier to
-read, style, and print.</p>
+<code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> split a table
+into header, body, and summary sections, making it easier to read,
+style, and print.</p>
 </blockquote>
 <h2 id="spanning-cells-colspan-and-rowspan">6.5 Spanning Cells:
 <code>colspan</code> and <code>rowspan</code></h2>
-<p>Sometimes one cell needs to stretch across several columns or rows.
-Think of a class schedule where lunch takes up the whole row, or a
-two-hour lab that fills two periods.</p>
+<p>Sometimes a cell needs to stretch across several columns or rows,
+like lunch filling a whole row of a schedule, or a lab that fills two
+periods.</p>
 <ul>
 <li><strong><code>colspan="n"</code></strong> makes a cell stretch
 across <em>n</em> columns (wider).</li>
 <li><strong><code>rowspan="n"</code></strong> makes a cell stretch down
 <em>n</em> rows (taller).</li>
 </ul>
-<h3 id="planning-spans-on-paper">Planning spans on paper</h3>
-<p>Spans are where table code gets confusing, so always sketch first.
-Here’s a schedule for two days:</p>
+<h3 id="plan-spans-on-paper">Plan spans on paper</h3>
+<p>Spans get confusing, so always sketch first. Here’s a two-day
+schedule:</p>
 <pre class="text"><code>+---------+------------+------------+
 | Period  | Monday     | Tuesday    |
 +---------+------------+------------+
@@ -388,57 +391,60 @@ schedule in code</h3>
   &lt;/table&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Look closely at the period 3 row: it has only <strong>two</strong>
-cells in the code (the header and Spanish), not three. That’s because
-the Chemistry cell from the row above is already filling the Monday
-slot. When a cell spans down, you <strong>remove</strong> a cell from
-each row it reaches into. When a cell spans across, you remove cells
-from its own row. The lunch row has two cells in code: the header plus
-one cell that counts as two columns.</p>
-<p>A handy check: in every row, the cells you wrote, plus any extra
-width from <code>colspan</code>, plus any cells borrowed from a
-<code>rowspan</code> above, should add up to the number of columns.</p>
-<h3 id="dont-overdo-spans">Don’t overdo spans</h3>
-<p>Complicated spans are hard for screen-reader users to follow. If your
-table needs lots of merged cells, consider splitting it into two simpler
-tables.</p>
+<p>Look at the period 3 row. It has only <strong>two</strong> cells in
+code (the header and Spanish), not three, because the Chemistry cell
+above already fills the Monday spot.</p>
+<p>The rule: when a cell spans down, <strong>remove</strong> a cell from
+each row it reaches into. When it spans across, remove cells from its
+own row. The lunch row has two cells: the header, plus one cell counting
+as two columns.</p>
+<p>A handy check: in every row, the cells you wrote, plus extra width
+from <code>colspan</code>, plus spots filled by a <code>rowspan</code>
+above, should equal the number of columns.</p>
 <blockquote>
-<p><strong>Key idea:</strong> <code>colspan</code> widens a cell and
-<code>rowspan</code> lengthens it; every span means removing cells
-elsewhere so each row still adds up to the same number of columns.</p>
+<p><strong>Try it:</strong> Change <code>rowspan="2"</code> to
+<code>rowspan="1"</code> and reload. Spanish slides into the Monday
+column, and the period 3 row comes up one cell short. Then put it
+back.</p>
+</blockquote>
+<h3 id="dont-overdo-spans">Don’t overdo spans</h3>
+<p>Lots of merged cells are hard for screen reader users to follow. If
+you need many spans, try two simpler tables.</p>
+<blockquote>
+<p><strong>Key idea:</strong> <code>colspan</code> makes a cell wider,
+and <code>rowspan</code> makes it taller. Every span means removing
+cells elsewhere so each row still adds up to the same number of
+columns.</p>
 </blockquote>
 <h2 id="when-not-to-use-tables">6.6 When NOT to Use Tables</h2>
-<p>In the late 1990s and early 2000s, before CSS layout was powerful,
-web designers used tables for everything. They’d put the logo in one
-cell, the menu in a tall left cell, the content in a big middle cell,
-and nest tables inside tables to line things up. It worked visually, but
-it caused real problems, which is why it’s now considered bad
-practice.</p>
+<p>In the late 1990s and early 2000s, CSS couldn’t do much layout, so
+designers used tables for everything. The logo went in one cell, the
+menu in a tall left cell, the content in a big middle cell, with tables
+nested inside tables. This <strong>layout table</strong> looked fine but
+caused real problems, so it’s now bad practice.</p>
 <h3 id="why-layout-tables-are-a-bad-idea">Why layout tables are a bad
 idea</h3>
 <ol type="1">
-<li><strong>They confuse assistive technology.</strong> A screen reader
-announces a table as data: “table with 3 columns and 5 rows.” For a
-page’s layout, that’s nonsense, and the reading order can come out
-jumbled.</li>
-<li><strong>They break on phones.</strong> A table keeps its columns
-side by side, so a three-column layout table on a 375-pixel-wide phone
-screen gets crushed or scrolls sideways. CSS layouts can rearrange
-themselves for small screens.</li>
-<li><strong>They are hard to maintain.</strong> Changing the design
-means rewriting the HTML of every page, instead of editing one CSS
-file.</li>
-<li><strong>They mix meaning with appearance.</strong> HTML should say
-<em>what</em> content is; CSS should say <em>how</em> it looks. This
-separation is a core principle of modern web design.</li>
+<li><strong>They confuse assistive technology</strong> (tools like
+screen readers). A screen reader announces a table as data: “table with
+3 columns and 5 rows.” For a layout, that’s nonsense, and the reading
+order can come out scrambled.</li>
+<li><strong>They break on phones.</strong> A table keeps columns side by
+side, so a three-column layout on a 375-pixel-wide phone gets crushed or
+scrolls sideways. CSS layouts can rearrange for small screens.</li>
+<li><strong>They’re hard to update.</strong> Changing the design means
+rewriting every page’s HTML instead of one CSS file.</li>
+<li><strong>They mix meaning with looks.</strong> HTML says
+<em>what</em> content is; CSS says <em>how</em> it looks. Keeping them
+separate is a core idea of modern web design.</li>
 </ol>
 <h3 id="what-to-use-instead">What to use instead</h3>
-<p>For page layout you’ll use structural elements like
+<p>For layout, you’ll use structure elements like
 <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
 <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> (and
-<code>&lt;div&gt;</code>, covered in Chapter 8), positioned with CSS
-tools called <strong>Flexbox</strong> and <strong>Grid</strong>, which
-you’ll learn later in this book.</p>
+<code>&lt;div&gt;</code>, in Chapter 8), arranged with CSS tools called
+<strong>Flexbox</strong> and <strong>Grid</strong>, which come later in
+this book.</p>
 <pre class="text"><code>Old way (don&#39;t):          Modern way (do):
 &lt;table&gt;                   &lt;header&gt;...&lt;/header&gt;
   &lt;tr&gt;&lt;td&gt;logo&lt;/td&gt;...    &lt;nav&gt;...&lt;/nav&gt;
@@ -447,9 +453,9 @@ you’ll learn later in this book.</p>
 &lt;/table&gt;                  + CSS Grid / Flexbox</code></pre>
 <h3 id="making-tables-work-on-small-screens">Making tables work on small
 screens</h3>
-<p>Real data tables can still be wide. A simple fix you can use now is
-to let the table scroll sideways inside its own box, so it doesn’t
-stretch the whole page:</p>
+<p>Real data tables can still be wide. A simple fix for now: let the
+table scroll sideways in its own box, so it doesn’t stretch the whole
+page:</p>
 <pre class="html"><code>&lt;div style=&quot;overflow-x: auto;&quot;&gt;
   &lt;table&gt;
     &lt;caption&gt;Track meet results&lt;/caption&gt;
@@ -467,11 +473,12 @@ stretch the whole page:</p>
     &lt;/tr&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre>
-<p>(This uses an inline <code>style</code> attribute for a quick demo;
-in real projects, you’ll move styles into a CSS file.)</p>
+<p>(This uses a <code>style</code> attribute in the HTML as a quick
+demo. In real projects, styles go in a CSS file.)</p>
 <blockquote>
-<p><strong>Key idea:</strong> Tables are for tabular data only. Page
-layout belongs to semantic elements arranged with CSS.</p>
+<p><strong>Key idea:</strong> Tables are only for data that fits in rows
+and columns. Page layout belongs to meaningful elements arranged with
+CSS.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -488,83 +495,85 @@ layout belongs to semantic elements arranged with CSS.</p>
 <tbody>
 <tr class="odd">
 <td>Table</td>
-<td>A grid of rows and columns used to display two-dimensional data</td>
+<td>A grid of rows and columns used to show data that goes two
+ways.</td>
 </tr>
 <tr class="even">
 <td>Row</td>
-<td>A horizontal line of cells, created with
-<code>&lt;tr&gt;</code></td>
+<td>A line of cells going across, made with
+<code>&lt;tr&gt;</code>.</td>
 </tr>
 <tr class="odd">
 <td>Column</td>
-<td>A vertical line of cells, formed by cells in the same position in
-each row</td>
+<td>A line of cells going up and down, made by cells in the same spot in
+each row.</td>
 </tr>
 <tr class="even">
 <td>Cell</td>
-<td>One box in a table, where a row and column meet</td>
+<td>One box in a table, where a row and a column meet.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;td&gt;</code></td>
-<td>A table data cell holding a value</td>
+<td>A table data cell that holds a value.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;th&gt;</code></td>
-<td>A table header cell holding a label for a row or column</td>
+<td>A table header cell that holds a label for a row or column.</td>
 </tr>
 <tr class="odd">
 <td><code>scope</code></td>
-<td>Attribute on <code>&lt;th&gt;</code> that says whether it labels a
-column (<code>col</code>) or row (<code>row</code>)</td>
+<td>An attribute on <code>&lt;th&gt;</code> that says if it labels a
+column (<code>col</code>) or a row (<code>row</code>).</td>
 </tr>
 <tr class="even">
 <td><code>&lt;caption&gt;</code></td>
-<td>Title of a table; must be the first child of
-<code>&lt;table&gt;</code></td>
+<td>The title of a table, which must be the first thing inside
+<code>&lt;table&gt;</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;thead&gt;</code></td>
-<td>Section holding a table’s header rows</td>
+<td>The section that holds a table’s header rows.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;tbody&gt;</code></td>
-<td>Section holding a table’s main data rows</td>
+<td>The section that holds a table’s main data rows.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;tfoot&gt;</code></td>
-<td>Section holding summary rows such as totals</td>
+<td>The section that holds summary rows, like totals.</td>
 </tr>
 <tr class="even">
 <td><code>colspan</code></td>
-<td>Attribute that makes a cell stretch across multiple columns</td>
+<td>An attribute that makes a cell stretch across more than one
+column.</td>
 </tr>
 <tr class="odd">
 <td><code>rowspan</code></td>
-<td>Attribute that makes a cell stretch down multiple rows</td>
+<td>An attribute that makes a cell stretch down more than one row.</td>
 </tr>
 <tr class="even">
 <td>Layout table</td>
-<td>An outdated practice of using tables to position page content</td>
+<td>An outdated habit of using tables to place things on a page.</td>
 </tr>
 <tr class="odd">
 <td>Tabular data</td>
-<td>Information that naturally fits in rows and columns</td>
+<td>Information that naturally fits into rows and columns.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>Which element creates a new row in a table?
+<li>Which element makes a new row in a table?
 <ul>
 <li>A. <code>&lt;td&gt;</code></li>
 <li>B. <code>&lt;tr&gt;</code></li>
 <li>C. <code>&lt;th&gt;</code></li>
 <li>D. <code>&lt;row&gt;</code></li>
 </ul></li>
-<li>What is the main purpose of using <code>&lt;th&gt;</code> instead of
+<li>What is the main reason to use <code>&lt;th&gt;</code> instead of
 <code>&lt;td&gt;</code>?
 <ul>
-<li>A. It makes the text larger.</li>
+<li>A. It makes the text bigger.</li>
 <li>B. It marks the cell as a header that labels other cells.</li>
 <li>C. It adds a border.</li>
 <li>D. It is required for every cell in the first column.</li>
@@ -573,7 +582,7 @@ column (<code>col</code>) or row (<code>row</code>)</td>
 <ul>
 <li>A. Right after <code>&lt;/table&gt;</code></li>
 <li>B. Inside <code>&lt;thead&gt;</code></li>
-<li>C. As the first child of <code>&lt;table&gt;</code></li>
+<li>C. As the first thing inside <code>&lt;table&gt;</code></li>
 <li>D. In the <code>&lt;head&gt;</code> of the page</li>
 </ul></li>
 <li>A header cell labels the cells below it. What should its
@@ -584,10 +593,10 @@ column (<code>col</code>) or row (<code>row</code>)</td>
 <li>C. <code>scope="down"</code></li>
 <li>D. <code>scope="table"</code></li>
 </ul></li>
-<li>A table has 4 columns. One row contains a cell with
+<li>A table has 4 columns. One row has a cell with
 <code>colspan="3"</code>. How many <code>&lt;td&gt;</code> or
-<code>&lt;th&gt;</code> elements should that row have in total, assuming
-no rowspans from above?
+<code>&lt;th&gt;</code> elements should that row have in total? (Assume
+no rowspans from above.)
 <ul>
 <li>A. 1</li>
 <li>B. 2</li>
@@ -603,55 +612,53 @@ spot.</li>
 <li>C. Add <code>rowspan="2"</code> to every cell.</li>
 <li>D. Nothing changes.</li>
 </ul></li>
-<li>Which section would best hold a row showing the total of each
-column?
+<li>Which section is the best place for a row that shows the total of
+each column?
 <ul>
 <li>A. <code>&lt;thead&gt;</code></li>
 <li>B. <code>&lt;caption&gt;</code></li>
 <li>C. <code>&lt;tbody&gt;</code></li>
 <li>D. <code>&lt;tfoot&gt;</code></li>
 </ul></li>
-<li>Why is using a table for a page’s overall layout a bad idea?
+<li>Why is it a bad idea to use a table for a page’s overall layout?
 <ul>
-<li>A. Tables cannot hold images.</li>
-<li>B. Browsers refuse to display them.</li>
-<li>C. Screen readers announce them as data, and they adapt poorly to
+<li>A. Tables can’t hold images.</li>
+<li>B. Browsers refuse to show them.</li>
+<li>C. Screen readers announce them as data, and they don’t work well on
 small screens.</li>
-<li>D. Tables are a deprecated element.</li>
+<li>D. Tables are a deprecated (no longer supported) element.</li>
 </ul></li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
 <li><p><strong>Team roster.</strong> Build a table of five players (real
-or made up) for a team you like, with columns for name, number,
-position, and grade. Include a <code>&lt;caption&gt;</code>, a header
-row in <code>&lt;thead&gt;</code>, and <code>scope</code> on every
+or made up) for a team you like. Add columns for name, number, position,
+and grade. Include a <code>&lt;caption&gt;</code>, a header row in
+<code>&lt;thead&gt;</code>, and <code>scope</code> on every
 <code>&lt;th&gt;</code>.</p></li>
 <li><p><strong>Survey results.</strong> Ask at least ten classmates a
-multiple-choice question (favorite lunch, preferred study music, etc.).
-Show the results in a table with a <code>&lt;tfoot&gt;</code> row for
-the total number of responses. Double-check that your total
-matches.</p></li>
-<li><p><strong>Weekly planner.</strong> Create a table for Monday
-through Friday with periods 1–4. Use <code>rowspan</code> for at least
-one class that lasts two periods and <code>colspan</code> for at least
-one event that fills the whole row (like an assembly). Sketch it on
-paper first and turn in the sketch with your code.</p></li>
+multiple-choice question, like favorite lunch or best study music. Show
+the results in a table. Add a <code>&lt;tfoot&gt;</code> row for the
+total number of answers. Double-check that your total is right.</p></li>
+<li><p><strong>Weekly planner.</strong> Make a table for Monday through
+Friday with periods 1–4. Use <code>rowspan</code> for at least one class
+that lasts two periods. Use <code>colspan</code> for at least one event
+that fills the whole row, like an assembly. Sketch it on paper first,
+and turn in the sketch with your code.</p></li>
 <li><p><strong>Fix the broken table.</strong> Copy the lunch menu
-example, then deliberately remove one <code>&lt;td&gt;</code> and add an
-extra one in another row. Look at how the browser displays it. Write two
-sentences describing what went wrong, then fix it.</p></li>
-<li><p><strong>Conversion chart.</strong> Make a table converting
-Fahrenheit to Celsius for 0°F, 32°F, 50°F, 70°F, and 100°F, with the
-formula written in the <code>&lt;caption&gt;</code> or a paragraph above
-it. Round to one decimal place.</p></li>
+example. On purpose, remove one <code>&lt;td&gt;</code> from one row and
+add an extra one to another row. Look at how the browser shows it. Write
+two sentences about what went wrong, then fix it.</p></li>
+<li><p><strong>Conversion chart.</strong> Make a table that converts
+Fahrenheit to Celsius for 0°F, 32°F, 50°F, 70°F, and 100°F. Write the
+formula in the <code>&lt;caption&gt;</code> or in a paragraph above the
+table. Round to one decimal place.</p></li>
 <li><p><strong>Layout table rescue.</strong> Your teacher will give you
-(or you can imagine) an old-style page that uses a table to place a
-logo, a menu, and content. Rewrite the structure using
-<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
-<code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> instead, with
-no tables. Write a sentence explaining one benefit of your
-version.</p></li>
+an old-style page that uses a table to place a logo, a menu, and content
+(or you can imagine one). Rewrite it using <code>&lt;header&gt;</code>,
+<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and
+<code>&lt;footer&gt;</code> instead, with no tables. Write one sentence
+about a way your version is better.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
@@ -660,19 +667,19 @@ version.</p></li>
 rows.</li>
 <li><strong>B</strong> — <code>&lt;th&gt;</code> tells browsers and
 screen readers that the cell is a label for a row or column; the bold
-styling is only a default.</li>
-<li><strong>C</strong> — <code>&lt;caption&gt;</code> must come
-immediately after the opening <code>&lt;table&gt;</code> tag.</li>
-<li><strong>B</strong> — A header labeling the cells beneath it labels a
-column, so it uses <code>scope="col"</code>.</li>
+look is just a default.</li>
+<li><strong>C</strong> — <code>&lt;caption&gt;</code> must come right
+after the opening <code>&lt;table&gt;</code> tag.</li>
+<li><strong>B</strong> — A header that labels the cells under it labels
+a column, so it uses <code>scope="col"</code>.</li>
 <li><strong>B</strong> — The spanning cell counts as 3 columns, so one
-more cell completes the 4 columns: 2 elements total.</li>
-<li><strong>B</strong> — The spanning cell already occupies that
-position in row 3, so row 3 needs one fewer cell.</li>
+more cell fills out the 4 columns: 2 elements total.</li>
+<li><strong>B</strong> — The spanning cell already fills that spot in
+row 3, so row 3 needs one fewer cell.</li>
 <li><strong>D</strong> — <code>&lt;tfoot&gt;</code> is for summary rows
 like totals.</li>
-<li><strong>C</strong> — Layout tables mislead screen readers with
-data-table announcements and don’t rearrange well for phones;
+<li><strong>C</strong> — Layout tables confuse screen readers by
+sounding like data tables, and they don’t rearrange well for phones;
 <code>&lt;table&gt;</code> itself is not deprecated.</li>
 </ol>
 <div class="pager"><a href="web-ch05.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch07.html">Next chapter &rarr;</a></div></section>

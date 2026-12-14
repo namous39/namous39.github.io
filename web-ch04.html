@@ -23,37 +23,38 @@ Networks; CRD — Creative Development; IOC — Impact of Computing</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Create links with the <code>a</code> element and its
-<code>href</code> attribute.</li>
-<li>Explain the difference between absolute and relative URLs and choose
+<li>Make links with the <code>a</code> element and its <code>href</code>
+attribute.</li>
+<li>Explain the difference between absolute and relative URLs, and pick
 the right one.</li>
 <li>Organize a website into folders and write correct relative paths
 between them, including <code>../</code>.</li>
-<li>Create email links and open links in a new tab safely using
+<li>Make email links, and open links in a new tab safely with
 <code>target</code> and <code>rel</code>.</li>
-<li>Link to a specific part of a page using <code>id</code> and fragment
-identifiers.</li>
-<li>Write clear, accessible link text.</li>
+<li>Link to one exact spot on a page using <code>id</code> and
+fragments.</li>
+<li>Write clear link text that works for everyone.</li>
 </ul>
 <h2 id="the-anchor-element">4.1 The Anchor Element</h2>
 <p>Links are what make the web a <em>web</em>. Without them, every page
 would be an island. The “HT” in HTML stands for
-<strong>HyperText</strong>: text that links to other text. Every time
-you click from a search result to an article, or from a menu to a
-schedule, you’re following a link someone wrote with the element in this
-chapter.</p>
+<strong>HyperText</strong>: text that links to other text. Every search
+result you click and every menu you tap is a link someone wrote with the
+element in this chapter.</p>
 <h3 id="a-and-href"><code>a</code> and <code>href</code></h3>
-<p>A link is made with the <code>a</code> element, short for
+<p>You make a link with the <code>a</code> element. The “a” is short for
 <strong>anchor</strong>. Its most important attribute is
-<code>href</code> (hypertext reference), which holds the address the
-link goes to. The text between the tags is the <strong>link
-text</strong>, the part people click.</p>
+<code>href</code> (short for “hypertext reference”). The
+<strong><code>href</code></strong> holds the address the link goes
+to.</p>
+<p>The text between the tags is the <strong>link text</strong>. That is
+the part people click.</p>
 <pre class="text"><code>       where it goes                  what people click
             |                                 |
   &lt;a href=&quot;https://www.mnhs.org&quot;&gt;Minnesota Historical Society&lt;/a&gt;
   \___________________________/                               \__/
           opening tag                                  closing tag</code></pre>
-<p>Here’s a complete page with a few links:</p>
+<p>Here’s a full page with a few links:</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -67,49 +68,53 @@ text</strong>, the part people click.</p>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>By default, browsers show links in blue with an underline, and
-visited links in purple. You’ll restyle them with CSS later, but keep
-them obviously different from regular text. People rely on that
-difference.</p>
+visited links in purple. You’ll restyle them with CSS later. Even then,
+keep links clearly different from normal text. People count on that.</p>
 <h3 id="what-can-be-a-link">What can be a link?</h3>
 <p>The <code>a</code> element can wrap text, an image, or even a whole
-block like a heading and a paragraph together (a “card” link). What it
-<em>can’t</em> contain is another link or a button. Links inside links
+block, like a heading and a paragraph together. That last one is called
+a “card” link.</p>
+<p>It <em>can’t</em> hold another link or a button. Links inside links
 confuse browsers and people alike.</p>
 <blockquote>
 <p><strong>Key idea:</strong> A link is an <code>a</code> element. The
-<code>href</code> attribute says where it goes, and the content between
-the tags is what people click.</p>
+<code>href</code> says where it goes. The content between the tags is
+what people click.</p>
 </blockquote>
 <h2 id="absolute-and-relative-urls">4.2 Absolute and Relative URLs</h2>
-<p>The value in <code>href</code> is a URL. There are two ways to write
-it.</p>
+<p>The value in <code>href</code> is a URL (a web address). There are
+two ways to write it.</p>
 <h3 id="absolute-urls">Absolute URLs</h3>
-<p>An <strong>absolute URL</strong> is a complete address, starting with
-the scheme (<code>https://</code>) and the domain. It works from
-anywhere, because it contains everything needed to find the
-resource.</p>
+<p>An <strong>absolute URL</strong> is a full address, starting with the
+scheme (<code>https://</code>) and the domain. It works from anywhere,
+because it has everything needed to find the page.</p>
 <pre class="html"><code>&lt;a href=&quot;https://www.owatonna.gov/parks&quot;&gt;City parks information&lt;/a&gt;</code></pre>
 <p>Use absolute URLs when you link to <strong>another
 website</strong>.</p>
 <h3 id="relative-urls">Relative URLs</h3>
 <p>A <strong>relative URL</strong> leaves out the scheme and domain. It
-gives directions <em>relative to the current page</em>, like saying “the
-room next door” instead of a full street address.</p>
+gives directions <em>from the current page</em>, like saying “the room
+next door” instead of a full street address.</p>
 <pre class="html"><code>&lt;a href=&quot;schedule.html&quot;&gt;Practice schedule&lt;/a&gt;</code></pre>
 <p>This means “find <code>schedule.html</code> in the same folder as the
 page I’m on right now.”</p>
-<p>Use relative URLs when you link between pages on <strong>your own
+<p>Use relative URLs for links between pages on <strong>your own
 site</strong>. Why?</p>
 <ul>
 <li>They’re shorter and easier to read.</li>
-<li>They work on your computer while you’re building <em>and</em> on the
-server after you publish, without changes. An absolute link to your own
-site wouldn’t work until the site is online, and a <code>file://</code>
-path from your laptop won’t work for anyone else.</li>
+<li>They work on your computer while you build <em>and</em> on the
+server after you publish, with no changes. An absolute link to your own
+site won’t work until it’s online, and a <code>file://</code> path from
+your laptop won’t work for anyone else.</li>
 <li>If your site moves to a new domain, relative links still work.</li>
 </ul>
 <h3 id="quick-comparison">Quick comparison</h3>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th></th>
@@ -124,41 +129,41 @@ path from your laptop won’t work for anyone else.</li>
 <td><code>maps/index.html</code></td>
 </tr>
 <tr class="even">
-<td>Includes domain?</td>
+<td>Has the domain?</td>
 <td>Yes</td>
 <td>No</td>
 </tr>
 <tr class="odd">
 <td>Best for</td>
 <td>Links to other sites</td>
-<td>Links within your own site</td>
+<td>Links inside your own site</td>
 </tr>
 <tr class="even">
-<td>Works if site moves?</td>
-<td>Breaks if it points at the old domain</td>
+<td>Works if the site moves?</td>
+<td>Breaks if it points to the old domain</td>
 <td>Yes</td>
 </tr>
 </tbody>
 </table>
 <h3 id="a-common-mistake">A common mistake</h3>
-<p>If you forget <code>https://</code> on an external link, the browser
+<p>Forget <code>https://</code> on an outside link, and the browser
 treats it as relative:</p>
 <pre class="text"><code>&lt;a href=&quot;www.loc.gov&quot;&gt;Library of Congress&lt;/a&gt;</code></pre>
 <p>The browser looks for a file or folder named <code>www.loc.gov</code>
-<em>inside your site</em>, and you get a 404. External links always need
-the full <code>https://</code>.</p>
+<em>inside your site</em>, and you get a 404 (“page not found”) error.
+Links to other sites always need the full <code>https://</code>.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Use absolute URLs (with
-<code>https://</code> and the domain) for other sites, and relative URLs
-for pages within your own site.</p>
+<code>https://</code> and the domain) for other sites. Use relative URLs
+for pages inside your own site.</p>
 </blockquote>
 <h2 id="folder-structure-and-relative-paths">4.3 Folder Structure and
 Relative Paths</h2>
-<p>As a site grows, you’ll organize files into folders, just like you
-organize a school binder into sections. To write relative links, you
-need to know how to move between folders.</p>
+<p>As your site grows, you’ll sort files into folders, like sections in
+a school binder. To write relative links, you need to know how to move
+between folders.</p>
 <h3 id="a-sample-site">A sample site</h3>
-<p>Here’s the folder structure for a fictional Owatonna High School band
+<p>Here are the folders for a made-up Owatonna High School band
 website:</p>
 <pre class="text"><code>band-site/                    &lt;- the root folder
 ├── index.html                (home page)
@@ -177,11 +182,11 @@ website:</p>
     └── sections/
         ├── brass.html
         └── percussion.html</code></pre>
-<p>The top folder, <code>band-site/</code>, is the <strong>root</strong>
-of the site. When the site is published, it becomes the domain’s main
-folder.</p>
-<h3 id="rule-1-same-folder-just-the-file-name">Rule 1: same folder, just
-the file name</h3>
+<p>The top folder, <code>band-site/</code>, is the
+<strong>root</strong>: the folder that holds everything else. When you
+publish, it becomes the domain’s main folder.</p>
+<h3 id="rule-1-same-folder-just-write-the-file-name">Rule 1: Same
+folder? Just write the file name</h3>
 <p>From <code>index.html</code> to <code>about.html</code>, both in the
 root:</p>
 <pre class="html"><code>&lt;a href=&quot;about.html&quot;&gt;About the band&lt;/a&gt;</code></pre>
@@ -190,18 +195,19 @@ root:</p>
 <code>events/</code>:</p>
 <pre class="html"><code>&lt;a href=&quot;winter-concert.html&quot;&gt;Winter concert&lt;/a&gt;</code></pre>
 <h3
-id="rule-2-going-down-into-a-folder-name-the-folder-then-a-slash">Rule
-2: going down into a folder, name the folder, then a slash</h3>
-<p>From <code>index.html</code> (root) into the <code>events</code>
-folder:</p>
+id="rule-2-going-down-into-a-folder-write-the-folder-name-then-a-slash">Rule
+2: Going down into a folder? Write the folder name, then a slash</h3>
+<p>From <code>index.html</code> (in the root) into the
+<code>events</code> folder:</p>
 <pre class="html"><code>&lt;a href=&quot;events/parade.html&quot;&gt;Homecoming parade&lt;/a&gt;</code></pre>
 <p>Two levels down, from <code>index.html</code> to
 <code>brass.html</code>:</p>
 <pre class="html"><code>&lt;a href=&quot;members/sections/brass.html&quot;&gt;Brass section&lt;/a&gt;</code></pre>
-<h3 id="rule-3-going-up-a-folder-use-..">Rule 3: going up a folder, use
+<h3 id="rule-3-going-up-a-folder-use-..">Rule 3: Going up a folder? Use
 <code>../</code></h3>
-<p>The symbol <code>../</code> means “go up one folder to the parent.”
-From <code>events/parade.html</code> back to the home page:</p>
+<p>The symbol <code>../</code> means “go up one folder.” The folder one
+level up is called the <strong>parent folder</strong>. From
+<code>events/parade.html</code> back to the home page:</p>
 <pre class="html"><code>&lt;a href=&quot;../index.html&quot;&gt;Back to home&lt;/a&gt;</code></pre>
 <p>From <code>members/sections/brass.html</code> up two levels to
 <code>contact.html</code>:</p>
@@ -215,36 +221,41 @@ the tree:</p>
        ../       -&gt; now in band-site/ (root)
         |
    contact.html  -&gt; found it!</code></pre>
-<h3 id="rule-4-up-and-over">Rule 4: up and over</h3>
-<p>To reach a sibling folder, go up first, then down. From
+<h3 id="rule-4-up-and-over">Rule 4: Up and over</h3>
+<p>To reach a folder next to yours, go up first, then down. From
 <code>events/parade.html</code> to
 <code>members/sections/percussion.html</code>:</p>
 <pre class="html"><code>&lt;a href=&quot;../members/sections/percussion.html&quot;&gt;Percussion section&lt;/a&gt;</code></pre>
+<blockquote>
+<p><strong>Try it:</strong> Pretend you’re on
+<code>members/sections/percussion.html</code>. Write a link to
+<code>events/winter-concert.html</code>. (Hint: you need to go up two
+levels before you go down.)</p>
+</blockquote>
 <h3 id="linking-to-a-folder">Linking to a folder</h3>
-<p>Remember from Chapter 1 that servers automatically send
-<code>index.html</code> when you ask for a folder. So these two links go
-to the same place:</p>
+<p>Remember from Chapter 1: when you ask for a folder, servers send its
+<code>index.html</code> automatically. So these two links go to the same
+place:</p>
 <pre class="html"><code>&lt;a href=&quot;events/index.html&quot;&gt;All events&lt;/a&gt;
 &lt;a href=&quot;events/&quot;&gt;All events&lt;/a&gt;</code></pre>
-<p>When testing from your own computer with <code>file://</code>, the
-second style may just show a folder listing instead of the page, so
-beginners often write out <code>index.html</code> in full. Both are
-correct once the site is on a server.</p>
+<p>When you test on your own computer with <code>file://</code>, the
+second style may just show a list of files. So beginners often write out
+<code>index.html</code> in full. Both are correct once the site is on a
+server.</p>
 <h3 id="root-relative-urls">Root-relative URLs</h3>
 <p>A URL that starts with a single <code>/</code> is
 <strong>root-relative</strong>: it starts from the top of the domain, no
 matter where the current page is.</p>
 <pre class="html"><code>&lt;a href=&quot;/contact.html&quot;&gt;Contact us&lt;/a&gt;</code></pre>
-<p>This works great on a published site, but it may break when you open
-files directly from your computer, because <code>/</code> then means the
-top of your whole drive. In this class, stick with regular relative
-paths (<code>about.html</code>, <code>../index.html</code>) unless your
+<p>This works great on a published site. But it may break when you open
+files from your computer, because there <code>/</code> means the top of
+your whole drive. In this class, stick with regular relative paths
+(<code>about.html</code>, <code>../index.html</code>) unless your
 teacher says otherwise.</p>
-<h3
-id="worked-example-a-navigation-bar-that-works-from-a-subfolder">Worked
-example: a navigation bar that works from a subfolder</h3>
+<h3 id="worked-example-a-nav-bar-that-works-from-a-subfolder">Worked
+example: a nav bar that works from a subfolder</h3>
 <p>Here’s <code>events/parade.html</code> with a nav menu. Every link
-has to work <em>from inside the <code>events</code> folder</em>.</p>
+must work <em>from inside the <code>events</code> folder</em>.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -269,96 +280,92 @@ has to work <em>from inside the <code>events</code> folder</em>.</p>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>Notice the <code>link</code> element in the <code>head</code> also
-uses <code>../</code> to reach the stylesheet. Any file path, whether
-for a link, an image, or a stylesheet, follows the same rules.</p>
+uses <code>../</code> to reach the stylesheet. Every file path follows
+the same rules, whether it’s for a link, an image, or a stylesheet.</p>
 <blockquote>
 <p><strong>Key idea:</strong> In a relative path, a file name alone
-means “same folder,” <code>folder/file.html</code> means “go down,” and
-<code>../</code> means “go up one level.” Always write the path from the
-current page’s location.</p>
+means “same folder.” <code>folder/file.html</code> means “go down.”
+<code>../</code> means “go up one level.” Always write the path starting
+from where the current page is.</p>
 </blockquote>
 <h2 id="email-links-new-tabs-and-safety">4.4 Email Links, New Tabs, and
 Safety</h2>
 <h3 id="email-links-mailto">Email links: <code>mailto:</code></h3>
-<p>To create a link that opens the visitor’s email app with a new
-message, start the <code>href</code> with <code>mailto:</code> followed
-by the address.</p>
+<p>To make a link that opens the visitor’s email app with a new message,
+start the <code>href</code> with <code>mailto:</code> and then the
+address.</p>
 <pre class="html"><code>&lt;p&gt;Questions about tryouts? &lt;a href=&quot;mailto:bandboosters@example.org&quot;&gt;Email the band boosters&lt;/a&gt;.&lt;/p&gt;</code></pre>
-<p>You can even pre-fill the subject line by adding
+<p>You can even fill in the subject line by adding
 <code>?subject=</code> (spaces become <code>%20</code>):</p>
 <pre class="html"><code>&lt;a href=&quot;mailto:bandboosters@example.org?subject=Volunteer%20sign-up&quot;&gt;Volunteer to help&lt;/a&gt;</code></pre>
-<p>Be aware of two downsides:</p>
+<p>Email links have two downsides:</p>
 <ul>
-<li>Some people don’t have an email app set up on the device they’re
-using, especially on school computers, so clicking does nothing useful.
-It’s polite to show the address in the text too.</li>
-<li>Email addresses posted on public pages get collected by spam bots.
-Organizations often use a contact form or a shared address instead of a
-person’s private email.</li>
+<li>Some people have no email app set up, especially on school
+computers, so clicking does nothing. Show the address in the text
+too.</li>
+<li>Email addresses on public pages get collected by spam bots (programs
+that crawl the web). Groups often use a contact form or shared address
+instead.</li>
 </ul>
 <h3 id="opening-a-new-tab-target_blank">Opening a new tab:
 <code>target="_blank"</code></h3>
-<p>Normally a link opens in the same tab. The <code>target</code>
-attribute with the value <code>_blank</code> opens it in a new tab or
-window.</p>
+<p>Normally a link opens in the same tab. The
+<strong><code>target</code></strong> attribute says where a link opens;
+<code>_blank</code> means a new tab or window.</p>
 <pre class="html"><code>&lt;a href=&quot;https://www.loc.gov&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Library of Congress (opens in new tab)&lt;/a&gt;</code></pre>
 <h3 id="what-relnoopener-does">What <code>rel="noopener"</code>
 does</h3>
-<p>When a page opens in a new tab using <code>target="_blank"</code>,
-older browsers let the new page reach back and control the original tab
-through a JavaScript feature called <code>window.opener</code>. A
-malicious site could quietly swap your original tab for a fake login
-page. This trick is called <strong>tabnabbing</strong>. Adding
-<code>rel="noopener"</code> cuts that connection. Modern browsers now
-apply <code>noopener</code> automatically for
-<code>target="_blank"</code> links, but writing it out is still good
-practice: it protects visitors on older browsers and shows anyone
-reading your code that you thought about it.</p>
+<p>In older browsers, a page opened with <code>target="_blank"</code>
+could reach back and control your original tab. It used a JavaScript
+feature called <code>window.opener</code>. A sneaky site could swap your
+original tab for a fake login page. This trick is called
+<strong>tabnabbing</strong>. Adding <code>rel="noopener"</code> cuts
+that connection.</p>
+<p>Modern browsers now add <code>noopener</code> on their own. Writing
+it is still a good habit that protects people on older browsers.</p>
 <p>You may also see <code>rel="noopener noreferrer"</code>. The
-<code>noreferrer</code> part additionally hides which page the visitor
-came from.</p>
+<code>noreferrer</code> part also hides which page the visitor came
+from.</p>
 <h3 id="should-you-open-new-tabs-at-all">Should you open new tabs at
 all?</h3>
-<p>Usually, no. Opening new tabs takes control away from visitors. They
-can always choose to open a link in a new tab themselves (with a
-long-press, a middle-click, or Ctrl/Cmd-click). New tabs can disorient
-people using screen readers or magnifiers, and the Back button stops
-working the way they expect.</p>
-<p>Good reasons for <code>target="_blank"</code>:</p>
+<p>Usually, no. New tabs take control away from visitors, who can always
+open one themselves (long-press, middle-click, or Ctrl/Cmd-click). New
+tabs can also confuse people using screen readers or magnifiers, and the
+Back button stops working the way they expect.</p>
+<p>Good reasons to use <code>target="_blank"</code>:</p>
 <ul>
-<li>Opening a help page while someone is in the middle of filling out a
-form, so they don’t lose their work.</li>
-<li>Opening a large PDF or a document they’ll want to keep open side by
-side.</li>
+<li>A help page opened mid-form, so nobody loses their work.</li>
+<li>A big PDF or document people will want open side by side.</li>
 </ul>
 <p>If you do open a new tab, <strong>say so in the link text</strong>,
-like “(opens in new tab)”, so nobody is surprised.</p>
+like “(opens in new tab)”.</p>
 <blockquote>
-<p><strong>Accessibility check:</strong> Warn users before a link opens
-a new tab, and before a link downloads a file or opens an email app. For
-example: “Permission form (PDF, 200 KB)” or “Email Ms. Rivera at
+<p><strong>Accessibility check:</strong> Warn people before a link opens
+a new tab, downloads a file, or opens an email app. For example:
+“Permission form (PDF, 200 KB)” or “Email Ms. Rivera at
 rivera@example.org.”</p>
 </blockquote>
 <blockquote>
-<p><strong>Key idea:</strong> Use <code>mailto:</code> for email links
+<p><strong>Key idea:</strong> Use <code>mailto:</code> for email links,
 and show the address in the text. Use <code>target="_blank"</code>
-rarely, always pair it with <code>rel="noopener"</code>, and tell users
+rarely. Always pair it with <code>rel="noopener"</code>, and tell people
 a new tab is coming.</p>
 </blockquote>
 <h2 id="linking-to-part-of-a-page">4.5 Linking to Part of a Page</h2>
-<p>Long pages, such as FAQs, glossaries, and handbooks, are easier to
-use when people can jump straight to the section they need.</p>
+<p>Long pages, like FAQs and handbooks, are easier to use when people
+can jump right to the part they need.</p>
 <h3 id="step-1-give-the-destination-an-id">Step 1: Give the destination
 an <code>id</code></h3>
-<p>An <code>id</code> attribute gives an element a unique name. Every
-<code>id</code> on a page must be different, can’t contain spaces, and
-is case-sensitive. Lowercase words joined by hyphens are easiest.</p>
+<p>An <strong><code>id</code></strong> attribute gives one element a
+unique name. Every <code>id</code> on a page must be different, with no
+spaces, and capital letters matter. Lowercase words joined by hyphens
+are easiest.</p>
 <pre class="html"><code>&lt;h2 id=&quot;dress-code&quot;&gt;Dress Code&lt;/h2&gt;</code></pre>
 <h3 id="step-2-link-to-it-with">Step 2: Link to it with
 <code>#</code></h3>
-<p>Use a <code>#</code> followed by the id. The part of a URL after
-<code>#</code> is called the <strong>fragment</strong>, which you first
-saw in Chapter 0.</p>
+<p>Write a <code>#</code> and then the id. The part of a URL after
+<code>#</code> is the <strong>fragment</strong>, which you first saw in
+Chapter 0.</p>
 <pre class="html"><code>&lt;a href=&quot;#dress-code&quot;&gt;Jump to the dress code&lt;/a&gt;</code></pre>
 <h3 id="worked-example-a-page-with-a-table-of-contents">Worked example:
 a page with a table of contents</h3>
@@ -394,41 +401,40 @@ a page with a table of contents</h3>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>Click a link in the contents and the browser scrolls to that heading.
-The URL in the address bar also changes to end with
-<code>#uniforms</code>, which means you can copy and share a link that
-goes straight to that section.</p>
+The address bar now ends with something like <code>#uniforms</code>, so
+you can share a link that goes straight to that section.</p>
 <h3 id="linking-to-a-section-of-another-page">Linking to a section of
 another page</h3>
-<p>Combine a path and a fragment to jump to a section on a different
-page:</p>
+<p>You can mix a path and a fragment. That jumps to a section on a
+different page:</p>
 <pre class="html"><code>&lt;a href=&quot;handbook.html#uniforms&quot;&gt;Uniform rules&lt;/a&gt;
 &lt;a href=&quot;https://www.example.org/faq.html#refunds&quot;&gt;Refund policy&lt;/a&gt;</code></pre>
 <p>The browser loads the page, then scrolls to the element with that
 id.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Give an element a unique <code>id</code>,
-then link to it with <code>href="#that-id"</code>. Add a page path in
+then link to it with <code>href="#that-id"</code>. Put a page path in
 front (<code>page.html#that-id</code>) to jump into the middle of
 another page.</p>
 </blockquote>
 <h2 id="writing-good-link-text">4.6 Writing Good Link Text</h2>
-<p>The words you choose for a link matter as much as where it goes.</p>
+<p>The words you pick for a link matter as much as where it goes.</p>
 <h3 id="avoid-click-here">Avoid “click here”</h3>
 <p>Many screen reader users pull up a list of every link on a page to
-move around quickly. Imagine hearing this list:</p>
+move around fast. Imagine hearing this list:</p>
 <pre class="text"><code>click here
 click here
 read more
 here
 learn more</code></pre>
-<p>Those links are useless out of context. Now compare:</p>
+<p>Those links mean nothing on their own. Now compare:</p>
 <pre class="text"><code>Winter concert schedule
 Volunteer sign-up form
 Band handbook (PDF, 1 MB)
 Contact the band director</code></pre>
-<p>Each link makes sense on its own. Sighted visitors benefit too,
-because people scan pages and their eyes jump to links. Search engines
-also use link text to understand what the linked page is about.</p>
+<p>Each link makes sense by itself. This helps everyone, since most
+people skim and their eyes jump to links. Search engines also use link
+text to learn what the linked page is about.</p>
 <h3 id="before-and-after">Before and after</h3>
 <pre class="html"><code>&lt;!-- Weak: link text means nothing on its own --&gt;
 &lt;p&gt;To see the concert schedule, &lt;a href=&quot;events/index.html&quot;&gt;click here&lt;/a&gt;.&lt;/p&gt;
@@ -437,20 +443,18 @@ also use link text to understand what the linked page is about.</p>
 &lt;p&gt;See the &lt;a href=&quot;events/index.html&quot;&gt;concert schedule&lt;/a&gt; for all dates.&lt;/p&gt;</code></pre>
 <h3 id="tips-for-good-links">Tips for good links</h3>
 <ul>
-<li><strong>Describe the destination.</strong> The link text should tell
-people what they’ll get.</li>
-<li><strong>Keep it reasonably short.</strong> A few words is ideal; a
-whole paragraph as one link is hard to scan.</li>
+<li><strong>Describe where it goes.</strong> Tell people what they’ll
+get.</li>
+<li><strong>Keep it short.</strong> A few words is best; a whole
+paragraph as one link is hard to skim.</li>
 <li><strong>Don’t use the raw URL</strong> as link text unless people
-need to see or copy the address. Screen readers read URLs out character
-by character.</li>
+need to copy it. Screen readers read URLs one character at a time.</li>
 <li><strong>Make link text unique</strong> when links go to different
-places. Two links both labeled “Details” are confusing.</li>
-<li><strong>Mention file types</strong> for downloads, like
+places. Two “Details” links are confusing.</li>
+<li><strong>Name the file type</strong> for downloads, like
 “(PDF)”.</li>
 <li><strong>Don’t rely on color alone.</strong> Keep underlines or
-another visual cue, so people who can’t distinguish colors can still
-find links.</li>
+another visual clue for people who can’t tell colors apart.</li>
 </ul>
 <blockquote>
 <p><strong>Accessibility check:</strong> Read only the links on your
@@ -458,8 +462,8 @@ page, out loud, in order. If each one makes sense by itself, your link
 text is doing its job.</p>
 </blockquote>
 <blockquote>
-<p><strong>Key idea:</strong> Link text should describe where the link
-goes and make sense on its own. “Click here” helps nobody.</p>
+<p><strong>Key idea:</strong> Link text should say where the link goes
+and make sense on its own. “Click here” helps nobody.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -476,87 +480,87 @@ goes and make sense on its own. “Click here” helps nobody.</p>
 <tbody>
 <tr class="odd">
 <td>Hyperlink</td>
-<td>A clickable connection from one web resource to another.</td>
+<td>A clickable connection from one thing on the web to another.</td>
 </tr>
 <tr class="even">
 <td>Anchor element</td>
-<td>The <code>a</code> element, used to create links.</td>
+<td>The <code>a</code> element, which you use to make links.</td>
 </tr>
 <tr class="odd">
 <td>href</td>
-<td>The attribute on <code>a</code> that holds the link’s destination
-URL.</td>
+<td>The attribute on <code>a</code> that holds the address the link goes
+to.</td>
 </tr>
 <tr class="even">
 <td>Link text</td>
-<td>The clickable content between <code>&lt;a&gt;</code> and
+<td>The clickable part between <code>&lt;a&gt;</code> and
 <code>&lt;/a&gt;</code>.</td>
 </tr>
 <tr class="odd">
 <td>Absolute URL</td>
-<td>A complete address including the scheme and domain, such as
+<td>A full address with the scheme and domain, like
 <code>https://www.loc.gov</code>.</td>
 </tr>
 <tr class="even">
 <td>Relative URL</td>
-<td>An address given relative to the current page’s location, such as
+<td>An address given from the current page’s location, like
 <code>about.html</code>.</td>
 </tr>
 <tr class="odd">
 <td>Root folder</td>
-<td>The top-level folder that contains a whole website.</td>
+<td>The top folder that holds a whole website.</td>
 </tr>
 <tr class="even">
 <td>Parent folder</td>
-<td>The folder one level up from the current one, written
-<code>../</code> in a relative path.</td>
+<td>The folder one level up from where you are, written <code>../</code>
+in a path.</td>
 </tr>
 <tr class="odd">
 <td>Root-relative URL</td>
-<td>A path that starts with <code>/</code>, measured from the top of the
+<td>A path starting with <code>/</code>, measured from the top of the
 domain.</td>
 </tr>
 <tr class="even">
 <td>mailto</td>
-<td>A URL scheme that opens an email message to a given address.</td>
+<td>A kind of link that opens a new email to a certain address.</td>
 </tr>
 <tr class="odd">
 <td>target</td>
-<td>An attribute that sets where a link opens; <code>_blank</code> means
+<td>An attribute that says where a link opens; <code>_blank</code> means
 a new tab or window.</td>
 </tr>
 <tr class="even">
 <td>rel=“noopener”</td>
-<td>Prevents a page opened in a new tab from controlling the original
-page.</td>
+<td>A setting that stops a page in a new tab from controlling the
+original page.</td>
 </tr>
 <tr class="odd">
 <td>Tabnabbing</td>
-<td>An attack where a page opened in a new tab secretly changes the
-original tab.</td>
+<td>A trick where a page in a new tab secretly changes your original
+tab.</td>
 </tr>
 <tr class="even">
 <td>id</td>
-<td>An attribute giving one element a unique name, used as a link
-destination.</td>
+<td>An attribute giving one element a unique name that links can point
+to.</td>
 </tr>
 <tr class="odd">
 <td>Fragment</td>
-<td>The part of a URL after <code>#</code>, pointing to an element with
-a matching id.</td>
+<td>The part of a URL after <code>#</code>, which points to the element
+with that id.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>Which attribute holds a link’s destination?
+<li>Which attribute holds the place a link goes to?
 <ul>
 <li>A. <code>src</code></li>
 <li>B. <code>href</code></li>
 <li>C. <code>link</code></li>
 <li>D. <code>alt</code></li>
 </ul></li>
-<li>Which is an absolute URL?
+<li>Which one is an absolute URL?
 <ul>
 <li>A. <code>contact.html</code></li>
 <li>B. <code>../index.html</code></li>
@@ -564,7 +568,7 @@ a matching id.</td>
 <li>D. <code>#uniforms</code></li>
 </ul></li>
 <li>Your page is <code>events/parade.html</code>. Which
-<code>href</code> correctly links to <code>about.html</code> in the root
+<code>href</code> links correctly to <code>about.html</code> in the root
 folder?
 <ul>
 <li>A. <code>about.html</code></li>
@@ -573,7 +577,7 @@ folder?
 <li>D. <code>events/about.html</code></li>
 </ul></li>
 <li>Your page is <code>index.html</code> in the root. Which
-<code>href</code> reaches <code>members/sections/brass.html</code>?
+<code>href</code> gets to <code>members/sections/brass.html</code>?
 <ul>
 <li>A. <code>../members/sections/brass.html</code></li>
 <li>B. <code>members/sections/brass.html</code></li>
@@ -584,7 +588,7 @@ folder?
 <ul>
 <li>A. Broken links</li>
 <li>B. Spam email</li>
-<li>C. A newly opened tab controlling the original page</li>
+<li>C. A new tab taking control of the original page</li>
 <li>D. Slow page loading</li>
 </ul></li>
 <li>Which link jumps to <code>&lt;h2 id="refunds"&gt;</code> on the same
@@ -604,7 +608,7 @@ happens?
 <li>C. It opens an email.</li>
 <li>D. It opens in a new tab.</li>
 </ul></li>
-<li>Which link text is most accessible?
+<li>Which link text works best for everyone?
 <ul>
 <li>A. “Click here”</li>
 <li>B. “Read more”</li>
@@ -614,13 +618,13 @@ happens?
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Favorite resources.</strong> Build a page called
+<li><p><strong>Favorite resources.</strong> Build
 <code>resources.html</code> with at least five links to real,
-school-appropriate websites (for example, a library, a museum, a news
-source, a coding tutorial). Use absolute URLs and descriptive link text,
-and give each link a one-sentence description.</p></li>
-<li><p><strong>Path practice.</strong> Using the band site folder tree
-from Section 4.3, write the correct relative <code>href</code> for each:
+school-appropriate websites (a library, a museum, a news site, a coding
+tutorial). Use absolute URLs and clear link text, and add a one-sentence
+description for each.</p></li>
+<li><p><strong>Path practice.</strong> Use the band site folder tree
+from Section 4.3. Write the correct relative <code>href</code> for each:
 (a) from <code>about.html</code> to
 <code>events/winter-concert.html</code>; (b) from
 <code>events/winter-concert.html</code> to <code>index.html</code>; (c)
@@ -628,49 +632,48 @@ from <code>members/sections/percussion.html</code> to
 <code>members/index.html</code>; (d) from
 <code>members/index.html</code> to <code>events/parade.html</code>; (e)
 from <code>events/parade.html</code> to
-<code>images/marching-band.jpg</code>. Then trace each on the tree to
-check yourself.</p></li>
-<li><p><strong>Build a three-page site.</strong> Create a folder with
+<code>images/marching-band.jpg</code>. Then trace each one on the tree
+to check your work.</p></li>
+<li><p><strong>Build a three-page site.</strong> Make a folder with
 <code>index.html</code>, <code>about.html</code>, and a subfolder
-<code>projects/</code> containing <code>index.html</code>. Give every
-page the same navigation menu (an unordered list of links inside
-<code>nav</code>), adjusting the paths so every link works from every
-page. Test every single link.</p></li>
+<code>projects/</code> that holds its own <code>index.html</code>. Give
+every page the same navigation menu (an unordered list of links inside
+<code>nav</code>). Adjust the paths so every link works from every page.
+Test every single link.</p></li>
 <li><p><strong>Handbook with a table of contents.</strong> Write a long
-page with at least five sections, such as rules for a club, a game
-guide, or a “how our school works” guide for new students. Add a table
-of contents at the top that links to each section with fragments, plus a
-“Back to top” link at the end.</p></li>
-<li><p><strong>Contact page.</strong> Create <code>contact.html</code>
-with an email link using <code>mailto:</code> and a pre-filled subject,
-the address visible in the text, and one link that opens a helpful
-external page in a new tab. Use <code>rel="noopener"</code> and warn
-users about the new tab in the link text.</p></li>
+page with at least five sections, like club rules, a game guide, or a
+“how our school works” guide for new students. Add a table of contents
+at the top that links to each section with fragments, plus a “Back to
+top” link at the end.</p></li>
+<li><p><strong>Contact page.</strong> Make <code>contact.html</code>
+with a <code>mailto:</code> email link that fills in a subject. Show the
+address in the text too. Add one link that opens a helpful outside page
+in a new tab. Use <code>rel="noopener"</code>, and warn people about the
+new tab in the link text.</p></li>
 <li><p><strong>Link text makeover.</strong> Find (or write) a paragraph
 with three “click here” or “read more” links. Rewrite it so every link
-has descriptive text that makes sense on its own. Then test it the way a
-screen reader user might: read only the link text aloud, in order, and
-adjust until each one is clear.</p></li>
+makes sense on its own. Then test it like a screen reader user: read
+only the link text out loud, in order, and fix any that aren’t
+clear.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>B</strong> — <code>href</code> holds the destination;
+<li><strong>B</strong> — <code>href</code> holds where the link goes;
 <code>src</code> is for images and other embedded files.</li>
-<li><strong>C</strong> — It includes the scheme (<code>https://</code>)
-and domain, so it works from anywhere.</li>
+<li><strong>C</strong> — It has the scheme (<code>https://</code>) and
+the domain, so it works from anywhere.</li>
 <li><strong>C</strong> — <code>../</code> goes up from
-<code>events/</code> to the root, where <code>about.html</code>
-lives.</li>
+<code>events/</code> to the root, where <code>about.html</code> is.</li>
 <li><strong>B</strong> — From the root, go down into
 <code>members</code>, then <code>sections</code>, then the file.</li>
 <li><strong>C</strong> — <code>noopener</code> cuts the link back to the
-original tab, blocking tabnabbing.</li>
-<li><strong>B</strong> — A fragment link uses <code>#</code> followed by
+original tab, which blocks tabnabbing.</li>
+<li><strong>B</strong> — A fragment link uses <code>#</code> and then
 the element’s id.</li>
 <li><strong>B</strong> — Without <code>https://</code>, the browser
 looks for a local file or folder named <code>www.loc.gov</code>.</li>
-<li><strong>D</strong> — It describes the destination, makes sense on
-its own, and mentions the file type.</li>
+<li><strong>D</strong> — It says where the link goes, makes sense on its
+own, and names the file type.</li>
 </ol>
 <div class="pager"><a href="web-ch03.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch05.html">Next chapter &rarr;</a></div></section>
 </main>

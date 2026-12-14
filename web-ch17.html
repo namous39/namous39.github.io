@@ -25,22 +25,23 @@ Layout</h1>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
 <li>Explain what “semantic” HTML means and why it matters to browsers,
-search engines, and people using assistive technology.</li>
+search engines, and people who use assistive technology.</li>
 <li>Use the HTML5 layout elements <code>header</code>, <code>nav</code>,
 <code>main</code>, <code>article</code>, <code>section</code>,
-<code>aside</code>, and <code>footer</code> correctly.</li>
+<code>aside</code>, and <code>footer</code> the right way.</li>
 <li>Mark up images, charts, and code samples with <code>figure</code>
-and <code>figcaption</code>, and dates with <code>time</code>.</li>
+and <code>figcaption</code>, and mark up dates with
+<code>time</code>.</li>
 <li>Describe how screen readers use landmarks and headings to move
-around a page, and outline a page with a correct heading structure.</li>
-<li>Refactor “div soup” into clean semantic markup.</li>
-<li>Apply basic ARIA attributes only when native HTML can’t do the job,
+around a page, and build a page with a correct heading outline.</li>
+<li>Turn “div soup” into clean semantic markup.</li>
+<li>Use basic ARIA attributes only when plain HTML can’t do the job,
 following the rule “no ARIA is better than bad ARIA.”</li>
 </ul>
 <h2 id="why-meaning-matters">17.1 Why Meaning Matters</h2>
 <h3 id="two-pages-that-look-the-same">Two pages that look the same</h3>
 <p>Here are two versions of the top of a page. With the right CSS, they
-could look identical on screen.</p>
+could look identical.</p>
 <pre class="html"><code>&lt;!-- Version A --&gt;
 &lt;div class=&quot;top&quot;&gt;
   &lt;div class=&quot;title&quot;&gt;Owatonna Outdoors Club&lt;/div&gt;
@@ -59,39 +60,41 @@ could look identical on screen.</p>
     &lt;/ul&gt;
   &lt;/nav&gt;
 &lt;/header&gt;</code></pre>
-<p>To a sighted person with a mouse, nothing is different. But a
-browser, a search engine, and a screen reader learn far more from
-Version B. They know there’s a page header, that “Owatonna Outdoors
-Club” is the main heading, that a navigation menu exists, and that it
-holds a list of two links. Version A only says “here are some boxes.”
-Class names like <code>top</code> and <code>menu</code> mean something
-to <em>you</em>, but software doesn’t read class names for meaning.</p>
+<p>To someone looking at the screen with a mouse, nothing is different.
+But a browser, a search engine, and a screen reader learn much more from
+Version B. They know there’s a page header, a main heading, and a
+navigation menu holding a list of two links.</p>
+<p>Version A only says “here are some boxes.” Class names like
+<code>top</code> and <code>menu</code> mean something to <em>you</em>,
+but software doesn’t read class names for meaning.</p>
 <h3 id="what-semantic-means">What “semantic” means</h3>
-<p><strong>Semantic</strong> means “related to meaning.” Semantic HTML
-chooses elements based on what content <em>is</em>, not how it should
-look. How it looks is CSS’s job. This separation is a form of
-<strong>abstraction</strong>, a big idea throughout computer science:
-HTML describes the structure and meaning, CSS handles presentation, and
-each can change without breaking the other.</p>
+<p><strong>Semantic</strong> means “having to do with meaning.”
+<strong>Semantic HTML</strong> picks elements based on what the content
+<em>is</em>, not how it looks. Looks are CSS’s job.</p>
+<p>This split is a kind of <strong>abstraction</strong>, hiding details
+so you can focus on one job at a time, a big idea in computer science.
+HTML handles meaning, CSS handles looks, and each can change without
+breaking the other.</p>
 <h3 id="who-benefits">Who benefits</h3>
 <ul>
-<li><strong>People using screen readers</strong>, which read pages aloud
-and let users jump between headings, links, and regions.</li>
-<li><strong>Keyboard users</strong>, because elements like
-<code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> are focusable and
-work with Enter and Space for free.</li>
-<li><strong>Search engines</strong>, which use structure to understand
+<li><strong>People using screen readers.</strong> A <strong>screen
+reader</strong> reads a page out loud and lets users jump between
+headings, links, and regions.</li>
+<li><strong>Keyboard users</strong>, because <code>&lt;button&gt;</code>
+and <code>&lt;a&gt;</code> can be reached with Tab and work with Enter
+and Space for free.</li>
+<li><strong>Search engines</strong>, which use structure to figure out
 what’s important on a page.</li>
 <li><strong>Reader modes and voice assistants</strong>, which pull out
 the main content.</li>
 <li><strong>You and your teammates</strong>, because
-<code>&lt;/nav&gt;</code> is a lot easier to find than the fourteenth
+<code>&lt;/nav&gt;</code> is easier to find than the fourteenth
 <code>&lt;/div&gt;</code>.</li>
 </ul>
 <blockquote>
-<p><strong>Key idea:</strong> Choose HTML elements for what the content
-<em>is</em>. Let CSS decide how it looks. Software can understand
-meaning only if you write it into the markup.</p>
+<p><strong>Key idea:</strong> Pick HTML elements for what the content
+<em>is</em>. Let CSS decide how it looks. Software can only understand
+meaning if you write it into the markup.</p>
 </blockquote>
 <h2 id="the-html5-layout-elements">17.2 The HTML5 Layout Elements</h2>
 <p>HTML5 added a set of elements for the big regions of a page. Here’s
@@ -112,85 +115,84 @@ what each one is for.</p>
 <tbody>
 <tr class="odd">
 <td><code>&lt;header&gt;</code></td>
-<td>Introductory content for the page or for a section/article: logo,
-title, maybe a nav</td>
+<td>Intro content for the page or a section/article: logo, title, maybe
+a nav</td>
 <td>Thinking there can be only one per page</td>
 </tr>
 <tr class="even">
 <td><code>&lt;nav&gt;</code></td>
-<td>A major block of navigation links</td>
+<td>A main block of navigation links</td>
 <td>Wrapping <em>every</em> group of links in
 <code>&lt;nav&gt;</code></td>
 </tr>
 <tr class="odd">
 <td><code>&lt;main&gt;</code></td>
-<td>The main, unique content of this page</td>
+<td>The main content that is unique to this page</td>
 <td>Using more than one visible <code>&lt;main&gt;</code></td>
 </tr>
 <tr class="even">
 <td><code>&lt;article&gt;</code></td>
-<td>A self-contained piece that would make sense on its own: a blog
-post, news story, product card, comment</td>
+<td>A piece that makes sense on its own: a blog post, news story,
+product card, comment</td>
 <td>Using it for any random box</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;section&gt;</code></td>
-<td>A thematic group of content, usually with its own heading</td>
-<td>Using it as a styling wrapper with no heading</td>
+<td>A group of content on one topic, usually with a heading</td>
+<td>Using it just for styling, with no heading</td>
 </tr>
 <tr class="even">
 <td><code>&lt;aside&gt;</code></td>
-<td>Content related to, but separate from, the main content: sidebars,
-pull quotes, related links</td>
-<td>Putting essential content in it</td>
+<td>Related but separate content: sidebars, pull quotes, related
+links</td>
+<td>Putting must-have content in it</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;footer&gt;</code></td>
 <td>Closing info for the page or for a section/article: copyright,
 contact, author</td>
-<td>Thinking it must be at the very bottom</td>
+<td>Thinking it has to be at the very bottom</td>
 </tr>
 </tbody>
 </table>
 <h3 id="article-vs.-section">article vs. section</h3>
-<p>This is the pair students mix up most. Ask: <strong>“Could this be
-copied onto another website and still make sense on its
-own?”</strong></p>
+<p>Students mix up this pair the most. Ask: <strong>“Could this be
+copied onto another website and still make sense by
+itself?”</strong></p>
 <ul>
 <li>Yes: it’s probably an <code>&lt;article&gt;</code> (a news story, a
-recipe, a review).</li>
-<li>No, it’s one part of something bigger with its own heading: it’s a
-<code>&lt;section&gt;</code> (the “Ingredients” part of a recipe).</li>
-<li>No, and it’s just there to give CSS something to grab: use a
+recipe, a game review).</li>
+<li>No, it’s one part of something bigger, with its own heading: it’s a
+<code>&lt;section&gt;</code> (like the “Ingredients” part of a
+recipe).</li>
+<li>No, and it’s only there so CSS has something to grab: use a
 <code>&lt;div&gt;</code>. That’s still allowed!</li>
 </ul>
-<p>Articles can contain sections, and sections can contain articles. A
-“Latest News” <code>&lt;section&gt;</code> might hold three
+<p>Articles can hold sections, and sections can hold articles. A “Latest
+News” <code>&lt;section&gt;</code> might hold three
 <code>&lt;article&gt;</code> elements.</p>
 <h3 id="figure-and-figcaption">figure and figcaption</h3>
-<p><code>&lt;figure&gt;</code> wraps self-contained content that’s
-referenced from the main text, like a photo, chart, diagram, or code
-listing. <code>&lt;figcaption&gt;</code> gives it a visible caption.</p>
+<p><code>&lt;figure&gt;</code> wraps a photo, chart, diagram, or code
+sample that stands on its own and is mentioned in the main text.
+<code>&lt;figcaption&gt;</code> gives it a visible caption.</p>
 <pre class="html"><code>&lt;figure&gt;
   &lt;img src=&quot;attendance-chart.png&quot;
        alt=&quot;Bar chart: club attendance rose from 12 in September to 31 in November&quot;
        width=&quot;800&quot; height=&quot;450&quot;&gt;
   &lt;figcaption&gt;Figure 1. Monthly club attendance, fall 2026.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
-<p>The caption is visible to everyone; the <code>alt</code> text
-describes the image for people who can’t see it. They often say
-different things, and both are useful.</p>
+<p>Everyone sees the caption. The <code>alt</code> text describes the
+image for people who can’t see it. Both are useful.</p>
 <h3 id="time">time</h3>
 <p>The <code>&lt;time&gt;</code> element marks a date or time. Its
-<code>datetime</code> attribute holds a machine-readable version, so
-calendars and search engines can understand “next Friday” or
-“Dec. 12.”</p>
+<code>datetime</code> attribute holds a version computers can read, so
+calendars and search engines understand “Dec. 12.”</p>
 <pre class="html"><code>&lt;p&gt;Tryouts are &lt;time datetime=&quot;2027-01-11T15:30&quot;&gt;Monday, Jan. 11 at 3:30 p.m.&lt;/time&gt;&lt;/p&gt;
 &lt;p&gt;Posted &lt;time datetime=&quot;2026-12-09&quot;&gt;December 9&lt;/time&gt;&lt;/p&gt;</code></pre>
-<p>The text between the tags is for humans and can be written any way
-you like. The <code>datetime</code> value must follow the standard
-format: year-month-day, then <code>T</code> and 24-hour time if
-needed.</p>
+<p>The text between the tags is for humans, so write it any way you
+like. The <code>datetime</code> value must use the standard format:
+year-month-day, then <code>T</code> and 24-hour time if needed (3:30
+p.m. is <code>15:30</code>).</p>
 <h3 id="worked-example-a-complete-semantic-page">Worked example: a
 complete semantic page</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -256,38 +258,37 @@ complete semantic page</h3>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>Notice the <code>&lt;article&gt;</code> has its own
-<code>&lt;header&gt;</code>. That’s perfectly valid: headers and footers
-can belong to articles and sections, not just the page. Also notice the
-<code>&lt;div class="layout"&gt;</code> that’s left in place. It exists
-only for the CSS grid, so a <code>&lt;div&gt;</code> is the honest
-choice.</p>
+<code>&lt;header&gt;</code>. That’s valid: headers and footers can
+belong to articles and sections, not just the page. The
+<code>&lt;div class="layout"&gt;</code> stays because it exists only for
+the CSS grid, so a <code>&lt;div&gt;</code> is the honest choice.</p>
 <blockquote>
 <p><strong>Key idea:</strong> <code>&lt;main&gt;</code> holds the page’s
-unique content, <code>&lt;article&gt;</code> is something that stands on
-its own, <code>&lt;section&gt;</code> is a themed chunk with a heading,
-and <code>&lt;div&gt;</code> is fine when you only need a styling
-hook.</p>
+unique content. <code>&lt;article&gt;</code> is something that stands on
+its own. <code>&lt;section&gt;</code> is a chunk on one topic with a
+heading. A <code>&lt;div&gt;</code> is fine when you only need something
+to style.</p>
 </blockquote>
 <h2 id="landmarks-headings-and-screen-readers">17.3 Landmarks, Headings,
 and Screen Readers</h2>
 <h3 id="how-people-actually-use-screen-readers">How people actually use
 screen readers</h3>
-<p>Imagine having a 2,000-word page read to you from top to bottom every
-time, including the menu, before getting to what you came for. Screen
-reader users avoid this by <strong>skimming with shortcuts</strong>.
-Common ways to move around:</p>
+<p>Imagine hearing a 2,000-word page read top to bottom, menu first,
+every time. Screen reader users avoid this by <strong>skimming with
+shortcuts</strong>:</p>
 <ul>
 <li>Jump from <strong>heading to heading</strong> (the most common
-strategy).</li>
+way).</li>
 <li>Jump to a <strong>landmark</strong>, such as “main” or
 “navigation.”</li>
-<li>Pull up a list of all <strong>links</strong> or all headings.</li>
+<li>Pull up a list of all the <strong>links</strong> or all the
+headings.</li>
 </ul>
-<p>That only works if your page has real headings and landmarks.</p>
+<p>That only works with real headings and landmarks.</p>
 <h3 id="landmarks">Landmarks</h3>
-<p>Several semantic elements automatically become
-<strong>landmarks</strong>, regions a screen reader can list and jump
-to:</p>
+<p>A <strong>landmark</strong> is a major region of a page that a screen
+reader can list and jump to. Several semantic elements turn into
+landmarks automatically:</p>
 <pre class="text"><code>&lt;header&gt;  (page-level)    -&gt;  &quot;banner&quot; landmark
 &lt;nav&gt;                     -&gt;  &quot;navigation&quot; landmark
 &lt;main&gt;                    -&gt;  &quot;main&quot; landmark
@@ -296,24 +297,24 @@ to:</p>
 &lt;section&gt; with a name     -&gt;  &quot;region&quot; landmark
 &lt;form&gt;    with a name     -&gt;  &quot;form&quot; landmark</code></pre>
 <p>A <code>&lt;header&gt;</code> or <code>&lt;footer&gt;</code>
-<em>inside</em> an article or section doesn’t count as a page banner or
-contentinfo, which is exactly what you’d want.</p>
-<p>If you have two <code>&lt;nav&gt;</code> elements, say a main menu
-and a footer menu, give each a label so users can tell them apart:</p>
+<em>inside</em> an article or section doesn’t count as the page’s banner
+or contentinfo, which is what you’d want. If you have two
+<code>&lt;nav&gt;</code> elements, like a main menu and a footer menu,
+label each so users can tell them apart:</p>
 <pre class="html"><code>&lt;nav aria-label=&quot;Main&quot;&gt;...&lt;/nav&gt;
 &lt;nav aria-label=&quot;Footer&quot;&gt;...&lt;/nav&gt;</code></pre>
 <h3 id="outlining-with-headings">Outlining with headings</h3>
-<p>Headings create the <strong>outline</strong> of your page, like the
-table of contents of a book. Rules of thumb:</p>
+<p>Headings create the <strong>document outline</strong> of your page,
+like a book’s table of contents. Rules of thumb:</p>
 <ol type="1">
-<li>Use <strong>one <code>&lt;h1&gt;</code></strong> per page that
-describes the page’s main topic.</li>
-<li><strong>Don’t skip levels</strong> going down: an
-<code>&lt;h2&gt;</code> should be followed by <code>&lt;h3&gt;</code>,
-not <code>&lt;h5&gt;</code>.</li>
-<li>Choose heading levels by <strong>structure, not size</strong>. If an
+<li>Use <strong>one <code>&lt;h1&gt;</code></strong> per page. It should
+describe what the page is about.</li>
+<li><strong>Don’t skip levels</strong> going down. An
+<code>&lt;h2&gt;</code> should be followed by an
+<code>&lt;h3&gt;</code>, not an <code>&lt;h5&gt;</code>.</li>
+<li>Pick heading levels by <strong>structure, not size</strong>. If an
 <code>&lt;h2&gt;</code> looks too big, change its <code>font-size</code>
-in CSS; don’t swap it for an <code>&lt;h4&gt;</code>.</li>
+in CSS. Don’t swap it for an <code>&lt;h4&gt;</code>.</li>
 <li>Never use heading tags just to make text bold.</li>
 </ol>
 <p>The page from the worked example has this outline:</p>
@@ -321,11 +322,11 @@ in CSS; don’t swap it for an <code>&lt;h4&gt;</code>.</li>
     h2  Snowshoeing at Rice Lake State Park
         h3  What to bring next time
 h2  Upcoming</code></pre>
-<p>You can check any page’s outline with a browser extension such as an
-accessibility checker or the “Accessibility” panel in your browser’s
-developer tools, or with the free WAVE tool.</p>
+<p>Check any page’s outline with an accessibility extension, the
+“Accessibility” panel in your browser’s developer tools, or the free
+WAVE tool.</p>
 <h3 id="skip-links">Skip links</h3>
-<p>Keyboard users have to Tab through every nav link before reaching the
+<p>Keyboard users must Tab through every menu link before reaching the
 content. A <strong>skip link</strong> lets them jump straight to
 <code>&lt;main&gt;</code>:</p>
 <pre class="html"><code>&lt;body&gt;
@@ -344,48 +345,54 @@ content. A <strong>skip link</strong> lets them jump straight to
   padding: 0.5rem 1rem;
   z-index: 100;
 }</code></pre>
-<p><strong>Accessibility check:</strong> Try it yourself. Turn on a
-screen reader (VoiceOver on Mac/iPhone with Cmd+F5, Narrator on Windows
-with Ctrl+Win+Enter, or TalkBack on Android) and try to find the main
-content of your own page using only headings and landmarks. It’s the
-fastest way to understand why structure matters.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Screen reader users navigate by headings
-and landmarks. A single <code>&lt;h1&gt;</code>, a logical heading
-order, and the right layout elements give them a map of your page.</p>
+<p><strong>Try it:</strong> Add this skip link to your own page. Reload,
+then press Tab once. Does the yellow link pop up? Press Enter and see
+where you land.</p>
+</blockquote>
+<p><strong>Accessibility check:</strong> Try it yourself. Turn on a
+screen reader: VoiceOver on Mac or iPhone (Cmd+F5 on a Mac), Narrator on
+Windows (Ctrl+Win+Enter), or TalkBack on Android. Find the main content
+of your own page using only headings and landmarks. It’s the fastest way
+to see why structure matters.</p>
+<blockquote>
+<p><strong>Key idea:</strong> Screen reader users move around by
+headings and landmarks. One <code>&lt;h1&gt;</code>, headings in a
+logical order, and the right layout elements give them a map of your
+page.</p>
 </blockquote>
 <h2 id="from-div-soup-to-semantic-markup">17.4 From Div Soup to Semantic
 Markup</h2>
 <p><strong>Div soup</strong> is a page built almost entirely from
 <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> elements, with
 meaning only in the class names. It works, but it’s hard to read, hard
-to maintain, and nearly impossible to navigate with assistive
-technology.</p>
+to fix, and nearly impossible to use with assistive technology.</p>
 <h3 id="a-refactoring-process">A refactoring process</h3>
-<p>Refactoring means changing code’s structure without changing what it
-does on screen. Here’s a step-by-step algorithm you can follow:</p>
+<p><strong>Refactoring</strong> means changing how code is built without
+changing what it shows on screen. Follow this step-by-step
+algorithm:</p>
 <ol type="1">
-<li><strong>Find the big regions.</strong> Which div is the site header?
-The menu? The unique content? The footer? Swap those for
+<li><strong>Find the big regions.</strong> Which divs are the header,
+menu, unique content, and footer? Swap them for
 <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
-<code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+<code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code>.</li>
 <li><strong>Find headings.</strong> Any
 <code>&lt;div class="title"&gt;</code> or bold text that introduces
-content should become <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>
-in a logical order.</li>
+content should become <code>&lt;h1&gt;</code> to
+<code>&lt;h6&gt;</code>, in a logical order.</li>
 <li><strong>Find lists.</strong> Menus and repeated items become
 <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> with
 <code>&lt;li&gt;</code>.</li>
-<li><strong>Find standalone content.</strong> Posts, cards, and stories
-become <code>&lt;article&gt;</code>.</li>
-<li><strong>Find fake buttons and links.</strong> A
+<li><strong>Find content that stands alone.</strong> Posts, cards, and
+stories become <code>&lt;article&gt;</code>.</li>
+<li><strong>Find fake buttons and links.</strong> A clickable
 <code>&lt;div onclick="..."&gt;</code> should become a
-<code>&lt;button&gt;</code> (does something) or an
-<code>&lt;a href&gt;</code> (goes somewhere).</li>
+<code>&lt;button&gt;</code> (if it does something) or an
+<code>&lt;a href&gt;</code> (if it goes somewhere).</li>
 <li><strong>Keep divs that are only for styling.</strong> That’s their
 job.</li>
-<li><strong>Check the CSS.</strong> Selectors like <code>.top</code> may
-need to change to <code>header</code> or keep the class on the new
+<li><strong>Check the CSS.</strong> A selector like <code>.top</code>
+may need to become <code>header</code>, or keep the class on the new
 element.</li>
 </ol>
 <h3 id="before">Before</h3>
@@ -414,28 +421,25 @@ element.</li>
   &lt;/article&gt;
 &lt;/main&gt;
 &lt;footer&gt;Run by Student Council&lt;/footer&gt;</code></pre>
-<p>The fake <code>&lt;div class="btn"&gt;</code> was the most serious
-problem. A div can’t receive keyboard focus and doesn’t respond to
-Enter, so a keyboard user simply could not claim a book. A real
-<code>&lt;button&gt;</code> fixes that automatically.</p>
+<p>The fake <code>&lt;div class="btn"&gt;</code> was the worst problem.
+A div can’t get keyboard focus or respond to Enter, so a keyboard user
+could not claim a book. A real <code>&lt;button&gt;</code> fixes that
+automatically.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Refactoring div soup is mostly a matter of
-asking “what is this, really?” for each box, then using the element that
-says so. Keep <code>&lt;div&gt;</code> only for pure styling
-wrappers.</p>
+<p><strong>Key idea:</strong> Fixing div soup means asking “what is
+this, really?” for each box, then using the element that says so. Keep
+<code>&lt;div&gt;</code> only for styling wrappers.</p>
 </blockquote>
 <h2 id="aria-basics">17.5 ARIA Basics</h2>
 <p><strong>ARIA</strong> (Accessible Rich Internet Applications) is a
-set of HTML attributes that add or change the information assistive
-technology receives. ARIA changes what a screen reader
-<em>announces</em>. It does <strong>not</strong> change how an element
-looks or behaves.</p>
+set of HTML attributes that add to or change the information assistive
+technology gets. ARIA changes what a screen reader <em>says</em>. It
+does <strong>not</strong> change how an element looks or works.</p>
 <h3 id="the-first-rule-of-aria">The first rule of ARIA</h3>
-<p>The official guidance boils down to this: <strong>if a native HTML
-element already does what you need, use it instead of ARIA.</strong>
-That’s often summarized as <strong>“No ARIA is better than bad
-ARIA.”</strong> Studies of real websites have repeatedly found that
-pages using lots of ARIA tend to have <em>more</em> accessibility
+<p>The official advice: <strong>if a normal HTML element already does
+what you need, use it instead of ARIA.</strong> In short, <strong>“No
+ARIA is better than bad ARIA.”</strong> Studies of real websites keep
+finding that pages with lots of ARIA have <em>more</em> accessibility
 errors, not fewer, because ARIA is easy to misuse.</p>
 <pre class="html"><code>&lt;!-- Bad: a div pretending to be a button --&gt;
 &lt;div role=&quot;button&quot;&gt;Submit&lt;/div&gt;
@@ -448,19 +452,20 @@ errors, not fewer, because ARIA is easy to misuse.</p>
 <h3 id="three-aria-attributes-worth-knowing-now">Three ARIA attributes
 worth knowing now</h3>
 <p><strong><code>aria-label</code></strong> gives an element an
-accessible name when there’s no visible text, such as an icon-only
-button, or distinguishes two similar landmarks:</p>
+<strong>accessible name</strong> (the words a screen reader says for it)
+when there’s no visible text, like an icon-only button. It can also tell
+two similar landmarks apart:</p>
 <pre class="html"><code>&lt;button type=&quot;button&quot; aria-label=&quot;Close menu&quot;&gt;&amp;times;&lt;/button&gt;
 &lt;nav aria-label=&quot;Footer&quot;&gt;...&lt;/nav&gt;</code></pre>
-<p><strong><code>aria-hidden="true"</code></strong> hides decorative
-content from screen readers. Use it for things like decorative icons
-next to text that already says the same thing:</p>
+<p><strong><code>aria-hidden="true"</code></strong> hides decoration
+from screen readers, like an icon next to text that already says the
+same thing:</p>
 <pre class="html"><code>&lt;a href=&quot;/cart&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;🛒&lt;/span&gt; Cart&lt;/a&gt;</code></pre>
-<p>Never put <code>aria-hidden="true"</code> on anything focusable, like
-a link or button. A keyboard user could land on something the screen
-reader insists doesn’t exist.</p>
+<p>Never put <code>aria-hidden="true"</code> on anything you can tab to,
+like a link or button. A keyboard user could land on something the
+screen reader says isn’t there.</p>
 <p><strong><code>aria-current="page"</code></strong> tells screen
-readers which link in a menu is the page you’re on:</p>
+readers which link in a menu is the page you’re on right now:</p>
 <pre class="html"><code>&lt;nav aria-label=&quot;Main&quot;&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -469,22 +474,27 @@ readers which link in a menu is the page you’re on:</p>
 &lt;/nav&gt;</code></pre>
 <pre class="css"><code>/* Style the current page using the same attribute, so looks and meaning match */
 nav a[aria-current=&quot;page&quot;] { font-weight: bold; text-decoration: underline; }</code></pre>
-<h3 id="redundant-roles">Redundant roles</h3>
-<p>Don’t add roles that elements already have.
-<code>&lt;nav role="navigation"&gt;</code> and
-<code>&lt;button role="button"&gt;</code> aren’t harmful, but they’re
-clutter, and they suggest the author didn’t know the element was already
-semantic.</p>
-<p><strong>Accessibility check:</strong> Before adding any ARIA, ask
-three questions: (1) Is there a native element that does this? (2) Will
-the screen reader announcement match what sighted users see? (3) Does it
-still work with only a keyboard? If you can’t confidently answer all
-three, don’t add it.</p>
 <blockquote>
-<p><strong>Key idea:</strong> ARIA is a patch for gaps in HTML, not a
-replacement for it. Use native elements first; reach for
+<p><strong>Try it:</strong> Move <code>aria-current="page"</code> from
+the Home link to the Trips link. Which link turns bold and underlined
+now?</p>
+</blockquote>
+<h3 id="redundant-roles">Redundant roles</h3>
+<p>Don’t add roles elements already have.
+<code>&lt;nav role="navigation"&gt;</code> and
+<code>&lt;button role="button"&gt;</code> don’t break anything, but
+they’re clutter. They suggest the author didn’t know the element already
+had meaning.</p>
+<p><strong>Accessibility check:</strong> Before adding any ARIA, ask:
+(1) Is there a normal HTML element that does this? (2) Will what the
+screen reader says match what sighted users see? (3) Does it still work
+with only a keyboard? If you can’t confidently answer all three, don’t
+add it.</p>
+<blockquote>
+<p><strong>Key idea:</strong> ARIA patches gaps in HTML; it doesn’t
+replace HTML. Use normal elements first. Reach for
 <code>aria-label</code>, <code>aria-hidden</code>, and
-<code>aria-current</code> only when they genuinely add missing
+<code>aria-current</code> only when they really add missing
 information.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
@@ -502,8 +512,8 @@ information.</p>
 <tbody>
 <tr class="odd">
 <td>Semantic HTML</td>
-<td>Markup that uses elements according to the meaning of the content
-rather than its appearance.</td>
+<td>Markup that picks elements based on what the content means, not how
+it looks.</td>
 </tr>
 <tr class="even">
 <td>Landmark</td>
@@ -512,64 +522,63 @@ contentinfo) that assistive technology can list and jump to.</td>
 </tr>
 <tr class="odd">
 <td>Screen reader</td>
-<td>Software that reads page content aloud or sends it to a braille
-display and provides navigation shortcuts.</td>
+<td>Software that reads a page aloud (or sends it to a braille display)
+and has shortcuts for moving around.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;main&gt;</code></td>
-<td>The element that wraps the unique, central content of a page; one
-visible per page.</td>
+<td>The element that wraps the unique, central content of a page; only
+one should be visible per page.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;article&gt;</code></td>
-<td>A self-contained piece of content that would make sense on its
-own.</td>
+<td>A piece of content that makes sense on its own.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;section&gt;</code></td>
-<td>A thematic grouping of content, usually with a heading.</td>
+<td>A group of content on one topic, usually with a heading.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;aside&gt;</code></td>
-<td>Content related to, but separate from, the surrounding main
-content.</td>
+<td>Content related to the main content but kept separate from it.</td>
 </tr>
 <tr class="even">
 <td><code>&lt;figure&gt;</code></td>
-<td>A self-contained illustration, chart, image, or code listing,
-optionally captioned with <code>&lt;figcaption&gt;</code>.</td>
+<td>A picture, chart, image, or code sample that stands on its own and
+can have a <code>&lt;figcaption&gt;</code> caption.</td>
 </tr>
 <tr class="odd">
 <td><code>&lt;time&gt;</code></td>
-<td>An element marking a date or time, with a machine-readable
-<code>datetime</code> attribute.</td>
+<td>An element that marks a date or time, with a <code>datetime</code>
+attribute computers can read.</td>
 </tr>
 <tr class="even">
 <td>Document outline</td>
-<td>The hierarchy of a page created by its heading levels.</td>
+<td>The structure of a page made by its heading levels.</td>
 </tr>
 <tr class="odd">
 <td>Div soup</td>
-<td>Markup that relies on generic <code>&lt;div&gt;</code> elements
-instead of meaningful ones.</td>
+<td>Markup that uses plain <code>&lt;div&gt;</code> elements instead of
+meaningful ones.</td>
 </tr>
 <tr class="even">
 <td>Refactoring</td>
-<td>Restructuring code to improve it without changing what it does.</td>
+<td>Changing how code is built to improve it, without changing what it
+does.</td>
 </tr>
 <tr class="odd">
 <td>Skip link</td>
-<td>A link at the top of a page that lets keyboard users jump directly
+<td>A link at the top of a page that lets keyboard users jump straight
 to the main content.</td>
 </tr>
 <tr class="even">
 <td>ARIA</td>
-<td>Attributes that add or change the accessibility information an
-element exposes to assistive technology.</td>
+<td>Attributes that add to or change the accessibility information an
+element gives to assistive technology.</td>
 </tr>
 <tr class="odd">
 <td>Accessible name</td>
-<td>The text a screen reader announces to identify an element, such as a
+<td>The words a screen reader says to identify an element, such as a
 button’s label.</td>
 </tr>
 </tbody>
@@ -577,7 +586,7 @@ button’s label.</td>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
 <li>Which element should wrap a blog post that could be shared and read
-on its own?
+by itself?
 <ul>
 <li>A. <code>&lt;section&gt;</code></li>
 <li>B. <code>&lt;aside&gt;</code></li>
@@ -592,7 +601,7 @@ have?
 <li>C. One per section</li>
 <li>D. As many as needed</li>
 </ul></li>
-<li>A heading looks too large as an <code>&lt;h2&gt;</code>. What should
+<li>A heading looks too big as an <code>&lt;h2&gt;</code>. What should
 you do?
 <ul>
 <li>A. Change it to <code>&lt;h5&gt;</code> so it’s smaller</li>
@@ -601,13 +610,13 @@ you do?
 CSS</li>
 <li>D. Remove the heading</li>
 </ul></li>
-<li>What is the purpose of the <code>datetime</code> attribute on
-<code>&lt;time&gt;</code>?
+<li>What is the <code>datetime</code> attribute on
+<code>&lt;time&gt;</code> for?
 <ul>
 <li>A. It formats the date for human readers</li>
-<li>B. It provides a machine-readable date for software</li>
+<li>B. It gives software a date it can read</li>
 <li>C. It makes the date update automatically</li>
-<li>D. It sets the page’s timezone</li>
+<li>D. It sets the page’s time zone</li>
 </ul></li>
 <li>Which of these is the biggest accessibility problem?
 <ul>
@@ -630,74 +639,71 @@ reader users tell them apart?
 <li>What does “no ARIA is better than bad ARIA” mean?
 <ul>
 <li>A. ARIA should never be used</li>
-<li>B. Incorrect ARIA can make a page worse than having none, so prefer
-native HTML</li>
+<li>B. Wrong ARIA can make a page worse than having none, so use normal
+HTML first</li>
 <li>C. ARIA only works in old browsers</li>
 <li>D. ARIA replaces the need for semantic elements</li>
 </ul></li>
 <li>Where should you NEVER put <code>aria-hidden="true"</code>?
 <ul>
 <li>A. On a decorative icon beside text</li>
-<li>B. On a purely decorative divider</li>
-<li>C. On a focusable link or button</li>
+<li>B. On a divider that’s only decoration</li>
+<li>C. On a link or button you can tab to</li>
 <li>D. On a decorative emoji in a heading</li>
 </ul></li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Label the regions.</strong> Choose a real website you use
-(a news site, a store, or the school site). Sketch its layout on paper
-and label each region with the HTML5 element you’d use
-(<code>header</code>, <code>nav</code>, <code>main</code>,
-<code>article</code>, <code>section</code>, <code>aside</code>,
-<code>footer</code>). Then check your guess with your browser’s
-developer tools to see what they actually used.</p></li>
+<li><p><strong>Label the regions.</strong> Pick a real website you use
+(a news site, a store, or the school site). Sketch its layout and label
+each region with the HTML5 element you’d use (<code>header</code>,
+<code>nav</code>, <code>main</code>, <code>article</code>,
+<code>section</code>, <code>aside</code>, <code>footer</code>). Then
+check your guesses in your browser’s developer tools.</p></li>
 <li><p><strong>Semantic school news page.</strong> Build a page for a
-fictional school newspaper with a site header and nav, a
-<code>&lt;main&gt;</code> containing three <code>&lt;article&gt;</code>
-news stories (each with its own header, heading, author, and
-<code>&lt;time&gt;</code>), an <code>&lt;aside&gt;</code> for upcoming
-events, and a footer. Include at least one <code>&lt;figure&gt;</code>
-with a caption.</p></li>
+made-up school newspaper. Include a site header and nav; a
+<code>&lt;main&gt;</code> with three <code>&lt;article&gt;</code> news
+stories (each with its own header, heading, author, and
+<code>&lt;time&gt;</code>); an <code>&lt;aside&gt;</code> for upcoming
+events; and a footer. Add at least one <code>&lt;figure&gt;</code> with
+a caption.</p></li>
 <li><p><strong>Outline audit.</strong> Write out the heading outline of
-your page from problem 2 as an indented list. Make sure there’s one
-<code>&lt;h1&gt;</code>, no skipped levels, and that every
-<code>&lt;section&gt;</code> has a heading. Fix anything that breaks the
+your page from problem 2 as an indented list. Check that there’s one
+<code>&lt;h1&gt;</code>, no skipped levels, and a heading in every
+<code>&lt;section&gt;</code>. Fix anything that breaks the
 rules.</p></li>
-<li><p><strong>Soup to salad.</strong> Your teacher will give you (or
-you can write) a page made of at least 20 <code>&lt;div&gt;</code>
-elements. Refactor it into semantic HTML following the seven-step
-process in Section 17.4. The page must look the same afterward. Keep a
-list of every change and why.</p></li>
-<li><p><strong>Keyboard-only challenge.</strong> Unplug or ignore your
-mouse. Using only Tab, Shift+Tab, Enter, and Space, try to use your page
-from problem 2. Add a skip link and make sure every interactive element
-can be reached and used, and that you can always see which element has
-focus.</p></li>
+<li><p><strong>Soup to salad.</strong> Your teacher will give you a page
+made of at least 20 <code>&lt;div&gt;</code> elements (or you can write
+one). Turn it into semantic HTML using the seven-step process in Section
+17.4. The page must look the same afterward. Keep a list of every change
+and why you made it.</p></li>
+<li><p><strong>Keyboard-only challenge.</strong> Ignore your mouse. Use
+only Tab, Shift+Tab, Enter, and Space on your page from problem 2. Add a
+skip link. Make sure you can reach and use every interactive element and
+always see which one has focus.</p></li>
 <li><p><strong>ARIA cleanup.</strong> Find and fix the problems in this
-snippet, explaining each fix in a comment:
+snippet. Explain each fix in a comment:
 <code>&lt;div role="button" aria-hidden="true"&gt;Menu&lt;/div&gt; &lt;nav role="navigation"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/nav&gt; &lt;button&gt;&amp;times;&lt;/button&gt;</code></p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>C</strong> — A blog post is self-contained and makes sense
-on its own, which is exactly what <code>&lt;article&gt;</code> is
-for.</li>
+<li><strong>C</strong> — A blog post stands alone and makes sense by
+itself, which is exactly what <code>&lt;article&gt;</code> is for.</li>
 <li><strong>B</strong> — A page should have one visible
-<code>&lt;main&gt;</code> holding its unique content.</li>
+<code>&lt;main&gt;</code> that holds its unique content.</li>
 <li><strong>C</strong> — Heading levels describe structure; size is a
-CSS decision.</li>
-<li><strong>B</strong> — The <code>datetime</code> value is a standard
+CSS choice.</li>
+<li><strong>B</strong> — The <code>datetime</code> value uses a standard
 format that calendars, browsers, and search engines can read.</li>
-<li><strong>A</strong> — A clickable div can’t be reached or activated
-by keyboard and isn’t announced as a button; use
+<li><strong>A</strong> — A clickable div can’t be reached or used with a
+keyboard, and it isn’t announced as a button; use
 <code>&lt;button&gt;</code>.</li>
 <li><strong>B</strong> — Different <code>aria-label</code> values give
-each navigation landmark a distinct name.</li>
-<li><strong>B</strong> — Misused ARIA can give false information to
-assistive technology; native HTML is safer.</li>
-<li><strong>C</strong> — Hiding a focusable element from screen readers
-lets keyboard users land on something that is announced as nothing.</li>
+each navigation landmark its own name.</li>
+<li><strong>B</strong> — Wrong ARIA can give false information to
+assistive technology; normal HTML is safer.</li>
+<li><strong>C</strong> — Hiding something you can tab to means keyboard
+users land on something the screen reader announces as nothing.</li>
 </ol>
 <div class="pager"><a href="web-ch16.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch18.html">Next chapter &rarr;</a></div></section>
 </main>

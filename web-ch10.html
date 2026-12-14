@@ -23,48 +23,45 @@ Algorithms and Programming; CSN — Computer Systems and Networks</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Read and write a CSS rule, naming its selector, properties, and
+<li>Read and write a CSS rule, and name its selector, properties, and
 values.</li>
 <li>Connect CSS to an HTML page in three ways (external, internal, and
-inline) and explain why an external stylesheet is usually the best
-choice.</li>
+inline), and explain why an external stylesheet is usually best.</li>
 <li>Use type, class, id, universal, descendant, child, and attribute
-selectors to target exactly the elements you want.</li>
+selectors to pick exactly the elements you want.</li>
 <li>Explain how the cascade, specificity, and inheritance decide which
 style “wins.”</li>
-<li>Calculate the specificity of a selector and predict the result when
-two rules disagree.</li>
-<li>Use your browser’s developer tools to inspect, test, and debug
-styles live.</li>
+<li>Figure out the specificity of a selector, and predict the result
+when two rules disagree.</li>
+<li>Use your browser’s developer tools to inspect, test, and fix styles
+live.</li>
 </ul>
 <h2 id="what-css-does">10.1 What CSS Does</h2>
-<p>Up to now, you have been writing HTML. HTML describes <em>what</em>
-things are: this is a heading, this is a paragraph, this is a list of
-links. But HTML on its own looks plain. Every page uses the browser’s
-default font, black text, a white background, and blue underlined links.
-That is where CSS comes in.</p>
+<p>So far, you’ve written HTML. HTML describes <em>what</em> things are:
+a heading, a paragraph, a list of links. But HTML alone looks plain:
+default font, black text, white background, blue underlined links.
+That’s where CSS comes in.</p>
 <p><strong>CSS</strong> stands for <strong>Cascading Style
 Sheets</strong>. CSS describes <em>how</em> things look: colors, fonts,
-spacing, sizes, and layout. Keeping content (HTML) separate from
-presentation (CSS) is one of the most important habits in web design. It
-means you can redesign an entire site by changing one file, without
-touching a single line of content.</p>
-<p>Think of it like a school play. The script (HTML) says who speaks and
-what they say. The costumes, lighting, and set (CSS) decide how the show
-looks. You can put on the same script in a totally different style
-without rewriting a word.</p>
+spacing, sizes, and layout. Keeping content (HTML) separate from looks
+(CSS) is a key web design habit. It lets you redesign a whole site by
+changing one file, without touching the content.</p>
+<p>Think of a school play. The script (HTML) says who speaks and what
+they say. The costumes, lights, and set (CSS) decide how the show looks.
+You could stage the same script in a totally new style without changing
+a word.</p>
 <h3 id="the-anatomy-of-a-css-rule">The anatomy of a CSS rule</h3>
 <p>CSS is made of <strong>rules</strong>. Each rule has two parts:</p>
 <ol type="1">
 <li>A <strong>selector</strong>, which picks the HTML element(s) to
 style.</li>
 <li>A <strong>declaration block</strong>, wrapped in curly braces
-<code>{ }</code>, containing one or more
+<code>{ }</code>, that holds one or more
 <strong>declarations</strong>.</li>
 </ol>
-<p>Each declaration is a <strong>property</strong> and a
-<strong>value</strong>, separated by a colon and ending with a
-semicolon.</p>
+<p>Each declaration is a <strong>property</strong> (what you’re
+changing, like color) and a <strong>value</strong> (the new setting,
+like navy), with a colon between and a semicolon at the end.</p>
 <pre class="text"><code>   selector        declaration block
       |       ___________________________
       v      |                           |
@@ -73,7 +70,7 @@ semicolon.</p>
               property  value
               \___________/
                declaration</code></pre>
-<p>Here is a small, complete rule set:</p>
+<p>Here is a small, complete set of rules:</p>
 <pre class="css"><code>h1 {
   color: navy;
   font-size: 40px;
@@ -83,21 +80,24 @@ p {
   color: #333333;
   line-height: 1.6;
 }</code></pre>
-<p>The first rule says: “Find every <code>&lt;h1&gt;</code> and make its
-text navy and 40 pixels tall.” The second rule styles every
-paragraph.</p>
+<p>The first rule says: “Make every <code>&lt;h1&gt;</code> navy and 40
+pixels tall.” The second styles every paragraph.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change <code>navy</code> to
+<code>tomato</code> and <code>40px</code> to <code>60px</code>. Save and
+reload. Your heading should be bigger and bright red-orange.</p>
+</blockquote>
 <h3 id="syntax-habits-that-save-you-headaches">Syntax habits that save
 you headaches</h3>
 <ul>
 <li>Always end each declaration with a semicolon, even the last one.
 Then you can add a new line later without breaking anything.</li>
-<li>Put each declaration on its own line, indented. Your future self
-will thank you.</li>
-<li>Comments in CSS look like <code>/* this */</code>. They work across
-multiple lines.</li>
-<li>CSS ignores declarations it does not understand. That is helpful
-(old browsers skip new features) but sneaky (a typo like
-<code>colr: red;</code> fails silently).</li>
+<li>Put each declaration on its own, indented line.</li>
+<li>Comments in CSS look like <code>/* this */</code>. They can run over
+several lines.</li>
+<li>CSS skips declarations it doesn’t understand. That’s helpful (old
+browsers skip new features) but sneaky (a typo like
+<code>colr: red;</code> fails with no warning).</li>
 </ul>
 <pre class="css"><code>/* Main heading for every page */
 h1 {
@@ -106,17 +106,17 @@ h1 {
 }</code></pre>
 <blockquote>
 <p><strong>Key idea:</strong> A CSS rule is a selector plus a block of
-property–value declarations. The selector says <em>which</em> elements;
-the declarations say <em>how</em> they should look.</p>
+property–value declarations. The selector says <em>which</em> elements.
+The declarations say <em>how</em> they should look.</p>
 </blockquote>
 <h2 id="three-ways-to-add-css-to-a-page">10.2 Three Ways to Add CSS to a
 Page</h2>
-<p>There are three places CSS can live. You should know all three, but
-you will use one of them almost all the time.</p>
+<p>CSS can live in three places. You should know all three, but you’ll
+use one of them almost all the time.</p>
 <h3 id="external-stylesheets-the-best-choice">External stylesheets (the
 best choice)</h3>
-<p>An <strong>external stylesheet</strong> is a separate file ending in
-<code>.css</code>. You connect it to your HTML with a
+<p>An <strong>external stylesheet</strong> is a separate file that ends
+in <code>.css</code>. You connect it to your HTML with a
 <code>&lt;link&gt;</code> element inside the
 <code>&lt;head&gt;</code>.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -142,16 +142,16 @@ h1 {
   color: #0b3d91;
 }</code></pre>
 <p>The <code>rel="stylesheet"</code> attribute tells the browser what
-kind of file it is, and <code>href</code> gives the path. Why is this
-the best choice?</p>
+kind of file it is. The <code>href</code> gives the path to the file.
+Why is this the best choice?</p>
 <ul>
 <li><strong>One file styles every page.</strong> A ten-page site can
 share one stylesheet. Change the heading color once, and all ten pages
 update.</li>
 <li><strong>Faster loading.</strong> The browser downloads the CSS file
-once and reuses it (this is called <strong>caching</strong>) as the
-visitor moves between pages.</li>
-<li><strong>Cleaner code.</strong> Your HTML stays about content; your
+once and reuses it on every page. Saving a file to reuse like this is
+called <strong>caching</strong>.</li>
+<li><strong>Cleaner code.</strong> Your HTML stays about content. Your
 CSS stays about looks.</li>
 </ul>
 <h3 id="internal-stylesheets">Internal stylesheets</h3>
@@ -166,18 +166,17 @@ CSS stays about looks.</li>
     }
   &lt;/style&gt;
 &lt;/head&gt;</code></pre>
-<p>This is handy for a quick one-page test or a demo, but the styles
-only apply to that one page. If you copy the same
-<code>&lt;style&gt;</code> block into ten pages, you now have ten places
-to edit.</p>
+<p>This is handy for a quick test or demo, but the styles only work on
+that page. Copy the same <code>&lt;style&gt;</code> block into ten
+pages, and you have ten places to edit.</p>
 <h3 id="inline-styles">Inline styles</h3>
 <p>An <strong>inline style</strong> uses the <code>style</code>
-attribute directly on an element:</p>
+attribute right on an element:</p>
 <pre class="html"><code>&lt;p style=&quot;color: crimson; font-weight: bold;&quot;&gt;Registration closes Friday!&lt;/p&gt;</code></pre>
-<p>Inline styles mix presentation back into your content, they are hard
-to find later, and (as you will see in 10.4) they are very hard to
-override. Use them rarely. You will mostly see them created by
-JavaScript or in HTML emails.</p>
+<p>Inline styles mix looks back into your content, are hard to find
+later, and (as you’ll see in 10.4) are very hard to override. Use them
+rarely. You’ll mostly see them created by JavaScript or in HTML
+emails.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -204,7 +203,7 @@ JavaScript or in HTML emails.</p>
 <td>Internal</td>
 <td><code>&lt;style&gt;</code> in the <code>&lt;head&gt;</code></td>
 <td>One page</td>
-<td>Quick tests, single-page demos</td>
+<td>Quick tests, one-page demos</td>
 </tr>
 <tr class="odd">
 <td>Inline</td>
@@ -221,10 +220,9 @@ pages, one place to make changes.</p>
 </blockquote>
 <h2 id="selectors-choosing-what-to-style">10.3 Selectors: Choosing What
 to Style</h2>
-<p>A selector is like an address on an envelope. The more precise the
-address, the more exactly the style gets delivered. Here are the
-selectors you need for this course. We will use this HTML for every
-example:</p>
+<p>A selector is like the address on an envelope: the more exact the
+address, the more exactly the style is delivered. Here are the selectors
+for this course, all using this HTML:</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -263,10 +261,10 @@ uses the tag name. It matches every element of that type.</p>
 }</code></pre>
 <p>All four paragraphs turn dark gray.</p>
 <h3 id="class-selector">Class selector</h3>
-<p>A <strong>class selector</strong> starts with a dot and matches every
-element whose <code>class</code> attribute contains that name. Classes
-can be reused as many times as you like, and one element can have
-several classes separated by spaces.</p>
+<p>A <strong>class selector</strong> starts with a dot. It matches every
+element whose <code>class</code> includes that name. You can reuse a
+class as often as you like, and one element can have several classes
+separated by spaces.</p>
 <pre class="css"><code>.intro {
   font-size: 20px;
 }
@@ -276,36 +274,36 @@ several classes separated by spaces.</p>
 }</code></pre>
 <p>Both “intro” paragraphs get bigger text. Only the last one also gets
 the yellow background, because it has both classes.</p>
-<p>You can also combine a type and a class with no space:
+<p>You can also join a type and a class with no space.
 <code>p.intro</code> means “paragraphs that have the class intro.”</p>
 <h3 id="id-selector">Id selector</h3>
-<p>An <strong>id selector</strong> starts with a hash <code>#</code> and
-matches the single element with that <code>id</code>. An id must be
-unique on a page.</p>
+<p>An <strong>id selector</strong> starts with a hash <code>#</code>. It
+matches the one element with that <code>id</code>. An id must be unique
+on a page.</p>
 <pre class="css"><code>#top {
   border-bottom: 4px solid #0b3d91;
 }</code></pre>
-<p>Because ids are unique and very “strong” (you will see why in 10.4),
-many designers style with classes and save ids for page links
-(<code>href="#top"</code>) and JavaScript.</p>
+<p>Ids are very “strong” (see 10.4), so many designers style with
+classes and save ids for page links (<code>href="#top"</code>) and
+JavaScript.</p>
 <h3 id="universal-selector">Universal selector</h3>
 <p>The <strong>universal selector</strong> <code>*</code> matches every
-element. It is often used for a small “reset” at the top of a
+element. It’s often used for a small “reset” at the top of a
 stylesheet:</p>
 <pre class="css"><code>* {
   box-sizing: border-box;
 }</code></pre>
-<p>(You will learn what <code>box-sizing</code> does in Chapter 13.)</p>
+<p>(You’ll learn what <code>box-sizing</code> does in Chapter 13.)</p>
 <h3 id="descendant-selector">Descendant selector</h3>
-<p>A <strong>descendant selector</strong> is two selectors separated by
-a space. It matches the second element when it sits <em>anywhere
+<p>A <strong>descendant selector</strong> is two selectors with a space
+between them. It matches the second element when it sits <em>anywhere
 inside</em> the first, no matter how deep.</p>
 <pre class="css"><code>section p {
   font-style: italic;
 }</code></pre>
-<p>Both “Bring a laptop” and “Snacks are welcome” become italic. The
+<p>Both “Bring a laptop” and “Snacks are welcome” turn italic. The
 snacks paragraph is inside a <code>&lt;div&gt;</code> inside the
-<code>&lt;section&gt;</code>, but it is still a descendant.</p>
+<code>&lt;section&gt;</code>, but it still counts as a descendant.</p>
 <h3 id="child-selector">Child selector</h3>
 <p>A <strong>child selector</strong> uses <code>&gt;</code>. It matches
 only <em>direct</em> children, one level down.</p>
@@ -313,7 +311,7 @@ only <em>direct</em> children, one level down.</p>
   color: darkgreen;
 }</code></pre>
 <p>Only “Bring a laptop” turns green. The snacks paragraph is a
-grandchild (its parent is the <code>&lt;div&gt;</code>), so it does not
+grandchild (its parent is the <code>&lt;div&gt;</code>), so it doesn’t
 match.</p>
 <pre class="text"><code>section
  ├── p   &quot;Bring a laptop&quot;     &lt;- child AND descendant of section
@@ -331,7 +329,7 @@ input[type=&quot;email&quot;] {
 a[href^=&quot;https&quot;] {
   font-weight: bold;
 }</code></pre>
-<p>Some useful variations:</p>
+<p>Some useful versions:</p>
 <table>
 <thead>
 <tr class="header">
@@ -363,8 +361,8 @@ a[href^=&quot;https&quot;] {
 </tbody>
 </table>
 <h3 id="grouping-selectors">Grouping selectors</h3>
-<p>If several selectors need the same styles, separate them with
-commas:</p>
+<p>If several selectors need the same styles, list them with commas
+between them:</p>
 <pre class="css"><code>h1,
 h2,
 h3 {
@@ -410,26 +408,28 @@ section &gt; p {
 input[type=&quot;email&quot;] {
   border: 2px solid #0b3d91;
 }</code></pre>
-<p>Save the HTML and CSS in the same folder, open the HTML in a browser,
-and check each rule against the page. Try deleting the <code>&gt;</code>
-in <code>section &gt; p</code> and watch the snacks paragraph turn green
-too.</p>
+<p>Save the HTML and CSS in one folder, open the HTML in a browser, and
+check each rule against the page.</p>
+<blockquote>
+<p><strong>Try it:</strong> Delete the <code>&gt;</code> in
+<code>section &gt; p</code> so it reads <code>section p</code>. Reload,
+and watch the snacks paragraph turn green too.</p>
+</blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> Selectors range from broad
-(<code>*</code>, <code>p</code>) to precise (<code>#top</code>,
-<code>section &gt; p</code>, <code>input[type="email"]</code>). Choose
-the least specific selector that still targets exactly what you
-mean.</p>
+(<code>*</code>, <code>p</code>) to exact (<code>#top</code>,
+<code>section &gt; p</code>, <code>input[type="email"]</code>). Pick the
+least specific selector that still targets exactly what you mean.</p>
 </blockquote>
 <h2 id="the-cascade-specificity-and-inheritance">10.4 The Cascade,
 Specificity, and Inheritance</h2>
-<p>What happens when two rules disagree? Suppose one rule says
-paragraphs are gray and another says they are green. The browser needs a
-fair, predictable way to pick a winner. That system is the
-<strong>cascade</strong>, and it is the “C” in CSS.</p>
+<p>What happens when two rules disagree? Say one rule makes paragraphs
+gray and another makes them green. The browser needs a fair, predictable
+way to pick a winner. That system is the <strong>cascade</strong>, and
+it’s the “C” in CSS.</p>
 <h3 id="the-cascade-order-matters">The cascade: order matters</h3>
-<p>When two rules have the same strength, <strong>the one that comes
-last wins</strong>.</p>
+<p>When two rules are equally strong, <strong>the one that comes last
+wins</strong>.</p>
 <pre class="css"><code>p {
   color: gray;
 }
@@ -437,30 +437,29 @@ last wins</strong>.</p>
 p {
   color: green;   /* this one wins: it comes later */
 }</code></pre>
-<p>“Later” also counts across files. If you link two stylesheets, rules
+<p>“Last” also counts across files. If you link two stylesheets, rules
 in the second one beat equally strong rules in the first. An internal
 <code>&lt;style&gt;</code> that comes after a <code>&lt;link&gt;</code>
 beats it too.</p>
 <h3 id="specificity-precise-beats-general">Specificity: precise beats
 general</h3>
-<p>If two rules target the same element but one selector is more
-precise, the more precise one wins <strong>no matter the order</strong>.
-That precision is called <strong>specificity</strong>. You can calculate
-it as three numbers, written <strong>(A, B, C)</strong>:</p>
+<p>If two rules target the same element but one selector is more exact,
+the exact one wins <strong>no matter the order</strong>. This exactness
+is called <strong>specificity</strong>. You can score it with three
+numbers, written <strong>(A, B, C)</strong>:</p>
 <ul>
 <li><strong>A</strong> = number of <strong>id</strong> selectors</li>
 <li><strong>B</strong> = number of <strong>class</strong> selectors,
 <strong>attribute</strong> selectors, and
-<strong>pseudo-classes</strong> (like <code>:hover</code>, which you
-will meet in Chapter 12)</li>
+<strong>pseudo-classes</strong> (like <code>:hover</code>, which you’ll
+meet in Chapter 12)</li>
 <li><strong>C</strong> = number of <strong>type</strong> (element)
 selectors and pseudo-elements</li>
 </ul>
-<p>The universal selector <code>*</code> and combinators (space,
+<p>The universal selector <code>*</code> and the connectors (space,
 <code>&gt;</code>, <code>,</code>) add nothing.</p>
-<p>Compare from left to right, like comparing version numbers. Any
-number in column A beats any amount in column B. So (1, 0, 0) beats (0,
-12, 0).</p>
+<p>Compare the scores from left to right. Any number in column A beats
+any amount in column B. So (1, 0, 0) beats (0, 12, 0).</p>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -558,8 +557,7 @@ beat any selector in a stylesheet.</li>
 <li><strong><code>!important</code></strong> added to a declaration
 (<code>color: red !important;</code>) beats even inline styles. Treat
 <code>!important</code> as an emergency exit, not a front door. Once you
-start using it, you end up needing more of it to override the last
-one.</li>
+start using it, you need more of it to beat the last one.</li>
 </ol>
 <h3 id="worked-example-who-wins">Worked example: who wins?</h3>
 <pre class="html"><code>&lt;p id=&quot;welcome&quot; class=&quot;intro&quot;&gt;Welcome to the club!&lt;/p&gt;</code></pre>
@@ -578,25 +576,25 @@ p {
 .intro {
   color: teal;        /* (0, 1, 0) — comes last, but still loses */
 }</code></pre>
-<p>The text is <strong>purple</strong>. The id selector has an A value
+<p>The text is <strong>purple</strong>. The id selector has an A score
 of 1, and none of the others do. Order only breaks ties between rules
-that have <em>equal</em> specificity.</p>
-<p>Now delete the <code>#welcome</code> rule. Of the remaining three,
+with <em>equal</em> specificity.</p>
+<p>Now delete the <code>#welcome</code> rule. Of the three left,
 <code>p.intro</code> at (0, 1, 1) beats <code>.intro</code> at (0, 1,
-0), so the text is <strong>orange</strong>, even though
+0). So the text is <strong>orange</strong>, even though
 <code>.intro</code> comes later.</p>
 <h3 id="inheritance-some-styles-flow-downhill">Inheritance: some styles
 flow downhill</h3>
-<p>Some properties are <strong>inherited</strong>: if you set them on a
-parent, the children get them too, unless something overrides them.
-Text-related properties usually inherit: <code>color</code>,
+<p>Some properties are <strong>inherited</strong>. If you set them on a
+parent element, the children get them too, unless something else
+overrides them. Text properties usually inherit: <code>color</code>,
 <code>font-family</code>, <code>font-size</code>,
 <code>line-height</code>, <code>text-align</code>.</p>
-<p>Box-related properties usually do <strong>not</strong> inherit:
+<p>Box properties usually do <strong>not</strong> inherit:
 <code>border</code>, <code>padding</code>, <code>margin</code>,
-<code>width</code>, <code>background-color</code>. Imagine how messy it
-would be if putting a border on <code>&lt;body&gt;</code> gave every
-paragraph and link its own border!</p>
+<code>width</code>, <code>background-color</code>. Imagine the mess if a
+border on <code>&lt;body&gt;</code> gave every paragraph and link its
+own border!</p>
 <pre class="css"><code>body {
   font-family: Verdana, sans-serif;   /* inherited by everything inside */
   color: #1f2937;                     /* inherited */
@@ -609,26 +607,29 @@ paragraph and link its own border!</p>
 <p>One more rule to remember: <strong>an inherited value always loses to
 any rule that targets the element directly</strong>, even a weak one. If
 <code>body</code> is navy and you write <code>p { color: gray; }</code>,
-paragraphs are gray. Inheritance is the fallback, not a competitor.</p>
+paragraphs are gray. Inheritance is the backup plan, not a
+competitor.</p>
 <blockquote>
-<p><strong>Key idea:</strong> When rules conflict, the browser checks
-importance (<code>!important</code>, inline), then specificity (ids,
-then classes, then types), then order (last one wins). Inherited values
-are only used when no rule targets the element directly.</p>
+<p><strong>Key idea:</strong> When rules clash, the browser checks
+importance (<code>!important</code>, inline) first. Then it checks
+specificity (ids, then classes, then types). Then it checks order (last
+one wins). Inherited values are only used when no rule targets the
+element directly.</p>
 </blockquote>
 <h2 id="inspecting-css-with-developer-tools">10.5 Inspecting CSS with
 Developer Tools</h2>
 <p>Every modern browser has <strong>developer tools</strong> (dev tools)
-built in. They let you see exactly which CSS rules apply to any element,
-which ones lost, and why. Professional designers use them all day.</p>
+built in. They show what’s going on behind a page: which CSS rules apply
+to any element, which ones lost, and why. Professional designers use
+them all day.</p>
 <h3 id="opening-dev-tools">Opening dev tools</h3>
 <ul>
 <li><strong>Chrome, Edge, or Firefox:</strong> right-click any element
-on the page and choose <strong>Inspect</strong>, or press
+on the page and choose <strong>Inspect</strong>. Or press
 <strong>F12</strong>, or <strong>Ctrl+Shift+I</strong>
 (Windows/Chromebook) / <strong>Cmd+Option+I</strong> (Mac).</li>
 <li><strong>Safari:</strong> first turn on <em>Show features for web
-developers</em> in Settings → Advanced, then right-click →
+developers</em> in Settings → Advanced. Then right-click →
 <strong>Inspect Element</strong>.</li>
 </ul>
 <h3 id="what-you-will-see">What you will see</h3>
@@ -655,41 +656,41 @@ element, with the most specific at the top. Declarations that lost are
 <strong>crossed out</strong>. Each rule shows the file and line number
 it came from.</li>
 <li><strong>Computed tab:</strong> the final value of every property
-after the cascade finishes. When you are confused about what the browser
+after the cascade is done. When you’re confused about what the browser
 actually used, check here.</li>
 </ul>
 <h3 id="live-editing">Live editing</h3>
 <p>You can click any value in the Styles panel and change it. Try
 changing <code>purple</code> to <code>tomato</code> and watch the page
-update instantly. You can tick checkboxes to turn declarations on and
-off, or click in an empty space to add a new one.</p>
+update right away. Tick checkboxes to turn declarations on and off, or
+click an empty space to add one.</p>
 <p>These edits are <strong>temporary</strong>. Refresh the page and they
 disappear. When you find a change you like, copy it into your real
 <code>.css</code> file.</p>
 <h3 id="a-debugging-checklist">A debugging checklist</h3>
-<p>When a style “isn’t working,” walk through these steps in dev
-tools:</p>
+<p><strong>Debugging</strong> means finding and fixing mistakes. When a
+style “isn’t working,” go through these steps in dev tools:</p>
 <ol type="1">
 <li><strong>Is the rule listed at all?</strong> If not, your selector
-does not match. Check spelling, the dot or hash, and whether the class
-is actually in your HTML.</li>
+doesn’t match. Check the spelling, the dot or hash, and whether the
+class is really in your HTML.</li>
 <li><strong>Is it crossed out?</strong> Then another rule beat it. Look
 above it to find the winner and compare specificity.</li>
-<li><strong>Is there a warning icon?</strong> That usually means an
-invalid property or value, such as <code>colr</code> or
+<li><strong>Is there a warning icon?</strong> That usually means a
+property or value is invalid, like <code>colr</code> or
 <code>font-size: 20 px</code> (with a space).</li>
 <li><strong>Is the stylesheet loading?</strong> Open the
 <strong>Network</strong> tab and refresh. A red <code>404</code> next to
 <code>style.css</code> means your <code>href</code> path is wrong.</li>
 </ol>
 <blockquote>
-<p><strong>Key idea:</strong> Dev tools show you the cascade in action:
+<p><strong>Key idea:</strong> Dev tools show the cascade in action:
 which rules matched, which won, which lost, and where each came from.
 Use them before you guess.</p>
 </blockquote>
 <blockquote>
-<p><strong>Accessibility check:</strong> Most dev tools include an
-Accessibility panel (or Lighthouse audit in Chrome) that flags problems
+<p><strong>Accessibility check:</strong> Most dev tools have an
+Accessibility panel (or a Lighthouse audit in Chrome). It flags problems
 like low contrast and missing labels. Make it a habit to run it on every
 page you build.</p>
 </blockquote>
@@ -708,7 +709,7 @@ page you build.</p>
 <tbody>
 <tr class="odd">
 <td>CSS</td>
-<td>Cascading Style Sheets; the language that controls how HTML content
+<td>Cascading Style Sheets, the language that controls how HTML content
 looks.</td>
 </tr>
 <tr class="even">
@@ -717,7 +718,7 @@ looks.</td>
 </tr>
 <tr class="odd">
 <td>Selector</td>
-<td>The part of a rule that chooses which HTML elements to style.</td>
+<td>The part of a rule that picks which HTML elements to style.</td>
 </tr>
 <tr class="even">
 <td>Declaration</td>
@@ -749,37 +750,37 @@ page’s head.</td>
 </tr>
 <tr class="even">
 <td>Class selector</td>
-<td>A selector beginning with <code>.</code> that matches elements with
-that class; reusable.</td>
+<td>A reusable selector starting with <code>.</code> that matches
+elements with that class.</td>
 </tr>
 <tr class="odd">
 <td>Id selector</td>
-<td>A selector beginning with <code>#</code> that matches the one
-element with that unique id.</td>
+<td>A selector starting with <code>#</code> that matches the one element
+with that unique id.</td>
 </tr>
 <tr class="even">
 <td>Descendant selector</td>
-<td>Two selectors separated by a space; matches elements nested anywhere
-inside another.</td>
+<td>Two selectors with a space between them that match elements nested
+anywhere inside another.</td>
 </tr>
 <tr class="odd">
 <td>Child selector</td>
-<td>Two selectors separated by <code>&gt;</code>; matches only direct
-children.</td>
+<td>Two selectors with <code>&gt;</code> between them that match only
+direct children.</td>
 </tr>
 <tr class="even">
 <td>Cascade</td>
-<td>The process the browser uses to decide which conflicting rule
+<td>The process the browser uses to decide which of two clashing rules
 applies.</td>
 </tr>
 <tr class="odd">
 <td>Specificity</td>
-<td>A score (ids, classes, types) measuring how precise a selector
+<td>A score (ids, classes, types) that measures how exact a selector
 is.</td>
 </tr>
 <tr class="even">
 <td>Inheritance</td>
-<td>When a child element receives certain property values (mostly text
+<td>When a child element gets certain property values (mostly text
 styles) from its parent.</td>
 </tr>
 </tbody>
@@ -794,7 +795,7 @@ styles) from its parent.</td>
 <li>C. The property</li>
 <li>D. The declaration block</li>
 </ul></li>
-<li>Which is the best way to share one design across a 12-page website?
+<li>What’s the best way to share one design across a 12-page website?
 <ul>
 <li>A. Inline styles on every element</li>
 <li>B. A <code>&lt;style&gt;</code> block copied into every page</li>
@@ -817,10 +818,10 @@ children of an <code>&lt;article&gt;</code>?
 <li>D. (0, 3, 1)</li>
 </ul></li>
 <li>An element has <code>class="note"</code> and <code>id="tip"</code>.
-The stylesheet contains <code>.note { color: blue; }</code> followed
-later by <code>#tip { color: red; }</code> and then
-<code>p.note { color: green; }</code>. What color is the text if the
-element is a <code>&lt;p&gt;</code>?
+The stylesheet has <code>.note { color: blue; }</code>, then later
+<code>#tip { color: red; }</code>, and then
+<code>p.note { color: green; }</code>. If the element is a
+<code>&lt;p&gt;</code>, what color is the text?
 <ul>
 <li>A. Blue, because classes are reusable</li>
 <li>B. Green, because it comes last</li>
@@ -842,8 +843,8 @@ but not <code>&lt;a href="report.html"&gt;</code>?
 <li>C. <code>a.pdf</code></li>
 <li>D. <code>a#pdf</code></li>
 </ul></li>
-<li>In dev tools, a declaration in the Styles panel is shown with a line
-through it. What does that mean?
+<li>In dev tools, a declaration in the Styles panel has a line through
+it. What does that mean?
 <ul>
 <li>A. The CSS file failed to load.</li>
 <li>B. The property is misspelled.</li>
@@ -863,18 +864,18 @@ what happened.</p></li>
 <li><p><strong>Selector scavenger hunt.</strong> Using the Selector Lab
 HTML from 10.3, write one rule for each selector type (type, class, id,
 universal, descendant, child, attribute). Each rule should change
-something visible. Add a comment above each rule naming the selector
+something you can see. Add a comment above each rule naming the selector
 type and its specificity.</p></li>
-<li><p><strong>Specificity showdown.</strong> Create one
+<li><p><strong>Specificity showdown.</strong> Make one
 <code>&lt;p id="star" class="card big"&gt;</code> element. Write five
 rules that each set a different <code>color</code>, using these
 selectors in this order: <code>#star</code>, <code>p</code>,
 <code>.card.big</code>, <code>p.card</code>, <code>.card</code>. Before
-opening the page, rank them by specificity and predict the final color.
+you open the page, rank them by specificity and predict the final color.
 Then check yourself with dev tools.</p></li>
 <li><p><strong>Inheritance test.</strong> Set <code>color</code>,
 <code>font-family</code>, and <code>border</code> on a
-<code>&lt;section&gt;</code> that contains a heading, a paragraph, and a
+<code>&lt;section&gt;</code> that holds a heading, a paragraph, and a
 link. Use the Computed tab to record which children inherited which
 properties. Then make the link inherit its color from the
 section.</p></li>
@@ -882,9 +883,9 @@ section.</p></li>
 write) a stylesheet with five planted bugs: a missing semicolon, a
 misspelled property, a class selector missing its dot, a wrong file path
 in <code>&lt;link&gt;</code>, and a rule beaten by a more specific
-selector. Use dev tools to find and fix each one, and write down which
-dev tools clue led you to it.</p></li>
-<li><p><strong>Club page makeover.</strong> Pick a real or imaginary
+selector. Use dev tools to find and fix each one. Write down which dev
+tools clue led you to it.</p></li>
+<li><p><strong>Club page makeover.</strong> Pick a real or made-up
 school club. Build a one-page site with a header, nav links, and two
 sections. Write an external stylesheet that uses at least five different
 selector types and at least one grouped selector. Keep every style in
@@ -892,20 +893,21 @@ the external file — no inline or internal CSS.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>C</strong> — <code>color</code> is the property;
-<code>teal</code> is the value; <code>h2</code> is the selector.</li>
+<li><strong>C</strong> — <code>color</code> is the property,
+<code>teal</code> is the value, and <code>h2</code> is the
+selector.</li>
 <li><strong>C</strong> — One linked external file updates all 12 pages
-from one place and is cached by the browser.</li>
-<li><strong>B</strong> — The <code>&gt;</code> combinator matches direct
-children only; a space (A) matches any descendant.</li>
-<li><strong>A</strong> — One class (<code>.active</code>) gives B = 1;
-three type selectors (<code>nav</code>, <code>ul</code>,
-<code>li</code>) give C = 3: (0, 1, 3).</li>
+from one place, and the browser caches it.</li>
+<li><strong>B</strong> — The <code>&gt;</code> connector matches direct
+children only. A space (A) matches any descendant.</li>
+<li><strong>A</strong> — One class (<code>.active</code>) gives B = 1.
+Three type selectors (<code>nav</code>, <code>ul</code>,
+<code>li</code>) give C = 3. So it’s (0, 1, 3).</li>
 <li><strong>C</strong> — <code>#tip</code> is (1, 0, 0), which beats
 <code>p.note</code> (0, 1, 1) and <code>.note</code> (0, 1, 0). Order
 only breaks ties.</li>
-<li><strong>C</strong> — Box properties like <code>border</code> do not
-inherit; text properties like <code>color</code>,
+<li><strong>C</strong> — Box properties like <code>border</code> don’t
+inherit. Text properties like <code>color</code>,
 <code>font-family</code>, and <code>line-height</code> do.</li>
 <li><strong>B</strong> — <code>$=</code> means “ends with,” so it
 matches hrefs ending in <code>.pdf</code>. <code>^=</code> means “starts
