@@ -23,30 +23,31 @@ Algorithms and Programming; IOC — Impact of Computing</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Describe the four layers of the CSS box model (content, padding,
-border, margin) and calculate an element’s total size.</li>
+<li>Name the four layers of the CSS box model (content, padding, border,
+margin) and figure out an element’s total size.</li>
 <li>Set sizes with <code>width</code>, <code>height</code>,
 <code>min-width</code>, <code>max-width</code>, <code>min-height</code>,
 and <code>max-height</code>, and explain why
 <code>box-sizing: border-box</code> makes sizing easier.</li>
 <li>Control what happens when content is too big for its box with
 <code>overflow</code>.</li>
-<li>Center a block horizontally with <code>margin: auto</code> and
-predict when vertical margins collapse.</li>
+<li>Center a block left to right with <code>margin: auto</code>, and
+predict when top and bottom margins collapse.</li>
 <li>Compare <code>display: block</code>, <code>inline</code>,
-<code>inline-block</code>, and <code>none</code>, and contrast
-<code>display: none</code> with <code>visibility: hidden</code>.</li>
+<code>inline-block</code>, and <code>none</code>, and tell the
+difference between <code>display: none</code> and
+<code>visibility: hidden</code>.</li>
 <li>Shape and lift boxes with <code>border-radius</code> and
 <code>box-shadow</code>.</li>
 </ul>
 <h2 id="everything-is-a-box">13.1 Everything Is a Box</h2>
-<p>Here is the secret that makes CSS layout click: <strong>every element
-on a web page is a rectangle.</strong> Headings, paragraphs, images,
-links, even a single bold word — the browser draws each one as a box. A
-round profile photo? It is a square box with its corners rounded off.
-Once you learn to see the boxes, layout stops feeling like magic.</p>
+<p>Here is the secret of CSS layout: <strong>every element on a page is
+a rectangle.</strong> Headings, paragraphs, images, links, even one bold
+word are all boxes. A round profile photo? A square box with rounded
+corners. Once you see the boxes, layout stops feeling like magic.</p>
 <h3 id="the-four-layers">The four layers</h3>
-<p>Every box has four layers, from the inside out:</p>
+<p>The <strong>box model</strong> is the idea that every box has four
+layers. From the inside out:</p>
 <pre class="text"><code>+-------------------------------------------------+
 |                    MARGIN                       |   space OUTSIDE the border
 |   +-----------------------------------------+   |   (always transparent)
@@ -63,34 +64,34 @@ Once you learn to see the boxes, layout stops feeling like magic.</p>
 <ul>
 <li><strong>Content</strong> — the actual text, image, or child
 elements.</li>
-<li><strong>Padding</strong> — breathing room between the content and
-the border. The element’s background color fills the padding.</li>
-<li><strong>Border</strong> — a line around the padding. It can be
-thick, thin, dashed, colored, or absent.</li>
-<li><strong>Margin</strong> — space outside the border that pushes other
-elements away. Margins are always transparent.</li>
+<li><strong>Padding</strong> — breathing room between content and
+border. The background color fills it.</li>
+<li><strong>Border</strong> — a line around the padding: thick, thin,
+dashed, colored, or none.</li>
+<li><strong>Margin</strong> — see-through space outside the border that
+pushes other elements away.</li>
 </ul>
-<p>A handy way to remember it: think of a framed photo on a wall. The
-photo is the <strong>content</strong>, the white mat around it is the
-<strong>padding</strong>, the frame is the <strong>border</strong>, and
-the empty wall between it and the next frame is the
-<strong>margin</strong>.</p>
+<p>Picture a framed poster on your wall. The poster is the
+<strong>content</strong>. The white strip around it is the
+<strong>padding</strong>. The frame is the <strong>border</strong>. The
+wall space to the next frame is the <strong>margin</strong>.</p>
 <h3 id="setting-padding-border-and-margin">Setting padding, border, and
 margin</h3>
-<p>Padding and margin accept one to four values. They go clockwise
-starting from the top, like a clock: <strong>top, right, bottom,
-left</strong>. (Memory trick: “TRouBLe.”)</p>
+<p>Padding and margin take one to four values. They go clockwise from
+the top, like a clock: <strong>top, right, bottom, left</strong>.
+(Memory trick: “TRouBLe.”)</p>
 <pre class="css"><code>.box {
   padding: 20px;                 /* all four sides */
   padding: 10px 20px;            /* top &amp; bottom 10, left &amp; right 20 */
   padding: 10px 20px 30px;       /* top 10, sides 20, bottom 30 */
   padding: 10px 20px 30px 40px;  /* top, right, bottom, left */
 }</code></pre>
-<p>(In real code you would only write one of those lines; the last one
-would win.) You can also target one side: <code>padding-top</code>,
-<code>margin-left</code>, and so on.</p>
-<p>Borders need three things: <strong>width, style, and color</strong>.
-The shorthand puts them together:</p>
+<p>(Real code would use just one line; the last would win.) You can also
+set one side: <code>padding-top</code>, <code>margin-left</code>, and so
+on.</p>
+<p>Borders need <strong>width, style, and color</strong>. The
+<strong>shorthand</strong> (one property that sets several at once)
+combines them:</p>
 <pre class="css"><code>.card {
   border: 2px solid #0b3d91;
 }
@@ -98,36 +99,35 @@ The shorthand puts them together:</p>
 .note {
   border-left: 6px solid #c2410c;   /* just one side */
 }</code></pre>
-<p>Common border styles are <code>solid</code>, <code>dashed</code>,
-<code>dotted</code>, <code>double</code>, and <code>none</code>. If you
-leave out the style, no border appears at all, because the default style
-is <code>none</code>.</p>
+<p>Common styles are <code>solid</code>, <code>dashed</code>,
+<code>dotted</code>, <code>double</code>, and <code>none</code>. Leave
+out the style and no border appears, because the default is
+<code>none</code>.</p>
 <h3 id="inspecting-the-box-model">Inspecting the box model</h3>
-<p>Open dev tools, select any element, and look at the
-<strong>Computed</strong> tab (or the <strong>Layout</strong> tab in
-Firefox). You will see a colored diagram of the exact content, padding,
-border, and margin sizes. Hovering over an element in the Elements panel
-also highlights its layers right on the page: content in blue, padding
-in green, border in yellow, and margin in orange.</p>
+<p>Open dev tools, pick any element, and look at the
+<strong>Computed</strong> tab (or <strong>Layout</strong> in Firefox). A
+colored diagram shows the exact content, padding, border, and margin
+sizes. Hovering over an element in the Elements panel also lights up its
+layers on the page: content blue, padding green, border yellow, margin
+orange.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Every element is a box made of content,
 padding, border, and margin. Padding is inside the border and shows the
-background; margin is outside and is always transparent.</p>
+background. Margin is outside and is always see-through.</p>
 </blockquote>
 <h2 id="sizing-boxes">13.2 Sizing Boxes</h2>
 <h3 id="width-and-height">width and height</h3>
-<p>You can give boxes a <code>width</code> and <code>height</code> using
+<p>Boxes take a <code>width</code> and <code>height</code> in
 <code>px</code>, <code>%</code>, <code>rem</code>, and other units. A
 percentage width is a percentage of the <strong>parent’s content
 width</strong>.</p>
-<p>Usually you set a width and let the height grow to fit the content.
-Setting a fixed height on a box full of text is risky: if the text is
-longer than you planned (or the user enlarges the font), it spills
-out.</p>
+<p>Usually you set a width and let the height fit the content. A fixed
+height on a text box is risky. If the text runs long, or the user
+enlarges the font, it spills out.</p>
 <h3 id="the-box-sizing-problem">The box-sizing problem</h3>
 <p>By default, <code>width</code> sets only the <strong>content</strong>
-width. Padding and border are added <em>on top</em>. This default is
-called <code>box-sizing: content-box</code>. Watch what happens:</p>
+width. Padding and border get added <em>on top</em>. This default is
+<code>box-sizing: content-box</code>:</p>
 <pre class="css"><code>.panel {
   width: 300px;
   padding: 20px;
@@ -136,14 +136,13 @@ called <code>box-sizing: content-box</code>. Watch what happens:</p>
 <pre class="text"><code>Total width = border + padding + CONTENT + padding + border
             =   5    +   20    +  300    +   20    +   5
             = 350px    (not the 300px you probably wanted!)</code></pre>
-<p>That surprise breaks layouts all the time. You set two columns to 50%
-wide, add some padding, and suddenly they no longer fit side by
-side.</p>
+<p>This breaks layouts all the time. Set two columns to 50% wide, add
+padding, and suddenly they no longer fit side by side.</p>
 <h3 id="the-fix-box-sizing-border-box">The fix: box-sizing:
 border-box</h3>
-<p>With <code>box-sizing: border-box</code>, the <code>width</code>
-includes the content, padding, and border together. The browser shrinks
-the content area to make room.</p>
+<p>With <code>box-sizing: border-box</code>, <code>width</code> covers
+content, padding, and border together. The content area shrinks to make
+room.</p>
 <pre class="css"><code>.panel {
   box-sizing: border-box;
   width: 300px;
@@ -152,23 +151,21 @@ the content area to make room.</p>
 }</code></pre>
 <pre class="text"><code>Total width   = 300px            (exactly what you asked for)
 Content width = 300 - 20 - 20 - 5 - 5 = 250px</code></pre>
-<p>Margins are never included in either model; they always sit
-outside.</p>
-<p>Most professional stylesheets start with this rule so every element
-behaves this way:</p>
+<p>Margins are never included; they always sit outside.</p>
+<p>Most pro stylesheets start with this rule:</p>
 <pre class="css"><code>*,
 *::before,
 *::after {
   box-sizing: border-box;
 }</code></pre>
-<p>(<code>::before</code> and <code>::after</code> are pseudo-elements:
-extra content CSS can insert before or after an element. Including them
-here means anything they add follows the same sizing rule.)</p>
+<p>(<code>::before</code> and <code>::after</code> are
+<strong>pseudo-elements</strong>: extra content CSS can add before or
+after an element. Listing them means that content follows the same
+rule.)</p>
 <h3 id="min-and-max-sizes">min and max sizes</h3>
 <p><code>min-width</code>, <code>max-width</code>,
 <code>min-height</code>, and <code>max-height</code> set limits instead
-of exact sizes. They are the secret to boxes that adapt to any
-screen.</p>
+of exact sizes. They help boxes fit any screen.</p>
 <pre class="css"><code>.page {
   width: 90%;          /* fill most of the screen... */
   max-width: 960px;    /* ...but never wider than 960px */
@@ -182,22 +179,26 @@ img {
   max-width: 100%;     /* images never overflow their container */
   height: auto;        /* keep the image&#39;s proportions */
 }</code></pre>
-<p>On a phone, <code>.page</code> is 90% of the narrow screen. On a
-giant monitor, it stops at 960px so lines of text do not stretch too
-wide. If you set both <code>width</code> and <code>max-width</code>, the
-smaller result wins. If <code>min-width</code> conflicts with
-<code>max-width</code>, <code>min-width</code> wins.</p>
+<p>On a phone, <code>.page</code> is 90% of the screen. On a giant
+monitor, it stops at 960px so text lines do not stretch too wide. If you
+set both <code>width</code> and <code>max-width</code>, the smaller
+result wins. If <code>min-width</code> and <code>max-width</code>
+disagree, <code>min-width</code> wins.</p>
+<blockquote>
+<p><strong>Try it:</strong> Set <code>.page</code> to
+<code>max-width: 400px;</code> and resize the window. When does the box
+stop growing?</p>
+</blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> Put <code>box-sizing: border-box</code> on
-everything so <code>width</code> means the total visible width. Prefer
-<code>max-width</code> and <code>min-height</code> over fixed sizes so
-boxes can adapt.</p>
+everything so <code>width</code> means the total width. Prefer
+<code>max-width</code> and <code>min-height</code> over fixed sizes.</p>
 </blockquote>
 <h2 id="overflow-margins-and-centering">13.3 Overflow, Margins, and
 Centering</h2>
 <h3 id="overflow">overflow</h3>
-<p>What happens when content is bigger than its box? The
-<code>overflow</code> property decides:</p>
+<p>Content bigger than its box is called <strong>overflow</strong>. The
+<code>overflow</code> property decides what happens:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -206,13 +207,13 @@ Centering</h2>
 <thead>
 <tr class="header">
 <th>Value</th>
-<th>Behavior</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>visible</code></td>
-<td>(default) Content spills outside the box and may overlap other
+<td>(default) Content spills outside the box and may cover other
 things.</td>
 </tr>
 <tr class="even">
@@ -221,11 +222,11 @@ things.</td>
 </tr>
 <tr class="odd">
 <td><code>scroll</code></td>
-<td>Scrollbars always appear, even if not needed.</td>
+<td>Scrollbars always show, even if they are not needed.</td>
 </tr>
 <tr class="even">
 <td><code>auto</code></td>
-<td>Scrollbars appear only when the content does not fit.</td>
+<td>Scrollbars show only when the content does not fit.</td>
 </tr>
 </tbody>
 </table>
@@ -235,16 +236,15 @@ things.</td>
   border: 1px solid #767676;
   padding: 0.5rem;
 }</code></pre>
-<p>Be careful with <code>hidden</code>: if clipped content contains
-important text or a link, some users will never reach it.
-<code>auto</code> is usually the safer choice. You can also control
-directions separately with <code>overflow-x</code> and
-<code>overflow-y</code>.</p>
+<p>Be careful with <code>hidden</code>. If the cut-off part holds
+important text or a link, some users never reach it. <code>auto</code>
+is usually safer. <code>overflow-x</code> and <code>overflow-y</code>
+control each direction separately.</p>
 <h3 id="margin-collapsing">Margin collapsing</h3>
-<p>Here is a CSS rule that surprises almost everyone. When two
-<strong>vertical</strong> margins touch, they do not add together.
-Instead, they <strong>collapse</strong> into a single margin equal to
-the <em>larger</em> of the two.</p>
+<p>This rule surprises almost everyone. When two
+<strong>vertical</strong> (top and bottom) margins touch, they do not
+add up. They <strong>collapse</strong> into one margin the size of the
+<em>larger</em> one.</p>
 <pre class="html"><code>&lt;p class=&quot;first&quot;&gt;First paragraph&lt;/p&gt;
 &lt;p class=&quot;second&quot;&gt;Second paragraph&lt;/p&gt;</code></pre>
 <pre class="css"><code>.first  { margin-bottom: 30px; }
@@ -255,22 +255,21 @@ What you get:      max(30px, 20px) = 30px gap</code></pre>
 <ul>
 <li>It only happens to <strong>vertical</strong> (top and bottom)
 margins, never left and right.</li>
-<li>It happens between <strong>block</strong> elements in normal flow,
-like stacked paragraphs.</li>
+<li>It happens between stacked <strong>block</strong> elements, like
+paragraphs.</li>
 <li>A child’s top margin can collapse through its parent if the parent
 has no padding or border on top. (This is why a heading’s margin
 sometimes seems to push its whole container down.) Adding
 <code>padding-top</code> or a border to the parent stops it.</li>
-<li>It does <strong>not</strong> happen inside flexbox or grid layouts,
-which you will learn about later.</li>
+<li>It does <strong>not</strong> happen inside flexbox or grid layouts
+(coming later).</li>
 </ul>
-<p>Collapsing is actually helpful for text: paragraphs with
-<code>margin: 1em 0</code> get 1em between them, not 2em.</p>
+<p>Collapsing helps text: paragraphs with <code>margin: 1em 0</code> get
+1em between them, not 2em.</p>
 <h3 id="centering-with-margin-auto">Centering with margin: auto</h3>
-<p>When a block element has a set width (or max-width) narrower than its
-parent, setting its left and right margins to <code>auto</code> tells
-the browser to split the leftover space equally. The result is a
-horizontally centered box.</p>
+<p>If a block has a width (or max-width) smaller than its parent, set
+its left and right margins to <code>auto</code>. The browser splits the
+leftover space evenly, centering the box.</p>
 <pre class="css"><code>.container {
   max-width: 800px;
   margin: 0 auto;     /* 0 top &amp; bottom, auto left &amp; right */
@@ -280,9 +279,9 @@ horizontally centered box.</p>
    200px                                           200px</code></pre>
 <p>Two important limits:</p>
 <ul>
-<li>This centers the <strong>box</strong>, not the text inside it. For
-text, use <code>text-align: center</code>.</li>
-<li>It only works on <strong>block</strong> elements that have a width
+<li>This centers the <strong>box</strong>, not its text. For text, use
+<code>text-align: center</code>.</li>
+<li>It only works on <strong>block</strong> elements with a width
 smaller than their parent. An inline element like
 <code>&lt;span&gt;</code> ignores it.</li>
 </ul>
@@ -336,18 +335,17 @@ body {
   margin: 0 0 1rem;
   color: #595959;
 }</code></pre>
-<p>Shrink the browser window: the card fills the width on small screens
-but stays a tidy 28rem wide and centered on large ones.</p>
+<p>Shrink the window. The card fills small screens but stays 28rem wide
+and centered on big ones.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Use <code>overflow: auto</code> to contain
-extra content safely. Remember that vertical margins collapse to the
-larger value, and center a block with a max-width and
-<code>margin: 0 auto</code>.</p>
+<p><strong>Key idea:</strong> Use <code>overflow: auto</code> to hold
+extra content safely. Top and bottom margins collapse to the larger one.
+Center a block with a max-width and <code>margin: 0 auto</code>.</p>
 </blockquote>
 <h2 id="display-and-visibility">13.4 Display and Visibility</h2>
 <h3 id="block-vs.-inline">Block vs. inline</h3>
 <p>Every element has a default <strong>display</strong> type that
-controls how its box behaves in the flow of the page.</p>
+controls how its box acts on the page.</p>
 <p><strong>Block</strong> elements (<code>&lt;div&gt;</code>,
 <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>,
 <code>&lt;section&gt;</code>, <code>&lt;ul&gt;</code>,
@@ -355,7 +353,7 @@ controls how its box behaves in the flow of the page.</p>
 <ul>
 <li>Start on a new line.</li>
 <li>Stretch to fill the full width of their parent by default.</li>
-<li>Respect <code>width</code>, <code>height</code>, and all margins and
+<li>Follow <code>width</code>, <code>height</code>, and all margins and
 padding.</li>
 </ul>
 <p><strong>Inline</strong> elements (<code>&lt;a&gt;</code>,
@@ -366,8 +364,8 @@ padding.</li>
 <li>Are only as wide as their content.</li>
 <li><strong>Ignore</strong> <code>width</code> and
 <code>height</code>.</li>
-<li>Their top and bottom margins do not push other lines away, and their
-vertical padding may overlap neighboring lines.</li>
+<li>Their top and bottom margins do not push lines away, and their top
+and bottom padding may overlap nearby lines.</li>
 </ul>
 <pre class="text"><code>BLOCK:
 [============ paragraph one fills the width ============]
@@ -385,13 +383,13 @@ This is text with [a link] and [bold words] flowing along the line.</code></pre>
 <thead>
 <tr class="header">
 <th>Value</th>
-<th>Behavior</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>block</code></td>
-<td>New line, full width, respects width/height.</td>
+<td>New line, full width, follows width/height.</td>
 </tr>
 <tr class="even">
 <td><code>inline</code></td>
@@ -399,8 +397,8 @@ This is text with [a link] and [bold words] flowing along the line.</code></pre>
 </tr>
 <tr class="odd">
 <td><code>inline-block</code></td>
-<td>Flows in a line like inline, but respects width, height, padding,
-and margin like block.</td>
+<td>Flows in a line like inline, but follows width, height, padding, and
+margin like block.</td>
 </tr>
 <tr class="even">
 <td><code>none</code></td>
@@ -408,8 +406,8 @@ and margin like block.</td>
 </tr>
 </tbody>
 </table>
-<p><code>inline-block</code> is perfect for things like buttons or tags
-that should sit side by side but need real padding:</p>
+<p><code>inline-block</code> suits buttons or tags that sit side by side
+but need real padding:</p>
 <pre class="html"><code>&lt;p&gt;
   Topics:
   &lt;a class=&quot;tag&quot; href=&quot;html.html&quot;&gt;HTML&lt;/a&gt;
@@ -424,6 +422,11 @@ that should sit side by side but need real padding:</p>
   background-color: #0f766e;   /* white on this teal = 5.47:1 */
   text-decoration: none;
 }</code></pre>
+<blockquote>
+<p><strong>Try it:</strong> Change <code>display: inline-block;</code>
+to <code>display: inline;</code> and add <code>margin: 2rem;</code>. Do
+the tags move apart up and down, or only side to side?</p>
+</blockquote>
 <h3 id="display-none-vs.-visibility-hidden">display: none
 vs. visibility: hidden</h3>
 <p>Both hide an element, but differently:</p>
@@ -449,7 +452,7 @@ vs. visibility: hidden</h3>
 <tr class="even">
 <td>Does it still take up space?</td>
 <td><strong>No</strong> — other elements move in to fill the gap</td>
-<td><strong>Yes</strong> — an empty hole remains</td>
+<td><strong>Yes</strong> — an empty hole is left behind</td>
 </tr>
 <tr class="odd">
 <td>Can screen readers or the Tab key reach it?</td>
@@ -465,30 +468,31 @@ vs. visibility: hidden</h3>
 .placeholder {
   visibility: hidden;     /* invisible, but keeps its spot */
 }</code></pre>
-<p>Do not use either to hide text that you want screen readers to read.
-That needs a special technique (often a class named
-<code>.visually-hidden</code>) you will learn later.</p>
+<p>Do not use either to hide text meant for screen readers. That needs a
+special trick (often a <code>.visually-hidden</code> class) you will
+learn later.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Block boxes stack and fill the width,
-inline boxes flow in lines, and inline-block gives you both.
+<p><strong>Key idea:</strong> Block boxes stack and fill the width.
+Inline boxes flow in lines. Inline-block gives you some of both.
 <code>display: none</code> removes an element’s space;
 <code>visibility: hidden</code> keeps it.</p>
 </blockquote>
 <h2 id="shaping-boxes-border-radius-and-box-shadow">13.5 Shaping Boxes:
 border-radius and box-shadow</h2>
 <h3 id="border-radius">border-radius</h3>
-<p><code>border-radius</code> rounds a box’s corners. One value rounds
-all four; four values go clockwise from top-left.</p>
+<p><code>border-radius</code> rounds corners. One value rounds all four;
+four values go clockwise from top-left.</p>
 <pre class="css"><code>.soft    { border-radius: 8px; }
 .pill    { border-radius: 999px; }       /* fully rounded ends on a wide box */
 .circle  { border-radius: 50%; }         /* a circle, if the box is square */
 .tab     { border-radius: 12px 12px 0 0; } /* round only the top corners */</code></pre>
-<p>The <code>border-radius</code> also clips the background, so it works
+<p><code>border-radius</code> also trims the background, so it works
 even when there is no border.</p>
 <h3 id="box-shadow">box-shadow</h3>
-<p><code>box-shadow</code> draws a shadow around a box. Its values are:
+<p><code>box-shadow</code> draws a shadow around a box. Its values are
 <strong>x-offset, y-offset, blur radius, spread radius, color</strong>.
-The spread is optional.</p>
+X moves it right, y moves it down, blur softens it, and the optional
+spread enlarges it.</p>
 <pre class="css"><code>.card {
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
 }</code></pre>
@@ -506,9 +510,8 @@ rgb(0 0 0 / 0.15) -&gt; black at 15% so it looks natural</code></pre>
 .pressed {
   box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);   /* shadow on the inside */
 }</code></pre>
-<p>Shadows do not take up space in the layout and do not change the
-box’s size. Subtle shadows (low opacity, some blur) look professional.
-Hard, dark shadows tend to look dated.</p>
+<p>Shadows take no layout space and do not change the box’s size. Soft
+shadows look professional. Hard, dark ones look dated.</p>
 <h3 id="worked-example-event-cards">Worked example: event cards</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -574,19 +577,24 @@ body {
   background-color: #c2410c;   /* white on this orange = 5.18:1 */
   border-radius: 999px;
 }</code></pre>
-<p>The badge is an inline <code>&lt;span&gt;</code>, so without
-<code>display: inline-block</code> its vertical padding would overlap
-the heading below. Try removing that line to see the difference.</p>
+<p>The badge is an inline <code>&lt;span&gt;</code>. Without
+<code>display: inline-block</code>, its vertical padding would overlap
+the heading below. Remove that line to see.</p>
+<blockquote>
+<p><strong>Try it:</strong> In <code>.event</code>, change the shadow to
+<code>0 4px 12px rgb(0 0 0 / 0.6)</code>. Does a dark shadow look better
+or worse than the soft one?</p>
+</blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> <code>border-radius</code> softens corners
 and <code>box-shadow</code> adds depth without changing the layout. Keep
-shadows subtle for a modern, clean look.</p>
+shadows soft for a clean, modern look.</p>
 </blockquote>
 <blockquote>
-<p><strong>Accessibility check:</strong> A shadow or a light border
-alone may not be enough to show where an important boundary is, like the
-edge of a text field. Interactive boundaries need at least 3:1 contrast
-with the background.</p>
+<p><strong>Accessibility check:</strong> A shadow or light border alone
+may not show an important edge, like a text box’s. Edges of things
+people click or type in need at least 3:1 contrast with the
+background.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -608,13 +616,13 @@ border, and margin.</td>
 </tr>
 <tr class="even">
 <td>Content area</td>
-<td>The innermost part of a box, holding text, images, or child
+<td>The innermost part of a box, which holds text, images, or child
 elements.</td>
 </tr>
 <tr class="odd">
 <td>Padding</td>
-<td>Space between the content and the border; filled by the
-background.</td>
+<td>Space between the content and the border that the background color
+fills.</td>
 </tr>
 <tr class="even">
 <td>Border</td>
@@ -622,51 +630,50 @@ background.</td>
 </tr>
 <tr class="odd">
 <td>Margin</td>
-<td>Transparent space outside the border that separates an element from
-others.</td>
+<td>See-through space outside the border that keeps an element apart
+from others.</td>
 </tr>
 <tr class="even">
 <td><code>box-sizing</code></td>
-<td>Controls whether <code>width</code>/<code>height</code> include
+<td>Decides whether <code>width</code>/<code>height</code> include
 padding and border (<code>border-box</code>) or not
 (<code>content-box</code>).</td>
 </tr>
 <tr class="odd">
 <td><code>max-width</code></td>
-<td>The largest width a box is allowed to grow to.</td>
+<td>The widest a box is allowed to grow.</td>
 </tr>
 <tr class="even">
 <td>Overflow</td>
-<td>Content that is too large to fit inside its box.</td>
+<td>Content that is too big to fit inside its box.</td>
 </tr>
 <tr class="odd">
 <td>Margin collapsing</td>
-<td>When adjoining vertical margins combine into one margin equal to the
-larger.</td>
+<td>When touching top and bottom margins merge into one margin the size
+of the larger one.</td>
 </tr>
 <tr class="even">
 <td>Block element</td>
-<td>An element that starts on a new line and fills the available
-width.</td>
+<td>An element that starts on a new line and fills the space
+across.</td>
 </tr>
 <tr class="odd">
 <td>Inline element</td>
-<td>An element that flows within a line of text and ignores width and
+<td>An element that flows inside a line of text and ignores width and
 height.</td>
 </tr>
 <tr class="even">
 <td><code>inline-block</code></td>
-<td>A display value that flows inline but accepts width, height, and
-vertical spacing.</td>
+<td>A display value that flows in a line but still follows width,
+height, and top and bottom spacing.</td>
 </tr>
 <tr class="odd">
 <td><code>display: none</code></td>
-<td>Removes an element from the page and its layout entirely.</td>
+<td>Removes an element from the page and its layout completely.</td>
 </tr>
 <tr class="even">
 <td><code>visibility: hidden</code></td>
-<td>Makes an element invisible while keeping its space in the
-layout.</td>
+<td>Makes an element invisible but keeps its space in the layout.</td>
 </tr>
 <tr class="odd">
 <td><code>box-shadow</code></td>
@@ -684,7 +691,7 @@ layout.</td>
 <li>C. Content only</li>
 <li>D. Outline</li>
 </ul></li>
-<li>With default <code>box-sizing: content-box</code>, a box has
+<li>With the default <code>box-sizing: content-box</code>, a box has
 <code>width: 200px</code>, <code>padding: 10px</code>, and
 <code>border: 2px solid</code>. What is its total visible width?
 <ul>
@@ -701,17 +708,17 @@ layout.</td>
 <li>C. 188px</li>
 <li>D. 224px</li>
 </ul></li>
-<li>Paragraph A has <code>margin-bottom: 40px</code>. Paragraph B,
-directly below it, has <code>margin-top: 25px</code>. How much space is
-between them?
+<li>Paragraph A has <code>margin-bottom: 40px</code>. Paragraph B, right
+below it, has <code>margin-top: 25px</code>. How much space is between
+them?
 <ul>
 <li>A. 15px</li>
 <li>B. 25px</li>
 <li>C. 40px</li>
 <li>D. 65px</li>
 </ul></li>
-<li>Which rule centers a <code>&lt;div class="wrap"&gt;</code>
-horizontally on the page?
+<li>Which rule centers a <code>&lt;div class="wrap"&gt;</code> left to
+right on the page?
 <ul>
 <li>A. <code>.wrap { text-align: center; }</code></li>
 <li>B. <code>.wrap { max-width: 900px; margin: 0 auto; }</code></li>
@@ -748,7 +755,7 @@ content does not fit?
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Box math.</strong> For each box, calculate the total
+<li><p><strong>Box math.</strong> For each box, figure out the total
 width with <code>content-box</code> and the content width with
 <code>border-box</code>. Then build all three in HTML and check your
 answers in dev tools.</p>
@@ -759,24 +766,24 @@ a 600px parent (use 16px for 1rem)</li>
 <li><code>width: 320px; padding: 12px 24px; border-left: 8px solid;</code>
 (no other borders)</li>
 </ul></li>
-<li><p><strong>Box model poster.</strong> Using nested
-<code>&lt;div&gt;</code>s, build a labeled visual of the box model: each
-layer a different color, with text labels for content, padding, border,
-and margin. Do not use any images.</p></li>
-<li><p><strong>Margin collapse lab.</strong> Create a page that
-demonstrates margin collapsing between two siblings and between a parent
+<li><p><strong>Box model poster.</strong> Use <code>&lt;div&gt;</code>s
+inside each other to build a labeled picture of the box model. Give each
+layer a different color, and add text labels for content, padding,
+border, and margin. Do not use any images.</p></li>
+<li><p><strong>Margin collapse lab.</strong> Make a page that shows
+margin collapsing between two side-by-side siblings and between a parent
 and its first child. Then show two different ways to stop the
-parent-child collapse. Explain each with a CSS comment.</p></li>
+parent-child collapse. Explain each one with a CSS comment.</p></li>
 <li><p><strong>Display switcher.</strong> Make a list of five
 <code>&lt;a&gt;</code> tags. Style it three times on three separate
 pages: as <code>inline</code>, as <code>block</code>, and as
 <code>inline-block</code> with padding and a width of 120px. Write a
-short reflection on which would make the best row of buttons and
+short reflection on which makes the best row of buttons and
 why.</p></li>
 <li><p><strong>Scrolling chat box.</strong> Build a fake group chat with
 at least 12 messages inside a box that is 300px tall. Use
 <code>overflow</code> so the user can scroll through it. Give each
-message rounded corners and a subtle shadow.</p></li>
+message rounded corners and a soft shadow.</p></li>
 <li><p><strong>Product card.</strong> Design a card for a fundraiser
 item (a T-shirt, a candle, a bake sale treat). Use
 <code>border-box</code>, <code>max-width</code>,
@@ -786,24 +793,24 @@ text must meet 4.5:1 contrast.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>B</strong> — Padding sits inside the border and is filled by
-the background color.</li>
+<li><strong>B</strong> — Padding sits inside the border, and the
+background color fills it.</li>
 <li><strong>C</strong> — 200 + 10 + 10 + 2 + 2 = 224px.</li>
 <li><strong>B</strong> — The total stays 200px, so content = 200 − 10 −
 10 − 2 − 2 = 176px.</li>
-<li><strong>C</strong> — Adjoining vertical margins collapse to the
-larger value, 40px.</li>
+<li><strong>C</strong> — Touching top and bottom margins collapse to the
+larger one, 40px.</li>
 <li><strong>B</strong> — A block with a limited width and
-<code>auto</code> left/right margins is centered.
+<code>auto</code> left and right margins is centered.
 <code>text-align</code> centers text, not the box.</li>
-<li><strong>C</strong> — <code>&lt;span&gt;</code> is inline by default;
-change it to <code>inline-block</code> or <code>block</code> for width
-to apply.</li>
+<li><strong>C</strong> — <code>&lt;span&gt;</code> is inline by default.
+Change it to <code>inline-block</code> or <code>block</code> so width
+works.</li>
 <li><strong>B</strong> — <code>display: none</code> removes the element
-from layout; <code>visibility: hidden</code> hides it but keeps its
+from the layout. <code>visibility: hidden</code> hides it but keeps its
 space.</li>
 <li><strong>D</strong> — <code>auto</code> shows scrollbars only when
-needed; <code>scroll</code> always shows them.</li>
+needed. <code>scroll</code> always shows them.</li>
 </ol>
 <div class="pager"><a href="web-ch12.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch14.html">Next chapter &rarr;</a></div></section>
 </main>

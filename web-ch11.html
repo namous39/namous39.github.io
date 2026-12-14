@@ -24,81 +24,81 @@ Data; IOC — Impact of Computing</p>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
 <li>Write colors in CSS using keywords, hex codes, <code>rgb()</code>,
-and <code>hsl()</code>, and convert simple colors between formats.</li>
+and <code>hsl()</code>, and convert simple colors from one format to
+another.</li>
 <li>Explain how computers store color as numbers, and how three channels
-of 0–255 produce over 16 million colors.</li>
-<li>Add transparency with alpha values and the <code>opacity</code>
-property, and explain how the two differ.</li>
-<li>Check text and background pairs against the WCAG AA contrast
-requirement of 4.5:1.</li>
+of 0–255 make over 16 million colors.</li>
+<li>Add see-through effects with alpha values and the
+<code>opacity</code> property, and explain how the two are
+different.</li>
+<li>Check text and background pairs against the WCAG AA contrast rule of
+4.5:1.</li>
 <li>Build a color scheme (monochromatic, analogous, complementary) using
 the color wheel.</li>
-<li>Store a site’s palette in CSS custom properties and reuse it with
+<li>Store a site’s colors in CSS custom properties and reuse them with
 <code>var()</code>.</li>
 </ul>
 <h2 id="how-screens-make-color">11.1 How Screens Make Color</h2>
-<p>Look very closely at a phone screen with a magnifying glass and you
-will see tiny dots of just three colors: <strong>red, green, and
-blue</strong>. Every color on a screen is a mix of those three lights at
-different brightness levels. This is called the <strong>RGB color
-model</strong>.</p>
-<p>Mixing light is different from mixing paint. With paint, adding more
-colors makes things darker and muddier. With light, adding more makes
-things <em>brighter</em>:</p>
+<p>Look at a phone screen with a magnifying glass, and you’ll see tiny
+dots of just three colors: <strong>red, green, and blue</strong>. Every
+color on a screen is a mix of those three lights at different brightness
+levels. This is called the <strong>RGB color model</strong>.</p>
+<p>Mixing light isn’t like mixing paint. More paint makes colors darker
+and muddier. More light makes them <em>brighter</em>:</p>
 <pre class="text"><code>red   + green          = yellow
 green + blue           = cyan
 red   + blue           = magenta
 red   + green + blue   = white
 (no light at all)      = black</code></pre>
 <h3 id="color-is-data">Color is data</h3>
-<p>A computer stores each channel (red, green, blue) as a number from
-<strong>0 to 255</strong>. Why 255? Because each channel uses one
-<strong>byte</strong>, which is 8 bits, and 8 bits can hold 2⁸ = 256
+<p>A computer stores each <strong>channel</strong> (red, green, or blue)
+as a number from <strong>0 to 255</strong>. Why 255? Each channel uses
+one <strong>byte</strong>, which is 8 bits. And 8 bits can hold 2⁸ = 256
 different values (0 through 255).</p>
-<p>Three channels, each with 256 options, gives:</p>
+<p>Three channels with 256 choices each gives you:</p>
 <pre class="text"><code>256 × 256 × 256 = 16,777,216 possible colors</code></pre>
-<p>This is a perfect example of a Big Idea from AP CSP: <em>data is
-represented with bits</em>. A single pixel’s color takes 24 bits. A 1920
-× 1080 screen has over 2 million pixels, which is why images can get
-large fast.</p>
+<p>This is a perfect example of an AP CSP Big Idea: <em>data is stored
+as bits</em>. One <strong>pixel</strong> (a tiny dot on the screen)
+takes 24 bits of color. A 1920 × 1080 screen has over 2 million pixels,
+so images get large fast.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Screens mix red, green, and blue light.
-Each channel is a number from 0 to 255 (one byte), giving about 16.7
-million colors.</p>
+Each channel is a number from 0 to 255 (one byte), which gives about
+16.7 million colors.</p>
 </blockquote>
 <h2 id="writing-colors-in-css">11.2 Writing Colors in CSS</h2>
-<p>CSS gives you several ways to write the same color. They are like
-saying “twelve,” “12,” and “a dozen.” Here are four ways to write the
-same bright orange:</p>
+<p>CSS has several ways to write one color, like saying “twelve,” “12,”
+or “a dozen.” Here’s the same bright orange four ways:</p>
 <pre class="css"><code>.a { color: orange; }               /* keyword */
 .b { color: #ffa500; }              /* hex */
 .c { color: rgb(255 165 0); }       /* rgb */
 .d { color: hsl(39 100% 50%); }     /* hsl */</code></pre>
 <h3 id="color-keywords">Color keywords</h3>
-<p>CSS knows about 140 named colors, from the obvious (<code>red</code>,
-<code>white</code>, <code>black</code>) to the fun (<code>tomato</code>,
+<p>CSS knows about 140 named colors, from obvious (<code>red</code>,
+<code>white</code>, <code>black</code>) to fun (<code>tomato</code>,
 <code>rebeccapurple</code>, <code>papayawhip</code>,
 <code>cornflowerblue</code>). Keywords are easy to read but limited. You
-cannot ask for “a slightly darker tomato.”</p>
+can’t ask for “a slightly darker tomato.”</p>
 <p>Two special keywords are worth knowing:</p>
 <ul>
 <li><code>transparent</code> — fully see-through.</li>
 <li><code>currentColor</code> — whatever the element’s
-<code>color</code> value is. Useful for borders that should match text:
-<code>border: 2px solid currentColor;</code></li>
+<code>color</code> value is. This is handy for borders that should match
+the text: <code>border: 2px solid currentColor;</code></li>
 </ul>
 <h3 id="hex-codes">Hex codes</h3>
 <p>A <strong>hex code</strong> starts with <code>#</code> and has six
-digits: two for red, two for green, two for blue. It uses
-<strong>hexadecimal</strong> (base 16), which counts 0–9 and then A–F (A
-= 10, B = 11, … F = 15).</p>
+digits: two each for red, green, and blue. It uses
+<strong>hexadecimal</strong>, a base-16 number system that counts 0–9
+and then A–F (A = 10, B = 11, … F = 15).</p>
 <pre class="text"><code>  #  FF  A5  00
       |   |   |
      red green blue
      255 165   0</code></pre>
 <p>How do you get 165 from <code>A5</code>? The first digit is the
-“sixteens” place and the second is the “ones” place: A = 10, so 10 × 16
-+ 5 = 165. And <code>FF</code> = 15 × 16 + 15 = 255, the maximum.</p>
+“sixteens” place and the second is the “ones” place. A = 10, so 10 × 16
++ 5 = 165. And <code>FF</code> = 15 × 16 + 15 = 255, the highest
+value.</p>
 <table>
 <thead>
 <tr class="header">
@@ -154,29 +154,34 @@ digits: two for red, two for green, two for blue. It uses
 </tr>
 </tbody>
 </table>
-<p>When each pair repeats, you may use a three-digit shortcut:
-<code>#ffcc00</code> can be written <code>#fc0</code>, and
-<code>#333333</code> as <code>#333</code>. Hex codes are not
-case-sensitive, so <code>#FFA500</code> and <code>#ffa500</code> are
-identical.</p>
+<p>When each pair repeats, you can use a three-digit shortcut:
+<code>#ffcc00</code> becomes <code>#fc0</code>, and <code>#333333</code>
+becomes <code>#333</code>. Capital letters don’t matter, so
+<code>#FFA500</code> and <code>#ffa500</code> are the same.</p>
 <h3 id="rgb-and-rgba">rgb() and rgba()</h3>
 <p>The <code>rgb()</code> function lets you write the three channel
-numbers directly in base 10:</p>
+numbers directly, as regular numbers:</p>
 <pre class="css"><code>h1 {
   color: rgb(11 61 145);   /* deep blue, same as #0b3d91 */
 }</code></pre>
-<p>Modern CSS separates the numbers with spaces. You will also see the
-older comma style, <code>rgb(11, 61, 145)</code>, which still works
-everywhere.</p>
+<p>Modern CSS puts spaces between the numbers. The older comma style,
+<code>rgb(11, 61, 145)</code>, still works everywhere.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change the rule to
+<code>rgb(200 0 0)</code>, then <code>rgb(0 150 0)</code>. Which channel
+did you turn up? Guess what <code>rgb(255 255 0)</code> looks like, then
+test it.</p>
+</blockquote>
 <h3 id="hsl-and-hsla">hsl() and hsla()</h3>
-<p>Hex and RGB are how <em>computers</em> think. <strong>HSL</strong> is
-closer to how <em>people</em> think about color. It has three parts:</p>
+<p>Hex and RGB are how <em>computers</em> think about color.
+<strong>HSL</strong> is closer to how <em>people</em> do. It has three
+parts:</p>
 <ul>
-<li><strong>Hue</strong> — the position on the color wheel, in degrees
-from 0 to 360. 0 is red, 120 is green, 240 is blue, and 360 comes back
-around to red.</li>
-<li><strong>Saturation</strong> — how vivid the color is, from 0% (gray)
-to 100% (full color).</li>
+<li><strong>Hue</strong> — the spot on the color wheel, in degrees from
+0 to 360. 0 is red, 120 is green, 240 is blue, and 360 loops back to
+red.</li>
+<li><strong>Saturation</strong> — how bright and vivid the color is,
+from 0% (gray) to 100% (full color).</li>
 <li><strong>Lightness</strong> — how light it is, from 0% (black)
 through 50% (the pure color) to 100% (white).</li>
 </ul>
@@ -186,8 +191,8 @@ through 50% (the pure color) to 100% (white).</li>
  240° blue       120° green
              |
           180° cyan</code></pre>
-<p>HSL makes it easy to create families of related colors. Keep the hue
-the same and only change lightness:</p>
+<p>HSL makes it easy to build matching color families. Keep the hue and
+change only the lightness:</p>
 <pre class="css"><code>.dark   { background-color: hsl(210 80% 25%); }
 .medium { background-color: hsl(210 80% 45%); }
 .light  { background-color: hsl(210 80% 85%); }</code></pre>
@@ -226,12 +231,12 @@ body {
 .rgb     { background-color: rgb(255 165 0); }
 .hsl     { background-color: hsl(39 100% 50%); }</code></pre>
 <p>All four bars should look the same. (HSL values are rounded, so
-<code>hsl(39 100% 50%)</code> is extremely close to, but not exactly,
-<code>#ffa500</code>. Your eye will not notice.)</p>
+<code>hsl(39 100% 50%)</code> is extremely close to
+<code>#ffa500</code>, but your eye won’t notice.)</p>
 <blockquote>
-<p><strong>Key idea:</strong> Keywords are readable, hex is compact,
+<p><strong>Key idea:</strong> Keywords are easy to read, hex is short,
 <code>rgb()</code> shows the raw channels, and <code>hsl()</code> is
-easiest for building related shades. They all describe the same
+easiest for building matching shades. They all describe the same
 colors.</p>
 </blockquote>
 <h2 id="backgrounds-transparency-and-opacity">11.3 Backgrounds,
@@ -247,14 +252,14 @@ the element’s content and padding.</li>
   color: #ffffff;
   background-color: #c2410c;  /* burnt orange */
 }</code></pre>
-<p><code>background-color</code> does not inherit, but because it
-defaults to <code>transparent</code>, a child “shows through” to its
-parent’s background. It looks inherited even though it is not.</p>
+<p><code>background-color</code> doesn’t inherit. But it defaults to
+<code>transparent</code>, so a child “shows through” to its parent’s
+background. It only looks inherited.</p>
 <h3 id="alpha-partly-see-through-colors">Alpha: partly see-through
 colors</h3>
 <p>Add a fourth value, <strong>alpha</strong>, to make a color partly
-transparent. Alpha runs from 0 (invisible) to 1 (solid), or 0% to 100%.
-In modern CSS, add it after a slash:</p>
+see-through. Alpha goes from 0 (invisible) to 1 (solid), or 0% to 100%.
+In modern CSS, you add it after a slash:</p>
 <pre class="css"><code>.banner {
   background-color: rgb(11 61 145 / 0.7);    /* 70% solid blue */
 }
@@ -262,15 +267,14 @@ In modern CSS, add it after a slash:</p>
 .tag {
   background-color: hsl(39 100% 50% / 40%);  /* 40% orange */
 }</code></pre>
-<p>You will also see the older names <code>rgba()</code> and
-<code>hsla()</code> with commas, like
-<code>rgba(11, 61, 145, 0.7)</code>. They mean the same thing and still
-work. Hex can carry alpha too, with eight digits: <code>#0b3d91b3</code>
-(the last pair <code>b3</code> = 179, and 179 ÷ 255 ≈ 0.7).</p>
+<p>The older <code>rgba()</code> and <code>hsla()</code> with commas,
+like <code>rgba(11, 61, 145, 0.7)</code>, mean the same thing and still
+work. Hex can hold alpha too, with eight digits: <code>#0b3d91b3</code>.
+The last pair, <code>b3</code>, is 179, and 179 ÷ 255 ≈ 0.7.</p>
 <h3 id="the-opacity-property">The opacity property</h3>
-<p>The <code>opacity</code> property also takes a value from 0 to 1, but
-it fades the <strong>entire element</strong>: background, text, border,
-images, and all children.</p>
+<p>The <code>opacity</code> property also takes a value from 0 to 1. But
+it fades the <strong>whole element</strong>: background, text, border,
+images, and everything inside.</p>
 <pre class="html"><code>&lt;div class=&quot;card faded&quot;&gt;
   &lt;h2&gt;Spring Concert&lt;/h2&gt;
   &lt;p&gt;Tickets on sale soon.&lt;/p&gt;
@@ -300,40 +304,45 @@ images, and all children.</p>
   background-color: rgb(11 61 145 / 0.5);
 }</code></pre>
 <p>Open this and compare. In the first card, the white text is faded and
-harder to read. In the second, the text stays crisp. <strong>Rule of
-thumb:</strong> use an alpha color when you want a see-through
-background; use <code>opacity</code> when you want to fade the whole
-thing (for example, a “disabled” button or a fade-in animation).</p>
+harder to read. In the second, it stays crisp.</p>
+<p><strong>Rule of thumb:</strong> use an alpha color when you want a
+see-through background. Use <code>opacity</code> when you want to fade
+the whole thing, like a “disabled” button or a fade-in effect.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change both <code>0.5</code> values to
+<code>0.2</code>. The <code>.faded</code> text nearly vanishes, but the
+<code>.see-through</code> text stays solid.</p>
+</blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> An alpha value fades just one color. The
 <code>opacity</code> property fades the whole element and everything
 inside it.</p>
 </blockquote>
 <h2 id="contrast-and-accessibility">11.4 Contrast and Accessibility</h2>
-<p>A beautiful color pair that nobody can read is a failed design. About
-1 in 12 men and 1 in 200 women have some form of color vision
-deficiency, many people have low vision, and <em>everyone</em> struggles
-to read a phone screen in bright sunlight. Good contrast helps all of
-them.</p>
+<p>A beautiful color pair nobody can read is a failed design. About 1 in
+12 men and 1 in 200 women have some color vision deficiency (often
+called colorblindness). Many people have low vision. And
+<em>everyone</em> struggles with a phone screen in bright sunlight, like
+on the bleachers. Good contrast helps them all.</p>
 <h3 id="contrast-ratio">Contrast ratio</h3>
 <p><strong>Contrast ratio</strong> compares the brightness (technically,
-the <em>relative luminance</em>) of two colors. It ranges from
-<strong>1:1</strong> (identical colors, invisible text) to
-<strong>21:1</strong> (black on white, the maximum).</p>
+the <em>relative luminance</em>) of two colors. It goes from
+<strong>1:1</strong> (the same color, so the text is invisible) to
+<strong>21:1</strong> (black on white, the highest).</p>
 <p>The <strong>Web Content Accessibility Guidelines (WCAG)</strong> are
-the international standard for accessible websites. Level
+the worldwide standard for accessible websites. Level
 <strong>AA</strong>, the level most schools, governments, and companies
 aim for, requires:</p>
 <ul>
 <li><strong>At least 4.5:1</strong> for normal body text.</li>
-<li><strong>At least 3:1</strong> for large text (about 24px regular, or
-about 18.7px bold, and up), and for important non-text parts like input
+<li><strong>At least 3:1</strong> for large text (about 24px regular or
+18.7px bold, and bigger), and for important non-text parts like input
 borders and icons.</li>
 </ul>
 <p>The stricter Level AAA asks for 7:1 for normal text.</p>
 <h3 id="real-numbers">Real numbers</h3>
-<p>Here are some calculated ratios against a white
-(<code>#ffffff</code>) background:</p>
+<p>Here are some measured ratios on a white (<code>#ffffff</code>)
+background:</p>
 <table>
 <thead>
 <tr class="header">
@@ -395,79 +404,79 @@ borders and icons.</li>
 </tr>
 </tbody>
 </table>
-<p>Notice how <code>#767676</code> passes and <code>#777777</code>
-fails. They differ by one step per channel! That is why you must check
-with a tool rather than trusting your eyes. Notice too that pure red
-<code>#ff0000</code> on white is only 4.00:1, so bright red body text
-fails AA.</p>
-<p>Contrast works in both directions. White text on <code>#c2410c</code>
-is the same 5.18:1 as <code>#c2410c</code> text on white.</p>
+<p>Notice that <code>#767676</code> passes and <code>#777777</code>
+fails, though they’re one step apart per channel! That’s why you check
+with a tool, not your eyes. Also, pure red <code>#ff0000</code> on white
+is only 4.00:1, so bright red body text fails AA.</p>
+<p>Contrast works both ways. White text on <code>#c2410c</code> gets the
+same 5.18:1 as <code>#c2410c</code> text on white.</p>
 <h3 id="checking-contrast">Checking contrast</h3>
-<p>You do not calculate these by hand. Use:</p>
+<p>You don’t calculate these by hand. Use one of these:</p>
 <ul>
 <li><strong>Browser dev tools.</strong> In Chrome or Edge, inspect some
-text, then click the little color square next to its <code>color</code>
-value. The color picker shows the contrast ratio with a ✓ or ✗ for AA
-and AAA.</li>
+text and click the little color square next to its <code>color</code>
+value. The picker shows the contrast ratio, with a ✓ or ✗ for AA and
+AAA.</li>
 <li><strong>WebAIM Contrast Checker</strong>
-(webaim.org/resources/contrastchecker). Paste two hex codes and get the
-ratio instantly.</li>
+(webaim.org/resources/contrastchecker). Paste in two hex codes and get
+the ratio right away.</li>
 </ul>
 <h3 id="never-use-color-alone">Never use color alone</h3>
-<p>Color can support meaning, but it should never be the <em>only</em>
-way you show it. If required form fields are marked only in red, a
-colorblind user may never notice. Add a word, an icon, or an underline
-as well.</p>
+<p>Color can support meaning, but never be the <em>only</em> way you
+show it. If required fields are marked only in red, a colorblind user
+may never notice. Add a word, icon, or underline too.</p>
 <pre class="html"><code>&lt;!-- Weak: meaning is only in the color --&gt;
 &lt;p class=&quot;error-red&quot;&gt;Email&lt;/p&gt;
 
 &lt;!-- Better: color plus words --&gt;
 &lt;p class=&quot;error&quot;&gt;Email — this field is required&lt;/p&gt;</code></pre>
-<p>The same goes for links: if your links are not underlined, they need
-a contrast of at least 3:1 against the surrounding text <em>and</em>
-some other cue on hover and focus. Keeping the underline is the simplest
-fix.</p>
+<p>The same goes for links. Links without underlines need at least 3:1
+contrast against nearby text, plus another clue when you hover or tab to
+them. Keeping the underline is the simplest fix.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Normal text needs a contrast ratio of at
 least 4.5:1 against its background to meet WCAG AA. Measure it with a
-tool, and never rely on color alone to carry meaning.</p>
+tool, and never use color alone to carry meaning.</p>
 </blockquote>
 <blockquote>
-<p><strong>Accessibility check:</strong> Before you finalize any
-palette, test every text/background pair you actually use, including
-link colors, button text, and placeholder text.</p>
+<p><strong>Accessibility check:</strong> Before you lock in any set of
+colors, test every text and background pair you actually use. That
+includes link colors, button text, and placeholder text.</p>
 </blockquote>
 <h2 id="color-schemes-and-custom-properties">11.5 Color Schemes and
 Custom Properties</h2>
 <h3 id="picking-a-scheme">Picking a scheme</h3>
-<p>Designers use the color wheel to pick colors that work together. A
-few classic schemes:</p>
+<p>A <strong>color scheme</strong> is a set of colors chosen to look
+good together. Designers use the color wheel to pick them. Classic
+schemes:</p>
 <ul>
-<li><strong>Monochromatic</strong> — one hue in several lightness
-levels. Calm and always matching. Example:
+<li><strong>Monochromatic</strong> — one hue at several lightness
+levels. Calm, and it always matches. Example:
 <code>hsl(210 70% 20%)</code>, <code>hsl(210 70% 45%)</code>,
 <code>hsl(210 70% 92%)</code>.</li>
 <li><strong>Analogous</strong> — neighbors on the wheel, like blue,
-blue-green, and green (hues 200°, 170°, 140°). Feels natural, like a
-forest or ocean.</li>
+blue-green, and green (hues 200°, 170°, 140°). It feels natural, like a
+forest or the ocean.</li>
 <li><strong>Complementary</strong> — opposites on the wheel, like blue
 (220°) and orange (30°). High energy. Use one as the main color and the
-other as an <strong>accent</strong> for buttons and highlights.</li>
-<li><strong>Triadic</strong> — three hues evenly spaced (120° apart).
-Bold and playful; harder to balance.</li>
+other as an <strong>accent</strong>, a pop of color for buttons and
+highlights.</li>
+<li><strong>Triadic</strong> — three hues spaced evenly (120° apart).
+Bold and playful, but harder to balance.</li>
 </ul>
-<p>A helpful guideline many designers follow is
-<strong>60-30-10</strong>: about 60% of the page in a neutral main color
-(often a background), 30% in a secondary color, and 10% in a bright
-accent that draws the eye to what matters most.</p>
+<p>Many designers follow the <strong>60-30-10</strong> guideline: about
+60% of the page in a neutral main color (often the background), 30% in a
+second color, and 10% in a bright accent that draws the eye to what
+matters most.</p>
 <h3 id="css-custom-properties">CSS custom properties</h3>
 <p>Imagine your site uses the same blue in 40 places, and the club
-decides to switch to green. Without help, you would hunt down 40 hex
-codes. <strong>CSS custom properties</strong> (often called <strong>CSS
-variables</strong>) solve this.</p>
-<p>You <strong>define</strong> a custom property with a name that starts
-with two dashes, usually on <code>:root</code> (which means the
-<code>&lt;html&gt;</code> element, so every element can see it):</p>
+switches to green. Without help, you’d hunt down 40 hex codes.
+<strong>CSS custom properties</strong> (often called <strong>CSS
+variables</strong>) solve this. A custom property is a named value you
+set once and reuse everywhere.</p>
+<p>You <strong>define</strong> a custom property with a name starting
+with two dashes, usually on <code>:root</code> (the
+<code>&lt;html&gt;</code> element), so every element can see it:</p>
 <pre class="css"><code>:root {
   --brand: #0b3d91;
 }</code></pre>
@@ -476,8 +485,7 @@ with two dashes, usually on <code>:root</code> (which means the
 <pre class="css"><code>h1 {
   color: var(--brand);
 }</code></pre>
-<p>Change the value in one spot, and every place that uses it
-updates.</p>
+<p>Change the value once, and every place using it updates.</p>
 <h3 id="worked-example-a-palette-for-a-school-club">Worked example: a
 palette for a school club</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
@@ -539,18 +547,20 @@ body {
   background-color: var(--color-accent);
   text-decoration: none;
 }</code></pre>
-<p>Every text/background pair here passes WCAG AA, and the comments
-record the ratios so the next person editing the file knows. To try a
-new look, change <code>--color-primary</code> to <code>#1e3a8a</code>
-(navy; white on it is 10.36:1) and watch the header and card border
-update together.</p>
-<p>You can also give <code>var()</code> a <strong>fallback</strong> in
-case a variable is missing:
+<p>Every text and background pair here passes WCAG AA, and the comments
+record the ratios for the next editor.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change <code>--color-primary</code> to
+<code>#1e3a8a</code> (navy; white on it is 10.36:1). Watch the header
+and the card border update together.</p>
+</blockquote>
+<p>You can also give <code>var()</code> a <strong>fallback</strong>, a
+backup value in case the variable is missing:
 <code>color: var(--color-link, #1d4ed8);</code>.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Pick a scheme from the color wheel, check
 its contrast, then store it in custom properties on <code>:root</code>.
-Your whole site’s colors then live in one small block of code.</p>
+All of your site’s colors then live in one small block of code.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -567,32 +577,32 @@ Your whole site’s colors then live in one small block of code.</p>
 <tbody>
 <tr class="odd">
 <td>RGB</td>
-<td>A color model that mixes red, green, and blue light; each channel is
-0–255.</td>
+<td>A color model that mixes red, green, and blue light, with each
+channel from 0–255.</td>
 </tr>
 <tr class="even">
 <td>Byte</td>
-<td>8 bits; enough to store 256 values, which is why color channels go
-from 0 to 255.</td>
+<td>A group of 8 bits that can store 256 values, which is why color
+channels go from 0 to 255.</td>
 </tr>
 <tr class="odd">
 <td>Hexadecimal</td>
-<td>A base-16 number system using 0–9 and A–F; used in hex color
+<td>A base-16 number system that uses 0–9 and A–F, used in hex color
 codes.</td>
 </tr>
 <tr class="even">
 <td>Hex code</td>
 <td>A color written as <code>#</code> plus six hex digits (two each for
-red, green, blue).</td>
+red, green, and blue).</td>
 </tr>
 <tr class="odd">
 <td>HSL</td>
-<td>A color model using hue (degrees), saturation (%), and lightness
+<td>A color model that uses hue (degrees), saturation (%), and lightness
 (%).</td>
 </tr>
 <tr class="even">
 <td>Hue</td>
-<td>A color’s position on the color wheel, from 0° to 360°.</td>
+<td>A color’s spot on the color wheel, from 0° to 360°.</td>
 </tr>
 <tr class="odd">
 <td>Saturation</td>
@@ -604,26 +614,26 @@ red, green, blue).</td>
 </tr>
 <tr class="odd">
 <td>Alpha</td>
-<td>A transparency value from 0 (invisible) to 1 (solid).</td>
+<td>A see-through value from 0 (invisible) to 1 (solid).</td>
 </tr>
 <tr class="even">
 <td>Opacity</td>
-<td>A property that makes an entire element, including its children,
-partly transparent.</td>
+<td>Makes a whole element, including everything inside it, partly
+see-through.</td>
 </tr>
 <tr class="odd">
 <td>Contrast ratio</td>
-<td>A measure of brightness difference between two colors, from 1:1 to
-21:1.</td>
+<td>A measure of the brightness difference between two colors, from 1:1
+to 21:1.</td>
 </tr>
 <tr class="even">
 <td>WCAG AA</td>
-<td>The common accessibility standard; requires 4.5:1 contrast for
+<td>The common accessibility standard, which requires 4.5:1 contrast for
 normal text and 3:1 for large text.</td>
 </tr>
 <tr class="odd">
 <td>Complementary colors</td>
-<td>Colors opposite each other on the color wheel.</td>
+<td>Colors that sit opposite each other on the color wheel.</td>
 </tr>
 <tr class="even">
 <td>Custom property</td>
@@ -632,14 +642,15 @@ normal text and 3:1 for large text.</td>
 </tr>
 <tr class="odd">
 <td><code>:root</code></td>
-<td>A selector matching the document’s top element
-(<code>&lt;html&gt;</code>); the usual home for custom properties.</td>
+<td>Matches the page’s top element (<code>&lt;html&gt;</code>), the
+usual home for custom properties.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>What is the decimal value of the hex pair <code>C8</code>?
+<li>What is the decimal (regular number) value of the hex pair
+<code>C8</code>?
 <ul>
 <li>A. 128</li>
 <li>B. 200</li>
@@ -653,8 +664,8 @@ normal text and 3:1 for large text.</td>
 <li>C. Black</li>
 <li>D. Transparent</li>
 </ul></li>
-<li>In <code>hsl(120 100% 50%)</code>, what does <code>120</code>
-represent?
+<li>In <code>hsl(120 100% 50%)</code>, what does <code>120</code> stand
+for?
 <ul>
 <li>A. The amount of red</li>
 <li>B. The lightness</li>
@@ -666,7 +677,7 @@ inside it?
 <ul>
 <li>A. Nothing; opacity only affects backgrounds.</li>
 <li>B. The text also becomes 50% transparent.</li>
-<li>C. The text becomes bold to compensate.</li>
+<li>C. The text becomes bold to make up for it.</li>
 <li>D. The text becomes fully invisible.</li>
 </ul></li>
 <li>What minimum contrast ratio does WCAG AA require for normal-sized
@@ -693,7 +704,7 @@ body text?
 <li>C. <code>color: var(--accent);</code></li>
 <li>D. <code>color: accent();</code></li>
 </ul></li>
-<li>Why should a form not show errors using red color alone?
+<li>Why shouldn’t a form show errors using red color alone?
 <ul>
 <li>A. Red is not a valid CSS color.</li>
 <li>B. Users with color vision deficiency may not notice the
@@ -705,52 +716,50 @@ difference.</li>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
 <li><p><strong>Hex decoder.</strong> Convert these hex codes to RGB by
-hand, showing your work, then check them by building a swatch page:
+hand, showing your work, then check them with a swatch page:
 <code>#3366cc</code>, <code>#80ff00</code>, <code>#1a1a1a</code>,
 <code>#f0e68c</code>. Which one is the CSS keyword
 <code>khaki</code>?</p></li>
-<li><p><strong>HSL shade ladder.</strong> Pick one hue you like. Build a
-page with nine boxes stacked vertically, each using that hue and
-saturation, with lightness going 10%, 20%, … 90%. Label each box with
-its HSL value. Make sure each label is readable (switch from white to
-dark text partway down).</p></li>
-<li><p><strong>Opacity vs. alpha.</strong> Place a large photo or a bold
-patterned background on a page. On top, make two text cards: one using
-<code>opacity: 0.6</code> and one using an alpha background at 0.6.
-Write a short paragraph explaining which is more readable and
-why.</p></li>
-<li><p><strong>Contrast audit.</strong> Choose any three websites you
-use often. Using dev tools or the WebAIM checker, record the contrast
-ratio of the body text, one link, and one button on each. Make a table
-showing pass/fail for WCAG AA. Suggest a fix for any failure.</p></li>
+<li><p><strong>HSL shade ladder.</strong> Pick a hue. Build a page with
+nine stacked boxes using that hue and saturation, with lightness going
+10%, 20%, … 90%. Label each box with its HSL value, and keep labels
+readable (switch from white to dark text partway down).</p></li>
+<li><p><strong>Opacity vs. alpha.</strong> Put a large photo or bold
+pattern behind a page. On top, make two text cards: one with
+<code>opacity: 0.6</code> and one with an alpha background at 0.6. Write
+a short paragraph on which is easier to read and why.</p></li>
+<li><p><strong>Contrast audit.</strong> Pick three websites you use
+often. With dev tools or the WebAIM checker, record the contrast ratio
+of the body text, one link, and one button on each. Make a WCAG AA
+pass/fail table, and suggest a fix for any failure.</p></li>
 <li><p><strong>Palette builder.</strong> Design a complementary palette
-for an imaginary food truck. Define at least five custom properties on
+for a made-up food truck. Define at least five custom properties on
 <code>:root</code> (primary, accent, text, background, surface). Build a
-one-page menu that uses only <code>var()</code> for colors. Add a
-comment beside each text color pair recording its measured contrast
-ratio. All pairs must pass AA.</p></li>
-<li><p><strong>Theme swap.</strong> Take your palette from Problem 5 and
-make a “night mode” version by changing <em>only</em> the values inside
+one-page menu that uses only <code>var()</code> for colors. Comment each
+text color pair with its measured contrast ratio. All pairs must pass
+AA.</p></li>
+<li><p><strong>Theme swap.</strong> Make a “night mode” version of your
+Problem 5 palette by changing <em>only</em> the values inside
 <code>:root</code>. No other lines may change. Re-check every contrast
 ratio for the new theme.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
 <li><strong>B</strong> — C = 12, so 12 × 16 + 8 = 200.</li>
-<li><strong>C</strong> — No red, green, or blue light at all produces
+<li><strong>C</strong> — No red, green, or blue light at all makes
 black.</li>
-<li><strong>C</strong> — The first HSL value is the hue in degrees; 120°
-is green.</li>
+<li><strong>C</strong> — The first HSL value is the hue in degrees, and
+120° is green.</li>
 <li><strong>B</strong> — <code>opacity</code> fades the whole element,
-including its text and children.</li>
+including its text and everything inside.</li>
 <li><strong>B</strong> — AA requires 4.5:1 for normal text (3:1 is for
-large text; 7:1 is AAA).</li>
+large text, and 7:1 is AAA).</li>
 <li><strong>C</strong> — 4.48:1 is below 4.5:1, so it fails AA for
-normal text, even though it looks almost identical to the passing
+normal text, even though it looks almost the same as the passing
 <code>#767676</code>.</li>
-<li><strong>C</strong> — Custom properties are read with the
+<li><strong>C</strong> — You read custom properties with the
 <code>var()</code> function.</li>
-<li><strong>B</strong> — Color should never be the only signal; pair it
+<li><strong>B</strong> — Color should never be the only signal. Pair it
 with text or icons so everyone can understand it.</li>
 </ol>
 <div class="pager"><a href="web-ch10.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch12.html">Next chapter &rarr;</a></div></section>

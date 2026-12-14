@@ -25,50 +25,50 @@ Data</p>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
 <li>Explain how a client (your browser) and a server work together to
-deliver a web page.</li>
-<li>Break a URL into its parts and describe what DNS and HTTP do when
-you visit a site.</li>
-<li>Describe the separate jobs of HTML, CSS, and JavaScript.</li>
+get a web page to you.</li>
+<li>Break a URL into its parts and say what DNS and HTTP do when you
+visit a site.</li>
+<li>Describe the different jobs of HTML, CSS, and JavaScript.</li>
 <li>Set up a code editor and open your browser’s developer tools.</li>
-<li>Plan a small website by naming its audience and purpose, sketching a
-sitemap, and drawing wireframes.</li>
-<li>Describe at least one way the web affects people, for better or
-worse.</li>
+<li>Plan a small website: name its audience and purpose, sketch a
+sitemap, and draw wireframes.</li>
+<li>Describe at least one way the web affects people, good or bad.</li>
 </ul>
 <h2 id="clients-servers-and-the-internet">0.1 Clients, Servers, and the
 Internet</h2>
-<p>You tap a link, and a second later there is a lunch menu, a video, or
-a sports score. It feels like magic, but it is really a conversation
-between two computers following strict rules. In this course you’ll
-build the things those computers send back and forth, so let’s
-understand the conversation first.</p>
+<p>You tap a link. A second later, you see a lunch menu, a video, or a
+game score. It feels like magic, but it’s really two computers talking
+by strict rules.</p>
+<p>In this course, you will build what those computers send. So let’s
+see how they talk.</p>
 <h3 id="the-internet-versus-the-web">The internet versus the web</h3>
 <p>People use “the internet” and “the web” as if they mean the same
-thing, but they do not.</p>
+thing. They don’t.</p>
 <ul>
-<li>The <strong>internet</strong> is the physical network: cables under
-the ocean, fiber lines along highways, cell towers, Wi-Fi routers, and
-the billions of devices connected to them. It moves data from one place
-to another.</li>
+<li>The <strong>internet</strong> is the physical network that moves
+data from place to place. It includes cables under the ocean, fiber
+lines along highways, cell towers, Wi-Fi routers, and billions of
+connected devices.</li>
 <li>The <strong>World Wide Web</strong> is one service that runs <em>on
-top of</em> the internet. It is the collection of pages, images, and
-videos you reach through a browser. Email, online games, and video calls
-also use the internet, but they are not “the web.”</li>
+top of</em> the internet. It is all the pages, images, and videos you
+reach with a browser. Email, online games, and video calls use the
+internet too, but they are not “the web.”</li>
 </ul>
-<p>Think of the internet as the road system and the web as one delivery
-company that uses those roads.</p>
+<p>Think of the internet as the roads, and the web as one delivery
+company that uses them.</p>
 <h3 id="clients-and-servers">Clients and servers</h3>
-<p>The web works on a <strong>client–server model</strong>.</p>
+<p>The web works on a <strong>client–server model</strong>: one computer
+asks for things, and another hands them out.</p>
 <ul>
-<li>A <strong>client</strong> is the device and program asking for
+<li>A <strong>client</strong> is the device and program that asks for
 something. When you use Chrome, Firefox, Safari, or Edge on a laptop or
 phone, your browser is the client.</li>
 <li>A <strong>server</strong> is a computer whose job is to store
-websites and send them out when asked. Servers usually live in big
-buildings called data centers, run all day, and have no screen or
-keyboard attached.</li>
+websites and send them out when asked. Servers usually sit in huge
+buildings called data centers, running all day with no screen or
+keyboard.</li>
 </ul>
-<p>Here is the basic exchange:</p>
+<p>Here is the basic back-and-forth:</p>
 <pre class="text"><code>   YOUR LAPTOP (client)                          WEB SERVER
   +---------------------+                  +----------------------+
   |  Browser            |  1. &quot;Please send |  Stores files:       |
@@ -79,29 +79,28 @@ keyboard attached.</li>
   |                     | &lt;--------------- |                      |
   |  3. Draws the page  |                  |                      |
   +---------------------+                  +----------------------+</code></pre>
-<p>The browser asks (a <strong>request</strong>), the server answers (a
-<strong>response</strong>), and the browser turns what it received into
-the page you see. The rest of this chapter explains how the request
-finds the right server and how the two sides understand each other.</p>
+<p>The browser asks (a <strong>request</strong>), and the server answers
+(a <strong>response</strong>). Then the browser turns what it got into
+the page you see. Next, let’s see how the request finds the right
+server.</p>
 <h3 id="data-travels-in-packets">Data travels in packets</h3>
-<p>When the server sends you a page, it does not ship it as one big
-piece. The data is chopped into small chunks called
-<strong>packets</strong>. Each packet carries a label saying where it is
-going and where it fits in the whole. Packets may take different paths
-across the internet and arrive out of order, and your computer puts them
-back together. If one goes missing, your computer asks for it again.
-This design is why the internet keeps working even when part of it
-breaks: traffic simply routes around the damage.</p>
+<p>A server does not send a page as one big piece. It chops the data
+into small chunks called <strong>packets</strong>. Each packet is
+labeled with where it is going and where it fits.</p>
+<p>Packets can take different paths and arrive out of order. Your
+computer puts them back together like puzzle pieces and asks again for
+any that go missing.</p>
+<p>So the internet keeps working even when part of it breaks. Traffic
+just takes a detour.</p>
 <blockquote>
-<p><strong>Key idea:</strong> The web is a conversation. A client (your
-browser) sends a request, a server sends back a response, and the data
+<p><strong>Key idea:</strong> The web is a conversation. Your browser
+(the client) sends a request. A server sends back a response. The data
 travels across the internet in small packets.</p>
 </blockquote>
 <h2 id="urls-dns-and-http">0.2 URLs, DNS, and HTTP</h2>
-<p>To ask a server for something, your browser has to know
-<em>which</em> server and <em>which</em> file. That information lives in
-the address bar.</p>
-<h3 id="anatomy-of-a-url">Anatomy of a URL</h3>
+<p>Your browser needs to know <em>which</em> server and <em>which</em>
+file to ask for. That information is in the address bar.</p>
+<h3 id="parts-of-a-url">Parts of a URL</h3>
 <p>A <strong>URL</strong> (Uniform Resource Locator) is the full address
 of something on the web. Let’s take one apart:</p>
 <pre class="text"><code>https://www.owatonnaband.org/schedule/fall.html?year=2026#concerts
@@ -111,48 +110,49 @@ scheme        domain                path          query    fragment
 (protocol)    (host name)          (which file)  (extra    (a spot on
                                                   details)  the page)</code></pre>
 <ul>
-<li><strong>Scheme</strong> – <code>https</code> tells the browser which
-set of rules to use. You will see <code>https</code> almost everywhere
-today; the “s” stands for <em>secure</em>.</li>
-<li><strong>Domain</strong> – <code>www.owatonnaband.org</code> names
-the server. The last part, <code>.org</code>, is the <strong>top-level
-domain</strong>. Others include <code>.com</code>, <code>.edu</code>,
-<code>.gov</code>, and country codes like <code>.ca</code>.</li>
-<li><strong>Path</strong> – <code>/schedule/fall.html</code> says which
-file or page you want, using folders just like on your own
+<li><strong>Scheme</strong>: <code>https</code> tells the browser which
+set of rules to use. You will see <code>https</code> almost everywhere.
+The “s” stands for <em>secure</em>.</li>
+<li><strong>Domain</strong>: <code>www.owatonnaband.org</code> names the
+server. The last part, <code>.org</code>, is the <strong>top-level
+domain</strong>, the ending of the name. Others include
+<code>.com</code>, <code>.edu</code>, <code>.gov</code>, and country
+codes like <code>.ca</code>.</li>
+<li><strong>Path</strong>: <code>/schedule/fall.html</code> says which
+file or page you want. It uses folders, just like on your own
 computer.</li>
-<li><strong>Query</strong> – <code>?year=2026</code> passes extra
-information, such as a search term.</li>
-<li><strong>Fragment</strong> – <code>#concerts</code> jumps to a
-specific part of the page. You will build these yourself in Chapter
-4.</li>
+<li><strong>Query</strong>: <code>?year=2026</code> sends extra details,
+like a search term.</li>
+<li><strong>Fragment</strong>: <code>#concerts</code> jumps to a certain
+spot on the page. You will build these yourself in Chapter 4.</li>
 </ul>
 <p>(This band site is made up for the example.)</p>
 <h3 id="dns-the-internets-contact-list">DNS: the internet’s contact
 list</h3>
-<p>Computers do not actually find each other by names like
+<p>Computers don’t really find each other by names like
 <code>owatonnaband.org</code>. They use numbers called <strong>IP
 addresses</strong>, such as <code>93.184.215.14</code>. Numbers are easy
-for machines and terrible for people, so the internet keeps a giant,
-spread-out directory called the <strong>Domain Name System
-(DNS)</strong>.</p>
-<p>When you type a domain name, this happens before anything else:</p>
+for machines but hard for people. So the internet keeps a giant
+directory, spread across many computers, called the <strong>Domain Name
+System (DNS)</strong>. It turns names into IP addresses.</p>
+<p>When you type a domain name, this happens first:</p>
 <pre class="text"><code>1. Browser: &quot;What is the IP address for owatonnaband.org?&quot;
 2. DNS resolver (often run by your school or internet provider)
    checks its memory. If it doesn&#39;t know, it asks other DNS servers.
 3. DNS answers: &quot;owatonnaband.org is at 93.184.215.14&quot;
 4. Browser now contacts 93.184.215.14 directly.</code></pre>
-<p>It works like your phone’s contacts app: you tap “Mom,” but your
+<p>It works like the contacts app on your phone. You tap “Mom,” but your
 phone actually dials a number.</p>
 <h3 id="http-the-rules-of-the-conversation">HTTP: the rules of the
 conversation</h3>
-<p>Once the browser has found the server, the two talk using
-<strong>HTTP</strong> (HyperText Transfer Protocol). A <em>protocol</em>
-is just an agreed set of rules, like the rules of a card game that both
-players know. <strong>HTTPS</strong> is the same thing with encryption
-added, so nobody between you and the server can read or change what is
-sent.</p>
-<p>A simplified HTTP request and response look like this:</p>
+<p>Then the browser and server talk using <strong>HTTP</strong>
+(HyperText Transfer Protocol). A <strong>protocol</strong> is a set of
+rules that both sides agree on, like the rules of a card game both
+players know.</p>
+<p><strong>HTTPS</strong> is HTTP with <strong>encryption</strong>
+added. Encryption scrambles the data so nobody in between can read it or
+change it.</p>
+<p>A simple HTTP request and response look like this:</p>
 <pre class="text"><code>REQUEST (from browser)
 GET /schedule/fall.html HTTP/1.1
 Host: www.owatonnaband.org
@@ -165,8 +165,8 @@ Content-Type: text/html
 &lt;html lang=&quot;en&quot;&gt;
   ...the page...
 &lt;/html&gt;</code></pre>
-<p>The number in the response is a <strong>status code</strong>. A few
-you will meet:</p>
+<p>The number in the response is a <strong>status code</strong>. It
+tells you how the request went. Here are a few you will see:</p>
 <table>
 <thead>
 <tr class="header">
@@ -181,7 +181,7 @@ you will meet:</p>
 </tr>
 <tr class="even">
 <td>301</td>
-<td>Moved permanently – look at this new address instead</td>
+<td>Moved for good – go to this new address instead</td>
 </tr>
 <tr class="odd">
 <td>404</td>
@@ -189,30 +189,29 @@ you will meet:</p>
 </tr>
 <tr class="even">
 <td>500</td>
-<td>Server error – something broke on the server’s side</td>
+<td>Server error – something broke on the server’s end</td>
 </tr>
 </tbody>
 </table>
-<p>If you have ever seen a “404” page, now you know exactly what
-happened: the server was found, but the path pointed to a file that
-wasn’t there.</p>
+<p>Ever seen a “404” page? Now you know why: the server was found, but
+the file wasn’t there.</p>
 <h3 id="one-page-many-requests">One page, many requests</h3>
-<p>A page usually needs more than one file. After the browser receives
-the HTML, it reads it and notices it also needs a stylesheet, a few
-images, maybe a font. It sends a separate request for each. A single
-news article can trigger over a hundred requests. That is why big image
-files make pages slow, especially on a phone with weak signal, and why
-we will care about file sizes later.</p>
+<p>Most pages need more than one file. While reading the HTML, the
+browser sees it also needs a stylesheet, some images, and maybe a font.
+It sends a separate request for each one.</p>
+<p>One news article can make over a hundred requests! That’s why big
+images make pages slow, especially on a phone with weak signal. We will
+care about file sizes later.</p>
 <blockquote>
 <p><strong>Key idea:</strong> A URL names the server and the file. DNS
-turns the server’s name into an IP address, and HTTP (or HTTPS) is the
-set of rules the browser and server follow to request and deliver each
+turns the server’s name into an IP address. HTTP (or HTTPS) is the set
+of rules the browser and server follow to ask for and send each
 file.</p>
 </blockquote>
 <h2 id="html-css-and-javascript">0.3 HTML, CSS, and JavaScript</h2>
-<p>Almost every page on the web is built from three languages. Each has
-a different job, and keeping those jobs separate is one of the most
-important habits you will build in this course.</p>
+<p>Almost every web page is built from three languages, each with its
+own job. Keeping those jobs separate is one of the most important habits
+you’ll build in this course.</p>
 <h3 id="the-three-layers">The three layers</h3>
 <table>
 <colgroup>
@@ -224,7 +223,7 @@ important habits you will build in this course.</p>
 <tr class="header">
 <th>Language</th>
 <th>Job</th>
-<th>House analogy</th>
+<th>House comparison</th>
 </tr>
 </thead>
 <tbody>
@@ -236,25 +235,25 @@ is a link”</td>
 </tr>
 <tr class="even">
 <td><strong>CSS</strong> (Cascading Style Sheets)</td>
-<td>Presentation: colors, fonts, spacing, layout</td>
-<td>The paint, flooring, and furniture</td>
+<td>Looks: colors, fonts, spacing, layout</td>
+<td>The paint, floors, and furniture</td>
 </tr>
 <tr class="odd">
 <td><strong>JavaScript</strong></td>
-<td>Behavior: responding to clicks, changing content, talking to
+<td>Behavior: reacting to clicks, changing content, talking to
 servers</td>
 <td>The electricity and plumbing</td>
 </tr>
 </tbody>
 </table>
-<p>In this class we focus mostly on HTML and CSS. JavaScript is a full
-programming language, and you will see a small taste of it so you know
+<p>This class is all about HTML and CSS. JavaScript is a full
+programming language that we won’t write here. You just need to know
 where it fits.</p>
 <h3 id="worked-example-the-same-page-layer-by-layer">Worked example: the
 same page, layer by layer</h3>
-<p>Here is a tiny page using all three. Save it as
-<code>layers.html</code> and open it in a browser (Chapter 1 explains
-saving and opening in detail).</p>
+<p>Here is a tiny page that uses all three. Save it as
+<code>layers.html</code> and open it in a browser. (Chapter 1 explains
+how.)</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -287,115 +286,124 @@ saving and opening in detail).</p>
 <li>The <strong>HTML</strong> says there is a main heading, two
 paragraphs, and a button.</li>
 <li>The <strong>CSS</strong> inside <code>&lt;style&gt;</code> sets the
-font and colors.</li>
+font and the colors.</li>
 <li>The <strong>JavaScript</strong> inside <code>&lt;script&gt;</code>
-waits for a click on the button and then puts a message on the
+waits for a click on the button. Then it puts a message on the
 page.</li>
 </ul>
-<p>Try deleting the whole <code>&lt;style&gt;</code> block and
-reloading. The page still works and still makes sense; it just looks
-plain. That tells you something: HTML carries the meaning, and CSS is a
-layer on top. Later we will move CSS into its own file so one stylesheet
-can dress up an entire site.</p>
-<h3 id="why-separation-matters">Why separation matters</h3>
-<p>Keeping structure, style, and behavior apart makes your code easier
-to read and fix. It also helps people who use <strong>assistive
-technology</strong>. A blind student using a <strong>screen
-reader</strong> (software that reads the page aloud) depends on the HTML
-being meaningful. If you mark something as a heading, the screen reader
-can announce it as a heading and let the user jump between headings. If
-you just make some text big and bold with CSS, the screen reader has no
-idea it is a heading.</p>
 <blockquote>
-<p><strong>Accessibility check:</strong> Always ask, “If all the styling
-disappeared, would this page still make sense?” If the answer is yes,
-your HTML is doing its job.</p>
+<p><strong>Try it:</strong> Delete the whole <code>&lt;style&gt;</code>
+block and reload. The page still works and still makes sense. It just
+looks plain.</p>
+</blockquote>
+<p>So HTML carries the meaning, and CSS is a layer on top. Later, we
+will move CSS into its own file so one stylesheet can style a whole
+site.</p>
+<h3 id="why-separation-matters">Why separation matters</h3>
+<p>Keeping these jobs apart makes your code easier to read and fix. It
+also helps people who use <strong>assistive technology</strong>, which
+is any tool that helps people with disabilities use a computer.</p>
+<p>For example, a blind student may use a <strong>screen
+reader</strong>, software that reads the page out loud. It depends on
+meaningful HTML. If you mark text as a heading, the screen reader says
+so, and the user can jump from heading to heading. But if you just make
+text big and bold with CSS, the screen reader has no clue it’s a
+heading.</p>
+<blockquote>
+<p><strong>Accessibility check:</strong> Always ask yourself, “If all
+the styling disappeared, would this page still make sense?” If yes, your
+HTML is doing its job.</p>
 </blockquote>
 <blockquote>
-<p><strong>Key idea:</strong> HTML is structure and meaning, CSS is
-appearance, and JavaScript is behavior. Keep them separate and your
-pages will be easier to build, fix, and use.</p>
+<p><strong>Key idea:</strong> HTML is structure and meaning. CSS is
+looks. JavaScript is behavior. Keep them separate, and your pages will
+be easier to build, fix, and use.</p>
 </blockquote>
 <h2 id="your-tools-editors-browsers-and-dev-tools">0.4 Your Tools:
 Editors, Browsers, and Dev Tools</h2>
 <h3 id="code-editors">Code editors</h3>
 <p>HTML and CSS files are plain text. You <em>could</em> write them in
-Notepad, but a <strong>code editor</strong> makes life much easier.
-Popular free options include Visual Studio Code, and web-based editors
-such as Replit or CodePen that run in a browser tab (handy on a school
-Chromebook). Your teacher will tell you which one our class uses.</p>
+Notepad, but a <strong>code editor</strong>, a program made for writing
+code, makes life much easier.</p>
+<p>Popular free choices include Visual Studio Code, plus browser-based
+editors like Replit or CodePen, which are handy on a school Chromebook.
+Your teacher will tell you which one our class uses.</p>
 <p>Good code editors give you:</p>
 <ul>
-<li><strong>Syntax highlighting</strong> – tags, attributes, and text
-show in different colors, so mistakes stand out.</li>
-<li><strong>Auto-closing tags</strong> – type <code>&lt;p&gt;</code> and
+<li><strong>Syntax highlighting</strong>: tags, attributes, and text
+show up in different colors, so mistakes stand out.</li>
+<li><strong>Auto-closing tags</strong>: type <code>&lt;p&gt;</code> and
 the editor adds <code>&lt;/p&gt;</code> for you.</li>
-<li><strong>Line numbers</strong> – essential when someone says “check
-line 23.”</li>
-<li><strong>Live preview</strong> (in some editors) – the page refreshes
-as you type.</li>
+<li><strong>Line numbers</strong>: a must when someone says “check line
+23.”</li>
+<li><strong>Live preview</strong> (in some editors): the page updates as
+you type.</li>
 </ul>
 <p>Word processors like Google Docs or Microsoft Word are
-<strong>not</strong> code editors. They add hidden formatting and swap
-straight quotes (<code>"</code>) for curly ones (<code>"</code>
-<code>"</code>), which breaks code.</p>
+<strong>not</strong> code editors. They add hidden formatting. They also
+swap straight quotes (<code>"</code>) for curly quotes. Both of these
+break code.</p>
 <h3 id="browsers">Browsers</h3>
-<p>Test your pages in more than one browser, and on a phone. Far more
-people browse on phones than on laptops, so a page that only looks good
-on a wide screen is only half done.</p>
+<p>Test your pages in more than one browser and on a phone. Way more
+people browse on phones than on laptops. A page that only looks good on
+a wide screen is only half done.</p>
 <h3 id="developer-tools">Developer tools</h3>
-<p>Every major browser has built-in <strong>developer tools</strong>
-(dev tools). Open them by right-clicking anything on a page and choosing
-<strong>Inspect</strong>, or by pressing <strong>F12</strong> (on a Mac,
-<strong>Cmd + Option + I</strong>). You’ll see panels such as:</p>
+<p>Every major browser has built-in <strong>developer tools</strong>, or
+<strong>dev tools</strong>. To open them, right-click anything on a page
+and choose <strong>Inspect</strong>. Or press <strong>F12</strong> (on a
+Mac, <strong>Cmd + Option + I</strong>). You’ll see panels like
+these:</p>
 <ul>
 <li><strong>Elements</strong> (called <strong>Inspector</strong> in
-Firefox) – the page’s HTML as a tree. Hover over a line and the matching
+Firefox): shows the page’s HTML as a tree. Hover over a line, and that
 part of the page lights up. You can even edit text right there to
-experiment; your changes vanish when you reload.</li>
-<li><strong>Console</strong> – shows error messages, especially from
+experiment. Your changes disappear when you reload.</li>
+<li><strong>Console</strong>: shows error messages, mostly from
 JavaScript.</li>
-<li><strong>Network</strong> – lists every request the page made, with
-status codes and file sizes. This is where you can actually
-<em>watch</em> the HTTP conversation from Section 0.2.</li>
+<li><strong>Network</strong>: lists every request the page made, with
+status codes and file sizes. Here you can actually <em>watch</em> the
+HTTP conversation from Section 0.2.</li>
 </ul>
 <h3 id="worked-example-watching-the-network">Worked example: watching
 the network</h3>
 <ol type="1">
-<li>Open any website you visit often.</li>
+<li>Open a website you visit often.</li>
 <li>Open dev tools and click the <strong>Network</strong> tab.</li>
 <li>Reload the page.</li>
-<li>Look at the list. Find the very first request: that is the HTML
-document. Notice its status code (probably 200).</li>
-<li>Sort by <strong>Size</strong> and find the largest file. It is
-usually an image or video.</li>
+<li>Look at the list. Find the very first request. That is the HTML
+document. Check its status code (probably 200).</li>
+<li>Sort by <strong>Size</strong> and find the biggest file. It is
+usually an image or a video.</li>
 </ol>
-<p>You just observed clients, servers, requests, responses, and status
-codes in real life.</p>
+<p>You just saw clients, servers, requests, responses, and status codes
+in real life.</p>
 <blockquote>
 <p><strong>Key idea:</strong> A code editor, a modern browser, and the
-browser’s developer tools are all you need. Dev tools let you look
-inside any page and watch the request–response conversation happen.</p>
+browser’s dev tools are all you need. Dev tools let you look inside any
+page and watch the request-and-response conversation happen.</p>
 </blockquote>
 <h2 id="planning-a-website">0.5 Planning a Website</h2>
-<p>Professional web designers spend real time planning before they write
-a single tag. A little planning saves a lot of rebuilding. This is the
-<strong>creative development</strong> process: understand the problem,
-design, build, test, and improve.</p>
+<p>Pro designers plan before writing a single tag. A little planning
+saves a lot of rebuilding.</p>
+<p>This is called the <strong>creative development</strong> process. It
+means you understand the problem, design, build, test, and then
+improve.</p>
 <h3 id="step-1-audience-and-purpose">Step 1: Audience and purpose</h3>
 <p>Start with two questions.</p>
-<p><strong>Who is the site for?</strong> Be specific. “Everyone” is not
-an audience. “Eighth graders and their parents deciding whether to join
-the high school robotics club” is an audience. Think about their age,
-what devices they use, what they already know, and whether any of them
-use assistive technology.</p>
-<p><strong>What should the site accomplish?</strong> Write a
-one-sentence purpose. For example: “Help new families learn what
-robotics club involves and how to sign up.” Then list what visitors need
-to <em>do</em>: find meeting times, see photos of past competitions,
-download a permission form, contact the advisor.</p>
+<p><strong>Who is the site for?</strong> This is your
+<strong>audience</strong>. Be specific; “everyone” is not an audience.
+“Eighth graders and their parents deciding whether to join the high
+school robotics club” is an audience. Think about their age, their
+devices, what they already know, and whether any of them use assistive
+technology.</p>
+<p><strong>What should the site do?</strong> This is your
+<strong>purpose</strong>. Write it in one sentence. For example: “Help
+new families learn what robotics club is about and how to sign up.”</p>
+<p>Then list what visitors need to <em>do</em>: find meeting times, see
+contest photos, download a permission form, or contact the advisor.</p>
 <p>A good way to check yourself is to write a few <strong>user
-stories</strong>:</p>
+stories</strong>. A user story is a short sentence about what one type
+of visitor wants and why:</p>
 <pre class="text"><code>As a parent, I want to know how much the club costs,
 so that I can decide whether my kid can join.
 
@@ -403,7 +411,8 @@ As a new student, I want to see what we actually build,
 so that I know whether it sounds fun.</code></pre>
 <h3 id="step-2-sitemap">Step 2: Sitemap</h3>
 <p>A <strong>sitemap</strong> is a diagram of every page on the site and
-how they connect. It is like the table of contents for your site.</p>
+how the pages connect. It is like the table of contents for your
+site.</p>
 <pre class="text"><code>                    Home
                      |
      +---------------+---------------+--------------+
@@ -412,14 +421,13 @@ how they connect. It is like the table of contents for your site.</p>
      |               |               |
   Our Team       2025 Season     Permission
                  2026 Season       Form</code></pre>
-<p>Keep the top level short (about four to seven items). If you have
-more, group related pages together. Every page should be reachable
-within a few clicks from Home.</p>
+<p>Keep the top level short, about four to seven items. If you have
+more, group similar pages together. Every page should be just a few
+clicks from Home.</p>
 <h3 id="step-3-wireframes">Step 3: Wireframes</h3>
 <p>A <strong>wireframe</strong> is a simple sketch of a page’s layout.
-No colors, no real photos, no fancy fonts. Just boxes showing where
-things go. You can draw wireframes on paper; that is often the fastest
-way.</p>
+No colors, no real photos, no fancy fonts. Just boxes that show where
+things go. Paper and pencil is often the fastest way to draw one.</p>
 <pre class="text"><code>+-----------------------------------------------+
 |  LOGO            Home  About  Join  Contact   |  &lt;- header + navigation
 +-----------------------------------------------+
@@ -437,25 +445,27 @@ way.</p>
 <p>Sketch the phone version too. On a narrow screen, those two
 side-by-side boxes will probably stack on top of each other.</p>
 <h3 id="step-4-build-test-revise">Step 4: Build, test, revise</h3>
-<p>After planning, you build. Then you test: show the site to someone
-from your audience, watch them try to do a task (“find out when the club
-meets”), and note where they get stuck. Then revise. This loop of
-building, testing, and improving is called <strong>iterative
-development</strong>, and you will use it all semester.</p>
+<p>After planning, you build. Then you test. Show the site to someone
+from your audience. Give them a task, like “find out when the club
+meets,” and watch where they get stuck. Then fix it.</p>
+<p>This loop of building, testing, and improving is called
+<strong>iterative development</strong>. It’s like practicing a song
+until you nail it. You will use this loop all semester.</p>
 <h3 id="the-webs-impact">The web’s impact</h3>
-<p>Before you build, it’s worth remembering that websites affect real
-people. The web lets a student in a small town learn from experts around
-the world, lets a local business reach new customers, and lets people
-organize for causes they care about. It can also spread false
-information, collect personal data, and leave out people who lack fast
-internet or who rely on assistive technology. That gap in access is
-often called the <strong>digital divide</strong>. As a builder, you get
-to make choices: fast pages for slow connections, clear language,
-accessible design, and honesty about any data you collect.</p>
+<p>Before you build, remember that websites affect real people.</p>
+<p>The web lets a student in a small town learn from experts around the
+world. It helps a local business find new customers. It helps people
+team up for causes they care about.</p>
+<p>The web can also spread false information, collect personal data, and
+leave out people without fast internet or who use assistive technology.
+This gap in access is called the <strong>digital divide</strong>.</p>
+<p>As a builder, you get to choose: fast pages for slow connections,
+clear language, design that works for everyone, and honesty about any
+data you collect.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Plan before you build. Know your audience
-and purpose, map your pages with a sitemap, sketch layouts with
-wireframes, then build, test with real people, and improve.</p>
+and purpose, map your pages with a sitemap, and sketch layouts with
+wireframes. Then build, test with real people, and improve.</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -472,17 +482,17 @@ wireframes, then build, test with real people, and improve.</p>
 <tbody>
 <tr class="odd">
 <td>Internet</td>
-<td>The worldwide network of connected devices and cables that moves
-data between computers.</td>
+<td>The worldwide network of devices and cables that moves data between
+computers.</td>
 </tr>
 <tr class="even">
 <td>World Wide Web</td>
-<td>A service that runs on the internet, made of linked pages and files
-viewed in a browser.</td>
+<td>A service on the internet made of linked pages and files you view in
+a browser.</td>
 </tr>
 <tr class="odd">
 <td>Client</td>
-<td>The device or program (usually a browser) that requests
+<td>The device or program, usually a browser, that asks for
 information.</td>
 </tr>
 <tr class="even">
@@ -492,65 +502,62 @@ asked.</td>
 </tr>
 <tr class="odd">
 <td>URL</td>
-<td>Uniform Resource Locator; the full address of a resource on the
+<td>Uniform Resource Locator; the full address of something on the
 web.</td>
 </tr>
 <tr class="even">
 <td>Domain name</td>
-<td>The human-readable name of a server, such as
+<td>The easy-to-read name of a server, such as
 <code>example.org</code>.</td>
 </tr>
 <tr class="odd">
 <td>IP address</td>
-<td>The numeric address computers use to find each other on a
-network.</td>
+<td>The number computers use to find each other on a network.</td>
 </tr>
 <tr class="even">
 <td>DNS</td>
-<td>Domain Name System; the directory that translates domain names into
-IP addresses.</td>
+<td>Domain Name System; the directory that turns domain names into IP
+addresses.</td>
 </tr>
 <tr class="odd">
 <td>HTTP / HTTPS</td>
-<td>The protocol browsers and servers use to request and send web files;
+<td>The rules browsers and servers use to ask for and send web files;
 HTTPS adds encryption.</td>
 </tr>
 <tr class="even">
 <td>Status code</td>
-<td>A number in an HTTP response that reports the result, such as 200
-(OK) or 404 (Not Found).</td>
+<td>A number in an HTTP response that tells the result, such as 200 (OK)
+or 404 (Not Found).</td>
 </tr>
 <tr class="odd">
 <td>HTML</td>
-<td>The markup language that gives a web page its structure and
-meaning.</td>
+<td>The language that gives a web page its structure and meaning.</td>
 </tr>
 <tr class="even">
 <td>CSS</td>
-<td>The language that controls a page’s appearance: colors, fonts,
+<td>The language that controls how a page looks, such as colors, fonts,
 spacing, and layout.</td>
 </tr>
 <tr class="odd">
 <td>Developer tools</td>
-<td>Tools built into a browser for inspecting a page’s code, errors, and
+<td>Tools built into a browser for looking at a page’s code, errors, and
 network requests.</td>
 </tr>
 <tr class="even">
 <td>Sitemap</td>
-<td>A diagram showing every page in a site and how they are
-connected.</td>
+<td>A diagram that shows every page in a site and how they connect.</td>
 </tr>
 <tr class="odd">
 <td>Wireframe</td>
-<td>A simple sketch of a page’s layout using boxes and labels, without
+<td>A simple sketch of a page’s layout using boxes and labels, with no
 final design details.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>Which statement best describes the relationship between the internet
-and the web?
+<li>Which statement best describes how the internet and the web are
+related?
 <ul>
 <li>A. They are two names for the same thing.</li>
 <li>B. The web is a network of cables; the internet is a collection of
@@ -567,9 +574,9 @@ pages.</li>
 </ul></li>
 <li>What is the main job of DNS?
 <ul>
-<li>A. Encrypting data so it cannot be read</li>
+<li>A. Scrambling data so it cannot be read</li>
 <li>B. Splitting files into packets</li>
-<li>C. Translating domain names into IP addresses</li>
+<li>C. Turning domain names into IP addresses</li>
 <li>D. Drawing the page on the screen</li>
 </ul></li>
 <li>In the URL
@@ -581,24 +588,21 @@ is <code>/kids/events.html</code>?
 <li>C. The domain</li>
 <li>D. The fragment</li>
 </ul></li>
-<li>A browser receives the status code 404. What most likely happened?
+<li>A browser gets the status code 404. What most likely happened?
 <ul>
-<li>A. The page loaded successfully.</li>
+<li>A. The page loaded fine.</li>
 <li>B. The server crashed.</li>
-<li>C. The server was reached, but the requested file was not
-found.</li>
-<li>D. The page moved to a new permanent address.</li>
+<li>C. The server was found, but the file asked for was not there.</li>
+<li>D. The page moved to a new address for good.</li>
 </ul></li>
-<li>Which language is responsible for making a heading blue and
-centered?
+<li>Which language makes a heading blue and centered?
 <ul>
 <li>A. HTML</li>
 <li>B. CSS</li>
 <li>C. JavaScript</li>
 <li>D. HTTP</li>
 </ul></li>
-<li>Why should you avoid writing HTML in a word processor like Google
-Docs?
+<li>Why shouldn’t you write HTML in a word processor like Google Docs?
 <ul>
 <li>A. Word processors cannot save files.</li>
 <li>B. Word processors add hidden formatting and change quote marks,
@@ -616,51 +620,52 @@ which can break code.</li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>URL dissection.</strong> Pick three real URLs from sites
-you use (school, sports, a store). Copy each one and label its scheme,
-domain, top-level domain, path, and any query or fragment. Which parts
-did one or more of them not have?</p></li>
+<li><p><strong>Take apart a URL.</strong> Pick three real URLs from
+sites you use (school, sports, a store). Copy each one. Label its
+scheme, domain, top-level domain, path, and any query or fragment. Which
+parts were missing from one or more of them?</p></li>
 <li><p><strong>Network detective.</strong> Open dev tools on two
-different websites, one simple (like a school page) and one busy (like a
-news or shopping site). Reload each with the Network tab open and
-record: the number of requests, the total size transferred, and the
-largest single file. Write three sentences comparing them and explaining
-what that could mean for someone on a slow phone connection.</p></li>
+websites: one simple (like a school page) and one busy (like a news or
+shopping site). Reload each with the Network tab open. Write down the
+number of requests, the total size transferred, and the biggest single
+file. Write three sentences comparing them and explaining what that
+could mean on a slow phone connection.</p></li>
 <li><p><strong>Layer test.</strong> Type the “Three Layers Demo” page
 from Section 0.3 into your editor and get it working. Then (a) change
 the heading color, (b) change the message the button shows, and (c)
 delete the <code>&lt;style&gt;</code> block and describe what still
 works.</p></li>
-<li><p><strong>Audience and purpose.</strong> Choose a site you might
-build this semester: a club, a team, a hobby, a small business in town,
-or a family recipe collection. Write the audience (one specific
-sentence), the purpose (one sentence), and three user stories.</p></li>
-<li><p><strong>Sitemap.</strong> For the site from Problem 4, draw a
+<li><p><strong>Audience and purpose.</strong> Pick a site you might
+build this semester. It could be for a club, a team, a hobby, a small
+business in town, or a family recipe collection. Write the audience (one
+specific sentence), the purpose (one sentence), and three user
+stories.</p></li>
+<li><p><strong>Sitemap.</strong> For your site from Problem 4, draw a
 sitemap with 6 to 10 pages. Keep the top level to seven items or
 fewer.</p></li>
 <li><p><strong>Wireframes.</strong> Sketch wireframes for your site’s
 home page in two sizes: laptop and phone. Label the header, navigation,
-main content, and footer. Note one thing that changes position between
-the two sizes.</p></li>
+main content, and footer. Note one thing that moves between the two
+sizes.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>C</strong> — The internet is the network itself; the web is
-one service (pages viewed in a browser) that uses it.</li>
+<li><strong>C</strong> — The internet is the network itself. The web is
+one service (pages you view in a browser) that uses it.</li>
 <li><strong>B</strong> — The browser is the client because it makes
-requests; the server answers them.</li>
+requests. The server answers them.</li>
 <li><strong>C</strong> — DNS is the directory that turns names like
-<code>citylibrary.org</code> into numeric IP addresses.</li>
+<code>citylibrary.org</code> into IP addresses (numbers).</li>
 <li><strong>B</strong> — The path comes after the domain and names the
-folder and file being requested.</li>
-<li><strong>C</strong> — 404 means “Not Found”: the server answered but
-had no file at that path.</li>
-<li><strong>B</strong> — Colors and alignment are presentation, which is
-CSS’s job.</li>
-<li><strong>B</strong> — Word processors insert formatting and curly
-quotes that code editors and browsers don’t expect.</li>
-<li><strong>C</strong> — A sitemap maps all the pages and their
-connections; a wireframe sketches one page’s layout.</li>
+folder and file you asked for.</li>
+<li><strong>C</strong> — 404 means “Not Found.” The server answered, but
+there was no file at that path.</li>
+<li><strong>B</strong> — Colors and alignment are about looks, and that
+is CSS’s job.</li>
+<li><strong>B</strong> — Word processors add formatting and curly quotes
+that code editors and browsers don’t expect.</li>
+<li><strong>C</strong> — A sitemap maps all the pages and how they
+connect. A wireframe sketches one page’s layout.</li>
 </ol>
 <div class="pager"><span></span><a href="web-textbook.html">Contents</a><a href="web-ch01.html">Next chapter &rarr;</a></div></section>
 </main>

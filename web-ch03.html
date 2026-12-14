@@ -23,24 +23,23 @@ Programming; CRD — Creative Development</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Choose the right kind of list (ordered, unordered, or description)
-for a given set of content.</li>
+<li>Pick the right kind of list (ordered, unordered, or description) for
+a set of content.</li>
 <li>Build ordered lists with <code>ol</code> and <code>li</code>, and
-control their numbering with <code>start</code>, <code>reversed</code>,
+control their numbers with <code>start</code>, <code>reversed</code>,
 <code>type</code>, and <code>value</code>.</li>
 <li>Build unordered lists with <code>ul</code> and <code>li</code>.</li>
 <li>Build description lists with <code>dl</code>, <code>dt</code>, and
 <code>dd</code>.</li>
-<li>Nest lists inside other lists correctly.</li>
-<li>Explain how lists help screen reader users and why lists are used
-for navigation menus.</li>
+<li>Put lists inside other lists correctly.</li>
+<li>Explain how lists help screen reader users, and why navigation menus
+are built from lists.</li>
 </ul>
 <h2 id="why-lists-matter">3.1 Why Lists Matter</h2>
-<p>Look around and you’ll see lists everywhere: a grocery list on the
-fridge, the steps on a fire drill poster, the rankings in a fantasy
-football league, the table of contents in this book. Lists are one of
-the most common ways people organize information, so HTML gives them
-special elements.</p>
+<p>Lists are everywhere: a grocery list on the fridge, the steps on a
+fire drill poster, your fantasy football rankings, the table of contents
+in this book. People organize information with lists all the time, so
+HTML gives them their own elements.</p>
 <p>HTML has three kinds of lists:</p>
 <table>
 <colgroup>
@@ -78,37 +77,38 @@ special elements.</p>
 </tr>
 </tbody>
 </table>
-<p>Here’s a quick test for choosing between ordered and unordered:
-<strong>if you shuffled the items, would it change the meaning?</strong>
-Shuffle a packing list and you still pack the same things, so it’s
-unordered. Shuffle the steps of changing a tire and you’re in trouble,
+<p>Quick test for ordered or unordered: <strong>if you shuffled the
+items, would the meaning change?</strong></p>
+<p>Shuffle a packing list, and you still pack the same stuff, so it’s
+unordered. Shuffle the steps for changing a tire, and you’re in trouble,
 so it’s ordered.</p>
 <h3 id="lists-are-data-with-structure">Lists are data with
 structure</h3>
-<p>In AP Computer Science Principles you’ll learn that a
-<strong>list</strong> in programming is an ordered collection of values,
-where each value has a position (an <strong>index</strong>). HTML lists
-are a close cousin. An <code>ol</code> is literally a numbered sequence,
-just like a list in code, and an <strong>algorithm</strong> is a set of
-steps in a specific order, which is exactly what an ordered list shows.
-When you write the directions for something as an <code>ol</code>,
-you’re writing a human-readable algorithm.</p>
+<p>In AP Computer Science Principles, you’ll learn that a
+<strong>list</strong> in programming is an ordered group of values. Each
+value has a position, called its <strong>index</strong>. HTML lists are
+close cousins: an <code>ol</code> is a numbered sequence, just like a
+list in code.</p>
+<p>An <strong>algorithm</strong> is a set of steps done in a certain
+order to get a job done. That’s exactly what an ordered list shows. So
+directions written as an <code>ol</code> are an algorithm humans can
+read.</p>
 <h3 id="why-not-just-type-the-numbers">Why not just type the
 numbers?</h3>
 <p>You <em>could</em> write:</p>
 <pre class="html"><code>&lt;p&gt;1. Preheat the oven.&lt;/p&gt;
 &lt;p&gt;2. Mix the dry ingredients.&lt;/p&gt;
 &lt;p&gt;3. Add the eggs.&lt;/p&gt;</code></pre>
-<p>But then the browser only sees three unrelated paragraphs. With real
-list markup, a screen reader announces something like “list, 3 items,”
-then “1 of 3,” “2 of 3,” so the listener knows how long the list is and
-where they are in it. Plus, if you insert a new step in the middle, the
-browser renumbers everything for you.</p>
+<p>But then the browser only sees three separate paragraphs. With real
+list markup, a screen reader says “list, 3 items,” then “1 of 3,” “2 of
+3,” and so on. The listener knows how long the list is and where they
+are. Plus, if you add a step in the middle, the browser renumbers
+everything.</p>
 <blockquote>
 <p><strong>Accessibility check:</strong> Always use real list elements
 for list content. Screen readers announce how many items a list has and
-let users skip past it, which is a huge help for long navigation menus
-and long lists of links.</p>
+let users skip past it, a huge help for long menus and lists of
+links.</p>
 </blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> Use <code>ol</code> when order matters,
@@ -138,29 +138,29 @@ Each item inside goes in its own <strong>list item</strong> element,
   &lt;/ol&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>The browser numbers the items 1 through 4 automatically. Notice that
-the only element allowed directly inside an <code>ol</code> is
-<code>li</code>. You can’t put a heading or a paragraph straight inside
-<code>ol</code>; it has to go inside an <code>li</code>.</p>
+<p>The browser numbers the items 1 through 4 for you.</p>
+<p>Only <code>li</code> is allowed directly inside an <code>ol</code>. A
+heading or paragraph can’t go straight inside <code>ol</code>; it has to
+go inside an <code>li</code>.</p>
 <h3 id="starting-at-a-different-number-start">Starting at a different
 number: <code>start</code></h3>
-<p>Sometimes a list continues from somewhere else, such as steps 5–8
-after a page break, or a list that begins partway through. The
-<code>start</code> attribute sets the first number.</p>
+<p>Sometimes a list picks up where another left off, like steps 5 to 8
+after a page break. The <code>start</code> attribute sets the first
+number.</p>
 <pre class="html"><code>&lt;h2&gt;Part 2: Decorating&lt;/h2&gt;
 &lt;ol start=&quot;5&quot;&gt;
   &lt;li&gt;Let the cookies cool for 10 minutes.&lt;/li&gt;
   &lt;li&gt;Spread a thin layer of frosting.&lt;/li&gt;
   &lt;li&gt;Add sprinkles before the frosting sets.&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
-<p>These items are numbered 5, 6, and 7. The <code>start</code> value is
-always written as a regular number, even if you’re displaying letters or
-Roman numerals.</p>
+<p>These items are numbered 5, 6, and 7. Always write the
+<code>start</code> value as a regular number, even if the list shows
+letters or Roman numerals.</p>
 <h3 id="counting-down-reversed">Counting down:
 <code>reversed</code></h3>
 <p>The <code>reversed</code> attribute counts backward. It’s a
-<strong>boolean attribute</strong>, so you just write the word; no value
-needed. It’s perfect for countdowns and “Top 5” lists that build up to
+<strong>boolean attribute</strong>, so you just write the word, with no
+value. It’s perfect for countdowns and “Top 5” lists that build up to
 number one.</p>
 <pre class="html"><code>&lt;h2&gt;Top 5 Lunch Days (Student Survey)&lt;/h2&gt;
 &lt;ol reversed&gt;
@@ -171,12 +171,17 @@ number one.</p>
   &lt;li&gt;Walking tacos&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
 <p>The browser numbers these 5, 4, 3, 2, 1, so “Walking tacos” ends up
-as number one. You can combine <code>reversed</code> with
-<code>start</code> too, for example
-<code>&lt;ol reversed start="10"&gt;</code> to count down from 10.</p>
+number one. You can also combine <code>reversed</code> with
+<code>start</code>. For example,
+<code>&lt;ol reversed start="10"&gt;</code> counts down from 10.</p>
+<blockquote>
+<p><strong>Try it:</strong> Remove the word <code>reversed</code> from
+the lunch list and reload. Which lunch is number one now?</p>
+</blockquote>
 <h3 id="letters-and-roman-numerals-type">Letters and Roman numerals:
 <code>type</code></h3>
-<p>The <code>type</code> attribute changes the kind of marker:</p>
+<p>The <code>type</code> attribute changes the kind of
+<strong>marker</strong>, the number or letter in front of each item:</p>
 <table>
 <thead>
 <tr class="header">
@@ -212,17 +217,17 @@ as number one. You can combine <code>reversed</code> with
   &lt;li&gt;Choose your answer.&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
 <p>Use <code>type</code> only when the kind of numbering is part of the
-meaning, for example a legal document or a test where people refer to
-“option C.” For pure decoration, CSS’s <code>list-style-type</code>
-property is the better tool:</p>
+meaning, like a legal document or a test where people talk about “option
+C.” If it’s just for looks, use the CSS <code>list-style-type</code>
+property instead:</p>
 <pre class="css"><code>ol.fancy {
   list-style-type: upper-roman;
 }</code></pre>
 <h3 id="changing-one-number-value">Changing one number:
 <code>value</code></h3>
-<p>The <code>value</code> attribute goes on an individual
-<code>li</code> and sets that item’s number. Items after it continue
-from there. It’s handy when skipping numbers on purpose.</p>
+<p>The <code>value</code> attribute goes on one <code>li</code> and sets
+that item’s number. Items after it keep counting from there. It’s handy
+for skipping numbers on purpose.</p>
 <pre class="html"><code>&lt;ol&gt;
   &lt;li&gt;Warm up&lt;/li&gt;
   &lt;li&gt;Stretch&lt;/li&gt;
@@ -230,16 +235,16 @@ from there. It’s handy when skipping numbers on purpose.</p>
 &lt;/ol&gt;</code></pre>
 <blockquote>
 <p><strong>Key idea:</strong> An <code>ol</code> holds <code>li</code>
-items that the browser numbers automatically. Use <code>start</code> to
-begin at another number, <code>reversed</code> to count down, and
-<code>type</code> or <code>value</code> when the numbering itself
-carries meaning.</p>
+items that the browser numbers for you. Use <code>start</code> to begin
+at another number and <code>reversed</code> to count down. Use
+<code>type</code> or <code>value</code> when the numbering itself has
+meaning.</p>
 </blockquote>
 <h2 id="unordered-lists">3.3 Unordered Lists</h2>
 <h3 id="ul-and-li"><code>ul</code> and <code>li</code></h3>
-<p>An <strong>unordered list</strong> uses <code>&lt;ul&gt;</code>, and
-its items use the same <code>&lt;li&gt;</code> element. Browsers show a
-bullet point (a small dot) by default.</p>
+<p>An <strong>unordered list</strong> uses <code>&lt;ul&gt;</code>, with
+the same <code>&lt;li&gt;</code> items. Browsers show a
+<strong>bullet</strong>, a small dot, in front of each item.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -258,17 +263,17 @@ bullet point (a small dot) by default.</p>
   &lt;/ul&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Bullet shapes (circles, squares, or none at all) are controlled with
+<p>Bullet shapes, like circles, squares, or none at all, are set with
 CSS, not HTML:</p>
 <pre class="css"><code>ul.packing {
   list-style-type: square;
 }</code></pre>
 <h3 id="lists-for-navigation">Lists for navigation</h3>
-<p>Here’s something you’ll use on almost every site you build:
-<strong>navigation menus are usually unordered lists of links.</strong>
-A menu is a group of related items, and the order of the links doesn’t
-change their meaning, so <code>ul</code> fits perfectly. CSS can later
-turn the bullets into a horizontal bar of buttons.</p>
+<p>On almost every site you build, <strong>navigation menus are
+unordered lists of links.</strong></p>
+<p>A menu is a group of related items, and the order of the links
+doesn’t change their meaning. So <code>ul</code> fits perfectly. Later,
+CSS can turn the bullets into a row of buttons.</p>
 <pre class="html"><code>&lt;nav&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
@@ -278,13 +283,13 @@ turn the bullets into a horizontal bar of buttons.</p>
   &lt;/ul&gt;
 &lt;/nav&gt;</code></pre>
 <p>The <code>nav</code> element marks this as the site’s main
-navigation, and the <code>a</code> elements are links, which you’ll
-learn all about in Chapter 4.</p>
+navigation. The <code>a</code> elements are links, which you’ll learn
+about in Chapter 4.</p>
 <h3 id="what-can-go-inside-an-li">What can go inside an
 <code>li</code>?</h3>
-<p>An <code>li</code> can hold text, but also other elements: links,
-emphasis, images, paragraphs, even whole other lists. Whatever is
-inside, it all belongs to that one list item.</p>
+<p>An <code>li</code> can hold text, plus other elements: links,
+emphasis, images, paragraphs, even whole lists. Whatever is inside
+belongs to that one list item.</p>
 <pre class="html"><code>&lt;ul&gt;
   &lt;li&gt;&lt;strong&gt;Calculator:&lt;/strong&gt; required for math and science.&lt;/li&gt;
   &lt;li&gt;
@@ -294,22 +299,21 @@ inside, it all belongs to that one list item.</p>
 &lt;/ul&gt;</code></pre>
 <blockquote>
 <p><strong>Key idea:</strong> A <code>ul</code> is for items where order
-doesn’t matter, and it’s the standard way to mark up navigation menus.
-Its items use <code>li</code>, just like an ordered list.</p>
+doesn’t matter. It’s the standard way to build navigation menus. Its
+items use <code>li</code>, just like an ordered list.</p>
 </blockquote>
 <h2 id="description-lists">3.4 Description Lists</h2>
 <h3 id="dl-dt-and-dd"><code>dl</code>, <code>dt</code>, and
 <code>dd</code></h3>
-<p>A <strong>description list</strong> groups <strong>terms</strong>
-with their <strong>descriptions</strong>. (Older books call it a
-“definition list,” but it can hold much more than definitions.) It uses
-three elements:</p>
+<p>A <strong>description list</strong> pairs <strong>terms</strong> with
+their <strong>descriptions</strong>. (Older books call it a “definition
+list,” but it holds much more than definitions.) It uses three
+elements:</p>
 <ul>
-<li><code>dl</code> – the description list itself.</li>
-<li><code>dt</code> – a <strong>term</strong> (the thing being
-described).</li>
-<li><code>dd</code> – the <strong>description</strong> of that
-term.</li>
+<li><code>dl</code>: the description list itself.</li>
+<li><code>dt</code>: a <strong>term</strong>, the thing being
+described.</li>
+<li><code>dd</code>: the <strong>description</strong> of that term.</li>
 </ul>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -331,16 +335,17 @@ term.</li>
   &lt;/dl&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>By default, browsers show each <code>dd</code> indented under its
+<p>By default, browsers indent each <code>dd</code> under its
 <code>dt</code>.</p>
 <h3 id="more-than-just-definitions">More than just definitions</h3>
-<p>Description lists work for any name–value pairs:</p>
+<p>Description lists work for any <strong>name-value pairs</strong>, a
+label matched with its information:</p>
 <ul>
-<li><strong>FAQs:</strong> the question is a <code>dt</code>, the answer
-is a <code>dd</code>.</li>
-<li><strong>Details about something:</strong> “Date,” “Time,” “Location”
-as terms with their values.</li>
-<li><strong>Credits:</strong> roles and the people who did them.</li>
+<li><strong>FAQs:</strong> the question is a <code>dt</code>, and the
+answer is a <code>dd</code>.</li>
+<li><strong>Details about something:</strong> “Date,” “Time,” and
+“Location” as terms, with their values.</li>
+<li><strong>Credits:</strong> jobs and the people who did them.</li>
 </ul>
 <pre class="html"><code>&lt;h2&gt;Winter Concert Details&lt;/h2&gt;
 &lt;dl&gt;
@@ -355,8 +360,8 @@ as terms with their values.</li>
 &lt;/dl&gt;</code></pre>
 <h3 id="several-terms-or-several-descriptions">Several terms or several
 descriptions</h3>
-<p>A term can have more than one description, and several terms can
-share one description.</p>
+<p>One term can have several descriptions, and several terms can share
+one description.</p>
 <pre class="html"><code>&lt;dl&gt;
   &lt;dt&gt;Bug&lt;/dt&gt;
   &lt;dd&gt;An error in a program that makes it behave in an unexpected way.&lt;/dd&gt;
@@ -368,9 +373,9 @@ share one description.</p>
 &lt;/dl&gt;</code></pre>
 <blockquote>
 <p><strong>Accessibility check:</strong> Use a description list only
-when your content really is pairs of terms and descriptions. Don’t use
-<code>dl</code> just because you like the indentation. Screen readers
-announce it as a list of terms, so the structure needs to be real.</p>
+when your content really is pairs of terms and descriptions, not just
+because you like the indent. Screen readers announce it as a list of
+terms, so the structure needs to be real.</p>
 </blockquote>
 <blockquote>
 <p><strong>Key idea:</strong> A <code>dl</code> pairs terms
@@ -378,9 +383,9 @@ announce it as a list of terms, so the structure needs to be real.</p>
 glossaries, FAQs, and any set of labels and values.</p>
 </blockquote>
 <h2 id="nested-lists">3.5 Nested Lists</h2>
-<p>A <strong>nested list</strong> is a list inside another list. Nesting
-is useful when items have sub-items, like an outline, a menu with
-categories, or a project broken into tasks.</p>
+<p>A <strong>nested list</strong> is a list inside another list. It
+helps when items have smaller items under them, like an outline, a menu
+with categories, or a project split into tasks.</p>
 <h3 id="the-one-rule-of-nesting-lists">The one rule of nesting
 lists</h3>
 <p><strong>The inner list goes inside an <code>li</code> of the outer
@@ -406,18 +411,17 @@ list.</strong> It does not sit directly inside the <code>ol</code> or
   &lt;/ul&gt;
   &lt;li&gt;Vegetables&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-<p>Browsers might <em>display</em> the incorrect version in a similar
-way, but the structure is wrong. Screen readers can miscount items, and
-the inner list isn’t connected to “Fruits” at all. Watch where the
-closing <code>&lt;/li&gt;</code> goes: it comes <em>after</em> the inner
-list closes.</p>
+<p>Browsers might <em>show</em> the wrong version about the same, but
+the structure is broken. Screen readers can miscount the items, and the
+inner list isn’t connected to “Fruits” at all. Watch where the closing
+<code>&lt;/li&gt;</code> goes: <em>after</em> the inner list closes.</p>
 <h3 id="mixing-list-types">Mixing list types</h3>
-<p>You can nest an unordered list inside an ordered one, or the other
+<p>You can put a <code>ul</code> inside an <code>ol</code>, or the other
 way around. Each list keeps its own meaning.</p>
 <h3 id="worked-example-a-project-plan">Worked example: a project
 plan</h3>
-<p>Here’s a complete page for a group project. The main phases happen in
-order, so they’re an <code>ol</code>. The tasks inside some phases can
+<p>Here’s a full page for a group project. The main phases happen in
+order, so they’re an <code>ol</code>. Tasks inside some phases can
 happen in any order, so they’re <code>ul</code>s.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -466,15 +470,20 @@ happen in any order, so they’re <code>ul</code>s.</p>
   &lt;/dl&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Notice that the “Build” phase uses a nested <code>ol</code> because
-those steps really do happen in order. Choosing the list type at each
-level is a small design decision about meaning.</p>
+<p>The “Build” phase uses a nested <code>ol</code> because those steps
+really happen in order. Picking the list type at each level is a small
+design choice about meaning.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change the nested <code>ul</code> under
+“Design” to an <code>ol</code> (both the opening and closing tags) and
+reload. What changes on the page? Does the new version still make
+sense?</p>
+</blockquote>
 <h3 id="dont-nest-too-deep">Don’t nest too deep</h3>
-<p>Two or three levels is usually plenty. If you find yourself four or
-five levels deep, the content probably needs to be split into separate
-sections with their own headings. Deep nesting is hard to read for
-everyone, and especially tiring for screen reader users who hear “list,
-3 items, nested level 4.”</p>
+<p>Two or three levels is plenty. Four or five levels deep? Split the
+content into sections with their own headings. Deep nesting is hard for
+everyone to read, and extra tiring for screen reader users, who hear
+“list, 3 items, nested level 4.”</p>
 <blockquote>
 <p><strong>Key idea:</strong> To nest a list, put the inner list inside
 an <code>li</code> of the outer list, before that <code>li</code>
@@ -496,22 +505,23 @@ matters at each level.</p>
 <tbody>
 <tr class="odd">
 <td>Ordered list</td>
-<td>A list where order matters, created with <code>ol</code>; items are
-numbered.</td>
+<td>A list where order matters, made with <code>ol</code>, with numbered
+items.</td>
 </tr>
 <tr class="even">
 <td>Unordered list</td>
-<td>A list where order doesn’t matter, created with <code>ul</code>;
-items are bulleted.</td>
+<td>A list where order doesn’t matter, made with <code>ul</code>, with
+bulleted items.</td>
 </tr>
 <tr class="odd">
 <td>List item</td>
-<td>The <code>li</code> element; one item in an ordered or unordered
-list.</td>
+<td>The <code>li</code> element, which is one item in an ordered or
+unordered list.</td>
 </tr>
 <tr class="even">
 <td>Description list</td>
-<td>A list of terms and descriptions, created with <code>dl</code>.</td>
+<td>A list of terms and their descriptions, made with
+<code>dl</code>.</td>
 </tr>
 <tr class="odd">
 <td>dt</td>
@@ -547,24 +557,24 @@ ordered list.</td>
 </tr>
 <tr class="even">
 <td>Boolean attribute</td>
-<td>An attribute that turns a feature on just by being present, like
+<td>An attribute that turns a feature on just by being there, like
 <code>reversed</code>.</td>
 </tr>
 <tr class="odd">
 <td>nav</td>
-<td>An element that marks a block of navigation links, often containing
-a <code>ul</code>.</td>
+<td>An element that marks a group of navigation links, often holding a
+<code>ul</code>.</td>
 </tr>
 <tr class="even">
 <td>Algorithm</td>
-<td>A set of steps done in a specific order to accomplish a task.</td>
+<td>A set of steps done in a certain order to get a job done.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
 <li>Which type of list best fits the steps for logging into the school’s
-learning platform?
+learning website?
 <ul>
 <li>A. Unordered list</li>
 <li>B. Ordered list</li>
@@ -601,7 +611,7 @@ learning platform?
 <li>C. <code>ul</code>, <code>dt</code>, <code>li</code></li>
 <li>D. <code>dl</code>, <code>li</code>, <code>dd</code></li>
 </ul></li>
-<li>Where should a nested list be placed?
+<li>Where should a nested list go?
 <ul>
 <li>A. Directly inside the outer <code>ul</code> or <code>ol</code>,
 between two <code>li</code> elements</li>
@@ -609,7 +619,7 @@ between two <code>li</code> elements</li>
 <li>C. After the outer list closes</li>
 <li>D. Inside the <code>head</code> element</li>
 </ul></li>
-<li>Why are navigation menus usually marked up as unordered lists?
+<li>Why are menus usually built as unordered lists?
 <ul>
 <li>A. Because <code>ul</code> makes links blue</li>
 <li>B. Because links can only go inside lists</li>
@@ -623,8 +633,8 @@ instead of using <code>ol</code>. What’s the biggest problem?
 <ul>
 <li>A. The page won’t load.</li>
 <li>B. The numbers will be the wrong color.</li>
-<li>C. Browsers and screen readers won’t recognize it as a list, and it
-won’t renumber automatically.</li>
+<li>C. Browsers and screen readers won’t know it’s a list, and it won’t
+renumber on its own.</li>
 <li>D. Paragraphs can’t contain numbers.</li>
 </ul></li>
 </ol>
@@ -634,49 +644,49 @@ won’t renumber automatically.</li>
 type you’d use and why: (a) the ingredients for pancakes, (b) the steps
 to make pancakes, (c) a glossary of video-game terms, (d) the top 10
 songs on your playlist, counted down, (e) your school’s clubs, (f) a FAQ
-about a part-time job. Then build (b) and (d) as real HTML.</p></li>
+about a part-time job. Then build (b) and (d) in HTML.</p></li>
 <li><p><strong>Countdown page.</strong> Make a “Top 5” page on any topic
 (movies, snacks, places in Minnesota, NBA players). Use
-<code>reversed</code> so the list counts down to number one, and add a
-short paragraph under each item explaining your choice.</p></li>
+<code>reversed</code> so the list counts down to number one. Add a short
+paragraph under each item explaining your choice.</p></li>
 <li><p><strong>Glossary.</strong> Build a description list with at least
 eight terms from this course so far (for example: server, URL, element,
 attribute). Include at least one term with two descriptions.</p></li>
-<li><p><strong>Event details.</strong> Create a page for a real or
-imaginary event (a game, concert, fundraiser). Use a <code>dl</code> for
-date, time, location, and cost; a <code>ul</code> for what to bring; and
-an <code>ol</code> for directions to the venue.</p></li>
+<li><p><strong>Event details.</strong> Make a page for a real or made-up
+event, like a game, concert, or fundraiser. Use a <code>dl</code> for
+date, time, location, and cost. Use a <code>ul</code> for what to bring,
+and an <code>ol</code> for directions to the place.</p></li>
 <li><p><strong>Fix the nesting.</strong> Copy the “Incorrect”
-fruits-and-vegetables example from Section 3.5, fix it, and add a nested
-list of three vegetables under “Vegetables.” Check your fix by opening
-dev tools and confirming each inner <code>ul</code> sits inside an
-<code>li</code>.</p></li>
-<li><p><strong>Site navigation.</strong> Using the sitemap you made in
-Chapter 0 (or a new one), write a <code>nav</code> containing a
-<code>ul</code> of links to each top-level page. If a page has
-sub-pages, nest a second <code>ul</code> inside that page’s
-<code>li</code>. The links don’t need to work yet; you’ll make them work
+fruits-and-vegetables example from Section 3.5 and fix it. Then add a
+nested list of three vegetables under “Vegetables.” Check in dev tools
+that each inner <code>ul</code> sits inside an <code>li</code>.</p></li>
+<li><p><strong>Site navigation.</strong> Use the sitemap you made in
+Chapter 0 (or a new one). Write a <code>nav</code> with a
+<code>ul</code> of links to each top-level page. If a page has smaller
+pages under it, nest a second <code>ul</code> inside that page’s
+<code>li</code>. The links don’t need to work yet. You’ll make them work
 in Chapter 4.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
-<li><strong>B</strong> — Logging in is a sequence of steps where order
+<li><strong>B</strong> — Logging in is a set of steps where order
 matters.</li>
 <li><strong>C</strong> — <code>ul</code> and <code>ol</code> can
-directly contain only <code>li</code> elements (plus script-supporting
+directly hold only <code>li</code> elements (plus a few script-related
 elements you’ll rarely need).</li>
 <li><strong>B</strong> — <code>start</code> sets the first number, so
 the list begins at 3.</li>
 <li><strong>C</strong> — <code>reversed</code> is a boolean attribute on
 <code>ol</code> that counts down.</li>
-<li><strong>B</strong> — A description list uses <code>dl</code> with
+<li><strong>B</strong> — A description list uses <code>dl</code>, with
 terms in <code>dt</code> and descriptions in <code>dd</code>.</li>
 <li><strong>B</strong> — The inner list must go inside an
 <code>li</code> so it belongs to that item.</li>
 <li><strong>C</strong> — Menus are groups of related links, and their
 meaning doesn’t depend on order.</li>
 <li><strong>C</strong> — Typed numbers aren’t list markup, so assistive
-technology can’t count items and the browser can’t renumber them.</li>
+technology can’t count the items and the browser can’t renumber
+them.</li>
 </ol>
 <div class="pager"><a href="web-ch02.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch04.html">Next chapter &rarr;</a></div></section>
 </main>

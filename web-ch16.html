@@ -24,58 +24,57 @@ Computing)</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this chapter, you will be able to:</p>
 <ul>
-<li>Size images with CSS and make them responsive with
+<li>Size images with CSS and make them shrink to fit with
 <code>max-width: 100%</code>.</li>
-<li>Control how an image fills a box using <code>object-fit</code> and
+<li>Control how an image fills a box with <code>object-fit</code> and
 <code>object-position</code>.</li>
-<li>Serve the right image file to the right screen using
+<li>Send the right image file to the right screen with
 <code>srcset</code>, <code>sizes</code>, and the
 <code>&lt;picture&gt;</code> element.</li>
-<li>Decorate elements with background images and CSS gradients.</li>
-<li>Align images with text and inside layouts.</li>
-<li>Explain how image size affects page speed, data use, and users, and
-apply lazy loading and modern formats to improve performance.</li>
+<li>Decorate parts of a page with background images and CSS
+gradients.</li>
+<li>Line up images with text and inside layouts.</li>
+<li>Explain how image size affects page speed, data use, and people, and
+use lazy loading and modern formats to speed pages up.</li>
 </ul>
 <h2 id="sizing-images-with-css">16.1 Sizing Images with CSS</h2>
 <p>In HTML, you place an image with the <code>&lt;img&gt;</code>
-element. In CSS, you control how big it appears.</p>
+element. In CSS, you control how big it looks.</p>
 <h3 id="html-attributes-vs.-css">HTML attributes vs. CSS</h3>
 <p>You can write <code>width</code> and <code>height</code> attributes
-in HTML:</p>
+in your HTML:</p>
 <pre class="html"><code>&lt;img src=&quot;mascot.jpg&quot; alt=&quot;The Owatonna Husky mascot waving at a pep rally&quot;
      width=&quot;800&quot; height=&quot;600&quot;&gt;</code></pre>
-<p>These attributes don’t lock the image at 800 by 600 pixels if your
-CSS says otherwise. Their main job today is to tell the browser the
-image’s <strong>aspect ratio</strong> (its width-to-height shape)
-<em>before</em> the file downloads. The browser can then reserve the
-right amount of space, so text doesn’t suddenly jump down the page when
-the picture arrives. That jumping is called <strong>layout
-shift</strong>, and it’s annoying, especially when it makes you tap the
-wrong link.</p>
-<p>So the modern habit is: include <code>width</code> and
-<code>height</code> in HTML for the real file dimensions, and use CSS to
-control the displayed size.</p>
+<p>These attributes don’t lock the image at 800 by 600 pixels. If your
+CSS says otherwise, CSS wins. Their main job is to tell the browser the
+image’s <strong>aspect ratio</strong> (its shape: width compared to
+height) <em>before</em> the file downloads.</p>
+<p>The browser can then save the right amount of space, so text doesn’t
+jump down when the picture shows up. That jumping is called
+<strong>layout shift</strong>. It’s annoying, especially when it makes
+you tap the wrong link.</p>
+<p>The modern habit: real file size in the HTML, displayed size in
+CSS.</p>
 <h3 id="the-responsive-image-rule">The responsive image rule</h3>
-<p>Here’s the most useful line of CSS in this chapter:</p>
+<p>This is the most useful CSS rule in this chapter:</p>
 <pre class="css"><code>img {
   max-width: 100%;
   height: auto;
 }</code></pre>
 <ul>
-<li><code>max-width: 100%</code> says “never be wider than your
-container.” On a big screen the image shows at its natural size; on a
-phone it shrinks to fit.</li>
-<li><code>height: auto</code> keeps the proportions correct as the width
+<li><code>max-width: 100%</code> means “never get wider than your
+container.” On a phone, the image shrinks to fit.</li>
+<li><code>height: auto</code> keeps the shape right as the width
 changes, so faces don’t get squished.</li>
 </ul>
-<p>Many developers put this rule at the top of every stylesheet. Without
-it, a large photo pokes out the side of a phone screen and forces
-sideways scrolling.</p>
+<p>An image that resizes to fit the screen is a <strong>responsive
+image</strong>. Without this rule, a big photo sticks out the side of a
+phone and forces sideways scrolling.</p>
 <h3 id="why-not-width-100">Why not <code>width: 100%</code>?</h3>
 <p><code>width: 100%</code> forces the image to fill its container, even
-if the file is small. A 300-pixel-wide icon stretched across a
-1200-pixel area becomes blurry and blocky. <code>max-width</code> allows
-shrinking but never stretching beyond the image’s real size.</p>
+if the file is small. A 300-pixel icon stretched across 1200 pixels
+turns blurry and blocky. <code>max-width</code> lets an image shrink,
+but it never stretches it past its real size.</p>
 <h3 id="worked-example">Worked example</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -97,23 +96,28 @@ shrinking but never stretching beyond the image’s real size.</p>
   &lt;img class=&quot;thumb&quot; src=&quot;trophy.jpg&quot; alt=&quot;Gold float trophy&quot; width=&quot;600&quot; height=&quot;600&quot;&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Setting <code>display: block</code> on images removes the tiny gap
-that appears below inline images (that gap is space reserved for letters
-like “g” and “y” that hang below the line).</p>
+<p>Setting <code>display: block</code> on images removes a tiny gap
+under them. The browser saves that gap for letters like “g” and “y” that
+hang below a line of text.</p>
 <blockquote>
-<p><strong>Key idea:</strong> Put real <code>width</code> and
-<code>height</code> in your HTML to prevent layout shift, and use
+<p><strong>Key idea:</strong> Put the real <code>width</code> and
+<code>height</code> in your HTML to stop layout shift. Use
 <code>max-width: 100%; height: auto;</code> in CSS so images shrink to
 fit any screen.</p>
 </blockquote>
 <h2 id="fitting-cropping-and-aligning">16.2 Fitting, Cropping, and
 Aligning</h2>
 <h3 id="object-fit">object-fit</h3>
-<p>Sometimes you need every image in a set to be the same shape, such as
-a grid of team photos, even though the original files are different
-shapes. If you just set <code>width</code> and <code>height</code>, the
-images stretch. <code>object-fit</code> fixes that.</p>
+<p>Sometimes every image in a set needs the same shape, like a grid of
+team photos. But the original photos are different shapes. If you just
+set <code>width</code> and <code>height</code>, they stretch. The
+<strong><code>object-fit</code></strong> property fixes that. It
+controls how an image fills its box.</p>
 <table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th>Value</th>
@@ -127,15 +131,15 @@ images stretch. <code>object-fit</code> fixes that.</p>
 </tr>
 <tr class="even">
 <td><code>contain</code></td>
-<td>Whole image fits inside the box; may leave empty bars</td>
+<td>The whole image fits inside the box; may leave empty bars</td>
 </tr>
 <tr class="odd">
 <td><code>cover</code></td>
-<td>Fills the box completely; crops the edges</td>
+<td>Fills the box completely; trims the edges</td>
 </tr>
 <tr class="even">
 <td><code>none</code></td>
-<td>Natural size, centered, cropped if too big</td>
+<td>Normal size, centered; trimmed if too big</td>
 </tr>
 </tbody>
 </table>
@@ -147,9 +151,10 @@ images stretch. <code>object-fit</code> fixes that.</p>
   border-radius: 50%;    /* circle crop */
 }</code></pre>
 <p>The <code>aspect-ratio</code> property sets a box’s shape directly.
-<code>1 / 1</code> is a square, <code>16 / 9</code> is widescreen.
-<code>object-position</code> decides which part of the image stays
-visible when cropping, like choosing where to center the scissors.</p>
+<code>1 / 1</code> is a square, and <code>16 / 9</code> is widescreen,
+like a YouTube video. The <strong><code>object-position</code></strong>
+property picks which part of the image stays visible when it’s cropped,
+like choosing where to aim the scissors.</p>
 <h3 id="worked-example-a-team-roster">Worked example: a team roster</h3>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -189,13 +194,18 @@ visible when cropping, like choosing where to center the scissors.</p>
   &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>One photo is tall and one is wide, but both appear as matching
+<p>One photo is tall and one is wide, but both show up as matching
 circles.</p>
+<blockquote>
+<p><strong>Try it:</strong> Change <code>object-position: top;</code> to
+<code>object-position: bottom;</code>. Which part of each photo gets cut
+off now?</p>
+</blockquote>
 <h3 id="aligning-images">Aligning images</h3>
-<p>How you align an image depends on whether it’s inline or part of a
-layout:</p>
+<p>How you line up an image depends on whether it’s in a line of text or
+part of a layout:</p>
 <ul>
-<li><strong>Centering a block image:</strong>
+<li><strong>Center a block image:</strong>
 <code>display: block; margin: 0 auto;</code></li>
 <li><strong>Image beside text:</strong> use Flexbox on the parent, with
 <code>align-items: center</code> to line up the middles.</li>
@@ -212,26 +222,26 @@ words.</li>
 }
 .profile img { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; }</code></pre>
 <p><strong>Accessibility check:</strong> Styling never replaces
-<code>alt</code> text. Write <code>alt</code> that describes what
-matters in the image for this page. If an image is pure decoration, use
-an empty <code>alt=""</code> so screen readers skip it, or better, make
-it a CSS background (Section 16.4).</p>
+<code>alt</code> text, which should describe what matters about the
+image here. If an image is only decoration, use an empty
+<code>alt=""</code> so screen readers skip it, or better, make it a CSS
+background (Section 16.4).</p>
 <blockquote>
-<p><strong>Key idea:</strong> <code>object-fit: cover</code> plus a
-fixed size or <code>aspect-ratio</code> gives you neat, uniform image
-shapes without distorting anyone’s face.</p>
+<p><strong>Key idea:</strong> <code>object-fit: cover</code> plus a set
+size or <code>aspect-ratio</code> gives you neat, matching image shapes
+without stretching anyone’s face.</p>
 </blockquote>
 <h2 id="responsive-image-sources-srcset-sizes-and-picture">16.3
 Responsive Image Sources: srcset, sizes, and picture</h2>
 <p><code>max-width: 100%</code> makes an image <em>look</em> the right
-size, but a phone still downloads the full, giant file. A 4000-pixel
-photo might be 5 MB; a phone screen only needs a version about 800
-pixels wide. That’s wasted time, battery, and data, which matters for
-students on limited phone plans.</p>
+size, but a phone still downloads the whole giant file. A 4000-pixel
+photo might be 5 MB, while a phone only needs one about 800 pixels wide.
+That wastes time, battery, and data, which matters on a limited phone
+plan.</p>
 <h3 id="srcset-with-widths">srcset with widths</h3>
-<p><code>srcset</code> lists several versions of the same image and how
-wide each file is. The <code>w</code> unit means “this file is this many
-pixels wide.”</p>
+<p>The <strong><code>srcset</code></strong> attribute lists several
+versions of the same image and how wide each file is. The <code>w</code>
+unit means “this file is this many pixels wide.”</p>
 <pre class="html"><code>&lt;img src=&quot;gym-800.jpg&quot;
      srcset=&quot;gym-400.jpg 400w,
              gym-800.jpg 800w,
@@ -239,26 +249,29 @@ pixels wide.”</p>
      sizes=&quot;(min-width: 900px) 50vw, 100vw&quot;
      alt=&quot;The gymnasium packed for the state qualifier&quot;
      width=&quot;1600&quot; height=&quot;1067&quot;&gt;</code></pre>
-<p><code>sizes</code> tells the browser how wide the image will
-<em>display</em>. Read this one as: “On screens 900px or wider, the
-image takes half the viewport width; otherwise it takes the full width.”
-The browser does the math, also considering the screen’s pixel density,
-and downloads only the best file. The plain <code>src</code> is the
-fallback for very old browsers.</p>
-<p>You have to create the different-sized files yourself, using an image
-editor or a free tool such as Squoosh.</p>
+<p>The <strong><code>sizes</code></strong> attribute tells the browser
+how wide the image will <em>show up</em>. Here: “On screens 900px or
+wider, the image is half the window width (<code>50vw</code>);
+otherwise, full width (<code>100vw</code>).” (<code>vw</code> means
+viewport width, the width of the browser window.)</p>
+<p>The browser does the math, also checking the screen’s sharpness
+(pixel density), and downloads only the best file. The plain
+<code>src</code> is a backup for very old browsers. You make the
+different-sized files yourself, with an image editor or a free tool such
+as Squoosh.</p>
 <h3 id="srcset-with-density-descriptors">srcset with density
 descriptors</h3>
-<p>For an image that’s always the same displayed size, like a logo, you
-can use <code>x</code> descriptors for high-density (“retina”)
-screens:</p>
+<p>For an image that always shows at the same size, like a logo, use
+<code>x</code> descriptors. <code>2x</code> is for high-density
+(“retina”) screens, which pack in twice as many pixels:</p>
 <pre class="html"><code>&lt;img src=&quot;logo.png&quot; srcset=&quot;logo.png 1x, logo@2x.png 2x&quot;
      alt=&quot;Owatonna Eats&quot; width=&quot;200&quot; height=&quot;60&quot;&gt;</code></pre>
 <h3 id="the-picture-element">The picture element</h3>
-<p><code>srcset</code> lets the browser <em>choose</em> between versions
-of the same image. Sometimes <em>you</em> want to control what’s shown,
-for example a different crop on phones, or a newer file format with a
-fallback. That’s what <code>&lt;picture&gt;</code> is for.</p>
+<p>With <code>srcset</code>, the browser <em>chooses</em> between
+versions of one image. Sometimes <em>you</em> want control, like a
+different crop on phones, or a newer file format with a backup. That’s
+what the <strong><code>&lt;picture&gt;</code></strong> element is
+for.</p>
 <pre class="html"><code>&lt;picture&gt;
   &lt;!-- Newer, smaller formats first --&gt;
   &lt;source type=&quot;image/avif&quot; srcset=&quot;field.avif&quot;&gt;
@@ -270,20 +283,21 @@ fallback. That’s what <code>&lt;picture&gt;</code> is for.</p>
        width=&quot;1600&quot; height=&quot;700&quot;&gt;
 &lt;/picture&gt;</code></pre>
 <p>The browser reads the <code>&lt;source&gt;</code> elements top to
-bottom and uses the first one that matches. The <code>&lt;img&gt;</code>
-at the end is required: it’s what actually displays, and it carries the
+bottom and uses the first one that works. The <code>&lt;img&gt;</code>
+at the end is required. It’s what actually shows, and it carries the
 <code>alt</code> text and your CSS styles.</p>
 <blockquote>
 <p><strong>Key idea:</strong> <code>srcset</code> + <code>sizes</code>
 let the browser download the smallest image that still looks sharp. Use
-<code>&lt;picture&gt;</code> when you need to control the format or the
+<code>&lt;picture&gt;</code> when you want to control the format or the
 crop yourself.</p>
 </blockquote>
 <h2 id="background-images-and-gradients">16.4 Background Images and
 Gradients</h2>
-<p>Some images are decoration, not content: a texture behind a heading,
-a banner photo with text on top. Those belong in CSS as
-<strong>background images</strong>.</p>
+<p>Some images are decoration, not content, like a texture behind a
+heading or a banner photo with words on top. Those belong in CSS as
+<strong>background images</strong>: images added with CSS behind an
+element’s content.</p>
 <h3 id="the-background-properties">The background properties</h3>
 <pre class="css"><code>.banner {
   background-image: url(&quot;bleachers.jpg&quot;);
@@ -327,7 +341,7 @@ a banner photo with text on top. Those belong in CSS as
 <td><code>background-repeat</code></td>
 <td><code>no-repeat</code>, <code>repeat</code>,
 <code>repeat-x</code></td>
-<td>Whether it tiles</td>
+<td>Whether it repeats like tiles</td>
 </tr>
 <tr class="odd">
 <td><code>background-attachment</code></td>
@@ -336,12 +350,12 @@ a banner photo with text on top. Those belong in CSS as
 </tr>
 </tbody>
 </table>
-<p>Note that <code>background-size: cover</code> works just like
+<p><code>background-size: cover</code> works just like
 <code>object-fit: cover</code>, but for backgrounds.</p>
 <h3 id="gradients">Gradients</h3>
 <p>A <strong>gradient</strong> is a smooth blend between colors, drawn
-by the browser. Because it’s generated by code, it downloads instantly
-and stays sharp at any size.</p>
+by the browser. Since it’s made by code, it loads instantly and stays
+sharp at any size.</p>
 <pre class="css"><code>.sky    { background-image: linear-gradient(to bottom, #87ceeb, #ffffff); }
 .angled { background-image: linear-gradient(135deg, #e63946 0%, #1d3557 100%); }
 .spot   { background-image: radial-gradient(circle, #ffe08a, #f4a261); }
@@ -349,11 +363,19 @@ and stays sharp at any size.</p>
   background-image: repeating-linear-gradient(
     45deg, #eee 0 10px, #ddd 10px 20px);
 }</code></pre>
+<p><code>linear-gradient</code> blends in a straight line,
+<code>radial-gradient</code> blends out from a center, and
+<code>repeating-linear-gradient</code> makes stripes.</p>
+<blockquote>
+<p><strong>Try it:</strong> In <code>.angled</code>, change
+<code>135deg</code> to <code>90deg</code>, then to <code>0deg</code>.
+Which way does the color blend now?</p>
+</blockquote>
 <h3 id="worked-example-readable-text-on-a-photo">Worked example:
 readable text on a photo</h3>
-<p>Text on a busy photo is often hard to read. Stack a semi-transparent
-gradient <em>on top of</em> the photo. You can list multiple backgrounds
-separated by commas; the first one is drawn on top.</p>
+<p>Words on a busy photo are hard to read. The fix: lay a see-through
+dark gradient <em>on top of</em> the photo. You can list several
+backgrounds with commas; the first one is drawn on top.</p>
 <pre class="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -386,33 +408,31 @@ separated by commas; the first one is drawn on top.</p>
   &lt;/section&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-<p>Always set a <code>background-color</code> as a backup. If the image
-is slow or missing, white text on a white page would be invisible.</p>
+<p>Always set a backup <code>background-color</code>. If the image is
+missing, white text on a white page would be invisible.</p>
 <h3 id="image-sprites-briefly">Image sprites (briefly)</h3>
-<p>An <strong>image sprite</strong> is one image file that holds many
-small icons side by side. Each element shows only its slice by shifting
-<code>background-position</code>. Sprites were popular when every file
-download was expensive, because one file beats twenty. Modern
-connections (HTTP/2) and SVG icons make sprites much less common, but
-you may see code like this in older sites:</p>
+<p>An <strong>image sprite</strong> is one image file holding many small
+icons side by side. Each element shows only its slice by moving
+<code>background-position</code>. They were popular when downloads were
+slow, since one file beats twenty. Faster connections (HTTP/2) and SVG
+icons make them rare now, but older sites still use code like this:</p>
 <pre class="css"><code>.icon { width: 32px; height: 32px; background-image: url(&quot;icons.png&quot;); }
 .icon-home   { background-position: 0 0; }
 .icon-search { background-position: -32px 0; }</code></pre>
-<p><strong>Accessibility check:</strong> Screen readers ignore CSS
+<p><strong>Accessibility check:</strong> Screen readers skip CSS
 background images completely. Never put important information (like the
-only copy of an event date) inside a background image. If it matters, it
-goes in the HTML as text or as an <code>&lt;img&gt;</code> with
-<code>alt</code>. Also check that text over images meets contrast
-guidelines; the dark gradient overlay above helps.</p>
+only copy of an event date) in one. If it matters, put it in the HTML as
+text or an <code>&lt;img&gt;</code> with <code>alt</code>. Also make
+sure text on images has enough contrast; the dark gradient layer
+helps.</p>
 <blockquote>
 <p><strong>Key idea:</strong> Content images go in HTML with
-<code>alt</code>. Decorative images go in CSS backgrounds. Gradients
-give you color and depth with zero downloads.</p>
+<code>alt</code> text. Decoration goes in CSS backgrounds. Gradients
+give you color and depth with nothing to download.</p>
 </blockquote>
 <h2 id="images-and-performance">16.5 Images and Performance</h2>
-<p>Images are usually the heaviest part of a web page. A page that takes
-too long to load loses visitors, burns mobile data, and drains
-batteries. Good image habits make a huge difference.</p>
+<p>Images are usually the heaviest part of a page. Slow pages lose
+visitors, eat data, and drain batteries.</p>
 <h3 id="choose-the-right-format">Choose the right format</h3>
 <table>
 <colgroup>
@@ -431,27 +451,28 @@ batteries. Good image habits make a huge difference.</p>
 <tr class="odd">
 <td>JPEG</td>
 <td>Photos</td>
-<td>Lossy compression; small files, no transparency</td>
+<td>Lossy compression; small files; no transparency (see-through
+parts)</td>
 </tr>
 <tr class="even">
 <td>PNG</td>
-<td>Screenshots, graphics needing sharp edges or transparency</td>
+<td>Screenshots, graphics with sharp edges or transparency</td>
 <td>Lossless; often large for photos</td>
 </tr>
 <tr class="odd">
 <td>WebP</td>
 <td>Photos and graphics</td>
-<td>Usually smaller than JPEG/PNG; supported by all modern browsers</td>
+<td>Usually smaller than JPEG/PNG; works in all modern browsers</td>
 </tr>
 <tr class="even">
 <td>AVIF</td>
 <td>Photos</td>
-<td>Often smallest of all; supported by current major browsers</td>
+<td>Often the smallest of all; works in current major browsers</td>
 </tr>
 <tr class="odd">
 <td>SVG</td>
-<td>Logos, icons, simple illustrations</td>
-<td>Vector code; sharp at any size, tiny files</td>
+<td>Logos, icons, simple drawings</td>
+<td>Drawing code; sharp at any size; tiny</td>
 </tr>
 <tr class="even">
 <td>GIF</td>
@@ -460,52 +481,51 @@ batteries. Good image habits make a huge difference.</p>
 </tr>
 </tbody>
 </table>
-<p>This connects to the <strong>Data</strong> big idea in AP CSP:
-<strong>lossy compression</strong> throws away details people are
-unlikely to notice to make files much smaller, while <strong>lossless
-compression</strong> shrinks files without losing any information.
-Photos usually tolerate lossy compression well; a logo with crisp text
-usually doesn’t.</p>
+<p>This connects to the <strong>Data</strong> big idea in AP CSP.
+<strong>Lossy compression</strong> shrinks files a lot by throwing away
+details people probably won’t notice. <strong>Lossless
+compression</strong> shrinks files without losing anything. Photos
+usually handle lossy compression fine; a logo with crisp text usually
+doesn’t.</p>
 <h3 id="resize-before-you-upload">Resize before you upload</h3>
-<p>A photo straight from a phone might be 4000 pixels wide. If it’s
-displayed at 800 pixels, about 96% of those pixels are wasted. Resize to
-roughly the largest size it will display (or twice that for sharp
-high-density screens), then compress.</p>
+<p>A photo from your phone might be 4000 pixels wide. If it shows at 800
+pixels, about 96% of those pixels are wasted. Resize it to about the
+largest size it will show (or twice that for high-density screens), then
+compress it.</p>
 <h3 id="lazy-loading">Lazy loading</h3>
-<p>By default, browsers download every image on the page right away,
-even ones far below the part you can see. <strong>Lazy loading</strong>
-waits to download an image until the user scrolls near it.</p>
+<p>Normally, a browser downloads every image right away, even ones far
+down the page. <strong>Lazy loading</strong> waits to download an image
+until the user scrolls close to it.</p>
 <pre class="html"><code>&lt;img src=&quot;yearbook-page-12.jpg&quot; alt=&quot;Club photos from the 2026 yearbook&quot;
      width=&quot;1200&quot; height=&quot;800&quot; loading=&quot;lazy&quot;&gt;</code></pre>
-<p>One attribute, no JavaScript. Don’t lazy-load the main image at the
-top of the page, though; the user sees that right away, so it should
-load immediately.</p>
+<p>It’s one attribute. Don’t lazy-load the main image at the top,
+though. People see it right away.</p>
 <h3 id="decoding-and-priority">Decoding and priority</h3>
-<p>Two more optional attributes help:</p>
+<p>Two more optional attributes can help:</p>
 <pre class="html"><code>&lt;img src=&quot;hero.jpg&quot; alt=&quot;...&quot; width=&quot;1600&quot; height=&quot;900&quot;
      fetchpriority=&quot;high&quot; decoding=&quot;async&quot;&gt;</code></pre>
-<p><code>fetchpriority="high"</code> hints that the image is important
-and should download early. <code>decoding="async"</code> lets the
-browser keep working on the page while it unpacks the image.</p>
+<p><code>fetchpriority="high"</code> says this image is important, so
+download it early. <code>decoding="async"</code> lets the browser keep
+building the page while it unpacks the image.</p>
 <h3 id="a-performance-checklist">A performance checklist</h3>
 <ol type="1">
 <li>Right format (photo = WebP/AVIF/JPEG, icon = SVG).</li>
-<li>Resized to display size, then compressed.</li>
-<li><code>width</code> and <code>height</code> attributes to prevent
-layout shift.</li>
+<li>Resized to the size it shows, then compressed.</li>
+<li><code>width</code> and <code>height</code> attributes to stop layout
+shift.</li>
 <li><code>srcset</code> for important large images.</li>
 <li><code>loading="lazy"</code> for images below the first screen.</li>
-<li>CSS gradients instead of image files when possible.</li>
+<li>CSS gradients instead of image files when you can.</li>
 </ol>
 <p><strong>Accessibility check:</strong> Faster pages are more
 accessible. People on old phones, rural connections, or prepaid data
-plans can’t always load a 20 MB page. Performance is part of making the
-web work for everyone, which is a big part of the <strong>Impact of
-Computing</strong> idea.</p>
+plans can’t always load a 20 MB page. Speed helps the web work for
+everyone, a big part of the <strong>Impact of Computing</strong>
+idea.</p>
 <blockquote>
 <p><strong>Key idea:</strong> The fastest image is the one you don’t
 send. Pick efficient formats, resize, compress, and lazy-load anything
-below the fold.</p>
+below the first screen (“below the fold”).</p>
 </blockquote>
 <h2 id="vocabulary">Vocabulary</h2>
 <table>
@@ -522,18 +542,18 @@ below the fold.</p>
 <tbody>
 <tr class="odd">
 <td>Aspect ratio</td>
-<td>The proportional relationship between an image’s width and height,
+<td>The shape of an image, given as its width compared to its height,
 such as 16:9.</td>
 </tr>
 <tr class="even">
 <td>Layout shift</td>
-<td>Content jumping on the page when an element without reserved space
+<td>Content jumping on a page when something without saved space
 finishes loading.</td>
 </tr>
 <tr class="odd">
 <td>Responsive image</td>
-<td>An image that adapts its displayed size, and ideally its file, to
-the screen.</td>
+<td>An image that changes its size, and ideally its file, to fit the
+screen.</td>
 </tr>
 <tr class="even">
 <td>object-fit</td>
@@ -542,52 +562,51 @@ box.</td>
 </tr>
 <tr class="odd">
 <td>object-position</td>
-<td>A CSS property that chooses which part of an image stays visible
-when it is cropped.</td>
+<td>A CSS property that picks which part of an image stays visible when
+it is cropped.</td>
 </tr>
 <tr class="even">
 <td>srcset</td>
-<td>An attribute listing multiple image files so the browser can pick
+<td>An attribute that lists several image files so the browser can pick
 the best one.</td>
 </tr>
 <tr class="odd">
 <td>sizes</td>
-<td>An attribute telling the browser how wide an image will display at
+<td>An attribute that tells the browser how wide an image will show at
 different screen widths.</td>
 </tr>
 <tr class="even">
 <td>picture element</td>
 <td>An HTML element that holds several <code>&lt;source&gt;</code>
-options plus a fallback <code>&lt;img&gt;</code>.</td>
+choices plus a backup <code>&lt;img&gt;</code>.</td>
 </tr>
 <tr class="odd">
 <td>Background image</td>
-<td>An image applied with CSS, used for decoration rather than
+<td>An image added with CSS, used for decoration instead of
 content.</td>
 </tr>
 <tr class="even">
 <td>Gradient</td>
-<td>A smooth transition between two or more colors, generated by
-CSS.</td>
+<td>A smooth blend between two or more colors, made by CSS.</td>
 </tr>
 <tr class="odd">
 <td>Image sprite</td>
-<td>A single image containing many small graphics, shown one at a time
-with <code>background-position</code>.</td>
+<td>One image file of many small graphics, shown one at a time with
+<code>background-position</code>.</td>
 </tr>
 <tr class="even">
 <td>Lazy loading</td>
-<td>Delaying an image’s download until the user scrolls near it.</td>
+<td>Waiting to download an image until the user scrolls near it.</td>
 </tr>
 <tr class="odd">
 <td>Lossy compression</td>
-<td>Shrinking a file by permanently removing some data, usually details
-people won’t notice.</td>
+<td>Making a file smaller by throwing away details people usually won’t
+notice.</td>
 </tr>
 <tr class="even">
 <td>Lossless compression</td>
-<td>Shrinking a file without losing any data, so the original can be
-perfectly rebuilt.</td>
+<td>Making a file smaller without losing any data, so the original can
+be rebuilt perfectly.</td>
 </tr>
 <tr class="odd">
 <td>SVG</td>
@@ -598,25 +617,25 @@ instructions that stays sharp at any size.</td>
 </table>
 <h2 id="check-your-understanding">Check Your Understanding</h2>
 <ol type="1">
-<li>Which CSS rule makes an image shrink to fit its container without
-stretching beyond its natural size?
+<li>Which CSS rule makes an image shrink to fit its container but never
+stretch past its real size?
 <ul>
 <li>A. <code>width: 100%;</code></li>
 <li>B. <code>max-width: 100%; height: auto;</code></li>
 <li>C. <code>height: 100%;</code></li>
 <li>D. <code>object-fit: fill;</code></li>
 </ul></li>
-<li>Why should you include <code>width</code> and <code>height</code>
+<li>Why should you put <code>width</code> and <code>height</code>
 attributes on <code>&lt;img&gt;</code> tags?
 <ul>
 <li>A. They lock the image to that exact size no matter what CSS
 says</li>
 <li>B. They replace the need for alt text</li>
-<li>C. They let the browser reserve space and prevent layout shift</li>
+<li>C. They let the browser save space and stop layout shift</li>
 <li>D. They make the image download faster</li>
 </ul></li>
-<li>You need a row of team photos to be identical squares without
-distorting faces. Which property helps most?
+<li>You want a row of team photos to be matching squares without
+squishing faces. Which property helps most?
 <ul>
 <li>A. <code>object-fit: cover</code></li>
 <li>B. <code>background-repeat: no-repeat</code></li>
@@ -639,7 +658,8 @@ required and holds the alt text?
 <li>C. <code>&lt;img&gt;</code></li>
 <li>D. <code>&lt;figcaption&gt;</code></li>
 </ul></li>
-<li>A decorative paper texture behind a heading is best added with:
+<li>What is the best way to add a decorative paper texture behind a
+heading?
 <ul>
 <li>A. An <code>&lt;img&gt;</code> with detailed alt text</li>
 <li>B. A CSS <code>background-image</code></li>
@@ -658,62 +678,59 @@ sharp at every size?
 <ul>
 <li>A. A photo halfway down a long article</li>
 <li>B. Gallery images at the bottom of the page</li>
-<li>C. The large banner image visible as soon as the page opens</li>
+<li>C. The large banner image you see as soon as the page opens</li>
 <li>D. Thumbnails in the footer</li>
 </ul></li>
 </ol>
 <h2 id="practice-problems">Practice Problems</h2>
 <ol type="1">
-<li><p><strong>Fit test.</strong> Make a page with four boxes, each
-200px by 200px, and put the same wide landscape photo in each. Apply
-<code>object-fit</code> values <code>fill</code>, <code>contain</code>,
-<code>cover</code>, and <code>none</code>. Caption each one with its
-value and a one-sentence description of what happened.</p></li>
+<li><p><strong>Fit test.</strong> Make four 200px by 200px boxes, each
+holding the same wide landscape photo. Give them <code>object-fit</code>
+values <code>fill</code>, <code>contain</code>, <code>cover</code>, and
+<code>none</code>. Label each with its value and one sentence about what
+happened.</p></li>
 <li><p><strong>Club roster.</strong> Build a responsive grid of at least
-six club members (photos from a free stock site or your own drawings).
-Make every photo a circle using <code>aspect-ratio</code>,
-<code>object-fit</code>, and <code>border-radius</code>. Write
-meaningful alt text for each.</p></li>
-<li><p><strong>Hero banner.</strong> Create a hero section for a
-fictional school event with a background photo, a dark gradient overlay,
-a fallback <code>background-color</code>, and a heading. Check that the
-heading stays readable when you resize the window from 320px to
-1400px.</p></li>
+six club members (free stock photos or your own drawings). Turn every
+photo into a circle with <code>aspect-ratio</code>,
+<code>object-fit</code>, and <code>border-radius</code>. Write useful
+alt text for each one.</p></li>
+<li><p><strong>Hero banner.</strong> Make a big banner (a “hero”) for a
+made-up school event with a background photo, a dark gradient layer, a
+backup <code>background-color</code>, and a heading. Is the heading
+readable as you resize the window from 320px to 1400px?</p></li>
 <li><p><strong>Gradient art.</strong> Using only CSS gradients (no image
-files), design a sunset scene in a 400px by 300px box: a sky with a
-linear gradient, a sun with a radial gradient, and striped ground with a
-repeating gradient.</p></li>
-<li><p><strong>Diet plan for a page.</strong> Take a photo from your
-phone. Record its file size and pixel dimensions. Create three resized,
-compressed versions (400, 800, 1600 pixels wide) in WebP or JPEG, record
-their sizes in a table, and use them in an <code>&lt;img&gt;</code> with
+files), make a sunset in a 400px by 300px box: a linear-gradient sky, a
+radial-gradient sun, and striped ground with a repeating
+gradient.</p></li>
+<li><p><strong>Put a page on a diet.</strong> Take a phone photo and
+record its file size and pixel size. Make three resized, compressed
+versions (400, 800, and 1600 pixels wide) in WebP or JPEG, and record
+their sizes in a table. Use them in an <code>&lt;img&gt;</code> with
 <code>srcset</code> and <code>sizes</code>. In your browser’s Network
 tab, see which file downloads at different window widths.</p></li>
-<li><p><strong>Format swap.</strong> Wrap one image in a
-<code>&lt;picture&gt;</code> element offering AVIF, then WebP, then a
-JPEG fallback. Explain in an HTML comment why the order of the
-<code>&lt;source&gt;</code> elements matters.</p></li>
+<li><p><strong>Format swap.</strong> Wrap an image in a
+<code>&lt;picture&gt;</code> offering AVIF, then WebP, then a JPEG
+backup. In an HTML comment, explain why the <code>&lt;source&gt;</code>
+order matters.</p></li>
 </ol>
 <h2 id="answer-key">Answer Key</h2>
 <ol type="1">
 <li><strong>B</strong> — <code>max-width: 100%</code> allows shrinking
-but not stretching, and <code>height: auto</code> keeps
-proportions.</li>
-<li><strong>C</strong> — The attributes give the aspect ratio up front
-so the browser reserves space; CSS still controls the displayed
-size.</li>
+but not stretching; <code>height: auto</code> keeps the shape.</li>
+<li><strong>C</strong> — The attributes give the shape early so the
+browser saves space; CSS still controls the size you see.</li>
 <li><strong>A</strong> — <code>object-fit: cover</code> fills the box
-and crops the extra instead of squishing the image.</li>
-<li><strong>B</strong> — The <code>w</code> descriptor states the actual
-pixel width of that file so the browser can choose.</li>
-<li><strong>C</strong> — The <code>&lt;img&gt;</code> fallback is
-required; it displays the chosen source and carries the alt text.</li>
+and trims the extra instead of squishing the image.</li>
+<li><strong>B</strong> — The <code>w</code> number is the real pixel
+width of that file, so the browser can choose.</li>
+<li><strong>C</strong> — The <code>&lt;img&gt;</code> backup is
+required; it shows the chosen source and carries the alt text.</li>
 <li><strong>B</strong> — Decoration belongs in CSS, where screen readers
 will skip it.</li>
-<li><strong>C</strong> — SVG is vector-based, so it stays sharp at any
-size and is usually tiny.</li>
-<li><strong>C</strong> — The top banner is seen immediately;
-lazy-loading it would only delay it.</li>
+<li><strong>C</strong> — SVG is made of drawing instructions, so it
+stays sharp at any size and is usually tiny.</li>
+<li><strong>C</strong> — The top banner is seen right away; lazy-loading
+it only delays it.</li>
 </ol>
 <div class="pager"><a href="web-ch15.html">&larr; Previous chapter</a><a href="web-textbook.html">Contents</a><a href="web-ch17.html">Next chapter &rarr;</a></div></section>
 </main>
