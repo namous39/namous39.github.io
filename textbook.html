@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computing Principles textbook | Mr. Kong'a Computer Science</title>
@@ -23,21 +24,39 @@
     <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
   </div>
 </header>
-<main>
-
-<section class="hero" style="--accent:#2a9d8f"><div class="wrap">
-<p class="tag">AP Computer Science Principles &middot; Open textbook</p>
-<h1>Computing Principles</h1>
-<p class="intro">An open textbook for AP CSP written for Owatonna High School. Thirteen chapters cover data, hardware, operating systems, networks, algorithms, Python programming, software development, data abstraction, databases, artificial intelligence, the impact of computing, and the limits of computation. Every chapter has learning objectives, worked examples, vocabulary, AP-style practice questions, and an answer key.</p>
-<p><a class="btn" href="computing-principles.pdf" download>Download the full PDF</a> <a class="btn btn-alt" href="csp-lab.html">Practice in the Python Lab</a></p>
-</div></section>
-<section class="wrap prose" style="--accent:#2a9d8f"><h2>Contents</h2><ol class="book-toc" start="0"><li><a href="book-ch00.html">Chapter 0: Introduction to Computing</a> <span class="tag">CRD, DAT, AAP, CSN, IOC</span></li><li><a href="book-ch01.html">Chapter 1: Data Storage</a> <span class="tag">DAT, AAP, IOC</span></li><li><a href="book-ch02.html">Chapter 2: Data Manipulation</a> <span class="tag">CSN, AAP, DAT</span></li><li><a href="book-ch03.html">Chapter 3: Operating Systems and Parallel Computing</a> <span class="tag">CSN, AAP, IOC</span></li><li><a href="book-ch04.html">Chapter 4: Networking and the Internet</a> <span class="tag">CSN, IOC, DAT</span></li><li><a href="book-ch05.html">Chapter 5: Algorithms</a> <span class="tag">AAP, CRD</span></li><li><a href="book-ch06.html">Chapter 6: Programming with Python</a> <span class="tag">AAP, DAT, CRD</span></li><li><a href="book-ch07.html">Chapter 7: Software Engineering and Creative Development</a> <span class="tag">CRD, AAP, IOC</span></li><li><a href="book-ch08.html">Chapter 8: Data Abstractions</a> <span class="tag">AAP, CRD, DAT</span></li><li><a href="book-ch09.html">Chapter 9: Data, Databases, and Information</a> <span class="tag">DAT, IOC, AAP</span></li><li><a href="book-ch10.html">Chapter 10: Artificial Intelligence</a> <span class="tag">IOC, DAT, AAP</span></li><li><a href="book-ch11.html">Chapter 11: The Impact of Computing</a> <span class="tag">IOC, CSN, CRD</span></li><li><a href="book-ch12.html">Chapter 12: Theory of Computation</a> <span class="tag">AAP, CSN</span></li></ol>
-<p class="note">Big Idea codes: CRD Creative Development, DAT Data, AAP Algorithms and Programming, CSN Computer Systems and Networks, IOC Impact of Computing.</p></section>
-
-</main>
-<footer class="site"><div class="wrap">
-  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
-  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
-</div></footer>
+<main id="nk-lock"><section class="hero"><div class="wrap" style="max-width:520px">
+  <p class="tag">AP Computer Science Principles</p>
+  <h1>Enter your class access code</h1>
+  <p>This course page is for students in AP Computer Science Principles. Your access code is on the first-day handout or from Mr. Kong'a.</p>
+  <form id="nk-form" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+    <input id="nk-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code"
+      style="flex:1;min-width:200px;padding:.7rem .9rem;font-size:1.1rem;border:2px solid var(--accent);border-radius:8px;text-transform:uppercase">
+    <button type="submit" style="padding:.7rem 1.2rem;font-size:1.05rem;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer">Unlock</button>
+  </form>
+  <p id="nk-msg" role="alert" style="min-height:1.5em;color:#b42318;margin-top:.6rem"></p>
+</div></section></main>
+<div id="nk-out"></div>
+<script>
+(function(){
+  var D={s:"ZSiU9u6nqRGSzr1LMnroTA==",i:"3HxhBlCDHN+r0TlA",c:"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"}, K="nk-code-ap-csp", N=150000;
+  function u(b){return Uint8Array.from(atob(b),function(x){return x.charCodeAt(0)})}
+  function norm(v){return (v||"").toUpperCase().replace(/\s+/g,"")}
+  async function open(code){
+    var e=new TextEncoder(), base=await crypto.subtle.importKey("raw",e.encode(code),"PBKDF2",false,["deriveKey"]);
+    var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:N,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.i)},k,u(D.c));
+    var out=document.getElementById("nk-out"); out.outerHTML=new TextDecoder().decode(pt);
+    document.getElementById("nk-lock").remove();
+    document.querySelectorAll("script[data-nk]").forEach(function(o){var n=document.createElement("script");
+      for(var a of o.attributes) if(a.name!=="data-nk") n.setAttribute(a.name,a.value); n.text=o.text; o.replaceWith(n);});
+    if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
+  }
+  var saved=localStorage.getItem(K); if(saved) open(saved).catch(function(){localStorage.removeItem(K)});
+  document.getElementById("nk-form").addEventListener("submit",function(ev){ev.preventDefault();
+    var c=norm(document.getElementById("nk-code").value), m=document.getElementById("nk-msg"); m.textContent="Checking...";
+    open(c).then(function(){localStorage.setItem(K,c)}).catch(function(){m.textContent="That code didn't work. Check it and try again."});
+  });
+})();
+</script>
 </body>
 </html>
