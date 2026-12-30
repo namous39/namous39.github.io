@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building for the Web textbook | Mr. Kong'a Computer Science</title>
@@ -23,21 +24,39 @@
     <nav><a href="index.html" class="">Home</a><a href="python.html" class="">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
   </div>
 </header>
-<main>
-
-<section class="hero" style="--accent:#e34f26"><div class="wrap">
-<p class="tag">Web Design &middot; Open textbook</p>
-<h1>Building for the Web</h1>
-<p class="intro">An open textbook for Web Design written for Owatonna High School. Twenty chapters run from how the web works through HTML structure, CSS styling, layout, design, and publishing, all in modern HTML5 and CSS. Every chapter has learning objectives, runnable code examples, accessibility checks, vocabulary, practice questions, and an answer key.</p>
-<p><a class="btn" href="building-for-the-web.pdf" download>Download the full PDF</a></p>
-</div></section>
-<section class="wrap prose" style="--accent:#e34f26"><h2>Contents</h2><ol class="book-toc" start="0"><li><a href="web-ch00.html">Chapter 0: How the Web Works</a> <span class="tag">CSN, CRD, IOC, DAT</span></li><li><a href="web-ch01.html">Chapter 1: Structure</a> <span class="tag">CRD, CSN, DAT</span></li><li><a href="web-ch02.html">Chapter 2: Text</a> <span class="tag">CRD, DAT, IOC</span></li><li><a href="web-ch03.html">Chapter 3: Lists</a> <span class="tag">DAT, AAP, CRD</span></li><li><a href="web-ch04.html">Chapter 4: Links</a> <span class="tag">CSN, CRD, IOC</span></li><li><a href="web-ch05.html">Chapter 5: Images</a> <span class="tag">CRD, DAT, CSN, IOC</span></li><li><a href="web-ch06.html">Chapter 6: Tables</a> <span class="tag">DAT, CRD, AAP, IOC</span></li><li><a href="web-ch07.html">Chapter 7: Forms</a> <span class="tag">DAT, CSN, AAP, IOC</span></li><li><a href="web-ch08.html">Chapter 8: Extra Markup</a> <span class="tag">CRD, CSN, DAT, IOC</span></li><li><a href="web-ch09.html">Chapter 9: Video and Audio</a> <span class="tag">CSN, DAT, CRD, IOC</span></li><li><a href="web-ch10.html">Chapter 10: Introducing CSS</a> <span class="tag">CRD, AAP, CSN</span></li><li><a href="web-ch11.html">Chapter 11: Color</a> <span class="tag">CRD, DAT, IOC</span></li><li><a href="web-ch12.html">Chapter 12: Styling Text</a> <span class="tag">CRD, CSN, IOC</span></li><li><a href="web-ch13.html">Chapter 13: Boxes</a> <span class="tag">CRD, AAP, IOC</span></li><li><a href="web-ch14.html">Chapter 14: Styling Lists, Tables, and Forms</a> <span class="tag">CRD, DAT, IOC</span></li><li><a href="web-ch15.html">Chapter 15: Layout</a> <span class="tag">CRD, AAP, IOC</span></li><li><a href="web-ch16.html">Chapter 16: Styling Images</a> <span class="tag">CRD, DAT, CSN, IOC</span></li><li><a href="web-ch17.html">Chapter 17: HTML5 Semantic Layout</a> <span class="tag">CRD, AAP, IOC</span></li><li><a href="web-ch18.html">Chapter 18: Process and Design</a> <span class="tag">CRD, DAT, IOC</span></li><li><a href="web-ch19.html">Chapter 19: Publishing and Practical Information</a> <span class="tag">CSN, CRD, DAT, IOC</span></li></ol>
-<p class="note">Big Idea codes: CRD Creative Development, DAT Data, AAP Algorithms and Programming, CSN Computer Systems and Networks, IOC Impact of Computing.</p></section>
-
-</main>
-<footer class="site"><div class="wrap">
-  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
-  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
-</div></footer>
+<main id="nk-lock"><section class="hero"><div class="wrap" style="max-width:520px">
+  <p class="tag">Web Design</p>
+  <h1>Enter your class access code</h1>
+  <p>This course page is for students in Web Design. Your access code is on the first-day handout or from Mr. Kong'a.</p>
+  <form id="nk-form" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+    <input id="nk-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code"
+      style="flex:1;min-width:200px;padding:.7rem .9rem;font-size:1.1rem;border:2px solid var(--accent);border-radius:8px;text-transform:uppercase">
+    <button type="submit" style="padding:.7rem 1.2rem;font-size:1.05rem;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer">Unlock</button>
+  </form>
+  <p id="nk-msg" role="alert" style="min-height:1.5em;color:#b42318;margin-top:.6rem"></p>
+</div></section></main>
+<div id="nk-out"></div>
+<script>
+(function(){
+  var D={s:"W1wMdlZdd/u5QISK6hVPtQ==",i:"Wh2sRqjk2YsvyMY3",c:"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"}, K="nk-code-web", N=150000;
+  function u(b){return Uint8Array.from(atob(b),function(x){return x.charCodeAt(0)})}
+  function norm(v){return (v||"").toUpperCase().replace(/\s+/g,"")}
+  async function open(code){
+    var e=new TextEncoder(), base=await crypto.subtle.importKey("raw",e.encode(code),"PBKDF2",false,["deriveKey"]);
+    var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:N,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.i)},k,u(D.c));
+    var out=document.getElementById("nk-out"); out.outerHTML=new TextDecoder().decode(pt);
+    document.getElementById("nk-lock").remove();
+    document.querySelectorAll("script[data-nk]").forEach(function(o){var n=document.createElement("script");
+      for(var a of o.attributes) if(a.name!=="data-nk") n.setAttribute(a.name,a.value); n.text=o.text; o.replaceWith(n);});
+    if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
+  }
+  var saved=localStorage.getItem(K); if(saved) open(saved).catch(function(){localStorage.removeItem(K)});
+  document.getElementById("nk-form").addEventListener("submit",function(ev){ev.preventDefault();
+    var c=norm(document.getElementById("nk-code").value), m=document.getElementById("nk-msg"); m.textContent="Checking...";
+    open(c).then(function(){localStorage.setItem(K,c)}).catch(function(){m.textContent="That code didn't work. Check it and try again."});
+  });
+})();
+</script>
 </body>
 </html>

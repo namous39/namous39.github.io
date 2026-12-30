@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundamentals of Programming in Python | Mr. Kong'a Computer Science</title>
@@ -23,319 +24,39 @@
     <nav><a href="index.html" class="">Home</a><a href="python.html" class="active">Python</a><a href="ap-csp.html" class="">AP CSP</a><a href="ap-csa.html" class="">AP CSA</a><a href="ap-cybersecurity.html" class="">AP Cyber</a><a href="web-design.html" class="">Web Design</a></nav>
   </div>
 </header>
-<main>
-
-<section class="hero"><div class="wrap">
-  <p class="tag">Python &middot; Grades 9&ndash;12</p>
-  <h1>Fundamentals of Programming in Python</h1>
-  <div class="meta"><div><span>Language</span><strong>Python 3</strong></div><div><span>Prerequisite</span><strong>None</strong></div><div><span>Framework</span><strong>AP CSP</strong></div><div><span>Length</span><strong>Full year</strong></div></div>
-  <nav class="toc"><a href="#syllabus">Syllabus</a><a href="#standards">Standards</a><a href="#schedule">Schedule</a><a href="#assignments">Assignments</a><a href="#resources">Resources</a><a href="#play">Play</a></nav>
-</div></section>
-<div class="wrap stack">
-<section id="syllabus" class="card"><h2>Syllabus</h2>
-<p>An introduction to programming for students with no experience required. We learn to think like programmers: breaking problems into steps, writing clear Python, testing it, and building projects that matter to us.</p>
-<h3>Course units</h3>
-<details class="unit" open><summary><span class="un">Unit 1</span> Getting started<em>CRD, AAP</em></summary><ul><li>What is a program? Input, processing, output</li><li>print(), comments, and running code</li><li>Variables, data types, and expressions</li><li>Debugging: reading error messages</li></ul></details><details class="unit"><summary><span class="un">Unit 2</span> Making decisions<em>AAP</em></summary><ul><li>Booleans and comparison operators</li><li>if, elif, else</li><li>Logical operators: and, or, not</li><li>Testing with edge cases</li></ul></details><details class="unit"><summary><span class="un">Unit 3</span> Loops<em>AAP</em></summary><ul><li>while loops and counters</li><li>for loops and range()</li><li>Nested loops</li><li>Tracing code by hand</li></ul></details><details class="unit"><summary><span class="un">Unit 4</span> Functions and abstraction<em>AAP, CRD</em></summary><ul><li>Defining functions, parameters, return values</li><li>Scope</li><li>Using modules: random, math</li><li>Building programs from small pieces</li></ul></details><details class="unit"><summary><span class="un">Unit 5</span> Lists and strings<em>AAP, DAT</em></summary><ul><li>String methods and slicing</li><li>Lists: create, index, traverse</li><li>Searching and simple algorithms</li><li>Algorithm efficiency</li></ul></details><details class="unit"><summary><span class="un">Unit 6</span> Data<em>DAT</em></summary><ul><li>Binary and how computers store data</li><li>Dictionaries</li><li>Working with data sets</li><li>Finding patterns in data</li></ul></details><details class="unit"><summary><span class="un">Unit 7</span> File input and output<em>DAT, AAP</em></summary><ul><li>Opening files with open() and the with statement</li><li>Reading files: read(), readline(), and looping over lines</li><li>Writing and appending to files</li><li>File paths and folders</li><li>Reading and writing CSV files with the csv module</li><li>Handling missing files with try and except</li></ul></details><details class="unit"><summary><span class="un">Unit 8</span> Computing in the world<em>CSN, IOC</em></summary><ul><li>How the internet works</li><li>Privacy, security, and safe computing</li><li>Bias and ethics in software</li><li>The digital divide</li></ul></details><details class="unit"><summary><span class="un">Unit 9</span> Capstone project<em>CRD</em></summary><ul><li>Plan, build, test, and present an original program</li><li>Written reflection on design choices</li></ul></details>
-<h3>Grading</h3>
-<div class="tbl"><table><thead><tr><th>Category</th><th>Weight</th></tr></thead><tbody><tr><td>Labs &amp; programming projects</td><td>40%</td></tr><tr><td>Tests &amp; quizzes</td><td>35%</td></tr><tr><td>Classwork &amp; practice</td><td>15%</td></tr><tr><td>Participation &amp; reflection</td><td>10%</td></tr></tbody></table></div>
-<h3>Expectations</h3>
-<ul><li>Come ready to code: charged device, notebook, and your login.</li><li>Try it, test it, then ask. Bring the error message and what you've tried.</li><li>Your code is your own. Discuss ideas freely, but never copy or share solutions; AI tools only when an assignment says so, and you cite them.</li><li>Late work loses 10% per school day, up to 3 days. Talk to me before a deadline if something comes up.</li><li>Back up your work and save often.</li></ul>
-</section>
-<section id="standards" class="card"><h2>College Board standards</h2><div class="textbook"><h3>Course textbook</h3><p><strong>Think Python</strong>, 3rd edition, by Allen B. Downey (O'Reilly, 2024). Free to read online under a Creative Commons license, with every chapter runnable in Google Colab. Print ISBN-13: 978-1-098-15543-8.</p><div class="tbl"><table><thead><tr><th>Unit</th><th>Textbook readings</th></tr></thead><tbody><tr><td>1. Getting started</td><td>Ch. 1 Programming as a Way of Thinking, Ch. 2 Variables and Statements</td></tr><tr><td>2. Making decisions</td><td>Ch. 5 Conditionals and Recursion</td></tr><tr><td>3. Loops</td><td>Ch. 7 Iteration and Search</td></tr><tr><td>4. Functions and abstraction</td><td>Ch. 3 Functions, Ch. 4 Functions and Interfaces, Ch. 6 Return Values</td></tr><tr><td>5. Lists and strings</td><td>Ch. 8 Strings and Regular Expressions, Ch. 9 Lists</td></tr><tr><td>6. Data</td><td>Ch. 10 Dictionaries, Ch. 11 Tuples</td></tr><tr><td>7. File input and output</td><td>Ch. 13 Files and Databases</td></tr><tr><td>9. Capstone</td><td>Ch. 12 Text Analysis and Generation (project ideas)</td></tr></tbody></table></div></div>
-<p>This course is aligned to the College Board <strong>AP&reg; Computer Science Principles</strong> course framework, which builds the foundation students carry into AP CSA and beyond.</p>
-<h3>Big Ideas</h3>
-<div class="tbl"><table><thead><tr><th>Code</th><th>Big Idea</th><th>How we use it</th></tr></thead><tbody><tr><td>CRD</td><td>Creative Development</td><td>Iterative design, pair programming, testing and debugging</td></tr><tr><td>DAT</td><td>Data</td><td>Binary, data representation, working with data sets</td></tr><tr><td>AAP</td><td>Algorithms and Programming</td><td>Variables, conditionals, loops, lists, procedures</td></tr><tr><td>CSN</td><td>Computer Systems and Networks</td><td>How computers and the internet run our programs</td></tr><tr><td>IOC</td><td>Impact of Computing</td><td>Bias, privacy, safe computing, and ethics</td></tr></tbody></table></div>
-<h3>Computational Thinking Practices</h3>
-<div class="tbl"><table><thead><tr><th>#</th><th>Practice</th></tr></thead><tbody><tr><td>1</td><td>Computational Solution Design</td></tr><tr><td>2</td><td>Algorithms and Program Development</td></tr><tr><td>3</td><td>Abstraction in Program Development</td></tr><tr><td>4</td><td>Code Analysis</td></tr><tr><td>5</td><td>Computing Innovations</td></tr><tr><td>6</td><td>Responsible Computing</td></tr></tbody></table></div></section>
-<section id="schedule" class="card"><h2>Pacing schedule</h2><div class="tbl"><table><thead><tr><th>Weeks</th><th>Unit</th><th>Focus</th><th>Assessment</th></tr></thead><tbody><tr><td>1&ndash;4</td><td>Unit 1</td><td>Getting started</td><td>Quiz</td></tr><tr><td>5&ndash;8</td><td>Unit 2</td><td>Making decisions</td><td>Lab + test</td></tr><tr><td>9&ndash;12</td><td>Unit 3</td><td>Loops</td><td>Lab + test</td></tr><tr><td>13&ndash;16</td><td>Unit 4</td><td>Functions</td><td>Project 1</td></tr><tr><td>17&ndash;20</td><td>Unit 5</td><td>Lists and strings</td><td>Lab + test</td></tr><tr><td>21&ndash;24</td><td>Unit 6</td><td>Data</td><td>Data project</td></tr><tr><td>25&ndash;28</td><td>Unit 7</td><td>File input and output</td><td>Lab + test</td></tr><tr><td>29&ndash;31</td><td>Unit 8</td><td>Computing in the world</td><td>Research brief</td></tr><tr><td>32&ndash;36</td><td>Unit 9</td><td>Capstone</td><td>Presentation</td></tr></tbody></table></div></section>
-<section id="assignments" class="card"><h2>Assignments</h2><div class="tbl"><table><thead><tr><th>Assignment</th><th>Unit</th><th>Type</th><th>Due</th></tr></thead><tbody><tr><td>Hello, World! and Mad Libs</td><td>1</td><td>Lab</td><td>TBA</td></tr><tr><td>Choose Your Own Adventure</td><td>2</td><td>Lab</td><td>TBA</td></tr><tr><td>Number Guessing Game</td><td>3</td><td>Lab</td><td>TBA</td></tr><tr><td>Function Toolkit</td><td>4</td><td>Project</td><td>TBA</td></tr><tr><td>Word Games with Strings</td><td>5</td><td>Lab</td><td>TBA</td></tr><tr><td>Data Detective</td><td>6</td><td>Project</td><td>TBA</td></tr><tr><td>Journal Keeper: save and load notes</td><td>7</td><td>Lab</td><td>TBA</td></tr><tr><td>Gradebook from a CSV File</td><td>7</td><td>Project</td><td>TBA</td></tr><tr><td>Capstone Program</td><td>9</td><td>Project</td><td>TBA</td></tr></tbody></table></div><p class="note">Due dates are posted in class and updated here each unit.</p></section>
-<section id="resources" class="card"><h2>Resources</h2><div class="res"><a class="rcard" href="https://allendowney.github.io/ThinkPython/" target="_blank" rel="noopener"><strong>Textbook: Think Python, 3rd ed.</strong><span>Free online, by Allen B. Downey</span></a><a class="rcard" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener"><strong>Python Documentation</strong><span>Official tutorial and reference</span></a><a class="rcard" href="https://apstudents.collegeboard.org/courses/ap-computer-science-principles" target="_blank" rel="noopener"><strong>AP CSP at College Board</strong><span>Course framework and student resources</span></a><a class="rcard" href="https://pythontutor.com/" target="_blank" rel="noopener"><strong>Python Tutor</strong><span>Visualize your code step by step</span></a><a class="rcard" href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener"><strong>Reading and Writing Files</strong><span>Python tutorial on file input and output</span></a><a class="rcard" href="https://replit.com/" target="_blank" rel="noopener"><strong>Replit</strong><span>Write and run Python in your browser</span></a></div></section>
-<section id="play" class="card"><h2>Play</h2>
-<p>Two word games written in Python, the kind of program you&#39;ll build in Units 2 to 4. Press <strong>Play</strong> on either one, then type your guesses.</p>
-<h3>The Talking Eye</h3>
-<p>A story-driven word game. Read the story, then guess the secret word one lower-case letter at a time. A wrong letter costs one of your 10 trials. Find the whole word to open the treasure chest.</p>
-<div class="game" data-src="treasure-game.py">
-  <div class="lab-bar lab-bar-dark"><strong>The Talking Eye</strong><span class="lab-spacer"></span><span class="game-status lab-status">Press Play</span>
-    <button class="game-play lab-btn lab-go">&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
-  <div class="lab-termwrap game-wrap">
-    <pre class="game-term lab-term" aria-live="polite"></pre>
-    <div class="lab-inputline"><span class="game-prompt" style="visibility:hidden">&gt;</span><input class="game-line" disabled spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer"></div>
-  </div>
-</div>
-<details class="unit game-src"><summary>See the Python code</summary><pre>import random
-
-secret_words = [&quot;peculiar&quot;, &quot;cacophony&quot;, &quot;rebuttal&quot;, &quot;betrayal&quot;, &quot;misanthropy&quot;, &quot;detest&quot;, &quot;linger&quot;, &quot;starvation&quot;,
-                &quot;paranoid&quot;, &quot;pleasant&quot;, &quot;eerie&quot;, &quot;anxious&quot;, &quot;belittle&quot;, &quot;fantasy&quot;, &quot;illusion&quot;, &quot;mirage&quot;, &quot;catastrophe&quot;,
-                &quot;hospitable&quot;, &quot;lurk&quot;, &quot;refute&quot;, &quot;dire&quot;, &quot;cryptic&quot;, &quot;benevolent&quot;, &quot;transform&quot;, &quot;morbid&quot;, &quot;perplexing&quot;,
-                &quot;paradox&quot;, &quot;moral&quot;, &quot;humanity&quot;, &quot;peak&quot;, &quot;terrified&quot;, &quot;submerged&quot;, &quot;endure&quot;, &quot;vast&quot;, &quot;diabolical&quot;,
-                &quot;vivid&quot;, &quot;plain&quot;, &quot;aspiring&quot;, &quot;secret&quot;, &quot;ironic&quot;, &quot;resistant&quot;, &quot;indulge&quot;, &quot;engulf&quot;, &quot;organize&quot;,
-                &quot;organism&quot;, &quot;rhetoric&quot;, &quot;clinical&quot;, &quot;somber&quot;, &quot;pitiful&quot;, &quot;absolute&quot;, &quot;manifest&quot;, &quot;parasite&quot;, &quot;dispose&quot;,
-                &quot;ombre&quot;, &quot;predict&quot;, &quot;silhouette&quot;, &quot;molecule&quot;, &quot;atom&quot;, &quot;erratic&quot;, &quot;sulk&quot;, &quot;myth&quot;, &quot;formula&quot;, &quot;inherent&quot;,
-                &quot;loop&quot;, &quot;revolt&quot;, &quot;excite&quot;, &quot;heroic&quot;, &quot;abstract&quot;, &quot;mechanic&quot;]
-secret_word = random.choice(secret_words)
-
-treasure_items = [&quot;Diamonds&quot;, &quot;Golden coins&quot;, &quot;Dinosaur fossil&quot;, &quot;Pirate gear&quot;, &quot;Scuba gear&quot;, &quot;Fishermen gear&quot;,
-                  &quot;Harpoon&quot;, &quot;Shark teeth&quot;, &quot;Pearls&quot;, &quot;Scrapped metal&quot;, &quot;Knights armor&quot;, &quot;Weapons&quot;, &quot;Spear&quot;, &quot;Ruby&quot;,
-                  &quot;Emerald&quot;, &quot;Dagger&quot;, &quot;Magical orb&quot;]
-treasure = random.choice(treasure_items)
-
-print(&quot;Story: \nYou come across an ancient door… \nA nervous, fidgeting eye lures you in, looking around, and welcoming you. \n&#x27;Hello,&#x27; it greets, &#x27;Why are you here human?&#x27; it asks, blinking. You freeze, not knowing how to respond.\n…\nEventually, it continues, &#x27;Do you seek my treasure? If so, you must guess my word.\nOne individual letter at a time–ten trials–one random word. \nYou decide; Why not?--and go ahead, guessing the word…&quot;)
-
-number_of_tries = 10
-
-
-def show_word(guessed):
-    # Shows every guessed letter in its place and a dash for the rest
-    shown = &quot;&quot;
-    for ch in secret_word:
-        if ch in guessed:
-            shown = shown + ch
-        else:
-            shown = shown + &quot;-&quot;
-    return shown
-
-
-def get_guess():
-    global number_of_tries
-    guessed = []                      # every letter the player has tried
-    print(&quot;\n&quot; + show_word(guessed) + &quot;  (&quot; + str(len(secret_word)) + &quot; letters)&quot;)
-
-    while number_of_tries &gt; 0:
-        letter = input(&quot;\nPlease enter a letter: &quot;)
-
-        if len(letter) != 1:
-            print(&quot;\nPlease enter ONLY ONE letter.&quot;)
-            continue
-        if not letter.isalpha() or not letter.islower():
-            print(&quot;\nIt must be a lower-case letter!&quot;)
-            continue
-        if letter in guessed:
-            print(&quot;\nYou already tried &#x27;&quot; + letter + &quot;&#x27;. Pick another one.&quot;)
-            continue
-
-        guessed.append(letter)
-        if letter in secret_word:
-            print(&quot;\nThat letter DOES exist in the secret word!&quot;)
-        else:
-            print(&quot;\nThat letter DOESN&#x27;T exist in the secret word.&quot;)
-            number_of_tries -= 1
-
-        print(show_word(guessed))
-        print(&quot;Trials left: &quot; + str(number_of_tries))
-
-        if &quot;-&quot; not in show_word(guessed):
-            print(&quot;\nCongrats! You have guessed the secret word, &quot; + secret_word + &quot;, correctly. \nThe living eye is astonished and thrilled, &#x27;You actually guessed the secret word, &quot; + secret_word + &quot;!&#x27;\nA grand, ancient, treasure appears before you.\nYou kneel down to open it. What you find inside the chest is... &quot; + treasure + &quot;!&quot;)
-            return
-
-    print(&quot;\nYou have no more available trials left! The game has ended...YOU&#x27;VE FAILED--the treasure isn&#x27;t yours...\nThe eye announces the secret word, &#x27;&quot; + secret_word + &quot;&#x27;.\nSoon, the door starts to fade, vanishing with the talking eye alongside it.&quot;)
-
-
-get_guess()
-</pre></details>
-<h3>Leeland's Hangman</h3>
-<p>Pick Easy, Medium, or Hard, then guess the word one lower-case letter at a time before the stick figure is finished. Leeland packed in 300 words, from "map" to "constellation", and you get 10 wrong guesses. Stick around for the drumroll at the end.</p>
-<div class="game" data-src="hangman-game.py">
-  <div class="lab-bar lab-bar-dark"><strong>Leeland's Hangman</strong><span class="lab-spacer"></span><span class="game-status lab-status">Press Play</span>
-    <button class="game-play lab-btn lab-go">&#9654; Play</button><button class="game-stop lab-btn lab-btn-dark" disabled>Stop</button></div>
-  <div class="lab-termwrap game-wrap">
-    <pre class="game-term lab-term" aria-live="polite"></pre>
-    <div class="lab-inputline"><span class="game-prompt" style="visibility:hidden">&gt;</span><input class="game-line" disabled spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer"></div>
-  </div>
-</div>
-<details class="unit game-src"><summary>See the Python code</summary><pre>import time
-import random
-
-def greeting():
-    print(&quot;Welcome To....&quot;)
-    time.sleep(1)
-    print(&quot;꧁leeland&#x27;s HANGMAN꧂&quot;)
-    print(&quot; &quot;)
-    time.sleep(1)
-    print(&quot;⣰⣾⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣾⣿⣾⣾⣾⣿⣶⣶⣶⣶⣤⣦⣤⣦⣤⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶⣶&quot;)
-    print(&quot;⣸⣿⡀⠂⣸⡇⡀⠂⣸⡿⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡈⠋⡉⢻⣿⡋⣩⡏⡉⠋⡉⠋⡉⠋⡉⠋⡉⠋⡉⢻⣿⣿&quot;)
-    time.sleep(1)
-    print(&quot;⣸⣿⡄⠂⣾⡃⡀⠂⣼⡇⡀⠂⡀⠂⡀⠂⡀⠂⡀⠂⡀⣲⣾⣷⣦⠂⡀⠂⡀⢺⣿⣶⣿⡇⡀⠂⡀⠂⣀⡂⡀⠂⡀⠂⣤⣺⣿⣿&quot;)
-    print(&quot;⡸⣿⡆⠂⣿⠃⡀⠂⣿⠃⣀⣂⡀⣶⡆⠂⡀⣺⣿⠂⣀⣿⡃⠊⣿⡆⡀⠂⣠⣿⣿⢺⣿⡇⡀⣲⣦⢺⣿⡇⡀⠂⡀⢢⣿⢻⣿⣿&quot;)
-    time.sleep(1)
-    print(&quot;⡀⣿⡀⢲⣿⠂⡀⢺⡿⠂⣼⣿⡀⣿⡇⠂⡀⣿⡏⠂⣼⠃⡀⠂⡘⠃⡀⠂⣾⢻⡟⣾⣿⡇⣀⣿⣿⢺⡿⣧⡀⠂⡀⢺⡏⢺⣿⣿&quot;)
-    print(&quot;⣸⣿⡀⢺⣧⣦⣤⣾⡇⢺⣿⣿⡀⣿⣿⣆⡀⣿⡇⢲⣿⠂⡀⠂⡀⠂⡀⢺⣿⢺⣧⣿⣾⡇⣼⣿⣿⢺⣇⢻⣆⠂⡀⢺⡇⢺⣿⡟&quot;)
-    time.sleep(1)
-    print(&quot;⣸⣿⡀⣾⡋⠋⡀⣿⡆⣺⣇⣿⣦⢻⡿⣿⡄⣿⡀⢺⣿⠂⡾⠛⣿⠛⡛⣻⡏⣿⣿⡏⣾⣧⣿⣟⣿⡾⣿⡂⣿⡆⡀⣺⡇⢺⣿⡇&quot;)
-    print(&quot;⣼⣿⡀⣿⡀⠂⡀⣿⣇⣿⡿⠻⣷⠺⣿⠻⣧⣿⡀⠚⣿⣂⣀⣺⣿⠂⣀⣿⡀⣿⡿⠃⣾⣿⣿⠛⣻⡇⣿⡇⡈⢿⣄⣿⡀⢺⣿⡇&quot;)
-    time.sleep(1)
-    print(&quot;⣾⣿⡀⣿⡀⠂⡀⣿⣿⡿⡀⠂⣿⡆⣿⡂⣻⣿⡀⠂⡘⠻⡿⠟⡁⠂⣸⡏⡀⠊⡀⠂⣿⣿⡿⠂⡘⣿⣸⣧⡀⠊⣿⣿⡀⣺⣿⡇&quot;)
-    print(&quot;⣺⣿⣀⣻⣀⣂⣀⣋⣈⣃⡀⠂⡘⠃⣈⣃⣀⣋⣀⣂⣀⣂⣀⣂⣀⣂⣛⣃⣀⣂⣀⣢⣤⣮⣤⣦⣤⣻⣿⣋⣀⣂⣈⣛⣠⣿⣿⠃&quot;)
-    print(&quot;⣾⣿⣿⣿⡿⠿⡿⣿⣿⣿⣿⠿⡿⠿⡿⠻⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡿⠿⡛⠛⡛⠛⡛⠛⡛⠛⡛⠛⡛⠻⡿⠿⡿⠿⣿⠇&quot;)
-    time.sleep(1)
-    
-def drumroll():
-    for i in range(5):
-        print(&quot;The word was...&quot;)
-        print(r&quot;  / _ &quot;)
-        time.sleep(1)
-        print(&#x27;\033c&#x27;)
-        print(&quot;The word was...&quot;)
-        print(r&quot;  _ \ &quot;)
-        time.sleep(1)
-        print(&#x27;\033c&#x27;)
-    print(secret_word + &quot;!&quot;)
-    time.sleep(1)
-    print(&quot;Thanks for playing!&quot;)
-
-words = [
-     &quot;map&quot;, &quot;moon&quot;, &quot;star&quot;, &quot;code&quot;, &quot;crab&quot;, &quot;seal&quot;, &quot;plum&quot;, &quot;harp&quot;, &quot;echo&quot;, &quot;onion&quot;,
-    &quot;fox&quot;, &quot;apple&quot;, &quot;panda&quot;, &quot;cello&quot;, &quot;armor&quot;, &quot;banana&quot;, &quot;pepper&quot;, &quot;ocean&quot;, &quot;cloud&quot;, &quot;dream&quot;,
-    &quot;tiger&quot;, &quot;polar&quot;, &quot;mango&quot;, &quot;peach&quot;, &quot;piano&quot;, &quot;flute&quot;, &quot;drums&quot;, &quot;tempo&quot;, &quot;comet&quot;, &quot;orbit&quot;,
-    &quot;pearl&quot;, &quot;tomato&quot;, &quot;potato&quot;, &quot;cosmos&quot;, &quot;museum&quot;, &quot;wolf&quot;, &quot;ruby&quot;, &quot;wand&quot;, &quot;myth&quot;, &quot;turtle&quot;,
-    &quot;rabbit&quot;, &quot;carrot&quot;, &quot;meteor&quot;, &quot;desert&quot;, &quot;lagoon&quot;, &quot;copper&quot;, &quot;palace&quot;, &quot;camera&quot;, &quot;potion&quot;, &quot;riddle&quot;,
-    &quot;secret&quot;, &quot;legend&quot;, &quot;create&quot;, &quot;river&quot;, &quot;happy&quot;, &quot;koala&quot;, &quot;ninja&quot;, &quot;papaya&quot;, &quot;kiwi&quot;, &quot;orange&quot;,
-    &quot;forest&quot;, &quot;garlic&quot;, &quot;guitar&quot;, &quot;planet&quot;, &quot;nebula&quot;, &quot;island&quot;, &quot;tundra&quot;, &quot;golden&quot;, &quot;marble&quot;, &quot;castle&quot;,
-    &quot;bridge&quot;, &quot;garden&quot;, &quot;pencil&quot;, &quot;mosaic&quot;, &quot;dragon&quot;, &quot;pirate&quot;, &quot;shield&quot;, &quot;mirage&quot;, &quot;enigma&quot;, &quot;cheetah&quot;,
-    &quot;raccoon&quot;, &quot;coconut&quot;, &quot;cabbage&quot;, &quot;lettuce&quot;, &quot;prairie&quot;, &quot;theater&quot;, &quot;tractor&quot;, &quot;griffin&quot;, &quot;succeed&quot;, &quot;circuit&quot;,
-    &quot;zebra&quot;, &quot;shark&quot;, &quot;whale&quot;, &quot;topaz&quot;, &quot;crown&quot;, &quot;server&quot;, &quot;freedom&quot;, &quot;curious&quot;, &quot;giraffe&quot;, &quot;penguin&quot;,
-    &quot;octopus&quot;, &quot;trumpet&quot;, &quot;concert&quot;, &quot;eclipse&quot;, &quot;tornado&quot;, &quot;diamond&quot;, &quot;emerald&quot;, &quot;scooter&quot;, &quot;compass&quot;, &quot;lantern&quot;,
-    &quot;origami&quot;, &quot;unicorn&quot;, &quot;samurai&quot;, &quot;dungeon&quot;, &quot;scepter&quot;, &quot;inspire&quot;, &quot;imagine&quot;, &quot;persist&quot;, &quot;monitor&quot;, &quot;printer&quot;,
-    &quot;scanner&quot;, &quot;charger&quot;, &quot;caramel&quot;, &quot;hedgehog&quot;, &quot;internet&quot;, &quot;coyote&quot;, &quot;cherry&quot;, &quot;violin&quot;, &quot;rhythm&quot;, &quot;canyon&quot;,
-    &quot;canvas&quot;, &quot;invent&quot;, &quot;memory&quot;, &quot;savanna&quot;, &quot;thunder&quot;, &quot;dolphin&quot;, &quot;leopard&quot;, &quot;ostrich&quot;, &quot;lobster&quot;, &quot;hamster&quot;,
-    &quot;apricot&quot;, &quot;spinach&quot;, &quot;tsunami&quot;, &quot;glacier&quot;, &quot;granite&quot;, &quot;stadium&quot;, &quot;courage&quot;, &quot;triumph&quot;, &quot;sunshine&quot;, &quot;tortoise&quot;,
-    &quot;seahorse&quot;, &quot;broccoli&quot;, &quot;cucumber&quot;, &quot;mushroom&quot;, &quot;electric&quot;, &quot;titanium&quot;, &quot;fortress&quot;, &quot;monument&quot;, &quot;carriage&quot;, &quot;passport&quot;,
-    &quot;treasure&quot;, &quot;illusion&quot;, &quot;database&quot;, &quot;cinnamon&quot;, &quot;python&quot;, &quot;wonder&quot;, &quot;walrus&quot;, &quot;melody&quot;, &quot;rocket&quot;, &quot;jungle&quot;,
-    &quot;silver&quot;, &quot;bronze&quot;, &quot;sketch&quot;, &quot;knight&quot;, &quot;shadow&quot;, &quot;wisdom&quot;, &quot;avocado&quot;, &quot;believe&quot;, &quot;vanilla&quot;, &quot;mountain&quot;,
-    &quot;elephant&quot;, &quot;starfish&quot;, &quot;eggplant&quot;, &quot;acoustic&quot;, &quot;sapphire&quot;, &quot;obsidian&quot;, &quot;fountain&quot;, &quot;airplane&quot;, &quot;sailboat&quot;, &quot;umbrella&quot;,
-    &quot;suitcase&quot;, &quot;patience&quot;, &quot;function&quot;, &quot;pineapple&quot;, &quot;satellite&quot;, &quot;processor&quot;, &quot;peacock&quot;, &quot;pumpkin&quot;, &quot;horizon&quot;, &quot;volcano&quot;,
-    &quot;library&quot;, &quot;gallery&quot;, &quot;bicycle&quot;, &quot;pottery&quot;, &quot;explore&quot;, &quot;achieve&quot;, &quot;speaker&quot;, &quot;battery&quot;, &quot;browser&quot;, &quot;galaxy&quot;,
-    &quot;valley&quot;, &quot;viking&quot;, &quot;computer&quot;, &quot;flamingo&quot;, &quot;clarinet&quot;, &quot;asteroid&quot;, &quot;platinum&quot;, &quot;crocodile&quot;, &quot;alligator&quot;, &quot;telescope&quot;,
-    &quot;astronaut&quot;, &quot;spaceship&quot;, &quot;sandstone&quot;, &quot;headphone&quot;, &quot;chocolate&quot;, &quot;harmony&quot;, &quot;crystal&quot;, &quot;pyramid&quot;, &quot;balcony&quot;, &quot;phoenix&quot;,
-    &quot;whisper&quot;, &quot;justice&quot;, &quot;honesty&quot;, &quot;kangaroo&quot;, &quot;zucchini&quot;, &quot;windmill&quot;, &quot;notebook&quot;, &quot;kindness&quot;, &quot;hardware&quot;, &quot;quartz&quot;,
-    &quot;wizard&quot;, &quot;beautiful&quot;, &quot;chameleon&quot;, &quot;orchestra&quot;, &quot;hurricane&quot;, &quot;peninsula&quot;, &quot;limestone&quot;, &quot;cathedral&quot;, &quot;sculpture&quot;, &quot;peppermint&quot;,
-    &quot;creative&quot;, &quot;squirrel&quot;, &quot;universe&quot;, &quot;amethyst&quot;, &quot;pavilion&quot;, &quot;tapestry&quot;, &quot;serenity&quot;, &quot;variable&quot;, &quot;blueberry&quot;, &quot;mystery&quot;,
-    &quot;backpack&quot;, &quot;submarine&quot;, &quot;algorithm&quot;, &quot;flashlight&quot;, &quot;discover&quot;, &quot;software&quot;, &quot;raspberry&quot;, &quot;avalanche&quot;, &quot;waterfall&quot;, &quot;spellbook&quot;,
-    &quot;journey&quot;, &quot;gravity&quot;, &quot;victory&quot;, &quot;network&quot;, &quot;microphone&quot;, &quot;atmosphere&quot;, &quot;lighthouse&quot;, &quot;helicopter&quot;, &quot;adventure&quot;, &quot;butterfly&quot;,
-    &quot;saxophone&quot;, &quot;courtyard&quot;, &quot;symphony&quot;, &quot;blizzard&quot;, &quot;grizzly&quot;, &quot;binoculars&quot;, &quot;paintbrush&quot;, &quot;supernova&quot;, &quot;labyrinth&quot;, &quot;motorcycle&quot;,
-    &quot;locomotive&quot;, &quot;keyboard&quot;, &quot;archipelago&quot;, &quot;watermelon&quot;, &quot;jellyfish&quot;, &quot;constellation&quot;, &quot;strawberry&quot;, &quot;blackberry&quot;, &quot;earthquake&quot;, &quot;skyscraper&quot;
-
-]
-
-greeting()
-dif = input(&quot;Easy Medium or Hard? enter the first letter of the word: &quot;).strip().lower()
-
-if dif == &quot;e&quot;:
-    print(&quot;You&#x27;ve selected Easy mode&quot;)
-    randomnumb = random.randint(0,99)
-elif dif == &quot;m&quot;:
-    print(&quot;You&#x27;ve selected Medium mode&quot;)
-    randomnumb = random.randint(100,199)
-elif dif == &quot;h&quot;:
-    print(&quot;You&#x27;ve selected Hard mode&quot;)
-    randomnumb = random.randint(200,299)
-else:
-    print(&quot;You&#x27;ve selected easy mode&quot;)
-    randomnumb = random.randint(0,99)
-    
-secret_word = words[randomnumb]
-
-guesses = 10
-blanklist = []
-
-for letter in secret_word:
-  blanklist.append(&quot;𒄆&quot;)
-
-blankword = &quot;&quot;.join(blanklist)
-
-
-def get_guess():
-  while True:
-    guess = input(&quot;enter a letter: &quot;)
-    if guess.islower():
-      if len(guess) == 1:
-        return guess
-      else:
-        print(&quot;Needs to be 1 letter&quot;)
-    else:
-      print(&quot;Needs to be lowercase&quot;)
-
-
-while guesses &gt; 0:
-    
-    print(blankword)
-    current_letter = get_guess()
-    print(&#x27;\033c&#x27;)
-
-    if current_letter in secret_word:
-        print(&quot;Good guess&quot;)
-        for index in range(len(secret_word)):
-            if secret_word[index] == current_letter:
-                blanklist[index] = current_letter
-                blankword = &quot;&quot;.join(blanklist)
-    else:
-        print(&quot;No good&quot;)
-        guesses = guesses - 1
-        
-        
-    if guesses == 9:
-        print(r&quot; ( ) &quot;)
-    if guesses == 8:
-        print(r&quot; ( ) &quot;)
-        print(r&quot;  |  &quot;)
-    if guesses == 7:
-        print(r&quot; ( ) &quot;)
-        print(r&quot;  |\ &quot;)
-    if guesses == 6:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-    if guesses == 5:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;  | &quot;)
-    if guesses == 4:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;/ |  &quot;)
-    if guesses == 3:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;/ | \ &quot;)
-    if guesses == 2:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;/ | \ &quot;)
-        print(r&quot; / \ &quot;)
-    if guesses == 1:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;/ | \ &quot;)
-        print(r&quot; / \ &quot;)
-        print(r&quot;/     &quot;)
-    if guesses == 0:
-        print(r&quot; ( ) &quot;)
-        print(r&quot; /|\ &quot;)
-        print(r&quot;/ | \ &quot;)
-        print(r&quot; / \ &quot;)
-        print(r&quot;/   \  &quot;)     
-        
-        
-    if blankword == secret_word:
-        print(&#x27;\033c&#x27;)
-        print(&quot;You got it&quot;)
-        time.sleep(1)
-        break
-        
-        
-if blankword != secret_word:
-    print(&quot;Better luck next time&quot;)
-    drumroll()
-if blankword == secret_word:
-    drumroll()
-</pre></details>
-<p class="note">Want to change a game? Copy its code into the <a href="csp-lab.html">Python Practice Lab</a>, or into Thonny or Colab, and make it your own: add words, give hints, or keep score.</p>
-<script src="game.js"></script>
-</section>
-</div>
-
-</main>
-<footer class="site"><div class="wrap">
-  <p>Mr. Kong'a &middot; Owatonna High School &middot; Owatonna, Minnesota</p>
-  <p class="fine">AP&reg; is a trademark registered by College Board, which is not affiliated with, and does not endorse, this site.</p>
-</div></footer>
+<main id="nk-lock"><section class="hero"><div class="wrap" style="max-width:520px">
+  <p class="tag">Fundamentals of Programming (Python)</p>
+  <h1>Enter your class access code</h1>
+  <p>This course page is for students in Fundamentals of Programming (Python). Your access code is on the first-day handout or from Mr. Kong'a.</p>
+  <form id="nk-form" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+    <input id="nk-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code"
+      style="flex:1;min-width:200px;padding:.7rem .9rem;font-size:1.1rem;border:2px solid var(--accent);border-radius:8px;text-transform:uppercase">
+    <button type="submit" style="padding:.7rem 1.2rem;font-size:1.05rem;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer">Unlock</button>
+  </form>
+  <p id="nk-msg" role="alert" style="min-height:1.5em;color:#b42318;margin-top:.6rem"></p>
+</div></section></main>
+<div id="nk-out"></div>
+<script>
+(function(){
+  var D={s:"YzDgkeitePREU5i6PU690w==",i:"qlyo8ixcALmAXd8E",c:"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"}, K="nk-code-python", N=150000;
+  function u(b){return Uint8Array.from(atob(b),function(x){return x.charCodeAt(0)})}
+  function norm(v){return (v||"").toUpperCase().replace(/\s+/g,"")}
+  async function open(code){
+    var e=new TextEncoder(), base=await crypto.subtle.importKey("raw",e.encode(code),"PBKDF2",false,["deriveKey"]);
+    var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:N,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.i)},k,u(D.c));
+    var out=document.getElementById("nk-out"); out.outerHTML=new TextDecoder().decode(pt);
+    document.getElementById("nk-lock").remove();
+    document.querySelectorAll("script[data-nk]").forEach(function(o){var n=document.createElement("script");
+      for(var a of o.attributes) if(a.name!=="data-nk") n.setAttribute(a.name,a.value); n.text=o.text; o.replaceWith(n);});
+    if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
+  }
+  var saved=localStorage.getItem(K); if(saved) open(saved).catch(function(){localStorage.removeItem(K)});
+  document.getElementById("nk-form").addEventListener("submit",function(ev){ev.preventDefault();
+    var c=norm(document.getElementById("nk-code").value), m=document.getElementById("nk-msg"); m.textContent="Checking...";
+    open(c).then(function(){localStorage.setItem(K,c)}).catch(function(){m.textContent="That code didn't work. Check it and try again."});
+  });
+})();
+</script>
 </body>
 </html>
